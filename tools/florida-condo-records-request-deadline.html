@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Florida Condo and HOA Records Request Deadline Calculator</title>
+<meta name="description" content="Free calculator for Florida condo and HOA boards and managers: enter the date a written records request arrived and see the 10-day access deadline, when minimum damages would start, and how long to keep the records checklist. Runs in your browser; nothing is sent anywhere.">
+<style>
+body{margin:0;font-family:system-ui,'DejaVu Sans',sans-serif;background:#fbfaf7;color:#1b1f2a;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:1.25rem}h1{color:#16233b;font-family:Georgia,serif;line-height:1.2}
+h2{color:#16233b;font-family:Georgia,serif;font-size:1.2rem;margin-top:1.6rem}
+.card{border:1px solid #d9dde5;border-radius:10px;padding:.9rem 1rem;margin:1rem 0;background:#fff}
+[hidden]{display:none!important}
+select{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:.55rem;border:1px solid #c9ced8;border-radius:6px;margin-top:.2rem;min-height:44px;background:#fff}
+label{font-weight:600;font-size:.95rem;display:block;margin:.5rem 0}input,textarea{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:.55rem;border:1px solid #c9ced8;border-radius:6px;margin-top:.2rem;min-height:44px}
+.out{background:#16233b;color:#fff;border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem}
+.out b{display:block;font-size:1.35rem;color:#f2b134}.out span{font-size:.9rem}
+.small{color:#5b6272;font-size:.9rem}a{color:#16233b}ul{padding-left:1.2rem}
+</style></head>
+<body><div class="site-back" style="background:#16233b;padding:0 1rem;font-family:system-ui,sans-serif"><a href="../index.html" style="color:#fff;font-weight:700;text-decoration:none;display:inline-block;padding:.7rem 0;min-height:44px;box-sizing:border-box">&larr; PlainSum Studio</a></div><main>
+<h1>Florida condo and HOA records request deadline calculator</h1>
+<p>When an owner makes a written request to inspect or copy the association's records, Florida law gives the association <strong>10 working days</strong> (condominiums) or <strong>10 business days</strong> (homeowners' associations) to make them available. Enter the date the request arrived to see the key dates.</p>
+<div class="card">
+<label for="reg">Association type<select id="reg"><option value="condo">Condo (ch. 718)</option><option value="hoa">HOA (ch. 720)</option></select></label>
+<label for="rec">Date the written request was received<input id="rec" type="date"></label>
+<label for="hol">Holidays your association does not count (optional, one per line, YYYY-MM-DD)<textarea id="hol" rows="3" placeholder="2027-01-18"></textarea></label>
+<label for="mtg" data-only="condo">Upcoming unit owner meeting (optional; associations with 25+ units)<input id="mtg" type="date"></label>
+</div>
+<div class="out" id="out" aria-live="polite"><div><b>—</b><span>Enter a date above</span></div></div>
+<h2>What the dates mean</h2>
+<ul data-only="condo" id="condo-notes">
+<li><strong>Access deadline:</strong> records available within 10 working days after the board or its designee receives the written request (718.111(12)(c)1.).</li>
+<li><strong>Presumption:</strong> missing that deadline creates a rebuttable presumption that the association willfully failed to comply.</li>
+<li><strong>Minimum damages (only for a willful failure):</strong> an owner denied access may recover actual damages or minimum damages of $50 per calendar day for up to 10 days, starting on the 11th working day. A person who prevails in an enforcement action may also recover reasonable attorney fees from the person in control of the records who, directly or indirectly, knowingly denied access.</li>
+<li><strong>Checklist:</strong> with the response, give the requester a checklist of the records made available and any records not made available, and keep it for 7 years. Delivering it creates a rebuttable presumption that the association complied.</li>
+<li><strong>Website shortcut:</strong> if the requested records are posted on the association's website or app, the association may meet the request by directing the owner there.</li>
+<li><strong>Owner meetings (associations under the website rule, 25 or more units):</strong> post the notice and agenda on the website at least 14 days before, and documents to be voted on at least 7 days before (718.111(12)(g)2.m.).</li>
+</ul>
+<ul data-only="hoa" id="hoa-notes" hidden>
+<li><strong>Access deadline:</strong> records available within 10 business days after the board or its designee receives the parcel owner's written request (720.303(5)(a)).</li>
+<li><strong>Presumption:</strong> missing that deadline creates a rebuttable presumption of willful failure only if the written request was submitted by certified mail, return receipt requested (720.303(5)(b)).</li>
+<li><strong>Minimum damages (only for a willful failure):</strong> a member denied access may recover actual damages or minimum damages of $50 per calendar day for up to 10 days, starting on the 11th business day after receipt of the request (720.303(5)(c)).</li>
+<li><strong>Records:</strong> association records are kept in Florida for at least 7 years. HOAs with 100 or more parcels must also post the documents listed in 720.303(4)(b) on a website or app.</li>
+</ul>
+<p class="small">Working and business days are not defined in these chapters, so this calculator counts Monday to Friday and skips any holidays you list. Source: Fla. Stat. <a href="https://www.flsenate.gov/Laws/Statutes/2026/718.111">718.111(12)</a> and <a href="https://www.flsenate.gov/Laws/Statutes/2026/720.303">720.303(4)-(5)</a> (2026). This is general information, not legal advice; your association's attorney has the final word. Nothing you enter leaves this page.</p>
+<p class="small">Also free: the <a href="florida-condo-website-checker.html">Florida condo website checker</a>.</p>
+</main>
+<script>
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))},iso=d=>d.toISOString().slice(0,10),add=(d,n)=>new Date(d.getTime()+n*864e5);
+const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+function work(s,n,h){let d=D(s),l=n;while(l){d=add(d,1);const w=d.getUTCDay();if(w>0&&w<6&&!h.has(iso(d)))l--}return d}
+function calc(){const hoa=document.getElementById('reg').value==='hoa',unit=hoa?'business':'working';
+ document.querySelectorAll('[data-only]').forEach(el=>{el.hidden=el.dataset.only!==(hoa?'hoa':'condo')});
+ const r=document.getElementById('rec').value,m=hoa?'':document.getElementById('mtg').value;
+ const h=new Set(document.getElementById('hol').value.split(/\s+/).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)));
+ const cells=[];if(r){const due=work(r,10,h),st=work(r,11,h),cap=add(st,9);
+  cells.push([fmt(due),'Records available by (10 '+unit+' days)'],
+   [fmt(st),'If the failure is willful, $50/day minimum damages start (11th '+unit+' day)'],
+   [fmt(cap),'Last day counted for minimum damages (minimum damages cap at $500; actual damages are separate)'],
+   hoa?['Sent how?','The willfulness presumption applies only to requests sent by certified mail, return receipt requested']:['7 years','Keep the records checklist after you respond'])}
+ if(m){cells.push([fmt(add(D(m),-14)),'Owner meeting notice and agenda posted by'],[fmt(add(D(m),-7)),'Documents to be voted on posted by'])}
+ document.getElementById('out').innerHTML=cells.length?cells.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join(''):'<div><b>—</b><span>Enter a date above</span></div>'}
+['reg','rec','hol','mtg'].forEach(i=>document.getElementById(i).addEventListener('input',calc));calc();
+</script>
+<footer class="site-legal" style="background:#16233b;color:#c9d3e6;padding:.8rem 1rem;font-family:system-ui,sans-serif;font-size:.92rem"><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../support.html">Support</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../refund-policy.html">Refund policy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../privacy.html">Privacy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../terms.html">Terms</a></footer></body></html>

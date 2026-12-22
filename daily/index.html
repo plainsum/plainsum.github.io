@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlainSum Daily: one calm logic puzzle a day</title>
+<meta name="description" content="A free daily logic puzzle in large print. One new grid every day, unique solution, no guessing. Binary and Skyscraper puzzles.">
+<style>
+  :root { --ink:#1b1f2a; --muted:#5b6272; --paper:#fbfaf7; --tint:#e9edf3; --navy:#16233b; --accent:#f2b134; --ok:#2f7d5b; --bad:#b3261e; --fs:1; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--paper); font-size:calc(18px * var(--fs)); }
+  header { background:var(--navy); color:#fff; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:1.25em; letter-spacing:.02em; }
+  header .meta { font-size:.85em; opacity:.85; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:6px 0 14px; }
+  button { font:inherit; font-size:.95em; padding:10px 14px; border-radius:10px; border:2px solid var(--navy); background:#fff; color:var(--navy); cursor:pointer; min-height:48px; }
+  button.primary { background:var(--navy); color:#fff; }
+  button:focus-visible, .cell:focus-visible { outline:4px solid var(--accent); outline-offset:2px; }
+  .rules { background:#fff; border:1px solid var(--tint); border-radius:12px; padding:10px 14px; margin-bottom:14px; }
+  .rules h2 { font-size:1em; margin:.2em 0 .4em; }
+  .rules ul { margin:0; padding-left:1.2em; }
+  .rules li { margin:.2em 0; }
+  #board { display:grid; gap:0; margin:0 auto; touch-action:manipulation; user-select:none; }
+  .cell { display:flex; align-items:center; justify-content:center; font-weight:700; background:#fff; border:1px solid #9aa3b2; font-size:calc(var(--cell) * .55); width:var(--cell); height:var(--cell); cursor:pointer; }
+  .cell.given { background:var(--tint); cursor:default; }
+  .cell.sel { box-shadow: inset 0 0 0 4px var(--accent); }
+  .cell.err { color:var(--bad); background:#fdecea; }
+  .cell.hint { color:var(--ok); }
+  .clue { display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--muted); font-size:calc(var(--cell) * .45); width:var(--cell); height:var(--cell); }
+  #pad { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0; }
+  #pad button { min-width:56px; font-size:1.2em; font-weight:700; }
+  #status { min-height:1.6em; text-align:center; font-weight:600; margin:8px 0; }
+  #done { display:none; background:#fff; border:2px solid var(--ok); border-radius:14px; padding:14px; margin:14px 0; text-align:center; }
+  #done pre { font:inherit; white-space:pre-wrap; background:var(--tint); padding:10px; border-radius:8px; text-align:left; }
+  footer { max-width:640px; margin:20px auto; padding:0 16px 30px; color:var(--muted); font-size:.85em; }
+  .sr { position:absolute; left:-9999px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PlainSum Daily</h1>
+  <div class="meta"><span id="dayinfo">Loading…</span> · <span id="timer">0:00</span></div>
+</header>
+<main>
+  <div class="bar">
+    <div>
+      <button id="smaller" aria-label="Smaller text">A−</button>
+      <button id="larger" aria-label="Larger text">A+</button>
+    </div>
+    <div>
+      <button id="check">Check</button>
+      <button id="hint">Hint</button>
+      <button id="reset">Clear</button>
+    </div>
+  </div>
+  <section class="rules" id="rules" aria-live="polite"></section>
+  <div id="board" role="grid" aria-label="Puzzle grid"></div>
+  <div id="pad" aria-label="Number pad"></div>
+  <div id="status" role="status"></div>
+  <section id="done" aria-live="polite">
+    <h2>Solved!</h2>
+    <pre id="share"></pre>
+    <button class="primary" id="copy">Copy result</button>
+    <p id="streak"></p>
+    <p id="after">A new grid arrives tomorrow. Prefer paper? Large-print books and printable packs are on our <a href="../puzzles/">PlainSum</a> page.</p>
+  </section>
+</main>
+<footer>
+  Every puzzle has exactly one solution and can be solved by logic alone, without guessing. Your progress and streak are kept only on this device; there is no tracking.
+</footer>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  // Portal build (studio/games/portal.py) sets data-portal="1": numbered practice levels, no outbound links.
+  const PORTAL = document.documentElement.dataset.portal === "1";
+  const RULES = {
+    binary: ["Fill every cell with 0 or 1.", "No more than two of the same number next to each other in a row or column.",
+             "Each row and each column has as many 0s as 1s.", "No two rows are the same, and no two columns are the same."],
+    skyscrapers: ["Each cell is a building, 1 to N floors tall.", "Every row and column has each height exactly once.",
+                  "A number outside the grid tells how many buildings you see from that side: taller buildings hide shorter ones behind them."]
+  };
+  const NAMES = { binary: "Binary", skyscrapers: "Skyscraper" };
+  let P, day, grid, base = 0, sel = null, hints = 0, checks = 0, start = 0, elapsed = 0, timerId = null, finished = false;
+
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const iso = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  const fmt = (s) => `${Math.floor(s / 60)}:${pad2(s % 60)}`;
+  // Progress lives in memory first, so the game still works when storage is blocked (private mode, portal iframes).
+  const mem = {};
+  const store = (k, v) => {
+    if (v === undefined) {
+      try { const x = localStorage.getItem("qgd:" + k); if (x !== null) return JSON.parse(x); } catch (e) { /* storage blocked */ }
+      return k in mem ? JSON.parse(mem[k]) : null;
+    }
+    mem[k] = JSON.stringify(v);
+    try { localStorage.setItem("qgd:" + k, mem[k]); } catch (e) { /* storage blocked: memory only */ }
+  };
+
+  function pickLevel(levels) {
+    const want = parseInt(new URLSearchParams(location.search).get("l"), 10);
+    const reached = Math.max(1, Math.min(levels.length, +(store("level") || 1)));
+    const n = want >= 1 && want <= reached ? want : reached;   // only levels already unlocked
+    return levels[n - 1];
+  }
+
+  function pickDay(days) {
+    const today = iso(new Date());
+    const want = new URLSearchParams(location.search).get("d");
+    const ok = days.filter((d) => d.date <= today);           // never show future puzzles
+    const hit = want && ok.find((d) => d.date === want);
+    return hit || ok[ok.length - 1] || days[0];               // before launch: show day 1 as a preview
+  }
+
+  function isGiven(r, c) {
+    const g = day.puzzle.givens[r][c];
+    return g !== null && g !== undefined;
+  }
+
+  function build() {
+    const n = day.size, sky = day.kind === "skyscrapers", span = sky ? n + 2 : n;
+    const cell = Math.min(64 * getFs(), Math.floor((Math.min(window.innerWidth, 640) - 40) / span));
+    const b = $("board");
+    b.style.setProperty("--cell", cell + "px");
+    b.style.gridTemplateColumns = `repeat(${span}, ${cell}px)`;
+    b.innerHTML = "";
+    const clue = (v) => { const e = document.createElement("div"); e.className = "clue"; e.textContent = v ?? ""; return e; };
+    for (let R = 0; R < span; R++) {
+      for (let C = 0; C < span; C++) {
+        if (sky) {
+          const corner = (R === 0 || R === n + 1) && (C === 0 || C === n + 1);
+          if (corner) { b.appendChild(clue("")); continue; }
+          if (R === 0) { b.appendChild(clue(day.puzzle.top[C - 1])); continue; }
+          if (R === n + 1) { b.appendChild(clue(day.puzzle.bottom[C - 1])); continue; }
+          if (C === 0) { b.appendChild(clue(day.puzzle.left[R - 1])); continue; }
+          if (C === n + 1) { b.appendChild(clue(day.puzzle.right[R - 1])); continue; }
+        }
+        const r = sky ? R - 1 : R, c = sky ? C - 1 : C;
+        const e = document.createElement("div");
+        e.className = "cell" + (isGiven(r, c) ? " given" : "");
+        e.tabIndex = isGiven(r, c) ? -1 : 0;
+        e.setAttribute("role", "gridcell");
+        e.dataset.r = r; e.dataset.c = c;
+        e.addEventListener("click", () => tap(r, c));
+        b.appendChild(e);
+      }
+    }
+    const padEl = $("pad");
+    padEl.innerHTML = "";
+    const vals = sky ? Array.from({ length: n }, (_, i) => i + 1) : [0, 1];
+    for (const v of vals) { const k = document.createElement("button"); k.textContent = v; k.onclick = () => put(v); padEl.appendChild(k); }
+    const er = document.createElement("button"); er.textContent = "Erase"; er.onclick = () => put(null); padEl.appendChild(er);
+    paint();
+  }
+
+  function paint(errs = new Set()) {
+    document.querySelectorAll(".cell").forEach((e) => {
+      const r = +e.dataset.r, c = +e.dataset.c, v = grid[r][c];
+      e.textContent = v === null ? "" : v;
+      e.classList.toggle("sel", !!sel && sel[0] === r && sel[1] === c);
+      e.classList.toggle("err", errs.has(r + "," + c));
+      e.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}: ${v === null ? "empty" : v}${isGiven(r, c) ? ", given" : ""}`);
+    });
+  }
+
+  function tap(r, c) {
+    if (finished || isGiven(r, c)) return;
+    if (day.kind === "binary" && sel && sel[0] === r && sel[1] === c) {
+      const v = grid[r][c]; grid[r][c] = v === null ? 0 : v === 0 ? 1 : null;   // tap again cycles empty → 0 → 1
+      after();
+    }
+    sel = [r, c]; paint();
+    const el = document.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`); if (el) el.focus();
+  }
+
+  function put(v) {
+    if (finished || !sel || isGiven(sel[0], sel[1])) return;
+    grid[sel[0]][sel[1]] = v; after();
+  }
+
+  function after() {
+    if (!start) { start = Date.now(); timerId = setInterval(tick, 1000); }
+    save(); paint();
+    if (grid.every((row, r) => row.every((v, c) => v === day.solution[r][c]))) win();
+    else $("status").textContent = "";
+  }
+
+  function tick() { if (start) elapsed = base + Math.floor((Date.now() - start) / 1000); $("timer").textContent = fmt(elapsed); }
+
+  function check() {
+    checks++;
+    const errs = new Set();
+    grid.forEach((row, r) => row.forEach((v, c) => { if (v !== null && v !== day.solution[r][c]) errs.add(r + "," + c); }));
+    paint(errs);
+    $("status").textContent = errs.size ? `${errs.size} cell${errs.size > 1 ? "s" : ""} to look at again.` : "Everything so far is correct.";
+  }
+
+  function hint() {
+    if (finished) return;
+    const empty = [];
+    grid.forEach((row, r) => row.forEach((v, c) => { if (v !== day.solution[r][c]) empty.push([r, c]); }));
+    if (!empty.length) return;
+    const [r, c] = empty[0];
+    grid[r][c] = day.solution[r][c]; hints++; sel = [r, c];
+    after();
+    $("status").textContent = `Hint: row ${r + 1}, column ${c + 1}.`;
+  }
+
+  function win() {
+    finished = true; clearInterval(timerId); tick();
+    if (PORTAL) { winLevel(); return; }
+    const last = store("last"), streak = store("streak") || 0;
+    const prev = new Date(day.date + "T12:00:00"); prev.setDate(prev.getDate() - 1);
+    const s = last === day.date ? streak : last === iso(prev) ? streak + 1 : 1;
+    store("last", day.date); store("streak", s);
+    const marks = hints === 0 ? "🟩🟩🟩" : hints <= 2 ? "🟩🟩⬜" : "🟩⬜⬜";
+    const text = `PlainSum Daily #${day.number}\n${NAMES[day.kind]} ${day.size}×${day.size} (${day.grade})\n⏱ ${fmt(elapsed)} · ${hints} hint${hints === 1 ? "" : "s"} ${marks}`;
+    $("share").textContent = text;
+    $("streak").textContent = `Daily streak: ${s} day${s === 1 ? "" : "s"}.`;
+    $("done").style.display = "block";
+    $("status").textContent = "Solved. Well done.";
+    save(true);
+  }
+
+  function winLevel() {
+    const total = P.days.length, next = day.number + 1;
+    store("level", Math.min(total, Math.max(+(store("level") || 1), next)));
+    $("share").textContent = `PlainSum level ${day.number}\n${NAMES[day.kind]} ${day.size}×${day.size} (${day.grade})\n⏱ ${fmt(elapsed)} · ${hints} hint${hints === 1 ? "" : "s"}`;
+    $("copy").style.display = "none";
+    $("streak").textContent = `Levels solved: ${Math.min(total, day.number)} of ${total}.`;
+    $("after").textContent = "";
+    if (next <= total) {
+      const b = document.createElement("button");
+      b.className = "primary"; b.textContent = `Next: level ${next}`;
+      b.onclick = () => {   // switch in place: a reload would lose progress when storage is blocked
+        try { history.replaceState(null, "", location.pathname + "?l=" + next); } catch (e) { /* sandboxed frame */ }
+        openPuzzle(P.days[next - 1]);
+      };
+      $("after").appendChild(b);
+    } else { $("after").textContent = "You have solved every level. New levels arrive with updates."; }
+    $("done").style.display = "block";
+    $("status").textContent = "Solved. Well done.";
+    save(true);
+  }
+
+  function save(done) { store("g:" + day.date, { grid, hints, done: !!done || finished, elapsed }); }
+
+  function getFs() { return +(store("fs") || 1); }
+  function setFs(v) { v = Math.max(0.9, Math.min(1.6, v)); store("fs", v); document.documentElement.style.setProperty("--fs", v); build(); }
+
+  document.addEventListener("keydown", (e) => {
+    if (!sel || finished) return;
+    const n = day.size, mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (mv) { e.preventDefault(); sel = [(sel[0] + mv[0] + n) % n, (sel[1] + mv[1] + n) % n]; paint(); const el = document.querySelector(`.cell[data-r="${sel[0]}"][data-c="${sel[1]}"]`); if (el) el.focus(); return; }
+    if (e.key === "Backspace" || e.key === "Delete") { put(null); return; }
+    const d = parseInt(e.key, 10);
+    if (!isNaN(d) && (day.kind === "binary" ? d <= 1 : d >= 1 && d <= n)) put(d);
+  });
+
+  $("check").onclick = check; $("hint").onclick = hint;
+  $("reset").onclick = () => { if (finished) return; grid = day.puzzle.givens.map((row) => row.map((v) => v)); after(); };
+  $("smaller").onclick = () => setFs(getFs() - 0.1); $("larger").onclick = () => setFs(getFs() + 0.1);
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("share").textContent + "\n" + location.origin + location.pathname); $("copy").textContent = "Copied"; } catch (e) { $("copy").textContent = "Select the text above to copy"; } };
+  window.addEventListener("resize", () => day && build());
+
+  function openPuzzle(d) {
+    day = d; clearInterval(timerId); timerId = null; start = 0; sel = null; checks = 0; finished = false;
+    $("done").style.display = "none"; $("status").textContent = "";
+    if (PORTAL) $("after").textContent = "";   // the daily page keeps its book link
+    const saved = store("g:" + day.date);
+    grid = saved ? saved.grid : day.puzzle.givens.map((row) => row.map((v) => v));
+    hints = saved ? saved.hints : 0; elapsed = base = saved ? saved.elapsed || 0 : 0;
+    $("dayinfo").textContent = `${PORTAL ? "Level " + day.number + " of " + P.days.length : "#" + day.number} · ${NAMES[day.kind]} ${day.size}×${day.size} · ${day.grade}`;
+    $("timer").textContent = fmt(elapsed);
+    $("rules").innerHTML = `<h2>How to play: ${NAMES[day.kind]}</h2><ul>${RULES[day.kind].map((x) => `<li>${x.replace("1 to N", "1 to " + day.size)}</li>`).join("")}</ul>` +
+      `<p style="margin:.4em 0 0;color:var(--muted)">${day.kind === "binary" ? "Tap a cell, then tap it again to cycle 0 → 1 → empty, or use the pad." : "Tap a cell, then a number."} Keyboard: arrows and number keys.</p>`;
+    document.documentElement.style.setProperty("--fs", getFs());
+    build();
+    if (saved && saved.done) win();
+  }
+
+  fetch(PORTAL ? "levels.json" : "puzzles.json").then((r) => r.json()).then((data) => {
+    P = data; openPuzzle(PORTAL ? pickLevel(P.days) : pickDay(P.days));
+  }).catch(() => { $("status").textContent = "Could not load today's puzzle."; });
+})();
+</script>
+<footer class="site-legal" style="background:#16233b;color:#c9d3e6;padding:.8rem 1rem;font-family:system-ui,sans-serif;font-size:.92rem"><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../support.html">Support</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../refund-policy.html">Refund policy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../privacy.html">Privacy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../terms.html">Terms</a></footer></body>
+</html>
