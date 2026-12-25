@@ -147,7 +147,18 @@ const Refi = (() => {
       evenNew: highest(r => swap(r) <= second), evenLine: highest(r => keep(r) <= Math.min(swap(), fixed)),
       stress: [0, 1, 2, 3].map(p => ({ up: p, keep: keep(a.lineRate + p) })) };
   };
-  return { pay, bal, interest, line, refi, equity };
+  // A lump sum used three ways, plus doing nothing. Cost = interest over the months kept, plus fees.
+  // `extra`: pay the lump sum but keep making today's payment. `recast`: the lender resets the payment on the lower balance, same rate and end date.
+  const recast = a => {
+    const H = a.hold, b = a.bal - a.lump, now = pay(a.bal, a.rate, a.left), i = a.rate / 1200;
+    const steps = m => { let x = b, sum = 0, k = 0; while (x > 1e-6 && k < m) { const t = x * i; sum += t; x = Math.max(0, x + t - now); k++; } return { sum, k, x }; };
+    const all = steps(a.left), kept = steps(H), low = pay(b, a.rate, a.left), nothing = interest(a.bal, a.rate, a.left, H);
+    const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
+    return { payNow: now, payRecast: low, payRefi: pay(b, a.newRate, a.term), nothing, recast: recastCost, extra: kept.sum, refi: refiCost(),
+      balNothing: bal(a.bal, a.rate, a.left, H), balRecast: bal(b, a.rate, a.left, H), balExtra: kept.x, balRefi: bal(b, a.newRate, a.term, H),
+      sooner: a.left - all.k, lifeRecast: interest(b, a.rate, a.left, a.left) + a.fee, lifeExtra: all.sum, target: highest(r => refiCost(r) <= recastCost) };
+  };
+  return { pay, bal, interest, line, refi, equity, recast };
 })();
 const $ = id => document.getElementById(id);
 const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };

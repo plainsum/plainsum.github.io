@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://plainsum.github.io/tools/mortgage-recast-calculator.html">
+<title>Mortgage Recast Calculator: Recast, Pay Extra or Refinance?</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Mortgage Recast Calculator: Recast, Pay Extra or Refinance?"}]}</script>
+<meta name="description" content="See your new payment after a mortgage recast, and what the same lump sum saves if you skip the recast or refinance instead. No sign-up.">
+<style>:root{--navy:#16233b;--ink:#1b1f2a;--muted:#5b6272;--gold:#f2b134;--paper:#fbfaf7;--line:#d5d9e2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
+main{max-width:760px;margin:0 auto;padding:1rem 1.1rem 3rem}h1,h2{color:var(--navy);font-family:Georgia,'DejaVu Serif',serif;line-height:1.2}h1{font-size:clamp(1.6rem,6vw,2.2rem);margin:.6rem 0}h2{font-size:1.3rem;margin:2rem 0 .5rem}
+.preview{background:var(--navy);color:#fff;padding:.6rem 1.1rem;font-size:.95rem;text-align:center}
+fieldset{border:1px solid var(--line);border-radius:12px;background:#fff;margin:1rem 0;padding:.8rem 1rem 1rem;min-width:0}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem}@media(max-width:480px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.95rem}label span{font-weight:600}label small{display:block;color:var(--muted)}
+input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8b93a5;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
+#error{color:#a0290f;font-weight:700;margin:.5rem 0}#error:empty{margin:0}
+.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:1rem 0}.answer p{margin:.2rem 0;color:#dfe5ef}.answer .big{font-size:1.45rem;font-weight:800;color:#fff;line-height:1.3}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
+.note{background:#fff7e3;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:4px}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}summary{font-weight:700;color:var(--navy);cursor:pointer;min-height:28px}
+a{color:var(--navy)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8b93a5;background:#e6e9ef;color:#3b4252}
+
+@media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}</style></head>
+<body><header class="preview site-back"><a style="color:#fff;display:inline-block;padding:.5rem .4rem" href="../index.html">PlainSum Studio</a> / <a style="color:#fff;display:inline-block;padding:.5rem .4rem" href="index.html">Free calculators</a></header>
+<main>
+<h1>Mortgage recast calculator</h1>
+<p>A recast lowers your payment after you pay a lump sum toward your loan. Your rate and payoff date stay the same. This shows the new payment, and also what the same money would do if you kept your old payment or refinanced instead.</p>
+<p class="fine">The numbers below are an example, not today's rates. Replace them with your own.</p>
+<fieldset><legend>Your mortgage now</legend><div class="grid">
+ <label><span>Balance you owe ($)</span><input id="bal" type="number" min="1000" max="10000000" step="any" value="300000" inputmode="decimal"></label>
+ <label><span>Rate (%)</span><input id="rate" type="number" min="0" max="20" step="any" value="6.5" inputmode="decimal"></label>
+ <label><span>Years left</span><input id="left" type="number" min="1" max="40" step="1" value="25" inputmode="numeric"></label>
+</div></fieldset>
+<fieldset><legend>Your lump sum</legend><div class="grid">
+ <label><span>Lump sum ($)</span><small>Many lenders ask for at least $5,000 or $10,000.</small><input id="lump" type="number" min="1" max="10000000" step="any" value="50000" inputmode="decimal"></label>
+ <label><span>Recast fee ($)</span><small>Ask your servicer. Some charge nothing.</small><input id="fee" type="number" min="0" max="10000" step="any" value="250" inputmode="decimal"></label>
+ <label><span>Years you expect to keep the loan</span><small>Until you sell, refinance or pay it off.</small><input id="hold" type="number" min="1" max="40" step="1" value="10" inputmode="numeric"></label>
+</div></fieldset>
+<fieldset><legend>If you refinanced instead</legend><div class="grid">
+ <label><span>New rate (%)</span><input id="newRate" type="number" min="0" max="20" step="any" value="6" inputmode="decimal"></label>
+ <label><span>New term (years)</span><input id="term" type="number" min="1" max="40" step="1" value="30" inputmode="numeric"></label>
+ <label><span>Closing costs ($)</span><small>Leave out prepaid taxes and insurance.</small><input id="costs" type="number" min="0" max="500000" step="any" value="6000" inputmode="decimal"></label>
+</div></fieldset>
+<p id="error" role="alert"></p>
+<div id="results">
+<div class="answer" role="status"><p class="big" id="verdict"></p><p id="same"></p><p id="target"></p></div>
+<h2>Side by side</h2>
+<table class="tight"><thead><tr><td></td><th scope="col">Recast</th><th scope="col">Pay extra, no recast</th><th scope="col">Refinance</th></tr></thead><tbody>
+<tr><th scope="row">Monthly payment</th><td id="pr"></td><td id="pe"></td><td id="pn"></td></tr>
+<tr><th scope="row" id="costLabel">Interest and fees</th><td id="cr"></td><td id="ce"></td><td id="cn"></td></tr>
+<tr><th scope="row" id="owedLabel">Still owed</th><td id="br"></td><td id="be"></td><td id="bn"></td></tr></tbody></table>
+<p class="fine">All three use your lump sum. Payments are principal and interest only.</p>
+<p id="why" class="note"></p>
+<details><summary>How this is calculated</summary>
+<p>Recast: the lump sum comes off your balance, and the payment is worked out again for the lower balance at the same rate over the same years left. Pay extra: the lump sum comes off your balance, but you keep making today's payment, so the loan ends early. Refinance: the lower balance moves to the new rate and term, and closing costs are paid in cash. Cost is interest plus fees over the years you entered. Principal isn't counted because it reduces what you owe.</p>
+<p>Not included: taxes, homeowners insurance, mortgage insurance, tax effects, and what the lump sum could earn elsewhere.</p></details>
+</div>
+<h2>Worked example</h2>
+<p>You owe $300,000 at 6.5% with 25 years left, and you have $50,000 to put toward it.</p>
+<ul><li>With a $250 recast fee, your payment falls from $2,026 to $1,688, or $338 less a month.</li>
+<li>If you pay the $50,000 but keep paying $2,026, the loan ends 7 years 11 months sooner. It costs $92,615 less in interest and fees over its life than recasting.</li>
+<li>Refinancing to 6% for 30 years with $6,000 in costs brings the payment to $1,499. Over 10 years it costs about $1,511 less than the recast, but you'd still owe about $15,436 more.</li></ul>
+<h2>Common questions</h2>
+<h3>Can every mortgage be recast?</h3>
+<p>No. Lenders generally offer it on conventional loans. FHA, VA and USDA loans generally can't be recast. Your servicer decides, and sets the smallest lump sum and the fee, so ask before you send the money.</p>
+<h3>Does a recast save interest?</h3>
+<p>The lump sum saves the interest. The recast itself doesn't: it lowers your payment, so you repay more slowly than if you had kept paying the old amount. Its value is a smaller monthly bill.</p>
+<h3>Can I recast and still pay the old amount?</h3>
+<p>Usually, yes. You get a lower required payment for tight months, and if you keep paying the old amount you end up within the recast fee of the "pay extra" result. Check that your servicer applies extra payments to principal.</p>
+<h3>When is refinancing better?</h3>
+<p>When the new rate is low enough to cover the closing costs in the time you'll keep the loan. If your current rate is below today's rates, a recast keeps it.</p>
+<p class="fine">For education only. This isn't an offer of credit, a rate quote or financial advice. We're not a lender or broker and aren't paid by one. Only thinking about a new rate? Use the <a href="refinance-break-even.html">refinance break-even calculator</a>.</p>
+</main><footer class="site-legal" style="background:#16233b;color:#c9d3e6;padding:.8rem 1rem;font-family:system-ui,sans-serif;font-size:.92rem"><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../support.html">Support</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../refund-policy.html">Refund policy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../privacy.html">Privacy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../terms.html">Terms</a></footer>
+<script>// Loan arithmetic shared by both pages. Pure functions, no page access. Rates are annual percent, terms are months.
+// "Cost" always means interest + mortgage insurance + fees. Principal is left out: paying it down is money you keep.
+const Refi = (() => {
+  // log1p/expm1 keep near-zero rates accurate; below FLAT the interest share is under a trillionth, so use the 0% limit.
+  const FLAT = 1e-12;
+  const pay = (b, r, n) => { const i = r / 1200; return i * n < FLAT ? b / n : b * i / -Math.expm1(-n * Math.log1p(i)); };
+  const bal = (b, r, n, m) => {
+    if (m >= n) return 0;
+    const i = r / 1200; if (i * n < FLAT) return b * (1 - m / n);
+    const L = Math.log1p(i); return b * Math.expm1(-(n - m) * L) / Math.expm1(-n * L);
+  };
+  // The payment due right after m months have passed: nothing once the loan is paid off.
+  const payAfter = (b, r, n, m) => m < n ? pay(b, r, n) : 0;
+  // Interest paid in the first m months of a fully amortizing loan.
+  const interest = (b, r, n, m) => { const k = Math.min(m, n); return pay(b, r, n) * k - (b - bal(b, r, n, k)); };
+  // Largest x in [0, 30] for which ok(x) holds, when ok is true below some rate and false above it. null if never.
+  const highest = ok => {
+    if (!ok(0)) return null; if (ok(30)) return 30;
+    let lo = 0, hi = 30; for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  // Interest and insurance over m months when `loans` are paid with the monthly amounts budget(k), or with what the loans require if that is more.
+  // Extra money goes to the highest rate first. A loan is { b, r, need(k, balance) -> scheduled payment, mi }.
+  const follow = (loans, budget, m) => {
+    const L = loans.map(x => ({ ...x })).sort((x, y) => y.r - x.r); let sum = 0;
+    for (let k = 1; k <= m && L.some(x => x.b > 1e-6); k++) {
+      const open = L.filter(x => x.b > 1e-6), due = open.map(x => x.b * (1 + x.r / 1200)), mi = open.reduce((t, x) => t + (x.mi || 0), 0);
+      sum += mi + open.reduce((t, x, n) => t + due[n] - x.b, 0);
+      const paid = open.map((x, n) => Math.min(due[n], x.need(k, x.b)));
+      let extra = Math.max(0, budget(k) - mi - paid.reduce((t, x) => t + x, 0));
+      open.forEach((x, n) => { const e = Math.min(extra, due[n] - paid[n]); extra -= e; x.b = due[n] - paid[n] - e; });
+    }
+    return sum;
+  };
+  const fixedLoan = (b, r, n, mi = 0) => { const p = pay(b, r, n); return { b, r, mi, need: () => p, at: k => k <= n ? p + mi : 0 }; };
+  const refi = a => {
+    const nb = a.bal + (a.financed ? a.costs : 0);
+    const keep = m => interest(a.bal, a.rate, a.left, m) + a.miNow * Math.min(m, a.left);
+    const move = (m, r = a.newRate) => interest(nb, r, a.term, m) + a.miNew * Math.min(m, a.term) + a.costs;
+    const saves = m => keep(m) - move(m), end = Math.max(a.left, a.term), EPS = 1e-6;
+    let even = null, lost = null;
+    for (let m = 1; m <= end; m++) {
+      if (even === null) { if (saves(m) >= -EPS) even = m; }
+      else if (saves(m) < -EPS) { lost = m; break; }
+    }
+    const payNow = pay(a.bal, a.rate, a.left) + a.miNow, payNew = pay(nb, a.newRate, a.term) + a.miNew, drop = payNow - payNew;
+    // Fair test: give the loan with the lower payment the other loan's monthly payments. Positive `fair` means refinancing still saves.
+    const old = fixedLoan(a.bal, a.rate, a.left, a.miNow), neu = fixedLoan(nb, a.newRate, a.term, a.miNew);
+    const fair = drop < -.5 ? follow([old], neu.at, a.hold) - move(a.hold) : drop > .5 ? keep(a.hold) - follow([neu], old.at, a.hold) - a.costs : null;
+    return { payNow, payNew, drop, fair, simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
+      savesAtHold: saves(a.hold), savesToEnd: saves(end), balKeep: bal(a.bal, a.rate, a.left, a.hold), balNew: bal(nb, a.newRate, a.term, a.hold),
+      target: highest(r => keep(a.hold) >= move(a.hold, r)) };
+  };
+  // Interest on a credit line drawn in full on day one: interest-only for `draw` months, then repaid over `repay`.
+  const line = (b, r, draw, repay, m) => b * r / 1200 * Math.min(m, draw) + (m > draw ? interest(b, r, repay, m - draw) : 0);
+  const equity = a => {
+    const H = a.hold, first = interest(a.bal, a.rate, a.left, H);
+    const keep = (r = a.lineRate) => first + line(a.cash, r, a.draw, a.repay, H) + a.lineCosts;
+    const swap = (r = a.newRate) => interest(a.bal + a.cash, r, a.term, H) + a.newCosts;
+    const fixed = first + interest(a.cash, a.loanRate, a.loanTerm, H) + a.loanCosts;   // home equity loan: fixed rate, repaid from month one
+    const second = Math.min(keep(), fixed);                                            // the cheaper way to leave the first mortgage alone
+    const payKeep = pay(a.bal, a.rate, a.left) + (a.draw ? a.cash * a.lineRate / 1200 : pay(a.cash, a.lineRate, a.repay));
+    const payFixed = pay(a.bal, a.rate, a.left) + pay(a.cash, a.loanRate, a.loanTerm), paySwap = pay(a.bal + a.cash, a.newRate, a.term);
+    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap,
+      fair: (() => {   // every losing option, given the winner's monthly payments; null when that changes nothing
+        const n = a.draw + a.repay, home = fixedLoan(a.bal, a.rate, a.left), loan = fixedLoan(a.cash, a.loanRate, a.loanTerm), all = fixedLoan(a.bal + a.cash, a.newRate, a.term);
+        const io = a.cash * a.lineRate / 1200, after = pay(a.cash, a.lineRate, a.repay);
+        const heloc = { b: a.cash, r: a.lineRate, need: (k, b) => k <= a.draw ? b * a.lineRate / 1200 : pay(b, a.lineRate, Math.max(1, n - k + 1)) };
+        const at = { keep: k => home.at(k) + (k <= a.draw ? io : k <= n ? after : 0), fixed: k => home.at(k) + loan.at(k), swap: all.at };
+        const cost = { keep: keep(), fixed, swap: swap() };
+        const loans = { keep: [home, heloc], fixed: [home, loan], swap: [all] }, fees = { keep: a.lineCosts, fixed: a.loanCosts, swap: a.newCosts };
+        const win = Object.keys(cost).sort((x, y) => cost[x] - cost[y])[0];
+        const tests = Object.keys(cost).filter(x => x !== win).map(x => ({ who: x, cost: follow(loans[x], at[win], H) + fees[x] })).filter(x => x.cost < cost[x.who] - 1);
+        return tests.sort((x, y) => x.cost - y.cost)[0] || null;
+      })(),
+      payLater: payAfter(a.bal, a.rate, a.left, a.draw) + pay(a.cash, a.lineRate, a.repay),
+      swapLater: payAfter(a.bal + a.cash, a.newRate, a.term, a.draw),
+      fixedLater: payAfter(a.bal, a.rate, a.left, a.draw) + payAfter(a.cash, a.loanRate, a.loanTerm, a.draw),
+      evenNew: highest(r => swap(r) <= second), evenLine: highest(r => keep(r) <= Math.min(swap(), fixed)),
+      stress: [0, 1, 2, 3].map(p => ({ up: p, keep: keep(a.lineRate + p) })) };
+  };
+  // A lump sum used three ways, plus doing nothing. Cost = interest over the months kept, plus fees.
+  // `extra`: pay the lump sum but keep making today's payment. `recast`: the lender resets the payment on the lower balance, same rate and end date.
+  const recast = a => {
+    const H = a.hold, b = a.bal - a.lump, now = pay(a.bal, a.rate, a.left), i = a.rate / 1200;
+    const steps = m => { let x = b, sum = 0, k = 0; while (x > 1e-6 && k < m) { const t = x * i; sum += t; x = Math.max(0, x + t - now); k++; } return { sum, k, x }; };
+    const all = steps(a.left), kept = steps(H), low = pay(b, a.rate, a.left), nothing = interest(a.bal, a.rate, a.left, H);
+    const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
+    return { payNow: now, payRecast: low, payRefi: pay(b, a.newRate, a.term), nothing, recast: recastCost, extra: kept.sum, refi: refiCost(),
+      balNothing: bal(a.bal, a.rate, a.left, H), balRecast: bal(b, a.rate, a.left, H), balExtra: kept.x, balRefi: bal(b, a.newRate, a.term, H),
+      sooner: a.left - all.k, lifeRecast: interest(b, a.rate, a.left, a.left) + a.fee, lifeExtra: all.sum, target: highest(r => refiCost(r) <= recastCost) };
+  };
+  return { pay, bal, interest, line, refi, equity, recast };
+})();
+const $ = id => document.getElementById(id);
+const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
+const pct = x => (Math.floor(x * 100 + 1e-7) / 100).toFixed(2) + '%';          // round down: never overstate a rate that works
+const span = m => { const y = Math.floor(m / 12), r = m % 12, p = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  return y ? p(y, 'year') + (r ? ' ' + p(r, 'month') : '') : p(r, 'month'); };
+// Reads every numeric field against its own min/max. Returns null and names the first bad field if any is out of range.
+function read() {
+  const v = {}; let bad = null;
+  document.querySelectorAll('input[type=number]').forEach(i => {
+    const x = i.valueAsNumber, no = !Number.isFinite(x) || x < +i.min || x > +i.max || (i.step === '1' && !Number.isInteger(x));
+    i.setAttribute('aria-invalid', String(no)); if (no && !bad) bad = i; v[i.id] = x;
+  });
+  $('error').textContent = bad ? 'Check "' + bad.labels[0].querySelector('span').textContent + '": enter ' + (bad.step === '1' ? 'a whole number' : 'a number') + ' from ' +
+    (+bad.min).toLocaleString('en-US') + ' to ' + (+bad.max).toLocaleString('en-US') + '.' : '';
+  $('results').hidden = !!bad;
+  return bad ? null : v;
+}
+// Last guard: if any figure is not a real number, show a message instead of a dollar amount.
+function finite(r) {
+  const ok = x => typeof x === 'string' ? true : typeof x === 'number' ? Number.isFinite(x) : x === null || Object.values(x).every(ok), good = ok(r);
+  if (!good) { $('error').textContent = "We can't calculate these numbers. Check your entries."; $('results').hidden = true; window.result = null; }
+  return good;
+}
+function start(render) { document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render)); render(); }
+start(() => {
+  const v = read(); if (!v) { window.result = null; return; }
+  if (v.lump >= v.bal) { $('error').textContent = 'Check "Lump sum ($)": it must be less than the balance you owe.'; $('results').hidden = true; window.result = null; return; }
+  const a = { ...v, left: v.left * 12, term: v.term * 12, hold: v.hold * 12 }, r = Refi.recast(a), yrs = span(a.hold);
+  window.result = r; if (!finite(r)) return;
+  $('verdict').textContent = `A recast lowers your payment from ${usd(r.payNow)} to ${usd(r.payRecast)}, or ${usd(r.payNow - r.payRecast)} less a month.`;
+  $('same').textContent = r.sooner > 0 ? `If you pay the lump sum but keep paying ${usd(r.payNow)}, the loan ends ${span(r.sooner)} sooner and costs ${usd(r.lifeRecast - r.lifeExtra)} less in interest and fees over its life than recasting.` : 'The lump sum is too small to end the loan a month sooner.';
+  $('target').textContent = r.target === null ? `With these closing costs, no refinance rate beats the recast within ${yrs}.` : r.target >= 30 ? '' : `Refinancing beats the recast over ${yrs} only at ${pct(r.target)} or lower, with this term and these costs.`;
+  $('pr').textContent = usd(r.payRecast); $('pe').textContent = usd(r.payNow); $('pn').textContent = usd(r.payRefi);
+  $('costLabel').textContent = `Interest and fees over ${yrs}`; $('cr').textContent = usd(r.recast); $('ce').textContent = usd(r.extra); $('cn').textContent = usd(r.refi);
+  $('owedLabel').textContent = `Still owed after ${yrs}`; $('br').textContent = usd(r.balRecast); $('be').textContent = usd(r.balExtra); $('bn').textContent = usd(r.balRefi);
+  const best = Math.min(r.recast, r.extra, r.refi), cheap = best === r.extra ? 'keeping your old payment' : best === r.refi ? 'refinancing' : 'the recast';
+  $('why').textContent = `Lowest interest and fees over ${yrs}: ${cheap}. ` + (cheap === 'the recast' ? '' : 'The recast makes sense if a smaller monthly payment matters more to you than the lowest cost.');
+});
+</script></body></html>
