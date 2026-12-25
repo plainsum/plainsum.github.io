@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://plainsum.github.io/tools/refinance-break-even.html">
+<title>At What Rate Should I Refinance? Break-Even Calculator</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "At What Rate Should I Refinance? Break-Even Calculator"}]}</script>
+<meta name="description" content="Find the rate at which refinancing pays off for you, and a break-even date that counts the interest added by restarting your loan. No sign-up.">
+<style>:root{--navy:#16233b;--ink:#1b1f2a;--muted:#5b6272;--gold:#f2b134;--paper:#fbfaf7;--line:#d5d9e2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
+main{max-width:760px;margin:0 auto;padding:1rem 1.1rem 3rem}h1,h2{color:var(--navy);font-family:Georgia,'DejaVu Serif',serif;line-height:1.2}h1{font-size:clamp(1.6rem,6vw,2.2rem);margin:.6rem 0}h2{font-size:1.3rem;margin:2rem 0 .5rem}
+.preview{background:var(--navy);color:#fff;padding:.6rem 1.1rem;font-size:.95rem;text-align:center}
+fieldset{border:1px solid var(--line);border-radius:12px;background:#fff;margin:1rem 0;padding:.8rem 1rem 1rem;min-width:0}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem}@media(max-width:480px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.95rem}label span{font-weight:600}label small{display:block;color:var(--muted)}
+input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8b93a5;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
+#error{color:#a0290f;font-weight:700;margin:.5rem 0}#error:empty{margin:0}
+.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:1rem 0}.answer p{margin:.2rem 0;color:#dfe5ef}.answer .big{font-size:1.45rem;font-weight:800;color:#fff;line-height:1.3}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
+.note{background:#fff7e3;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:4px}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}summary{font-weight:700;color:var(--navy);cursor:pointer;min-height:28px}
+a{color:var(--navy)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8b93a5;background:#e6e9ef;color:#3b4252}
+
+@media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}</style></head>
+<body><header class="preview site-back"><a style="color:#fff;display:inline-block;padding:.5rem .4rem" href="../index.html">PlainSum Studio</a> / <a style="color:#fff;display:inline-block;padding:.5rem .4rem" href="index.html">Free calculators</a></header>
+<main>
+<h1>At what rate should you refinance?</h1>
+<p>Most calculators divide your closing costs by the drop in your payment. If the new loan runs longer than your old one, part of that drop is just slower repayment. This one compares what each loan costs you in interest and fees over the years you expect to keep it.</p>
+<p class="fine">The numbers below are an example, not today's rates. Replace them with your statement and your Loan Estimate.</p>
+<fieldset><legend>Your mortgage now</legend><div class="grid">
+ <label><span>Balance you owe ($)</span><input id="bal" type="number" min="1000" max="10000000" step="any" value="320000" inputmode="decimal"></label>
+ <label><span>Current rate (%)</span><input id="rate" type="number" min="0" max="20" step="any" value="7.25" inputmode="decimal"></label>
+ <label><span>Years left</span><input id="left" type="number" min="1" max="40" step="1" value="24" inputmode="numeric"></label>
+ <label><span>Mortgage insurance per month ($)</span><input id="miNow" type="number" min="0" max="5000" step="any" value="0" inputmode="decimal"></label>
+</div></fieldset>
+<fieldset><legend>The refinance offer</legend><div class="grid">
+ <label><span>New rate (%)</span><input id="newRate" type="number" min="0" max="20" step="any" value="6.5" inputmode="decimal"></label>
+ <label><span>New term (years)</span><input id="term" type="number" min="1" max="40" step="1" value="30" inputmode="numeric"></label>
+ <label><span>Closing costs and points ($)</span><small>Leave out prepaid taxes, insurance and escrow: you'd pay those anyway.</small><input id="costs" type="number" min="0" max="500000" step="any" value="7000" inputmode="decimal"></label>
+ <label><span>How you pay the costs</span><small>Adding them to the loan means paying interest on them.</small><select id="financed"><option value="0">Cash at closing</option><option value="1">Added to the loan</option></select></label>
+ <label><span>New mortgage insurance per month ($)</span><input id="miNew" type="number" min="0" max="5000" step="any" value="0" inputmode="decimal"></label>
+ <label><span>Years you expect to keep it</span><small>Until you sell, refinance again or pay it off.</small><input id="hold" type="number" min="1" max="40" step="1" value="5" inputmode="numeric"></label>
+</div></fieldset>
+<p id="error" role="alert"></p>
+<div id="results">
+<div class="answer" role="status"><p class="big" id="verdict"></p><p id="same"></p><p id="target"></p></div>
+<h2>Break-even, two ways</h2>
+<table><thead><tr><th scope="col">Method</th><th scope="col">Break-even</th></tr></thead><tbody>
+<tr><th scope="row">Costs ÷ payment drop (the usual method)</th><td id="simple"></td></tr>
+<tr><th scope="row">Interest and fees actually saved</th><td id="even"></td></tr></tbody></table>
+<p id="why" class="note"></p>
+<h2>Side by side</h2>
+<table><thead><tr><td></td><th scope="col">Keep</th><th scope="col">Refinance</th></tr></thead><tbody>
+<tr><th scope="row">Monthly payment</th><td id="pk"></td><td id="pn"></td></tr>
+<tr><th scope="row" id="owedLabel">Still owed</th><td id="bk"></td><td id="bn"></td></tr></tbody></table>
+<details><summary>How this is calculated</summary>
+<p>Each loan is a fixed-rate loan paid monthly. For each month we add up interest, mortgage insurance and closing costs on both sides. Break-even is the first month the refinance has cost you no more than keeping your loan. The target rate is the highest new rate that still leaves you no worse off at the end of the years you entered. The fair test gives the loan with the lower payment the same monthly payments as the other one, for as long as those payments last.</p>
+<p>Not included: tax effects, what you could earn by investing the difference, extra payments, escrow, and mortgage insurance ending partway through. A dollar today and a dollar in ten years count the same.</p></details>
+</div>
+<h2>Worked example: why the usual break-even can be wrong</h2>
+<p>You owe $320,000 at 7.25% with 24 years left. A lender offers 6.5% for 30 years with $7,000 in costs.</p>
+<ul><li>Your payment falls by about $325 a month, so the usual method says you break even in 1 year 10 months.</li>
+<li>Counting interest and fees, it takes 3 years 3 months, because part of the lower payment is slower repayment.</li>
+<li>If you keep the loan 5 years, you save about $3,093. Any new rate up to 6.69% would still leave you no worse off.</li>
+<li>After 17 years 4 months, the refinance has become the more expensive loan.</li></ul>
+<h2>Common questions</h2>
+<h3>Is a 1% lower rate the right rule?</h3>
+<p>No single drop fits everyone. The rate you need depends on your balance, the costs, the years left and how long you'll stay. A large loan with low costs can pay off with a small drop. A small loan you'll keep for two years may never pay off.</p>
+<h3>Should I add the closing costs to the loan?</h3>
+<p>It saves cash today, but you pay interest on the costs for as long as you keep the loan. Switch the setting above to see the difference.</p>
+<h3>How do I avoid restarting the clock?</h3>
+<p>Ask for a term close to the years you have left, or keep paying your old amount on the new loan. The fair test above shows what that is worth.</p>
+<p class="fine">For education only. This isn't an offer of credit, a rate quote or financial advice. We're not a lender or broker and aren't paid by one. Compare the Loan Estimates you receive before deciding: <a href="https://www.consumerfinance.gov/owning-a-home/loan-estimate/">how to read a Loan Estimate (CFPB)</a>. Borrowing more against your home? <a href="heloc-vs-cash-out.html">Compare a HELOC with a cash-out refinance</a>.</p>
+</main><footer class="site-legal" style="background:#16233b;color:#c9d3e6;padding:.8rem 1rem;font-family:system-ui,sans-serif;font-size:.92rem"><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../support.html">Support</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../refund-policy.html">Refund policy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../privacy.html">Privacy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../terms.html">Terms</a></footer>
+<script>// Loan arithmetic shared by both pages. Pure functions, no page access. Rates are annual percent, terms are months.
+// "Cost" always means interest + mortgage insurance + fees. Principal is left out: paying it down is money you keep.
+const Refi = (() => {
+  // log1p/expm1 keep near-zero rates accurate; below FLAT the interest share is under a trillionth, so use the 0% limit.
+  const FLAT = 1e-12;
+  const pay = (b, r, n) => { const i = r / 1200; return i * n < FLAT ? b / n : b * i / -Math.expm1(-n * Math.log1p(i)); };
+  const bal = (b, r, n, m) => {
+    if (m >= n) return 0;
+    const i = r / 1200; if (i * n < FLAT) return b * (1 - m / n);
+    const L = Math.log1p(i); return b * Math.expm1(-(n - m) * L) / Math.expm1(-n * L);
+  };
+  // The payment due right after m months have passed: nothing once the loan is paid off.
+  const payAfter = (b, r, n, m) => m < n ? pay(b, r, n) : 0;
+  // Interest paid in the first m months of a fully amortizing loan.
+  const interest = (b, r, n, m) => { const k = Math.min(m, n); return pay(b, r, n) * k - (b - bal(b, r, n, k)); };
+  // Largest x in [0, 30] for which ok(x) holds, when ok is true below some rate and false above it. null if never.
+  const highest = ok => {
+    if (!ok(0)) return null; if (ok(30)) return 30;
+    let lo = 0, hi = 30; for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  // Interest and insurance over m months when `loans` are paid with the monthly amounts budget(k), or with what the loans require if that is more.
+  // Extra money goes to the highest rate first. A loan is { b, r, need(k, balance) -> scheduled payment, mi }.
+  const follow = (loans, budget, m) => {
+    const L = loans.map(x => ({ ...x })).sort((x, y) => y.r - x.r); let sum = 0;
+    for (let k = 1; k <= m && L.some(x => x.b > 1e-6); k++) {
+      const open = L.filter(x => x.b > 1e-6), due = open.map(x => x.b * (1 + x.r / 1200)), mi = open.reduce((t, x) => t + (x.mi || 0), 0);
+      sum += mi + open.reduce((t, x, n) => t + due[n] - x.b, 0);
+      const paid = open.map((x, n) => Math.min(due[n], x.need(k, x.b)));
+      let extra = Math.max(0, budget(k) - mi - paid.reduce((t, x) => t + x, 0));
+      open.forEach((x, n) => { const e = Math.min(extra, due[n] - paid[n]); extra -= e; x.b = due[n] - paid[n] - e; });
+    }
+    return sum;
+  };
+  const fixedLoan = (b, r, n, mi = 0) => { const p = pay(b, r, n); return { b, r, mi, need: () => p, at: k => k <= n ? p + mi : 0 }; };
+  const refi = a => {
+    const nb = a.bal + (a.financed ? a.costs : 0);
+    const keep = m => interest(a.bal, a.rate, a.left, m) + a.miNow * Math.min(m, a.left);
+    const move = (m, r = a.newRate) => interest(nb, r, a.term, m) + a.miNew * Math.min(m, a.term) + a.costs;
+    const saves = m => keep(m) - move(m), end = Math.max(a.left, a.term), EPS = 1e-6;
+    let even = null, lost = null;
+    for (let m = 1; m <= end; m++) {
+      if (even === null) { if (saves(m) >= -EPS) even = m; }
+      else if (saves(m) < -EPS) { lost = m; break; }
+    }
+    const payNow = pay(a.bal, a.rate, a.left) + a.miNow, payNew = pay(nb, a.newRate, a.term) + a.miNew, drop = payNow - payNew;
+    // Fair test: give the loan with the lower payment the other loan's monthly payments. Positive `fair` means refinancing still saves.
+    const old = fixedLoan(a.bal, a.rate, a.left, a.miNow), neu = fixedLoan(nb, a.newRate, a.term, a.miNew);
+    const fair = drop < -.5 ? follow([old], neu.at, a.hold) - move(a.hold) : drop > .5 ? keep(a.hold) - follow([neu], old.at, a.hold) - a.costs : null;
+    return { payNow, payNew, drop, fair, simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
+      savesAtHold: saves(a.hold), savesToEnd: saves(end), balKeep: bal(a.bal, a.rate, a.left, a.hold), balNew: bal(nb, a.newRate, a.term, a.hold),
+      target: highest(r => keep(a.hold) >= move(a.hold, r)) };
+  };
+  // Interest on a credit line drawn in full on day one: interest-only for `draw` months, then repaid over `repay`.
+  const line = (b, r, draw, repay, m) => b * r / 1200 * Math.min(m, draw) + (m > draw ? interest(b, r, repay, m - draw) : 0);
+  const equity = a => {
+    const H = a.hold, first = interest(a.bal, a.rate, a.left, H);
+    const keep = (r = a.lineRate) => first + line(a.cash, r, a.draw, a.repay, H) + a.lineCosts;
+    const swap = (r = a.newRate) => interest(a.bal + a.cash, r, a.term, H) + a.newCosts;
+    const fixed = first + interest(a.cash, a.loanRate, a.loanTerm, H) + a.loanCosts;   // home equity loan: fixed rate, repaid from month one
+    const second = Math.min(keep(), fixed);                                            // the cheaper way to leave the first mortgage alone
+    const payKeep = pay(a.bal, a.rate, a.left) + (a.draw ? a.cash * a.lineRate / 1200 : pay(a.cash, a.lineRate, a.repay));
+    const payFixed = pay(a.bal, a.rate, a.left) + pay(a.cash, a.loanRate, a.loanTerm), paySwap = pay(a.bal + a.cash, a.newRate, a.term);
+    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap,
+      fair: (() => {   // every losing option, given the winner's monthly payments; null when that changes nothing
+        const n = a.draw + a.repay, home = fixedLoan(a.bal, a.rate, a.left), loan = fixedLoan(a.cash, a.loanRate, a.loanTerm), all = fixedLoan(a.bal + a.cash, a.newRate, a.term);
+        const io = a.cash * a.lineRate / 1200, after = pay(a.cash, a.lineRate, a.repay);
+        const heloc = { b: a.cash, r: a.lineRate, need: (k, b) => k <= a.draw ? b * a.lineRate / 1200 : pay(b, a.lineRate, Math.max(1, n - k + 1)) };
+        const at = { keep: k => home.at(k) + (k <= a.draw ? io : k <= n ? after : 0), fixed: k => home.at(k) + loan.at(k), swap: all.at };
+        const cost = { keep: keep(), fixed, swap: swap() };
+        const loans = { keep: [home, heloc], fixed: [home, loan], swap: [all] }, fees = { keep: a.lineCosts, fixed: a.loanCosts, swap: a.newCosts };
+        const win = Object.keys(cost).sort((x, y) => cost[x] - cost[y])[0];
+        const tests = Object.keys(cost).filter(x => x !== win).map(x => ({ who: x, cost: follow(loans[x], at[win], H) + fees[x] })).filter(x => x.cost < cost[x.who] - 1);
+        return tests.sort((x, y) => x.cost - y.cost)[0] || null;
+      })(),
+      payLater: payAfter(a.bal, a.rate, a.left, a.draw) + pay(a.cash, a.lineRate, a.repay),
+      swapLater: payAfter(a.bal + a.cash, a.newRate, a.term, a.draw),
+      fixedLater: payAfter(a.bal, a.rate, a.left, a.draw) + payAfter(a.cash, a.loanRate, a.loanTerm, a.draw),
+      evenNew: highest(r => swap(r) <= second), evenLine: highest(r => keep(r) <= Math.min(swap(), fixed)),
+      stress: [0, 1, 2, 3].map(p => ({ up: p, keep: keep(a.lineRate + p) })) };
+  };
+  return { pay, bal, interest, line, refi, equity };
+})();
+const $ = id => document.getElementById(id);
+const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
+const pct = x => (Math.floor(x * 100 + 1e-7) / 100).toFixed(2) + '%';          // round down: never overstate a rate that works
+const span = m => { const y = Math.floor(m / 12), r = m % 12, p = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  return y ? p(y, 'year') + (r ? ' ' + p(r, 'month') : '') : p(r, 'month'); };
+// Reads every numeric field against its own min/max. Returns null and names the first bad field if any is out of range.
+function read() {
+  const v = {}; let bad = null;
+  document.querySelectorAll('input[type=number]').forEach(i => {
+    const x = i.valueAsNumber, no = !Number.isFinite(x) || x < +i.min || x > +i.max || (i.step === '1' && !Number.isInteger(x));
+    i.setAttribute('aria-invalid', String(no)); if (no && !bad) bad = i; v[i.id] = x;
+  });
+  $('error').textContent = bad ? 'Check "' + bad.labels[0].querySelector('span').textContent + '": enter ' + (bad.step === '1' ? 'a whole number' : 'a number') + ' from ' +
+    (+bad.min).toLocaleString('en-US') + ' to ' + (+bad.max).toLocaleString('en-US') + '.' : '';
+  $('results').hidden = !!bad;
+  return bad ? null : v;
+}
+// Last guard: if any figure is not a real number, show a message instead of a dollar amount.
+function finite(r) {
+  const ok = x => typeof x === 'string' ? true : typeof x === 'number' ? Number.isFinite(x) : x === null || Object.values(x).every(ok), good = ok(r);
+  if (!good) { $('error').textContent = "We can't calculate these numbers. Check your entries."; $('results').hidden = true; window.result = null; }
+  return good;
+}
+function start(render) { document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render)); render(); }
+start(() => {
+  const v = read(); if (!v) { window.result = null; return; }
+  const a = { ...v, left: v.left * 12, term: v.term * 12, hold: v.hold * 12, financed: $('financed').value === '1' }, r = Refi.refi(a), yrs = span(a.hold);
+  window.result = r;
+  if (!finite(r)) return;
+  const saves = r.savesAtHold, up = r.drop < 0, f = r.fair, flips = f !== null && Math.abs(saves) >= 1 && Math.abs(f) >= 1 && (f > 0) !== (saves > 0);
+  $('verdict').textContent = Math.abs(saves) < 1 ? `Over ${yrs}, the two loans cost the same.` :
+    saves > 0 ? `Over ${yrs}, refinancing saves you ${usd(saves)}${flips ? ', but only because you\'d pay more each month' : ''}.` : `Over ${yrs}, refinancing costs you ${usd(-saves)} more${flips ? ', because you\'d pay less each month' : ''}.`;
+  $('same').hidden = f === null;
+  $('same').textContent = f === null ? '' : `Fair test: refinancing ${up ? 'raises' : 'lowers'} your payment by ${usd(Math.abs(r.drop))} a month. ` +
+    (up ? 'If you made those higher payments on your current loan instead, ' : `If you kept paying today's ${usd(r.payNow)} on the new loan, `) +
+    (Math.abs(f) < 1 ? 'the cost would be the same.' : up ? `you'd spend ${usd(Math.abs(f))} ${f < 0 ? 'less' : 'more'} than by refinancing.` : `refinancing would ${f > 0 ? 'save' : 'cost'} you ${usd(Math.abs(f))}${f > 0 ? '' : ' more'}.`);
+  $('target').textContent = r.target === null ? `With these costs, no rate pays off within ${yrs}.` : r.target >= 20 ? 'With these inputs the refinance pays off at any rate up to 20%.' :
+    `Your target rate: ${pct(r.target)} or lower, with these costs and this term.`;
+  if (r.target !== null && r.target > a.rate + .005) $('target').textContent += " That's above your current rate, " + (a.miNew < a.miNow ? `because you'd ${a.miNew ? 'pay less for' : 'drop'} mortgage insurance${a.term < a.left ? ' and repay sooner' : ''}.` : 'which works only because you repay sooner.');
+  $('simple').textContent = r.simple === null ? 'Never: payment does not drop' : r.simple === 0 ? 'Right away' : span(r.simple);
+  $('even').textContent = r.even === null ? 'Never' : r.even === 1 ? 'Within the first month' : span(r.even);
+  const w = [], longer = a.term > a.left, flat = Math.abs(r.drop) < .5;
+  if (r.even === null) w.push(r.simple !== null ? 'Your payment drops, but you never ' + (a.costs ? 'recover the costs' : 'come out ahead') + (f > 0 ? ' if you pay only the new, lower amount.' : '.') + (longer && a.newRate < a.rate ? ' The longer loan adds more interest than the lower rate saves.' : '') : 'Neither method reaches break-even.');
+  else if (flat && Math.abs(r.savesAtHold) < 1) w.push('The two loans cost the same.');
+  else if (r.simple === null) w.push(`${flat ? 'Your payment stays about the same' : 'Your payment goes up'}, and you ${r.even === 1 ? 'are ahead on interest and fees from the start' : `get ahead on interest and fees only if you keep the loan for ${span(r.even)}`}.`);
+  else if (r.even > Math.max(r.simple, 1)) w.push(`The usual method is ${span(r.even - r.simple)} too early here.` + (longer ? ' Part of your lower payment comes from repaying more slowly.' : ''));
+  else if (r.even < r.simple) w.push('You come out ahead sooner than the usual method says, because the new loan charges less interest than the payment drop shows.');
+  if (r.even !== null && r.even > a.hold) w.push(`You'd have to keep the loan ${span(r.even)}, longer than the ${yrs} you entered.`);
+  if (r.lost !== null) w.push(`The saving doesn't last: after ${span(r.lost - 1)}, ${longer && v.miNew > v.miNow ? 'the extra years of interest and the new mortgage insurance make' : longer ? 'the extra years of interest make' : v.miNew > v.miNow ? 'the new mortgage insurance makes' : 'the costs make'} the refinance the more expensive loan.`);
+  $('why').textContent = w.join(' ') || 'Both methods agree here.';
+  $('pk').textContent = usd(r.payNow); $('pn').textContent = usd(r.payNew);
+  $('owedLabel').textContent = `Still owed after ${yrs}`; $('bk').textContent = usd(r.balKeep); $('bn').textContent = usd(r.balNew);
+});
+</script></body></html>

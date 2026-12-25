@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://plainsum.github.io/tools/heloc-vs-cash-out.html">
+<title>HELOC vs. Home Equity Loan vs. Cash-Out Refinance Calculator</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "HELOC vs. Home Equity Loan vs. Cash-Out Refinance Calculator"}]}</script>
+<meta name="description" content="Compare a HELOC, a home equity loan and a cash-out refinance over the years you'll keep them, and see how far rates can move before the answer changes.">
+<style>:root{--navy:#16233b;--ink:#1b1f2a;--muted:#5b6272;--gold:#f2b134;--paper:#fbfaf7;--line:#d5d9e2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
+main{max-width:760px;margin:0 auto;padding:1rem 1.1rem 3rem}h1,h2{color:var(--navy);font-family:Georgia,'DejaVu Serif',serif;line-height:1.2}h1{font-size:clamp(1.6rem,6vw,2.2rem);margin:.6rem 0}h2{font-size:1.3rem;margin:2rem 0 .5rem}
+.preview{background:var(--navy);color:#fff;padding:.6rem 1.1rem;font-size:.95rem;text-align:center}
+fieldset{border:1px solid var(--line);border-radius:12px;background:#fff;margin:1rem 0;padding:.8rem 1rem 1rem;min-width:0}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem}@media(max-width:480px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.95rem}label span{font-weight:600}label small{display:block;color:var(--muted)}
+input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8b93a5;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
+#error{color:#a0290f;font-weight:700;margin:.5rem 0}#error:empty{margin:0}
+.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:1rem 0}.answer p{margin:.2rem 0;color:#dfe5ef}.answer .big{font-size:1.45rem;font-weight:800;color:#fff;line-height:1.3}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
+.note{background:#fff7e3;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:4px}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}summary{font-weight:700;color:var(--navy);cursor:pointer;min-height:28px}
+a{color:var(--navy)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8b93a5;background:#e6e9ef;color:#3b4252}
+
+@media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}</style></head>
+<body><header class="preview site-back"><a style="color:#fff;display:inline-block;padding:.5rem .4rem" href="../index.html">PlainSum Studio</a> / <a style="color:#fff;display:inline-block;padding:.5rem .4rem" href="index.html">Free calculators</a></header>
+<main>
+<h1>HELOC, home equity loan or cash-out refinance: which costs you less?</h1>
+<p>A cash-out refinance puts a new rate on everything you owe. A HELOC or a home equity loan leaves your first mortgage alone, but a HELOC's rate can rise. This compares interest and fees over the years you expect to keep the loan, and shows how far rates could move before the answer changes. No sign-up and no personal information.</p>
+<p class="fine">The numbers below are an example, not today's rates. Replace them with your statement and your quotes.</p>
+<fieldset><legend>Your mortgage now</legend><div class="grid">
+ <label><span>Balance you owe ($)</span><input id="bal" type="number" min="1000" max="10000000" step="any" value="250000" inputmode="decimal"></label>
+ <label><span>Current rate (%)</span><input id="rate" type="number" min="0" max="20" step="any" value="3.5" inputmode="decimal"></label>
+ <label><span>Years left</span><input id="left" type="number" min="1" max="40" step="1" value="24" inputmode="numeric"></label>
+ <label><span>Cash you need ($)</span><input id="cash" type="number" min="1000" max="5000000" step="any" value="60000" inputmode="decimal"></label>
+ <label><span>Years you expect to keep the loan</span><small>Until you sell, refinance or pay it off. Used for all three options.</small><input id="hold" type="number" min="1" max="40" step="1" value="7" inputmode="numeric"></label>
+</div></fieldset>
+<fieldset><legend>Option 1: keep it and add a HELOC</legend><div class="grid">
+ <label><span>HELOC rate (%)</span><input id="lineRate" type="number" min="0" max="25" step="any" value="8.5" inputmode="decimal"></label>
+ <label><span>HELOC fees ($)</span><input id="lineCosts" type="number" min="0" max="100000" step="any" value="500" inputmode="decimal"></label>
+ <label><span>Interest-only years</span><small>Often 10. Enter 0 if you repay from the start.</small><input id="draw" type="number" min="0" max="20" step="1" value="10" inputmode="numeric"></label>
+ <label><span>Repayment years after that</span><input id="repay" type="number" min="1" max="30" step="1" value="20" inputmode="numeric"></label>
+</div></fieldset>
+<fieldset><legend>Option 2: keep it and add a home equity loan</legend><div class="grid">
+ <label><span>Home equity loan rate (%)</span><input id="loanRate" type="number" min="0" max="25" step="any" value="8.75" inputmode="decimal"></label>
+ <label><span>Home equity loan term (years)</span><input id="loanTerm" type="number" min="1" max="30" step="1" value="15" inputmode="numeric"></label>
+ <label><span>Home equity loan fees ($)</span><input id="loanCosts" type="number" min="0" max="100000" step="any" value="1000" inputmode="decimal"></label>
+</div></fieldset>
+<fieldset><legend>Option 3: cash-out refinance</legend><div class="grid">
+ <label><span>New rate (%)</span><input id="newRate" type="number" min="0" max="20" step="any" value="6.75" inputmode="decimal"></label>
+ <label><span>New term (years)</span><input id="term" type="number" min="1" max="40" step="1" value="30" inputmode="numeric"></label>
+ <label><span>Closing costs and points ($)</span><small>Paid in cash. Leave out prepaid taxes and insurance.</small><input id="newCosts" type="number" min="0" max="500000" step="any" value="8000" inputmode="decimal"></label>
+</div></fieldset>
+<p id="error" role="alert"></p>
+<div id="results">
+<div class="answer" role="status"><p class="big" id="verdict"></p><p id="same"></p><p id="flip"></p></div>
+<h2>Side by side</h2>
+<table class="tight"><thead><tr><td></td><th scope="col">HELOC</th><th scope="col">Equity loan</th><th scope="col">Cash-out</th></tr></thead><tbody>
+<tr><th scope="row" id="costLabel">Interest and fees</th><td id="ck"></td><td id="cf"></td><td id="cs"></td></tr>
+<tr><th scope="row">Payment at first</th><td id="pk"></td><td id="pf"></td><td id="ps"></td></tr>
+<tr><th scope="row" id="laterLabel">Payment later</th><td id="pl"></td><td id="pf2"></td><td id="ps2"></td></tr></tbody></table>
+<p class="fine">HELOC and equity loan payments include your current mortgage. An option you repay faster has a higher payment but builds up less interest, even at the same rate.</p>
+<h2>If the HELOC rate rises</h2>
+<p class="fine">A what-if, not a forecast. Each row assumes the higher rate from the first month.</p>
+<table><thead><tr><th scope="col">HELOC rate</th><th scope="col">HELOC cost</th><th scope="col">Cheapest</th></tr></thead><tbody id="stress"></tbody></table>
+<details><summary>How this is calculated</summary>
+<p>The mortgage, the home equity loan and the refinance are fixed-rate loans paid monthly. The HELOC is drawn in full on day one, interest-only for the years you enter, then repaid in equal payments. Cost is interest plus fees; principal isn't counted because it reduces what you owe.</p>
+<p>Not included: tax effects, annual HELOC fees, early-closure fees, mortgage insurance and extra payments. The later payment leaves out any loan that has been paid off by then. The fair test follows the winner's payments month by month and puts every extra dollar toward the highest rate first, at a constant HELOC rate. Interest-only payments don't reduce the HELOC, so you'd still owe the full amount when they end.</p></details>
+</div>
+<p class="fine">For education only. This isn't an offer of credit, a rate quote or financial advice. We're not a lender or broker and aren't paid by one. All three options use your home as collateral, so you could lose it if you can't repay. Government guide: <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/">what a HELOC is (CFPB)</a>. Not taking cash out? <a href="refinance-break-even.html">Find your refinance target rate</a>.</p>
+</main><footer class="site-legal" style="background:#16233b;color:#c9d3e6;padding:.8rem 1rem;font-family:system-ui,sans-serif;font-size:.92rem"><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../support.html">Support</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../refund-policy.html">Refund policy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../privacy.html">Privacy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../terms.html">Terms</a></footer>
+<script>// Loan arithmetic shared by both pages. Pure functions, no page access. Rates are annual percent, terms are months.
+// "Cost" always means interest + mortgage insurance + fees. Principal is left out: paying it down is money you keep.
+const Refi = (() => {
+  // log1p/expm1 keep near-zero rates accurate; below FLAT the interest share is under a trillionth, so use the 0% limit.
+  const FLAT = 1e-12;
+  const pay = (b, r, n) => { const i = r / 1200; return i * n < FLAT ? b / n : b * i / -Math.expm1(-n * Math.log1p(i)); };
+  const bal = (b, r, n, m) => {
+    if (m >= n) return 0;
+    const i = r / 1200; if (i * n < FLAT) return b * (1 - m / n);
+    const L = Math.log1p(i); return b * Math.expm1(-(n - m) * L) / Math.expm1(-n * L);
+  };
+  // The payment due right after m months have passed: nothing once the loan is paid off.
+  const payAfter = (b, r, n, m) => m < n ? pay(b, r, n) : 0;
+  // Interest paid in the first m months of a fully amortizing loan.
+  const interest = (b, r, n, m) => { const k = Math.min(m, n); return pay(b, r, n) * k - (b - bal(b, r, n, k)); };
+  // Largest x in [0, 30] for which ok(x) holds, when ok is true below some rate and false above it. null if never.
+  const highest = ok => {
+    if (!ok(0)) return null; if (ok(30)) return 30;
+    let lo = 0, hi = 30; for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  // Interest and insurance over m months when `loans` are paid with the monthly amounts budget(k), or with what the loans require if that is more.
+  // Extra money goes to the highest rate first. A loan is { b, r, need(k, balance) -> scheduled payment, mi }.
+  const follow = (loans, budget, m) => {
+    const L = loans.map(x => ({ ...x })).sort((x, y) => y.r - x.r); let sum = 0;
+    for (let k = 1; k <= m && L.some(x => x.b > 1e-6); k++) {
+      const open = L.filter(x => x.b > 1e-6), due = open.map(x => x.b * (1 + x.r / 1200)), mi = open.reduce((t, x) => t + (x.mi || 0), 0);
+      sum += mi + open.reduce((t, x, n) => t + due[n] - x.b, 0);
+      const paid = open.map((x, n) => Math.min(due[n], x.need(k, x.b)));
+      let extra = Math.max(0, budget(k) - mi - paid.reduce((t, x) => t + x, 0));
+      open.forEach((x, n) => { const e = Math.min(extra, due[n] - paid[n]); extra -= e; x.b = due[n] - paid[n] - e; });
+    }
+    return sum;
+  };
+  const fixedLoan = (b, r, n, mi = 0) => { const p = pay(b, r, n); return { b, r, mi, need: () => p, at: k => k <= n ? p + mi : 0 }; };
+  const refi = a => {
+    const nb = a.bal + (a.financed ? a.costs : 0);
+    const keep = m => interest(a.bal, a.rate, a.left, m) + a.miNow * Math.min(m, a.left);
+    const move = (m, r = a.newRate) => interest(nb, r, a.term, m) + a.miNew * Math.min(m, a.term) + a.costs;
+    const saves = m => keep(m) - move(m), end = Math.max(a.left, a.term), EPS = 1e-6;
+    let even = null, lost = null;
+    for (let m = 1; m <= end; m++) {
+      if (even === null) { if (saves(m) >= -EPS) even = m; }
+      else if (saves(m) < -EPS) { lost = m; break; }
+    }
+    const payNow = pay(a.bal, a.rate, a.left) + a.miNow, payNew = pay(nb, a.newRate, a.term) + a.miNew, drop = payNow - payNew;
+    // Fair test: give the loan with the lower payment the other loan's monthly payments. Positive `fair` means refinancing still saves.
+    const old = fixedLoan(a.bal, a.rate, a.left, a.miNow), neu = fixedLoan(nb, a.newRate, a.term, a.miNew);
+    const fair = drop < -.5 ? follow([old], neu.at, a.hold) - move(a.hold) : drop > .5 ? keep(a.hold) - follow([neu], old.at, a.hold) - a.costs : null;
+    return { payNow, payNew, drop, fair, simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
+      savesAtHold: saves(a.hold), savesToEnd: saves(end), balKeep: bal(a.bal, a.rate, a.left, a.hold), balNew: bal(nb, a.newRate, a.term, a.hold),
+      target: highest(r => keep(a.hold) >= move(a.hold, r)) };
+  };
+  // Interest on a credit line drawn in full on day one: interest-only for `draw` months, then repaid over `repay`.
+  const line = (b, r, draw, repay, m) => b * r / 1200 * Math.min(m, draw) + (m > draw ? interest(b, r, repay, m - draw) : 0);
+  const equity = a => {
+    const H = a.hold, first = interest(a.bal, a.rate, a.left, H);
+    const keep = (r = a.lineRate) => first + line(a.cash, r, a.draw, a.repay, H) + a.lineCosts;
+    const swap = (r = a.newRate) => interest(a.bal + a.cash, r, a.term, H) + a.newCosts;
+    const fixed = first + interest(a.cash, a.loanRate, a.loanTerm, H) + a.loanCosts;   // home equity loan: fixed rate, repaid from month one
+    const second = Math.min(keep(), fixed);                                            // the cheaper way to leave the first mortgage alone
+    const payKeep = pay(a.bal, a.rate, a.left) + (a.draw ? a.cash * a.lineRate / 1200 : pay(a.cash, a.lineRate, a.repay));
+    const payFixed = pay(a.bal, a.rate, a.left) + pay(a.cash, a.loanRate, a.loanTerm), paySwap = pay(a.bal + a.cash, a.newRate, a.term);
+    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap,
+      fair: (() => {   // every losing option, given the winner's monthly payments; null when that changes nothing
+        const n = a.draw + a.repay, home = fixedLoan(a.bal, a.rate, a.left), loan = fixedLoan(a.cash, a.loanRate, a.loanTerm), all = fixedLoan(a.bal + a.cash, a.newRate, a.term);
+        const io = a.cash * a.lineRate / 1200, after = pay(a.cash, a.lineRate, a.repay);
+        const heloc = { b: a.cash, r: a.lineRate, need: (k, b) => k <= a.draw ? b * a.lineRate / 1200 : pay(b, a.lineRate, Math.max(1, n - k + 1)) };
+        const at = { keep: k => home.at(k) + (k <= a.draw ? io : k <= n ? after : 0), fixed: k => home.at(k) + loan.at(k), swap: all.at };
+        const cost = { keep: keep(), fixed, swap: swap() };
+        const loans = { keep: [home, heloc], fixed: [home, loan], swap: [all] }, fees = { keep: a.lineCosts, fixed: a.loanCosts, swap: a.newCosts };
+        const win = Object.keys(cost).sort((x, y) => cost[x] - cost[y])[0];
+        const tests = Object.keys(cost).filter(x => x !== win).map(x => ({ who: x, cost: follow(loans[x], at[win], H) + fees[x] })).filter(x => x.cost < cost[x.who] - 1);
+        return tests.sort((x, y) => x.cost - y.cost)[0] || null;
+      })(),
+      payLater: payAfter(a.bal, a.rate, a.left, a.draw) + pay(a.cash, a.lineRate, a.repay),
+      swapLater: payAfter(a.bal + a.cash, a.newRate, a.term, a.draw),
+      fixedLater: payAfter(a.bal, a.rate, a.left, a.draw) + payAfter(a.cash, a.loanRate, a.loanTerm, a.draw),
+      evenNew: highest(r => swap(r) <= second), evenLine: highest(r => keep(r) <= Math.min(swap(), fixed)),
+      stress: [0, 1, 2, 3].map(p => ({ up: p, keep: keep(a.lineRate + p) })) };
+  };
+  return { pay, bal, interest, line, refi, equity };
+})();
+const $ = id => document.getElementById(id);
+const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
+const pct = x => (Math.floor(x * 100 + 1e-7) / 100).toFixed(2) + '%';          // round down: never overstate a rate that works
+const span = m => { const y = Math.floor(m / 12), r = m % 12, p = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  return y ? p(y, 'year') + (r ? ' ' + p(r, 'month') : '') : p(r, 'month'); };
+// Reads every numeric field against its own min/max. Returns null and names the first bad field if any is out of range.
+function read() {
+  const v = {}; let bad = null;
+  document.querySelectorAll('input[type=number]').forEach(i => {
+    const x = i.valueAsNumber, no = !Number.isFinite(x) || x < +i.min || x > +i.max || (i.step === '1' && !Number.isInteger(x));
+    i.setAttribute('aria-invalid', String(no)); if (no && !bad) bad = i; v[i.id] = x;
+  });
+  $('error').textContent = bad ? 'Check "' + bad.labels[0].querySelector('span').textContent + '": enter ' + (bad.step === '1' ? 'a whole number' : 'a number') + ' from ' +
+    (+bad.min).toLocaleString('en-US') + ' to ' + (+bad.max).toLocaleString('en-US') + '.' : '';
+  $('results').hidden = !!bad;
+  return bad ? null : v;
+}
+// Last guard: if any figure is not a real number, show a message instead of a dollar amount.
+function finite(r) {
+  const ok = x => typeof x === 'string' ? true : typeof x === 'number' ? Number.isFinite(x) : x === null || Object.values(x).every(ok), good = ok(r);
+  if (!good) { $('error').textContent = "We can't calculate these numbers. Check your entries."; $('results').hidden = true; window.result = null; }
+  return good;
+}
+function start(render) { document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render)); render(); }
+start(() => {
+  const v = read(); if (!v) { window.result = null; return; }
+  const a = { ...v }; for (const k of ['left', 'draw', 'repay', 'loanTerm', 'term', 'hold']) a[k] = v[k] * 12;
+  const r = Refi.equity(a), yrs = span(a.hold), io = a.draw > 0; window.result = r;
+  if (!finite(r)) return;
+  const names = { keep: 'the HELOC', fixed: 'the home equity loan', swap: 'the cash-out refinance' }, short = { keep: 'HELOC', fixed: 'Equity loan', swap: 'Cash-out' };
+  const rank = c => Object.keys(names).sort((x, y) => c[x] - c[y]);
+  const [one, two, three] = rank(r), gap = r[two] - r[one], tie = Math.abs(gap) < 1;
+  $('verdict').textContent = tie ? `Over ${yrs}, ${names[one]} and ${names[two]} cost the same.` : `Over ${yrs}, ${names[one]} costs the least: ${usd(gap)} less than ${names[two]} and ${usd(r[three] - r[one])} less than ${names[three]}.`;
+  const t = tie ? null : r.fair, d = t ? r[one] - t.cost : 0;
+  $('same').hidden = Math.abs(d) < 1;
+  $('same').textContent = Math.abs(d) < 1 ? '' : `Fair test: ${names[one]} has higher payments than ${names[t.who]} for at least part of that time. If you made the same monthly payments with ${names[t.who]} (or more, when it requires more), it would cost ${usd(t.cost)}: ${usd(Math.abs(d))} ${d > 0 ? 'less' : 'more'} than ${names[one]}.`;
+  if (d >= 1) $('verdict').textContent += ' It wins only because you\'d repay faster.';
+  const f = [];
+  f.push(r.evenNew === null ? `No cash-out rate would win over ${yrs}.` : r.evenNew >= 20 ? 'Cash-out wins at any rate up to 20%.' : `At these payments, cash-out wins only at ${pct(r.evenNew)} or lower.`);
+  if (one === 'keep' && !tie && r.evenLine < 30) f.push(`The HELOC stays cheapest until its rate averages more than ${pct(r.evenLine)}.`);
+  $('flip').textContent = f.join(' ');
+  $('costLabel').textContent = `Interest and fees over ${yrs}`; $('ck').textContent = usd(r.keep); $('cs').textContent = usd(r.swap); $('cf').textContent = usd(r.fixed);
+  $('pk').textContent = usd(r.payKeep); $('ps').textContent = usd(r.paySwap); $('pf').textContent = usd(r.payFixed); $('pf2').textContent = usd(r.fixedLater); $('ps2').textContent = usd(r.swapLater);
+  $('laterLabel').textContent = io ? `Payment after ${span(a.draw)}` : 'Payment later'; $('pl').textContent = usd(r.payLater);
+  const best = k => { const c = { keep: k, fixed: r.fixed, swap: r.swap }, [x, y] = rank(c); return c[y] - c[x] < 1 ? 'Same cost' : short[x]; };
+  $('stress').innerHTML = r.stress.map(s => `<tr><th scope="row">${(a.lineRate + s.up).toFixed(2)}%</th><td>${usd(s.keep)}</td><td>${best(s.keep)}</td></tr>`).join('');
+});
+</script></body></html>
