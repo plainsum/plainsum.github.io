@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free House Cleaning Price Calculator (Profit per Hour)</title>
-<meta name="description" content="Free house cleaning price calculator: enter square feet, your cleaning speed and costs to see the price, labour hours and your real profit per hour.">
+<meta name="description" content="Free house cleaning price calculator: enter square feet, your cleaning speed and costs to see the price, labor hours and your real profit per hour.">
 <style>
 body{margin:0;font-family:system-ui,'DejaVu Sans',sans-serif;background:#fbfaf7;color:#1b1f2a;line-height:1.5}
 main{max-width:760px;margin:0 auto;padding:1.25rem}h1{color:#16233b;font-family:Georgia,serif;line-height:1.2}
@@ -11,7 +11,7 @@ label{font-weight:600;font-size:.95rem;display:block}input,select{width:100%;box
 .out div{font-size:.85rem;color:#c9d3e6}.out b{display:block;font-size:1.5rem;color:#fff}.warn{color:#904510;font-weight:700}
 .cta{background:#fff7e3;border-left:4px solid #f2b134;padding:1rem 1.2rem;border-radius:4px}.cta a{display:inline-block;margin-top:.4rem;background:#f2b134;color:#16233b;font-weight:700;padding:.6rem 1rem;border-radius:6px;text-decoration:none}
 .out b{overflow-wrap:anywhere}input[aria-invalid=true]{border-color:#a0290f}
-small{color:#5b6272}
+small{color:#5b6272}h2{color:#16233b;font-size:1.25rem;margin:1.6rem 0 .4rem}
 </style><link rel="canonical" href="https://plainsum.github.io/tools/cleaning-price-calculator.html">
 </head>
 <body><div class="site-back" style="background:#16233b;padding:0 1rem;font-family:system-ui,sans-serif"><a href="../index.html" style="color:#fff;font-weight:700;text-decoration:none;display:inline-block;padding:.7rem 0;min-height:44px;box-sizing:border-box">&larr; PlainSum Studio</a></div><main>
@@ -19,23 +19,28 @@ small{color:#5b6272}
 <p>Most pricing advice gives a number per square foot. This calculator starts from <strong>your</strong> cleaning speed and costs, so you can see what a price actually pays you per hour before you quote. Everything runs in your browser; nothing is sent anywhere.</p>
 <div class="grid">
  <label>Home size (sq ft)<input id="sqft" type="number" min="100" step="50" value="2000"></label>
- <label>Your speed (sq ft per labour hour)<input id="speed" type="number" min="50" step="10" value="350"></label>
+ <label>Your speed (sq ft per labor hour)<input id="speed" type="number" min="50" step="10" value="350"></label>
  <label>Price per sq ft ($)<input id="rate" type="number" min="0" step="0.01" value="0.16"></label>
  <label>Supplies (% of price)<input id="supplies" type="number" min="0" step="0.5" value="6"></label>
  <label>Round-trip miles<input id="miles" type="number" min="0" step="1" value="18"></label>
  <label>Vehicle cost per mile ($)<input id="cpm" type="number" min="0" step="0.01" value="0.70"></label>
  <label>Frequency discount (%)<input id="disc" type="number" min="0" max="50" step="1" value="0"></label>
- <label>Target per labour hour ($)<input id="target" type="number" min="0" step="1" value="45"></label>
+ <label>Target per labor hour ($)<input id="target" type="number" min="0" step="1" value="45"></label>
 </div>
 <div class="out" aria-live="polite">
- <div>Price to quote<b id="oPrice">–</b></div><div>Labour hours<b id="oHours">–</b></div>
- <div>Costs (supplies + driving)<b id="oCosts">–</b></div><div>After costs per labour hour<b id="oPerHour">–</b></div>
+ <div>Price to quote<b id="oPrice">–</b></div><div>Labor hours<b id="oHours">–</b></div>
+ <div>Costs (supplies + driving)<b id="oCosts">–</b></div><div>After costs per labor hour<b id="oPerHour">–</b></div>
  <div>Minimum after discount<b id="oNeeded">–</b></div>
  <div>Minimum before discount<b id="oList">–</b></div>
 </div>
 <p id="verdict" role="status"></p>
 <div class="cta"><strong>Want this for every job?</strong> The Cleaning Quote &amp; Profit Kit (Excel and Google Sheets, $12) adds rooms, add-ons, minimums, recurring discounts, a job log, unpaid invoices and a profit dashboard.<br>
 <a id="ctaLink" href="../products/cleaning-quote-profit-kit.html">See the quote kit</a></div>
+<h2>Worked example</h2>
+<p>These are the numbers the calculator opens with. A 2,000 sq ft deep clean at 350 sq ft per labor hour takes 5.71 labor hours. At $0.16 per sq ft the price is $320.</p>
+<p>Supplies at 6% cost $19.20, and driving 18 miles at $0.70 costs $12.60. That leaves $288.20, or $50.44 per labor hour. To earn $45 an hour on this job, you could go no lower than $286.97.</p>
+<h2>How do I find my cleaning speed?</h2>
+<p>Time your next few jobs. Divide the square feet by the total labor hours: two cleaners for two hours is four labor hours. Time deep cleans separately, because they are slower. The <a href="../guides/how-to-price-house-cleaning.html">house cleaning pricing guide</a> walks through the full method, including discounts and minimum charges.</p>
 <p><small>Minimums round up to whole cents. Hourly figures exclude taxes, overhead and unpaid travel time. Example defaults only, not market prices. Set prices for your area and your real costs. No data is collected or stored.</small></p>
 </main>
 <script>
@@ -88,7 +93,7 @@ small{color:#5b6272}
    ver.className='warn';
    ver.textContent='Below your target. Quote at least '+money(r.floorCents/100)+' after discounts.';
   } else {
-   ver.textContent='This price meets your target per labour hour.';
+   ver.textContent='This price meets your target per labor hour.';
   }
   window.calcResult=r;return r;
  }
