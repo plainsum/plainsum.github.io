@@ -28,7 +28,7 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 .foot{background:var(--navy);color:#c9d3e6;font-size:.92rem}.foot>div{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem}.foot a{color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px}
 @media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}
 .scroll{overflow-x:auto}h1,h2,h3{overflow-wrap:anywhere}</style></head>
-<body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html">HELOC</a><a href="mortgage-recast-calculator.html" aria-current="page">Recast</a><a href="index.html">All</a></nav></div></header>
+<body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="rent-or-buy-calculator.html">Rent or buy</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html">HELOC</a><a href="mortgage-recast-calculator.html" aria-current="page">Recast</a><a href="index.html">All</a></nav></div></header>
 <main>
 <h1>Mortgage recast calculator</h1>
 <p>A recast lowers your payment after you pay a lump sum toward your loan. Your rate and payoff date stay the same. Compare it with paying extra or refinancing.</p>
@@ -215,7 +215,30 @@ const Refi = (() => {
     if (!ok(lo)) return null; for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
     return lo;
   };
-  return { pay, bal, interest, line, refi, equity, recast, buy, fits };
+  // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
+  // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
+  const rentbuy = a => {
+    const loan = a.price - a.down, n = a.term, p = pay(loan, a.rate, n), cash = a.down + a.price * a.closeBuy / 100, grow = (1 + a.invest / 100) ** (1 / 12), years = [];
+    const pmi = loan > .8 * a.price + .005 ? loan * a.pmiRate / 1200 : 0; let auto = 0;
+    if (pmi) { auto = Math.ceil(n / 2); for (let m = 1; m <= auto; m++) if (bal(loan, a.rate, n, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
+    let own = 0, rentAcc = cash, first = null;
+    for (let k = 1; k <= a.upto * 12; k++) {
+      const y = Math.ceil(k / 12), up = (1 + a.growth / 100) ** (y - 1);
+      const cost = (k <= n ? p : 0) + (k <= auto ? pmi : 0) + a.price * up * (a.tax + a.upkeep) / 1200 + a.ins / 12 + a.hoa, rent = a.rent * (1 + a.rentUp / 100) ** (y - 1) + a.rentIns / 12;
+      if (!first) first = { own: cost, rent };
+      own = own * grow + Math.max(0, rent - cost); rentAcc = rentAcc * grow + Math.max(0, cost - rent);
+      if (k % 12 === 0) { const v = a.price * (1 + a.growth / 100) ** y; years.push({ buy: v * (1 - a.sell / 100) - bal(loan, a.rate, n, k) + own, rent: rentAcc }); }
+    }
+    return { loan, cash, first, years };
+  };
+  // The answer for a stay of `stay` years, the first year from which buying stays ahead, and the rent at which both come out the same.
+  const rentorbuy = a => {
+    const r = rentbuy({ ...a, upto: 30 }), at = r.years[a.stay - 1], lead = x => { const y = rentbuy({ ...a, rent: x, upto: a.stay }).years[a.stay - 1]; return y.buy - y.rent; };
+    let even = null; for (let y = 30; y >= 1 && r.years[y - 1].buy >= r.years[y - 1].rent; y--) even = y;
+    let same = null, lo = 0, hi = a.price; if (lead(0) < 0 && lead(hi) > 0) { for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (lead(mid) < 0) lo = mid; else hi = mid; } same = hi; }
+    return { ...r, buy: at.buy, rentWealth: at.rent, lead: at.buy - at.rent, even, same };
+  };
+  return { pay, bal, interest, line, refi, equity, recast, buy, fits, rentbuy, rentorbuy };
 })();
 const $ = id => document.getElementById(id);
 const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };

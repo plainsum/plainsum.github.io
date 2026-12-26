@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://plainsum.github.io/tools/rent-or-buy-calculator.html">
+<title>Rent or Buy Calculator: How Long You Need to Stay</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Rent or Buy Calculator: How Long You Need to Stay"}]}</script>
+<meta name="description" content="Compare renting and buying over the years you'll stay. See who ends up with more money, the year buying pulls ahead, and the rent at which both are equal.">
+<style>:root{--navy:#14264a;--ink:#1b2333;--muted:#556074;--blue:#1c5fc2;--gold:#f2b134;--paper:#f3f6fb;--line:#d6deea;--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
+main{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem 3rem}main>*{max-width:760px}main>.calc,main>.next,main>.wide{max-width:none}
+h1,h2,h3{color:var(--navy);line-height:1.2}h1{font-size:clamp(1.55rem,5.4vw,2.2rem);letter-spacing:-.02em;margin:.5rem 0 .35rem}h2{font-size:1.3rem;margin:1.8rem 0 .5rem}h1+p{margin:.2rem 0 .4rem}
+.preview{background:var(--navy);color:#fff;padding:.6rem 1.1rem;font-size:.95rem;text-align:center}
+.bar{background:#fff;border-bottom:3px solid var(--blue)}.bar>div{max-width:1120px;margin:0 auto;padding:0 1.1rem;display:flex;flex-wrap:wrap;align-items:center;column-gap:1.6rem}
+.bar a{color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.bar .brand{font-weight:800;font-size:1.1rem}.bar nav{display:flex;flex-wrap:wrap;column-gap:1.1rem;font-size:.95rem}
+.bar nav a:hover{text-decoration:underline}.bar nav a[aria-current]{color:var(--blue);font-weight:700;box-shadow:inset 0 -3px var(--blue)}
+.calc{display:grid;gap:0 1.4rem;margin-top:.8rem}.calc>*{min-width:0}@media(min-width:900px){.calc{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.calc h2:first-child{margin-top:0}}
+fieldset,.card{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 1rem;padding:.8rem 1rem 1rem;min-width:0;box-shadow:0 1px 3px rgba(20,38,74,.06)}fieldset{padding-top:.4rem}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.card>h2:first-child{margin-top:.2rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem;align-items:end}@media(max-width:480px){.grid{grid-template-columns:1fr}.grid.two{grid-template-columns:1fr 1fr;gap:.7rem}}
+label{display:block;font-size:.95rem}label span{font-weight:600}label small{display:block;color:var(--muted)}
+input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8390a8;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
+#error{color:#a0290f;font-weight:700;margin:0 0 .8rem}#error:empty{margin:0}
+.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:0 0 1rem;border-top:5px solid var(--gold)}.answer p{margin:.2rem 0;color:#dfe5ef}.answer p+p{margin-top:.5rem}.answer .big{font-size:1.35rem;font-weight:800;color:#fff;line-height:1.3}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
+.note{background:#fff7e3;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:4px}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}summary{font-weight:700;color:var(--navy);cursor:pointer;min-height:28px}
+a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8390a8;background:#e6e9ef;color:#3b4252}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin-top:.8rem}.links a{display:block;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:.8rem 1rem;color:var(--ink);text-decoration:none}.links a:hover{border-color:var(--blue)}.links b{display:block;color:var(--blue)}.links span{font-size:.95rem}
+.foot{background:var(--navy);color:#c9d3e6;font-size:.92rem}.foot>div{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem}.foot a{color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px}
+@media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}
+.scroll{overflow-x:auto}h1,h2,h3{overflow-wrap:anywhere}
+.key{font-size:.9rem;margin:.2rem 0 .4rem}.key span{margin-right:1.1rem}.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.5rem;vertical-align:-1px}
+#plot svg{display:block;width:100%}fieldset details{margin:.9rem 0 0}
+</style></head>
+<body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="rent-or-buy-calculator.html" aria-current="page">Rent or buy</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html">HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="index.html">All</a></nav></div></header>
+<main>
+<h1>Rent or buy calculator</h1>
+<p>See who ends up with more money after the years you plan to stay: you as a buyer, or you as a renter who invests the difference. No sign-up.</p>
+<p class="fine">The numbers below are an example, not today's prices or rates. Replace them with your own.</p>
+<div class="calc"><div>
+<fieldset><legend>Your plan</legend><div class="grid two">
+ <label><span>Rent now ($ a month)</span><input id="rent" type="number" min="1" max="1000000" step="any" value="2200" inputmode="decimal"></label>
+ <label><span>Years you will stay</span><input id="stay" type="number" min="1" max="30" step="1" value="7" inputmode="numeric"></label>
+</div></fieldset>
+<fieldset><legend>The home</legend><div class="grid two">
+ <label><span>Home price ($)</span><input id="price" type="number" min="10000" max="50000000" step="any" value="400000" inputmode="decimal"></label>
+ <label><span>Down payment ($)</span><input id="down" type="number" min="0" max="50000000" step="any" value="80000" inputmode="decimal"></label>
+ <label><span>Interest rate (%)</span><input id="rate" type="number" min="0" max="20" step="any" value="6.5" inputmode="decimal"></label>
+ <label><span>Loan term</span><select id="term"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></label>
+</div>
+<details id="more"><summary>Taxes, upkeep, growth and selling costs</summary><div class="grid two">
+ <label><span>Property tax (% a year)</span><input id="tax" type="number" min="0" max="10" step="any" value="1.1" inputmode="decimal"></label>
+ <label><span>Home insurance ($ a year)</span><input id="ins" type="number" min="0" max="200000" step="any" value="1800" inputmode="decimal"></label>
+ <label><span>Repairs and upkeep (% of price a year)</span><input id="upkeep" type="number" min="0" max="10" step="any" value="1" inputmode="decimal"></label>
+ <label><span>HOA fee ($ a month)</span><input id="hoa" type="number" min="0" max="20000" step="any" value="0" inputmode="decimal"></label>
+ <label><span>Home price growth (% a year)</span><input id="growth" type="number" min="-10" max="15" step="any" value="3" inputmode="decimal"></label>
+ <label><span>Rent increase (% a year)</span><input id="rentUp" type="number" min="-10" max="15" step="any" value="3" inputmode="decimal"></label>
+ <label><span>Return on savings (% a year)</span><input id="invest" type="number" min="0" max="15" step="any" value="5" inputmode="decimal"></label>
+ <label><span>Closing costs to buy (% of price)</span><input id="closeBuy" type="number" min="0" max="10" step="any" value="3" inputmode="decimal"></label>
+ <label><span>Cost to sell (% of sale price)</span><input id="sell" type="number" min="0" max="15" step="any" value="6" inputmode="decimal"></label>
+ <label><span>Renter's insurance ($ a year)</span><input id="rentIns" type="number" min="0" max="20000" step="any" value="200" inputmode="decimal"></label>
+ <label><span>PMI rate (% a year)</span><input id="pmiRate" type="number" min="0" max="5" step="any" value="0.5" inputmode="decimal"></label>
+</div><p class="fine">PMI (mortgage insurance) only counts when you put down less than 20%.</p></details></fieldset>
+</div><div>
+<p id="error" role="alert"></p>
+<div id="results">
+<div class="answer" role="status"><p class="big" id="verdict"></p><p id="even"></p><p id="same"></p></div>
+<h2 id="endTitle">What each of you has at the end</h2>
+<div class="scroll"><table class="tight"><thead><tr><td></td><th scope="col">Buy</th><th scope="col">Rent</th></tr></thead><tbody>
+<tr><th scope="row">Cash needed at the start</th><td id="cash"></td><td>Invested instead</td></tr>
+<tr><th scope="row">Cost in the first month</th><td id="m1b"></td><td id="m1r"></td></tr>
+<tr><th scope="row" id="wealth">Money at the end</th><td id="wb"></td><td id="wr"></td></tr></tbody></table></div>
+<p class="fine">For the buyer, money at the end is the sale price minus selling costs and the loan, plus any savings. For the renter, it is the starting cash and the monthly savings, invested.</p>
+<section class="card" aria-label="Money by year"><h2>Money at the end, by years you stay</h2><p class="key"><span><i class="sw" style="background:var(--c1)"></i>Buy</span><span><i class="sw" style="background:var(--c2)"></i>Rent</span></p>
+<div id="plot"></div>
+<details><summary>Year by year table</summary><div class="scroll"><table class="tight"><thead><tr><th scope="col">Years</th><th scope="col">Buy</th><th scope="col">Rent</th><th scope="col">Ahead</th></tr></thead><tbody id="years"></tbody></table></div></details></section>
+<p id="soft" class="note"></p>
+</div>
+</div></div>
+<section class="next" aria-label="Next steps"><h2>What do you want to do next?</h2><div class="links"><a href="mortgage-calculator.html"><b>See a full payment</b><span>Work out a new home's payment with tax, insurance, PMI and HOA.</span></a></div></section>
+<h2>Worked example</h2>
+<p>A $400,000 home with $80,000 down at 6.5% for 30 years, against rent of $2,200 a month, with the costs filled in above:</p>
+<ul><li>The buyer needs $92,000 at the start and pays $2,873 in the first month. The renter pays $2,217, with insurance.</li>
+<li>After 7 years, renting leaves you $8,656 better off. After 15 years, it is buying, by $70,911.</li>
+<li>For a 7-year stay, both come out equal at a rent of about $2,280 a month.</li>
+<li>Buying comes out ahead if you stay 9 years or longer.</li></ul>
+<h2>Common questions</h2>
+<h3>Isn't rent just money thrown away?</h3>
+<p>Not all of it is a loss compared with buying. An owner also pays costs that don't come back: loan interest, property tax, insurance, repairs, and the cost of buying and selling. This calculator counts those against the rent, and lets the renter invest the down payment.</p>
+<h3>Why does the number of years matter so much?</h3>
+<p>Buying and selling have large one-time costs, however long you stay. Over more years those costs are spread out, the loan shrinks, and any price growth adds up. Leave after a year or two and the one-time costs usually make renting cheaper.</p>
+<h3>Which number should I check first?</h3>
+<p>Home price growth and the return on savings. Nobody knows them in advance, so try a low and a high value for each. If the answer flips, the choice is close, and how long you want to stay should decide.</p>
+<details><summary>How this is calculated, and what's left out</summary><p>Both people start with the cash a buyer needs. We go month by month: whoever has the lower cost that month invests the difference at the return you enter. Property tax and upkeep rise with the home's price; home insurance, the HOA fee and renter's insurance stay level. PMI ends on its regular schedule.</p>
+<p>Not included: income tax effects (such as deducting mortgage interest or tax on investment gains), moving costs, and the renter's security deposit.</p></details>
+<p class="fine">For education only. This isn't an offer of credit, a rate quote or financial advice. We're not a lender or broker and aren't paid by one. Decided to buy? The <a href="mortgage-calculator.html">mortgage calculator</a> shows the full monthly payment.</p>
+</main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../index.html">PlainSum Studio</a></div></footer>
+<script>// Loan arithmetic shared by the loan pages. Pure functions, no page access. Rates are annual percent, terms are months.
+// "Cost" always means interest + mortgage insurance + fees. Principal is left out: paying it down is money you keep.
+const Refi = (() => {
+  // log1p/expm1 keep near-zero rates accurate; below FLAT the interest share is under a trillionth, so use the 0% limit.
+  const FLAT = 1e-12;
+  const pay = (b, r, n) => { const i = r / 1200; return i * n < FLAT ? b / n : b * i / -Math.expm1(-n * Math.log1p(i)); };
+  const bal = (b, r, n, m) => {
+    if (m >= n) return 0;
+    const i = r / 1200; if (i * n < FLAT) return b * (1 - m / n);
+    const L = Math.log1p(i); return b * Math.expm1(-(n - m) * L) / Math.expm1(-n * L);
+  };
+  // The payment due right after m months have passed: nothing once the loan is paid off.
+  const payAfter = (b, r, n, m) => m < n ? pay(b, r, n) : 0;
+  // Interest paid in the first m months of a fully amortizing loan.
+  const interest = (b, r, n, m) => { const k = Math.min(m, n); return pay(b, r, n) * k - (b - bal(b, r, n, k)); };
+  // Largest x in [0, 30] for which ok(x) holds, when ok is true below some rate and false above it. null if never.
+  const highest = ok => {
+    if (!ok(0)) return null; if (ok(30)) return 30;
+    let lo = 0, hi = 30; for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  // Interest and insurance over m months when `loans` are paid with the monthly amounts budget(k), or with what the loans require if that is more.
+  // Extra money goes to the highest rate first. A loan is { b, r, need(k, balance) -> scheduled payment, mi }.
+  const follow = (loans, budget, m) => {
+    const L = loans.map(x => ({ ...x })).sort((x, y) => y.r - x.r); let sum = 0;
+    for (let k = 1; k <= m && L.some(x => x.b > 1e-6); k++) {
+      const open = L.filter(x => x.b > 1e-6), due = open.map(x => x.b * (1 + x.r / 1200)), mi = open.reduce((t, x) => t + (x.mi || 0), 0);
+      sum += mi + open.reduce((t, x, n) => t + due[n] - x.b, 0);
+      const paid = open.map((x, n) => Math.min(due[n], x.need(k, x.b)));
+      let extra = Math.max(0, budget(k) - mi - paid.reduce((t, x) => t + x, 0));
+      open.forEach((x, n) => { const e = Math.min(extra, due[n] - paid[n]); extra -= e; x.b = due[n] - paid[n] - e; });
+    }
+    return sum;
+  };
+  const fixedLoan = (b, r, n, mi = 0) => { const p = pay(b, r, n); return { b, r, mi, need: () => p, at: k => k <= n ? p + mi : 0 }; };
+  const refi = a => {
+    const nb = a.bal + (a.financed ? a.costs : 0);
+    const keep = m => interest(a.bal, a.rate, a.left, m) + a.miNow * Math.min(m, a.left);
+    const move = (m, r = a.newRate) => interest(nb, r, a.term, m) + a.miNew * Math.min(m, a.term) + a.costs;
+    const saves = m => keep(m) - move(m), end = Math.max(a.left, a.term), EPS = 1e-6;
+    let even = null, lost = null;
+    for (let m = 1; m <= end; m++) {
+      if (even === null) { if (saves(m) >= -EPS) even = m; }
+      else if (saves(m) < -EPS) { lost = m; break; }
+    }
+    const payNow = pay(a.bal, a.rate, a.left) + a.miNow, payNew = pay(nb, a.newRate, a.term) + a.miNew, drop = payNow - payNew;
+    // Fair test: give the loan with the lower payment the other loan's monthly payments. Positive `fair` means refinancing still saves.
+    const old = fixedLoan(a.bal, a.rate, a.left, a.miNow), neu = fixedLoan(nb, a.newRate, a.term, a.miNew);
+    const fair = drop < -.5 ? follow([old], neu.at, a.hold) - move(a.hold) : drop > .5 ? keep(a.hold) - follow([neu], old.at, a.hold) - a.costs : null;
+    return { payNow, payNew, drop, fair, interestSaved: interest(a.bal, a.rate, a.left, a.left) - interest(nb, a.newRate, a.term, a.term), simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
+      savesAtHold: saves(a.hold), savesToEnd: saves(end), balKeep: bal(a.bal, a.rate, a.left, a.hold), balNew: bal(nb, a.newRate, a.term, a.hold),
+      target: highest(r => keep(a.hold) >= move(a.hold, r)) };
+  };
+  // Interest on a credit line drawn in full on day one: interest-only for `draw` months, then repaid over `repay`.
+  const line = (b, r, draw, repay, m) => b * r / 1200 * Math.min(m, draw) + (m > draw ? interest(b, r, repay, m - draw) : 0);
+  const equity = a => {
+    const H = a.hold, first = interest(a.bal, a.rate, a.left, H);
+    const keep = (r = a.lineRate) => first + line(a.cash, r, a.draw, a.repay, H) + a.lineCosts;
+    const swap = (r = a.newRate) => interest(a.bal + a.cash, r, a.term, H) + a.newCosts;
+    const fixed = first + interest(a.cash, a.loanRate, a.loanTerm, H) + a.loanCosts;   // home equity loan: fixed rate, repaid from month one
+    const second = Math.min(keep(), fixed);                                            // the cheaper way to leave the first mortgage alone
+    const payKeep = pay(a.bal, a.rate, a.left) + (a.draw ? a.cash * a.lineRate / 1200 : pay(a.cash, a.lineRate, a.repay));
+    const payFixed = pay(a.bal, a.rate, a.left) + pay(a.cash, a.loanRate, a.loanTerm), paySwap = pay(a.bal + a.cash, a.newRate, a.term);
+    const owedFirst = bal(a.bal, a.rate, a.left, H), owedLine = H <= a.draw ? a.cash : bal(a.cash, a.lineRate, a.repay, H - a.draw);
+    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap, owedLine,
+      owedKeep: owedFirst + owedLine, owedFixed: owedFirst + bal(a.cash, a.loanRate, a.loanTerm, H), owedSwap: bal(a.bal + a.cash, a.newRate, a.term, H),
+      fair: (() => {   // every losing option, given the winner's monthly payments; null when that changes nothing
+        const n = a.draw + a.repay, home = fixedLoan(a.bal, a.rate, a.left), loan = fixedLoan(a.cash, a.loanRate, a.loanTerm), all = fixedLoan(a.bal + a.cash, a.newRate, a.term);
+        const io = a.cash * a.lineRate / 1200, after = pay(a.cash, a.lineRate, a.repay);
+        const heloc = { b: a.cash, r: a.lineRate, need: (k, b) => k <= a.draw ? b * a.lineRate / 1200 : pay(b, a.lineRate, Math.max(1, n - k + 1)) };
+        const at = { keep: k => home.at(k) + (k <= a.draw ? io : k <= n ? after : 0), fixed: k => home.at(k) + loan.at(k), swap: all.at };
+        const cost = { keep: keep(), fixed, swap: swap() };
+        const loans = { keep: [home, heloc], fixed: [home, loan], swap: [all] }, fees = { keep: a.lineCosts, fixed: a.loanCosts, swap: a.newCosts };
+        const win = Object.keys(cost).sort((x, y) => cost[x] - cost[y])[0];
+        const tests = Object.keys(cost).filter(x => x !== win).map(x => ({ who: x, cost: follow(loans[x], at[win], H) + fees[x] })).filter(x => x.cost < cost[x.who] - 1);
+        return tests.sort((x, y) => x.cost - y.cost)[0] || null;
+      })(),
+      payLater: payAfter(a.bal, a.rate, a.left, a.draw) + pay(a.cash, a.lineRate, a.repay),
+      swapLater: payAfter(a.bal + a.cash, a.newRate, a.term, a.draw),
+      fixedLater: payAfter(a.bal, a.rate, a.left, a.draw) + payAfter(a.cash, a.loanRate, a.loanTerm, a.draw),
+      evenNew: highest(r => swap(r) <= second), evenLine: highest(r => keep(r) <= Math.min(swap(), fixed)),
+      stress: [0, 1, 2, 3].map(p => ({ up: p, keep: keep(a.lineRate + p) })) };
+  };
+  // A lump sum used three ways, plus doing nothing. Cost = interest over the months kept, plus fees.
+  // `extra`: pay the lump sum but keep making today's payment. `recast`: the lender resets the payment on the lower balance, same rate and end date.
+  const recast = a => {
+    const H = a.hold, b = a.bal - a.lump, now = pay(a.bal, a.rate, a.left), i = a.rate / 1200;
+    const steps = m => { let x = b, sum = 0, k = 0; while (x > 1e-6 && k < m) { const t = x * i; sum += t; x = Math.max(0, x + t - now); k++; } return { sum, k, x }; };
+    const all = steps(a.left), kept = steps(H), low = pay(b, a.rate, a.left), nothing = interest(a.bal, a.rate, a.left, H);
+    const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
+    return { payNow: now, payRecast: low, payRefi: pay(b, a.newRate, a.term), nothing, recast: recastCost, extra: kept.sum, refi: refiCost(),
+      balNothing: bal(a.bal, a.rate, a.left, H), balRecast: bal(b, a.rate, a.left, H), balExtra: kept.x, balRefi: bal(b, a.newRate, a.term, H),
+      sooner: a.left - all.k, lifeRecast: interest(b, a.rate, a.left, a.left) + a.fee, lifeExtra: all.sum,
+      // The present loan, after the lump sum, paid with the refinance's monthly payment until it is paid off.
+      pace: follow([fixedLoan(b, a.rate, a.left)], () => pay(b, a.newRate, a.term), H), target: highest(r => refiCost(r) <= recastCost) };
+  };
+  // A home purchase month by month. PMI applies while the loan is above 80% of the price; it ends by itself when the original schedule
+  // reaches 78%, or just past the halfway point (Homeowners Protection Act). `ask` is the first month the real balance is at 80%.
+  const monthly = (a, price) => { const loan = price - a.down, pmi = loan > .8 * price + .005 ? loan * a.pmiRate / 1200 : 0;
+    return { loan, pi: pay(loan, a.rate, a.term), tax: price * a.tax / 1200, ins: a.ins / 12, pmi, hoa: a.hoa }; };
+  const sum = p => p.pi + p.tax + p.ins + p.pmi + p.hoa;
+  const buy = a => {
+    const p = monthly(a, a.price), i = a.rate / 1200, years = [];
+    let auto = 0, ask = null, b = p.loan, k = 0, interestPaid = 0, pmiPaid = 0;
+    if (p.pmi) { auto = Math.ceil(a.term / 2); for (let m = 1; m <= auto; m++) if (bal(p.loan, a.rate, a.term, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
+    while (b > .005 && k < a.term) {
+      const t = b * i, cut = Math.min(b, p.pi - t + a.extra), mi = k < auto ? p.pmi : 0; b -= cut; k++;
+      if (k % 12 === 1) years.push({ year: years.length + 1, interest: 0, principal: 0, pmi: 0, bal: 0 });
+      const y = years[years.length - 1]; y.interest += t; y.principal += cut; y.pmi += mi; y.bal = b < .005 ? 0 : b;
+      interestPaid += t; pmiPaid += mi; if (p.pmi && ask === null && b <= .8 * a.price + 1e-6) ask = k;
+    }
+    const plain = interest(p.loan, a.rate, a.term, a.term), last = Math.min(auto, k);
+    return { ...p, total: sum(p), months: k, interest: interestPaid, pmiPaid, years, auto: last, ask, askSaves: p.pmi && ask < last ? p.pmi * (last - ask) : 0,
+      sooner: a.term - k, saved: plain - interestPaid };
+  };
+  // The highest price whose full monthly cost fits the budget, with the same down payment in dollars. null if even the costs alone don't fit.
+  const fits = (a, budget) => {
+    const ok = x => sum(monthly(a, x)) <= budget; let lo = a.down, hi = 1e10;
+    if (!ok(lo)) return null; for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
+  // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
+  const rentbuy = a => {
+    const loan = a.price - a.down, n = a.term, p = pay(loan, a.rate, n), cash = a.down + a.price * a.closeBuy / 100, grow = (1 + a.invest / 100) ** (1 / 12), years = [];
+    const pmi = loan > .8 * a.price + .005 ? loan * a.pmiRate / 1200 : 0; let auto = 0;
+    if (pmi) { auto = Math.ceil(n / 2); for (let m = 1; m <= auto; m++) if (bal(loan, a.rate, n, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
+    let own = 0, rentAcc = cash, first = null;
+    for (let k = 1; k <= a.upto * 12; k++) {
+      const y = Math.ceil(k / 12), up = (1 + a.growth / 100) ** (y - 1);
+      const cost = (k <= n ? p : 0) + (k <= auto ? pmi : 0) + a.price * up * (a.tax + a.upkeep) / 1200 + a.ins / 12 + a.hoa, rent = a.rent * (1 + a.rentUp / 100) ** (y - 1) + a.rentIns / 12;
+      if (!first) first = { own: cost, rent };
+      own = own * grow + Math.max(0, rent - cost); rentAcc = rentAcc * grow + Math.max(0, cost - rent);
+      if (k % 12 === 0) { const v = a.price * (1 + a.growth / 100) ** y; years.push({ buy: v * (1 - a.sell / 100) - bal(loan, a.rate, n, k) + own, rent: rentAcc }); }
+    }
+    return { loan, cash, first, years };
+  };
+  // The answer for a stay of `stay` years, the first year from which buying stays ahead, and the rent at which both come out the same.
+  const rentorbuy = a => {
+    const r = rentbuy({ ...a, upto: 30 }), at = r.years[a.stay - 1], lead = x => { const y = rentbuy({ ...a, rent: x, upto: a.stay }).years[a.stay - 1]; return y.buy - y.rent; };
+    let even = null; for (let y = 30; y >= 1 && r.years[y - 1].buy >= r.years[y - 1].rent; y--) even = y;
+    let same = null, lo = 0, hi = a.price; if (lead(0) < 0 && lead(hi) > 0) { for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (lead(mid) < 0) lo = mid; else hi = mid; } same = hi; }
+    return { ...r, buy: at.buy, rentWealth: at.rent, lead: at.buy - at.rent, even, same };
+  };
+  return { pay, bal, interest, line, refi, equity, recast, buy, fits, rentbuy, rentorbuy };
+})();
+const $ = id => document.getElementById(id);
+const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
+const rate = x => x.toFixed(3).replace(/0$/, '') + '%';                        // offers come in eighths, so 6.125 must not become 6.12
+const pct = x => rate(Math.floor(x * 1000 + 1e-6) / 1000);                      // round down: never overstate a rate that works
+const span = m => { const y = Math.floor(m / 12), r = m % 12, p = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  return y ? p(y, 'year') + (r ? ' ' + p(r, 'month') : '') : p(r, 'month'); };
+// Reads every numeric field against its own min/max. Returns null and names the first bad field if any is out of range.
+function read() {
+  const v = {}; let bad = null;
+  document.querySelectorAll('input[type=number]:not([data-own])').forEach(i => {
+    const x = i.valueAsNumber, no = !Number.isFinite(x) || x < +i.min || x > +i.max || (i.step === '1' && !Number.isInteger(x));
+    i.setAttribute('aria-invalid', String(no)); if (no && !bad) bad = i; v[i.id] = x;
+  });
+  $('error').textContent = bad ? 'Check "' + bad.labels[0].querySelector('span').textContent + '": enter ' + (bad.step === '1' ? 'a whole number' : 'a number') + ' from ' +
+    (+bad.min).toLocaleString('en-US') + ' to ' + (+bad.max).toLocaleString('en-US') + '.' : '';
+  $('results').hidden = !!bad;
+  return bad ? null : v;
+}
+// Last guard: if any figure is not a real number, show a message instead of a dollar amount.
+function finite(r) {
+  const ok = x => typeof x === 'string' ? true : typeof x === 'number' ? Number.isFinite(x) : x === null || Object.values(x).every(ok), good = ok(r);
+  if (!good) { $('error').textContent = "We can't calculate these numbers. Check your entries."; $('results').hidden = true; window.result = null; }
+  return good;
+}
+// Links between our own calculators carry the loan after the #, which browsers never send to a server.
+function carry(loan) { const h = ['bal', 'rate', 'left'].filter(k => Number.isFinite(loan[k])).map(k => k + '=' + +loan[k].toFixed(3)).join('&');
+  document.querySelectorAll('a.carry').forEach(x => { x.href = x.getAttribute('href').split('#')[0] + '#' + h; }); }
+function arrive() { new URLSearchParams(location.hash.slice(1)).forEach((x, k) => { const i = ['bal', 'rate', 'left'].includes(k) && $(k), n = Number(x);
+  if (i && x !== '' && n >= +i.min && n <= +i.max && (i.step !== '1' || Number.isInteger(n))) i.value = n; }); }
+// The browser puts back what was typed after Back or a reload, and only then fires pageshow: work the answer out again.
+function start(render, arrived = () => {}) {
+  const take = () => { arrive(); if (location.hash) arrived(); };
+  take(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
+  addEventListener('hashchange', () => { take(); render(); }); addEventListener('pageshow', render); render();
+}
+let line = null;
+function plot() {
+  if (!line) return;
+  const W = Math.max(260, $('plot').clientWidth), H = 220, L = 58, B = 26, T = 10, all = line.flatMap(y => [y.buy, y.rent]), hi = Math.max(...all, 1), lo = Math.min(...all, 0), x = y => L + (y - 1) / 29 * (W - L - 12), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const raw = (hi - lo) / 4, unit = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(k => k * unit).find(k => k >= raw), short = v => (v < 0 ? '-$' : '$') + (Math.abs(v) >= 1e6 ? +(Math.abs(v) / 1e6).toFixed(2) + 'M' : Math.abs(v) >= 1000 ? +(Math.abs(v) / 1000).toFixed(1) + 'K' : Math.round(Math.abs(v)));
+  let g = ''; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-6; v += step) g += `<line x1="${L}" x2="${W - 12}" y1="${y(v)}" y2="${y(v)}" stroke="#d6deea"/><text x="${L - 7}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="#556074">${short(v)}</text>`;
+  for (const k of [1, 5, 10, 15, 20, 25, 30]) g += `<text x="${x(k)}" y="${H - 6}" text-anchor="middle" font-size="12" fill="#556074">${k}</text>`;
+  const path = key => 'M' + line.map((v, k) => x(k + 1).toFixed(1) + ' ' + y(v[key]).toFixed(1)).join('L'), stay = $('stay').valueAsNumber;
+  $('plot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Money at the end for a buyer and a renter, for stays of 1 to 30 years. The table below has the same numbers.">${g}<line x1="${x(stay)}" x2="${x(stay)}" y1="${T}" y2="${H - B}" stroke="#556074" stroke-dasharray="4 4"/><path d="${path('rent')}" fill="none" stroke="var(--c2)" stroke-width="2.5"/><path d="${path('buy')}" fill="none" stroke="var(--c1)" stroke-width="2.5"/></svg>`;
+}
+addEventListener('resize', plot);
+const yrs = n => n + (n === 1 ? ' year' : ' years');
+start(() => {
+  const v = read(); if (!v) { const bad = document.querySelector('[aria-invalid=true]'); if ($('more').contains(bad)) $('more').open = true; window.result = null; return; }
+  if (v.down >= v.price) { $('error').textContent = 'Check "Down payment ($)": it must be less than the home price.'; $('results').hidden = true; window.result = null; return; }
+  const a = { ...v, term: +$('term').value * 12 }, r = Refi.rentorbuy(a); window.result = r; if (!finite(r)) return;
+  const who = r.lead > 0 ? 'buying' : 'renting';
+  $('verdict').textContent = Math.abs(r.lead) < 1 ? `After ${yrs(v.stay)}, buying and renting come out the same.` : `After ${yrs(v.stay)}, ${who} leaves you ${usd(Math.abs(r.lead))} better off.`;
+  $('even').textContent = r.even === null ? "With these numbers, buying doesn't come out ahead for good within 30 years." : r.even === 1 ? 'With these numbers, buying is ahead from the first year.' : `Buying comes out ahead if you stay ${yrs(r.even)} or longer.`;
+  $('same').textContent = r.same === null ? '' : `For a stay of ${yrs(v.stay)}, both are equal at a rent of about ${usd(r.same)} a month. Below that, renting wins.`;
+  $('cash').textContent = usd(r.cash); $('m1b').textContent = usd(r.first.own); $('m1r').textContent = usd(r.first.rent); $('wealth').textContent = `Money after ${yrs(v.stay)}`; $('wb').textContent = usd(r.buy); $('wr').textContent = usd(r.rentWealth);
+  $('years').innerHTML = r.years.map((y, k) => `<tr><th scope="row">${k + 1}</th><td>${usd(y.buy)}</td><td>${usd(y.rent)}</td><td>${Math.abs(y.buy - y.rent) < 1 ? 'Even' : y.buy > y.rent ? 'Buy' : 'Rent'}</td></tr>`).join('');
+  // Price growth is a guess, so say what one point less or more would do.
+  const [low, high] = [-1, 1].map(d => Refi.rentorbuy({ ...a, growth: v.growth + d }).lead), say = x => Math.abs(x) < 1 ? 'both come out the same' : `${x > 0 ? 'buying' : 'renting'} is ahead by ${usd(Math.abs(x))}`;
+  $('soft').textContent = (low > 0 !== high > 0 ? 'This is close. ' : '') + `If home prices grow 1 point less a year than you entered, ${say(low)}. With 1 point more, ${say(high)}.`;
+  line = r.years; plot();
+});
+</script></body></html>
