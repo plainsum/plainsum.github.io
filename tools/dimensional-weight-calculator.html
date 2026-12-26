@@ -31,21 +31,22 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 .unit{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.9rem}.unit:first-child{border-top:0;margin-top:0;padding-top:0}.unit .nm{font-weight:700;margin:0 0 .4rem;color:var(--navy)}
 .dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.7rem;align-items:end}.tips{padding-left:1.2rem;margin:.3rem 0}.tips li{margin:.4rem 0}tr.on td{background:#fff3cf}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.calc .dims{grid-template-columns:1fr 1fr}
+.calc .dims{grid-template-columns:1fr 1fr}.units{display:block;margin-bottom:.8rem}
 </style><link rel="canonical" href="https://plainsum.github.io/tools/dimensional-weight-calculator.html">
 </head>
 <body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="freight-class-calculator.html">Freight class</a><a href="dimensional-weight-calculator.html" aria-current="page">Dimensional weight</a><a href="index.html">All</a></nav></div></header><main>
 <h1>Dimensional weight calculator</h1>
 <p>Carriers charge a light, bulky box by its size. Enter the outside of your box and its weight to see the weight each carrier would bill, and how much smaller the box must be to stop paying for air. Nothing you type leaves your browser.</p>
 <div class="calc"><div>
-<fieldset><legend>Your box</legend>
+<fieldset id="form"><legend>Your box</legend>
+<label class="units"><span>Units</span><select id="unit"><option value="in">Inches and pounds</option><option value="cm">Centimeters and kilograms</option></select></label>
 <div class="dims" id="box">
-<label><span>Length (in)</span><input type="number" inputmode="decimal" id="l" min="0.1" max="130" step="any" value="16"></label>
-<label><span>Width (in)</span><input type="number" inputmode="decimal" id="w" min="0.1" max="130" step="any" value="12"></label>
-<label><span>Height (in)</span><input type="number" inputmode="decimal" id="h" min="0.1" max="130" step="any" value="10"></label>
-<label><span>Weight (lb)</span><input type="number" inputmode="decimal" id="lb" min="0.1" max="150" step="any" value="6"></label>
+<label><span>Length (<span class="len">in</span>)</span><input type="number" inputmode="decimal" id="l" min="0.1" max="130" step="any" value="16"></label>
+<label><span>Width (<span class="len">in</span>)</span><input type="number" inputmode="decimal" id="w" min="0.1" max="130" step="any" value="12"></label>
+<label><span>Height (<span class="len">in</span>)</span><input type="number" inputmode="decimal" id="h" min="0.1" max="130" step="any" value="10"></label>
+<label><span>Weight (<span class="wt">lb</span>)</span><input type="number" inputmode="decimal" id="lb" min="0.01" max="150" step="any" value="6"></label>
 </div>
-<p class="fine">Measure the outside at the longest, widest and tallest points, bulges included. For ounces, divide by 16: 8 oz is 0.5 lb.</p>
+<p class="fine">Measure the outside at the longest, widest and tallest points, bulges included. For ounces, divide by 16: 8 oz is 0.5 lb. Carriers here bill in pounds, so metric sizes are converted first.</p>
 </fieldset>
 <p id="error"></p><p id="say" class="sr" role="status"></p>
 </div>
@@ -71,6 +72,7 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <details><summary>Do small boxes have a dimensional weight at USPS?</summary><p>No. USPS applies it only above 1,728 cubic inches, which is one cubic foot. A 12 &times; 12 &times; 12 inch box is exactly at the limit and is billed by actual weight. This calculator applies the FedEx and UPS divisors to every size.</p></details>
 <details><summary>What if the box is very large or heavy?</summary><p>USPS takes parcels up to 70 pounds and up to 130 inches in length plus girth (the distance around the box). If only the dimensional weight is over 70 pounds, you pay the 70-pound price. Over 108 inches, Ground Advantage charges an oversized price instead. Every carrier adds charges for long or bulky boxes, which aren't shown here.</p></details>
 <details><summary>How are the sides rounded?</summary><p>USPS rounds each side up to the next whole inch, so 12.1 inches counts as 13. This calculator does the same for all carriers. FedEx's own page says to round to the nearest whole inch, so its figure can be lower for a side such as 12.2 inches.</p></details>
+<details><summary>What is the divisor in centimeters and kilograms?</summary><p>Dividing cubic inches by 139 to get pounds is the same as dividing cubic centimeters by about 5,022 to get kilograms, before any rounding. Pick "Centimeters and kilograms" above and the calculator converts your box, then applies the US rules. Services outside the US can use another divisor and other rounding.</p></details>
 <details><summary>What about tubes and odd shapes?</summary><p>For a parcel that isn't rectangular, USPS multiplies the volume by 0.785 before dividing. This calculator treats every parcel as a box, so its USPS figure would be too high for a tube.</p></details>
 <details><summary>Does this show the price?</summary><p>No. The price also depends on the distance, the service, fuel and extra charges for long or large parcels. Use the billable weight here in the carrier's own rate calculator.</p></details>
 <p>Shipping on pallets? Use the <a href="freight-class-calculator.html">freight class calculator</a>.</p>
@@ -99,6 +101,12 @@ function parcel(l, w, h, lb) {
 }
 /* page */
 const $ = id => document.getElementById(id), IDS = ['l', 'w', 'h', 'lb'], SIDE = ['length', 'width', 'height'];
+const PER = { in: 1, cm: 2.54, lb: 1, kg: 0.45359237 }, exact = {};      // exact: inches or pounds behind a converted figure, until that box is typed in again
+const metric = () => $('unit').value === 'cm', per = id => id === 'lb' ? PER[metric() ? 'kg' : 'lb'] : PER[metric() ? 'cm' : 'in'];
+// Two decimals, rounded to the side that still bills as the same whole inch or pound.
+const shown = (x, k) => { const c = x * k * 100, down = +(Math.floor(c + 1e-6) / 100).toFixed(2); return String(up(down / k) === up(x) ? down : +(Math.ceil(c - 1e-6) / 100).toFixed(2)); };
+const own = (id, x) => exact[id] !== undefined && $(id).value === shown(exact[id], per(id)) ? exact[id] : x / per(id);
+const inch = x => metric() ? `${x} in (${shown(x, 2.54)} cm)` : `${x} in`;
 const n = x => x.toLocaleString('en-US'), lbs = x => n(x) + (x === 1 ? ' pound' : ' pounds');
 let timer;
 const say = () => { clearTimeout(timer); timer = setTimeout(() => { $('say').textContent = $('error').textContent || $('head').textContent + '. ' + $('sub').textContent; }, 900); };
@@ -107,16 +115,18 @@ function trim(sides, raw, max) {      // the smallest cut that works, leaving at
 }
 function render() {
   let bad = null;
-  const v = IDS.map(id => { const el = $(id), x = el.valueAsNumber, no = !Number.isFinite(x) || x < +el.min || x > +el.max; el.setAttribute('aria-invalid', String(no));
-    if (no && !bad) bad = `Check "${el.labels[0].textContent}". Enter a number from ${el.min} to ${el.max}.`; return x; });
+  document.querySelectorAll('.len').forEach(x => { x.textContent = metric() ? 'cm' : 'in'; }); document.querySelector('.wt').textContent = metric() ? 'kg' : 'lb';
+  const v = IDS.map(id => { const el = $(id); el.max = shown(id === 'lb' ? 150 : 130, per(id)); const x = el.valueAsNumber, no = !Number.isFinite(x) || x < +el.min || x > +el.max; el.setAttribute('aria-invalid', String(no));
+    if (no && !bad) bad = `Check "${el.labels[0].textContent}". Enter a number from ${el.min} to ${el.max}.`; return own(id, x); });
+  const now = i => $(IDS[i]).value + (metric() ? ' cm' : '');
   $('error').textContent = bad || ''; $('results').hidden = !!bad; say(); if (bad) return;
   const r = parcel(...v), u = r.rows[0], f = r.rows[1];
   $('head').textContent = u.no ? `Billed as ${lbs(f.bill)} at FedEx and UPS daily rates. USPS: ${u.no}` : u.bill === f.bill ? `Billed as ${lbs(u.bill)} at USPS, FedEx and UPS daily rates` : `Billed as ${lbs(u.bill)} at USPS and ${lbs(f.bill)} at FedEx and UPS daily rates`;
   $('sub').textContent = `The box is ${r.sides.join(' × ')} in after rounding up: ${n(r.cuin)} cubic inches. Actual weight, rounded up: ${lbs(r.actual)}.`;
   $('rows').innerHTML = r.rows.map(x => `<tr><td>${x.name}</td><td>${x.div}</td><td>${x.no ? '–' : x.dim === null ? 'Not used' : n(x.dim) + ' lb'}</td><td>${x.no ? x.no[0].toUpperCase() + x.no.slice(1) : n(x.bill) + ' lb'}</td></tr>`).join('');
   const tips = [], tu = u.bill > r.actual && trim(r.sides, v, r.usps), ta = f.bill > r.actual && trim(r.sides, v, r.all);
-  if (u.bill > r.actual) tips.push(tu ? `USPS: cut the ${SIDE[tu.i]} to ${tu.to} in or less (now ${v[tu.i]}) and you pay for ${lbs(r.actual)}, not ${n(u.bill)}.` : 'USPS: cutting one side by up to half isn\'t enough. Look for a clearly smaller box, or a padded envelope if the item allows.');
-  if (f.bill > r.actual && !(tu && ta && tu.i === ta.i && tu.to === ta.to)) tips.push(ta ? `FedEx and UPS daily rates: cut the ${SIDE[ta.i]} to ${ta.to} in or less (now ${v[ta.i]}) and you pay for ${lbs(r.actual)}, not ${n(f.bill)}.` : `FedEx and UPS daily rates: to be billed by weight, the box would have to be ${n(139 * r.actual)} cubic inches or less. It is ${n(r.cuin)}.`);
+  if (u.bill > r.actual) tips.push(tu ? `USPS: cut the ${SIDE[tu.i]} to ${inch(tu.to)} or less (now ${now(tu.i)}) and you pay for ${lbs(r.actual)}, not ${n(u.bill)}.` : 'USPS: cutting one side by up to half isn\'t enough. Look for a clearly smaller box, or a padded envelope if the item allows.');
+  if (f.bill > r.actual && !(tu && ta && tu.i === ta.i && tu.to === ta.to)) tips.push(ta ? `FedEx and UPS daily rates: cut the ${SIDE[ta.i]} to ${inch(ta.to)} or less (now ${now(ta.i)}) and you pay for ${lbs(r.actual)}, not ${n(f.bill)}.` : `FedEx and UPS daily rates: to be billed by weight, the box would have to be ${n(139 * r.actual)} cubic inches or less. It is ${n(r.cuin)}.`);
   else if (tu && ta && f.bill > r.actual) tips[0] = tips[0].replace('USPS:', 'USPS, FedEx and UPS daily rates:');
   if (u.no === 'oversized price') tips.push('USPS: length plus girth is over 108 inches, so Ground Advantage charges its oversized price, whatever the weight.');
   if (!tips.length && !u.no) tips.push(r.rows[3].bill > r.actual ? '' : 'This box is billed by its actual weight at every carrier here. A smaller box would not lower the billable weight.');
@@ -124,6 +134,15 @@ function render() {
   if (u.bill !== r.old) tips.push(`Under the USPS rule before July 12, 2026, this box was billed as ${lbs(r.old)}. If your prices were set then, check them.`);
   $('tips').innerHTML = tips.filter(Boolean).map(t => `<li>${t}</li>`).join('');
 }
-$('box').addEventListener('input', render); addEventListener('pageshow', render); render();   // pageshow: the browser has put back what was typed
+$('box').addEventListener('input', e => { delete exact[e.target.id]; render(); });
+let unit = $('unit').value;
+$('unit').addEventListener('change', () => {
+  const was = unit === 'cm'; unit = $('unit').value;
+  for (const id of IDS) { const x = $(id).valueAsNumber; if (!Number.isFinite(x)) continue;
+    if (exact[id] === undefined) exact[id] = x / (id === 'lb' ? PER[was ? 'kg' : 'lb'] : PER[was ? 'cm' : 'in']);
+    $(id).value = shown(exact[id], per(id)); }
+  render();
+});
+addEventListener('pageshow', () => { unit = $('unit').value; }); addEventListener('pageshow', render); render();   // pageshow: the browser has put back what was typed
 </script>
 </body></html>

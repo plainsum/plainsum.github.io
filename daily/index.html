@@ -33,7 +33,7 @@
   #status { min-height:1.6em; text-align:center; font-weight:600; margin:8px 0; }
   #done { display:none; background:#fff; border:2px solid var(--ok); border-radius:14px; padding:14px; margin:14px 0; text-align:center; }
   #done pre { font:inherit; white-space:pre-wrap; background:var(--tint); padding:10px; border-radius:8px; text-align:left; }
-  footer { max-width:640px; margin:20px auto; padding:0 16px 30px; color:var(--muted); font-size:.85em; }
+  .about { max-width:640px; margin:20px auto; padding:0 16px 30px; color:var(--muted); font-size:.85em; }
   .sr { position:absolute; left:-9999px; }
 </style>
 <link rel="canonical" href="https://plainsum.github.io/daily/">
@@ -46,8 +46,8 @@
 <main>
   <div class="bar">
     <div>
-      <button id="smaller" aria-label="Smaller text">A−</button>
-      <button id="larger" aria-label="Larger text">A+</button>
+      <button id="smaller" aria-label="A− Smaller text">A−</button>
+      <button id="larger" aria-label="A+ Larger text">A+</button>
     </div>
     <div>
       <button id="check">Check</button>
@@ -66,10 +66,10 @@
     <p id="streak"></p>
     <p id="after">A new grid arrives tomorrow. Prefer paper? Large-print books and printable packs are on our <a href="../puzzles/">PlainSum</a> page.</p>
   </section>
-</main>
-<footer>
+<div class="about">
   Every puzzle has exactly one solution and can be solved by logic alone, without guessing. Your progress and streak are kept only on this device; there is no tracking.
-</footer>
+</div>
+</main>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -82,11 +82,11 @@
                   "A number outside the grid tells how many buildings you see from that side: taller buildings hide shorter ones behind them."]
   };
   const NAMES = { binary: "Binary", skyscrapers: "Skyscraper" };
-  let P, day, grid, base = 0, sel = null, hints = 0, checks = 0, start = 0, elapsed = 0, timerId = null, finished = false;
+  let P, day, grid, last = 0, wonAt = 0, sel = null, hints = 0, checks = 0, start = 0, elapsed = 0, timerId = null, finished = false;
 
   const pad2 = (n) => String(n).padStart(2, "0");
   const iso = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-  const fmt = (s) => `${Math.floor(s / 60)}:${pad2(s % 60)}`;
+  const fmt = (s) => `${Math.floor(s / 60)}:${pad2(Math.floor(s % 60))}`;
   // Progress lives in memory first, so the game still works when storage is blocked (private mode, portal iframes).
   const mem = {};
   const store = (k, v) => {
@@ -125,16 +125,17 @@
     b.style.setProperty("--cell", cell + "px");
     b.style.gridTemplateColumns = `repeat(${span}, ${cell}px)`;
     b.innerHTML = "";
-    const clue = (v) => { const e = document.createElement("div"); e.className = "clue"; e.textContent = v ?? ""; return e; };
+    const clue = (v) => { const e = document.createElement("div"); e.className = "clue"; e.setAttribute("role", "gridcell"); e.textContent = v ?? ""; if (v != null && v !== "") e.setAttribute("aria-label", "Clue: " + v); return e; };
     for (let R = 0; R < span; R++) {
+      const line = document.createElement("div"); line.setAttribute("role", "row"); line.style.display = "contents"; b.appendChild(line);   // screen readers need rows; the layout stays one grid
       for (let C = 0; C < span; C++) {
         if (sky) {
           const corner = (R === 0 || R === n + 1) && (C === 0 || C === n + 1);
-          if (corner) { b.appendChild(clue("")); continue; }
-          if (R === 0) { b.appendChild(clue(day.puzzle.top[C - 1])); continue; }
-          if (R === n + 1) { b.appendChild(clue(day.puzzle.bottom[C - 1])); continue; }
-          if (C === 0) { b.appendChild(clue(day.puzzle.left[R - 1])); continue; }
-          if (C === n + 1) { b.appendChild(clue(day.puzzle.right[R - 1])); continue; }
+          if (corner) { line.appendChild(clue("")); continue; }
+          if (R === 0) { line.appendChild(clue(day.puzzle.top[C - 1])); continue; }
+          if (R === n + 1) { line.appendChild(clue(day.puzzle.bottom[C - 1])); continue; }
+          if (C === 0) { line.appendChild(clue(day.puzzle.left[R - 1])); continue; }
+          if (C === n + 1) { line.appendChild(clue(day.puzzle.right[R - 1])); continue; }
         }
         const r = sky ? R - 1 : R, c = sky ? C - 1 : C;
         const e = document.createElement("div");
@@ -143,7 +144,7 @@
         e.setAttribute("role", "gridcell");
         e.dataset.r = r; e.dataset.c = c;
         e.addEventListener("click", () => tap(r, c));
-        b.appendChild(e);
+        line.appendChild(e);
       }
     }
     const padEl = $("pad");
@@ -180,13 +181,14 @@
   }
 
   function after() {
-    if (!start) { start = Date.now(); timerId = setInterval(tick, 1000); }
+    if (!start) { start = last = Date.now(); timerId = setInterval(tick, 1000); }
     save(); paint();
     if (grid.every((row, r) => row.every((v, c) => v === day.solution[r][c]))) win();
     else $("status").textContent = "";
   }
 
-  function tick() { if (start) elapsed = base + Math.floor((Date.now() - start) / 1000); $("timer").textContent = fmt(elapsed); }
+  // Counts time spent with the page in view: a longer gap means the page was hidden or the device asleep.
+  function tick() { if (start) { const now = Date.now(); if (!document.hidden) elapsed += Math.max(0, Math.min(now - last, 2000)) / 1000; last = now; } $("timer").textContent = fmt(elapsed); }
 
   function check() {
     checks++;
@@ -208,12 +210,12 @@
   }
 
   function win() {
-    finished = true; clearInterval(timerId); tick();
+    finished = true; wonAt = Date.now(); clearInterval(timerId); tick();
     if (PORTAL) { winLevel(); return; }
     const last = store("last"), streak = store("streak") || 0;
     const prev = new Date(day.date + "T12:00:00"); prev.setDate(prev.getDate() - 1);
-    const s = last === day.date ? streak : last === iso(prev) ? streak + 1 : 1;
-    store("last", day.date); store("streak", s);
+    const s = last >= day.date ? streak : last === iso(prev) ? streak + 1 : 1;   // an older puzzle never touches the streak
+    if (!(last >= day.date)) { store("last", day.date); store("streak", s); }
     const marks = hints === 0 ? "🟩🟩🟩" : hints <= 2 ? "🟩🟩⬜" : "🟩⬜⬜";
     const text = `PlainSum Daily #${day.number}\n${NAMES[day.kind]} ${day.size}×${day.size} (${day.grade})\n⏱ ${fmt(elapsed)} · ${hints} hint${hints === 1 ? "" : "s"} ${marks}`;
     $("share").textContent = text;
@@ -270,15 +272,22 @@
     if (PORTAL) $("after").textContent = "";   // the daily page keeps its book link
     const saved = store("g:" + day.date);
     grid = saved ? saved.grid : day.puzzle.givens.map((row) => row.map((v) => v));
-    hints = saved ? saved.hints : 0; elapsed = base = saved ? saved.elapsed || 0 : 0;
+    hints = saved ? saved.hints : 0; elapsed = saved ? saved.elapsed || 0 : 0;
     $("dayinfo").textContent = `${PORTAL ? "Level " + day.number + " of " + P.days.length : "#" + day.number} · ${NAMES[day.kind]} ${day.size}×${day.size} · ${day.grade}`;
     $("timer").textContent = fmt(elapsed);
     $("rules").innerHTML = `<h2>How to play: ${NAMES[day.kind]}</h2><ul>${RULES[day.kind].map((x) => `<li>${x.replace("1 to N", "1 to " + day.size)}</li>`).join("")}</ul>` +
       `<p style="margin:.4em 0 0;color:var(--muted)">${day.kind === "binary" ? "Tap a cell, then tap it again to cycle 0 → 1 → empty, or use the pad." : "Tap a cell, then a number."} Keyboard: arrows and number keys.</p>`;
     document.documentElement.style.setProperty("--fs", getFs());
     build();
-    if (saved && saved.done) win();
+    if (saved && saved.done) { win(); wonAt = 0; }
   }
+
+  // Left open overnight: move to the new day's puzzle, but never away from one that is under way or was asked for by date.
+  const newDay = () => {
+    if (!P || PORTAL || document.hidden || (finished && Date.now() - wonAt < 18e5) || (!finished && grid.some((row, r) => row.some((v, c) => v !== null && !isGiven(r, c)))) || new URLSearchParams(location.search).get("d")) return;
+    const d = pickDay(P.days); if (d !== day) openPuzzle(d);
+  };
+  for (const [on, what] of [[window, "focus"], [window, "pageshow"], [document, "visibilitychange"]]) on.addEventListener(what, newDay);
 
   fetch(PORTAL ? "levels.json" : "puzzles.json").then((r) => r.json()).then((data) => {
     P = data; openPuzzle(PORTAL ? pickLevel(P.days) : pickDay(P.days));
