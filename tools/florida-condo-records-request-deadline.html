@@ -1,30 +1,47 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free Florida Condo and HOA Records Request Deadline Calculator</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Free Florida Condo and HOA Records Request Deadline Calculator"}]}</script>
 <meta name="description" content="Enter the date an owner's written request reached your Florida condo or HOA: see the 10-day access deadline and when minimum damages could start.">
-<style>
-body{margin:0;font-family:system-ui,'DejaVu Sans',sans-serif;background:#fbfaf7;color:#1b1f2a;line-height:1.55}
-main{max-width:760px;margin:0 auto;padding:1.25rem}h1{color:#16233b;font-family:Georgia,serif;line-height:1.2}
-h2{color:#16233b;font-family:Georgia,serif;font-size:1.2rem;margin-top:1.6rem}
-.card{border:1px solid #d9dde5;border-radius:10px;padding:.9rem 1rem;margin:1rem 0;background:#fff}
-[hidden]{display:none!important}
-select{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:.55rem;border:1px solid #c9ced8;border-radius:6px;margin-top:.2rem;min-height:44px;background:#fff}
-label{font-weight:600;font-size:.95rem;display:block;margin:.5rem 0}input,textarea{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:.55rem;border:1px solid #c9ced8;border-radius:6px;margin-top:.2rem;min-height:44px}
-.out{background:#16233b;color:#fff;border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem}
-.out b{display:block;font-size:1.35rem;color:#f2b134}.out span{font-size:.9rem}
-.small{color:#5b6272;font-size:.9rem}a{color:#16233b}ul{padding-left:1.2rem}
+<style>:root{--navy:#14264a;--ink:#1b2333;--muted:#556074;--blue:#1c5fc2;--gold:#f2b134;--paper:#f3f6fb;--line:#d6deea;--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
+main{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem 3rem}main>*{max-width:760px}main>.calc,main>.next,main>.wide{max-width:none}
+h1,h2,h3{color:var(--navy);line-height:1.2}h1{font-size:clamp(1.55rem,5.4vw,2.2rem);letter-spacing:-.02em;margin:.5rem 0 .35rem}h2{font-size:1.3rem;margin:1.8rem 0 .5rem}h1+p{margin:.2rem 0 .4rem}
+.preview{background:var(--navy);color:#fff;padding:.6rem 1.1rem;font-size:.95rem;text-align:center}
+.bar{background:#fff;border-bottom:3px solid var(--blue)}.bar>div{max-width:1120px;margin:0 auto;padding:0 1.1rem;display:flex;flex-wrap:wrap;align-items:center;column-gap:1.6rem}
+.bar a{color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.bar .brand{font-weight:800;font-size:1.1rem}.bar nav{display:flex;flex-wrap:wrap;column-gap:1.1rem;font-size:.95rem}
+.bar nav a:hover{text-decoration:underline}.bar nav a[aria-current]{color:var(--blue);font-weight:700;box-shadow:inset 0 -3px var(--blue)}
+.calc{display:grid;gap:0 1.4rem;margin-top:.8rem}.calc>*{min-width:0}@media(min-width:900px){.calc{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.calc h2:first-child{margin-top:0}}
+fieldset,.card{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 1rem;padding:.8rem 1rem 1rem;min-width:0;box-shadow:0 1px 3px rgba(20,38,74,.06)}fieldset{padding-top:.4rem}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.card>h2:first-child{margin-top:.2rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem;align-items:end}@media(max-width:480px){.grid{grid-template-columns:1fr}.grid.two{grid-template-columns:1fr 1fr;gap:.7rem}}
+label{display:block;font-size:.95rem}label span{font-weight:600}label small{display:block;color:var(--muted)}
+input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8390a8;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
+#error{color:#a0290f;font-weight:700;margin:0 0 .8rem}#error:empty{margin:0}
+.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:0 0 1rem;border-top:5px solid var(--gold)}.answer p{margin:.2rem 0;color:#dfe5ef}.answer p+p{margin-top:.5rem}.answer .big{font-size:1.35rem;font-weight:800;color:#fff;line-height:1.3}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
+.note{background:#fff7e3;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:4px}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}summary{font-weight:700;color:var(--navy);cursor:pointer;min-height:28px}
+a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8390a8;background:#e6e9ef;color:#3b4252}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin-top:.8rem}.links a{display:block;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:.8rem 1rem;color:var(--ink);text-decoration:none}.links a:hover{border-color:var(--blue)}.links b{display:block;color:var(--blue)}.links span{font-size:.95rem}
+.foot{background:var(--navy);color:#c9d3e6;font-size:.92rem}.foot>div{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem}.foot a{color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px}
+@media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}
+.scroll{overflow-x:auto}h1,h2,h3{overflow-wrap:anywhere}
+[hidden]{display:none!important}.warn{color:#904510;font-weight:700;margin:.3rem 0}.warn:empty{margin:0}.card label{font-weight:600;margin:.6rem 0}input[type=date],textarea{display:block;width:100%;font:inherit;font-weight:400;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8390a8;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem}.out b{display:block;font-size:1.3rem;color:var(--gold)}.out span{font-size:.92rem}
 </style><link rel="canonical" href="https://plainsum.github.io/tools/florida-condo-records-request-deadline.html">
 </head>
-<body><div class="site-back" role="navigation" aria-label="Site" style="background:#16233b;padding:0 1rem;font-family:system-ui,sans-serif"><a href="../index.html" style="color:#fff;font-weight:700;text-decoration:none;display:inline-block;padding:.7rem 0;min-height:44px;box-sizing:border-box">&larr; PlainSum Studio</a></div><main>
+<body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="florida-condo-website-checker.html">Website checker</a><a href="florida-condo-records-request-deadline.html" aria-current="page">Records deadline</a><a href="index.html">All</a></nav></div></header><main>
 <h1>Florida condo and HOA records request deadline calculator</h1>
 <p>When an owner makes a written request to inspect or copy the association's records, Florida law gives the association <strong>10 working days</strong> (condominiums) or <strong>10 business days</strong> (homeowners' associations) to make them available. Enter the date the request arrived to see the key dates.</p>
-<div class="card">
+<div class="calc"><div class="card">
 <label for="reg">Association type<select id="reg"><option value="condo">Condo (ch. 718)</option><option value="hoa">HOA (ch. 720)</option></select></label>
 <label for="rec">Date the written request was received<input id="rec" type="date"></label>
-<label for="hol">Holidays your association does not count (optional, one per line, YYYY-MM-DD)<textarea id="hol" rows="3" placeholder="2027-01-18"></textarea></label>
+<label for="hol">Holidays your association does not count (optional, one per line, like 2027-01-18 or 1/18/2027)<textarea id="hol" rows="3" placeholder="2027-01-18"></textarea></label>
+<p id="holNote" class="warn" role="status"></p>
 <label for="mtg" data-only="condo">Upcoming unit owner meeting (optional; associations with 25+ units)<input id="mtg" type="date"></label>
 </div>
-<div class="out" id="out" aria-live="polite"><div><b>—</b><span>Enter a date above</span></div></div>
+<div class="answer out" id="out" aria-live="polite"><div><b>—</b><span>Enter the date the request arrived</span></div></div></div>
 <h2>What the dates mean</h2>
 <ul data-only="condo" id="condo-notes">
 <li><strong>Access deadline:</strong> records available within 10 working days after the board or its designee receives the written request (718.111(12)(c)1.).</li>
@@ -40,9 +57,9 @@ label{font-weight:600;font-size:.95rem;display:block;margin:.5rem 0}input,textar
 <li><strong>Minimum damages (only for a willful failure):</strong> a member denied access may recover actual damages or minimum damages of $50 per calendar day for up to 10 days, starting on the 11th business day after receipt of the request (720.303(5)(c)).</li>
 <li><strong>Records:</strong> association records are kept in Florida for at least 7 years. HOAs with 100 or more parcels must also post the documents listed in 720.303(4)(b) on a website or app.</li>
 </ul>
-<p class="small">Working and business days are not defined in these chapters, so this calculator counts Monday to Friday and skips any holidays you list. Source: Fla. Stat. <a href="https://www.flsenate.gov/Laws/Statutes/2026/718.111">718.111(12)</a> and <a href="https://www.flsenate.gov/Laws/Statutes/2026/720.303">720.303(4)-(5)</a> (2026). This is general information, not legal advice; your association's attorney has the final word. Nothing you enter leaves this page.</p>
-<p class="small">Also free: the <a href="florida-condo-website-checker.html">Florida condo website checker</a>.</p>
-</main>
+<p class="fine">Working and business days are not defined in these chapters, so this calculator counts Monday to Friday and skips any holidays you list. Source: Fla. Stat. <a href="https://www.flsenate.gov/Laws/Statutes/2026/718.111">718.111(12)</a> and <a href="https://www.flsenate.gov/Laws/Statutes/2026/720.303">720.303(4)-(5)</a> (2026). This is general information, not legal advice; your association's attorney has the final word. Nothing you enter leaves this page.</p>
+<p class="fine">Also free: the <a href="florida-condo-website-checker.html">Florida condo website checker</a>.</p>
+</main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../index.html">PlainSum Studio</a></div></footer>
 <script>
 const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))},iso=d=>d.toISOString().slice(0,10),add=(d,n)=>new Date(d.getTime()+n*864e5);
 const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
@@ -50,14 +67,18 @@ function work(s,n,h){let d=D(s),l=n;while(l){d=add(d,1);const w=d.getUTCDay();if
 function calc(){const hoa=document.getElementById('reg').value==='hoa',unit=hoa?'business':'working';
  document.querySelectorAll('[data-only]').forEach(el=>{el.hidden=el.dataset.only!==(hoa?'hoa':'condo')});
  const r=document.getElementById('rec').value,m=hoa?'':document.getElementById('mtg').value;
- const h=new Set(document.getElementById('hol').value.split(/\s+/).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)));
+ // Every date on a line counts, with or without words around it. A line with no date, or an impossible one, is named, never skipped in silence.
+ const read=x=>{const a=x.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/),b=x.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/),p=a?a.slice(1):b?[b[3],b[1],b[2]]:null;
+  if(!p)return null;const s=p[0]+'-'+p[1].padStart(2,'0')+'-'+p[2].padStart(2,'0');return iso(D(s))===s?s:null};
+ const h=new Set(),lost=document.getElementById('hol').value.split('\n').map(x=>x.trim()).filter(Boolean).filter(x=>{const parts=x.match(/\d+[-\/][\d\/-]+/g)||[],ok=parts.map(read);ok.filter(Boolean).forEach(s=>h.add(s));return !ok.length||ok.includes(null)});
+ document.getElementById('holNote').textContent=lost.length?'Check this holiday line: "'+lost[0]+'"'+(lost.length>1?' and '+(lost.length-1)+' more':'')+'. Write each date like 2027-01-18 or 1/18/2027.':'';
  const cells=[];if(r){const due=work(r,10,h),st=work(r,11,h),cap=add(st,9);
   cells.push([fmt(due),'Records available by (10 '+unit+' days)'],
    [fmt(st),'If the failure is willful, $50/day minimum damages start (11th '+unit+' day)'],
    [fmt(cap),'Last day counted for minimum damages (minimum damages cap at $500; actual damages are separate)'],
    hoa?['Sent how?','The willfulness presumption applies only to requests sent by certified mail, return receipt requested']:['7 years','Keep the records checklist after you respond'])}
  if(m){cells.push([fmt(add(D(m),-14)),'Owner meeting notice and agenda posted by'],[fmt(add(D(m),-7)),'Documents to be voted on posted by'])}
- document.getElementById('out').innerHTML=cells.length?cells.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join(''):'<div><b>—</b><span>Enter a date above</span></div>'}
-['reg','rec','hol','mtg'].forEach(i=>document.getElementById(i).addEventListener('input',calc));calc();
+ document.getElementById('out').innerHTML=cells.length?cells.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join(''):'<div><b>—</b><span>Enter the date the request arrived</span></div>'}
+['reg','rec','hol','mtg'].forEach(i=>document.getElementById(i).addEventListener('input',calc));addEventListener('pageshow',calc);calc();
 </script>
-<footer class="site-legal" style="background:#16233b;color:#c9d3e6;padding:.8rem 1rem;font-family:system-ui,sans-serif;font-size:.92rem"><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../support.html">Support</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../refund-policy.html">Refund policy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../privacy.html">Privacy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../terms.html">Terms</a></footer></body></html>
+</body></html>

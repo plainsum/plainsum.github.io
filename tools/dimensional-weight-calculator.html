@@ -1,36 +1,43 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dimensional Weight Calculator: USPS, UPS and FedEx (2026)</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Dimensional Weight Calculator: USPS, UPS and FedEx (2026)"}]}</script>
 <meta name="description" content="Free dim weight calculator with the USPS divisor of 139 in force since July 2026. See the billable weight at each carrier and which side to trim.">
-<style>
-:root{--navy:#16233b;--ink:#1b1f2a;--muted:#5b6272;--gold:#f2b134;--paper:#fbfaf7;--line:#d5d9e2}
+<style>:root{--navy:#14264a;--ink:#1b2333;--muted:#556074;--blue:#1c5fc2;--gold:#f2b134;--paper:#f3f6fb;--line:#d6deea;--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
-main{max-width:760px;margin:0 auto;padding:1rem 1.1rem 3rem}h1,h2{color:var(--navy);font-family:Georgia,'DejaVu Serif',serif;line-height:1.2}h1{font-size:clamp(1.6rem,6vw,2.2rem);margin:.6rem 0}h2{font-size:1.3rem;margin:2rem 0 .5rem}
+main{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem 3rem}main>*{max-width:760px}main>.calc,main>.next,main>.wide{max-width:none}
+h1,h2,h3{color:var(--navy);line-height:1.2}h1{font-size:clamp(1.55rem,5.4vw,2.2rem);letter-spacing:-.02em;margin:.5rem 0 .35rem}h2{font-size:1.3rem;margin:1.8rem 0 .5rem}h1+p{margin:.2rem 0 .4rem}
 .preview{background:var(--navy);color:#fff;padding:.6rem 1.1rem;font-size:.95rem;text-align:center}
-fieldset{border:1px solid var(--line);border-radius:12px;background:#fff;margin:1rem 0;padding:.8rem 1rem 1rem;min-width:0}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem}@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.bar{background:#fff;border-bottom:3px solid var(--blue)}.bar>div{max-width:1120px;margin:0 auto;padding:0 1.1rem;display:flex;flex-wrap:wrap;align-items:center;column-gap:1.6rem}
+.bar a{color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.bar .brand{font-weight:800;font-size:1.1rem}.bar nav{display:flex;flex-wrap:wrap;column-gap:1.1rem;font-size:.95rem}
+.bar nav a:hover{text-decoration:underline}.bar nav a[aria-current]{color:var(--blue);font-weight:700;box-shadow:inset 0 -3px var(--blue)}
+.calc{display:grid;gap:0 1.4rem;margin-top:.8rem}.calc>*{min-width:0}@media(min-width:900px){.calc{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.calc h2:first-child{margin-top:0}}
+fieldset,.card{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 1rem;padding:.8rem 1rem 1rem;min-width:0;box-shadow:0 1px 3px rgba(20,38,74,.06)}fieldset{padding-top:.4rem}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.card>h2:first-child{margin-top:.2rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem;align-items:end}@media(max-width:480px){.grid{grid-template-columns:1fr}.grid.two{grid-template-columns:1fr 1fr;gap:.7rem}}
 label{display:block;font-size:.95rem}label span{font-weight:600}label small{display:block;color:var(--muted)}
-input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8b93a5;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
-input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
-#error{color:#a0290f;font-weight:700;margin:.5rem 0}#error:empty{margin:0}
-.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:1rem 0}.answer p{margin:.2rem 0;color:#dfe5ef}.answer .big{font-size:1.45rem;font-weight:800;color:#fff;line-height:1.3}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
+input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8390a8;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
+#error{color:#a0290f;font-weight:700;margin:0 0 .8rem}#error:empty{margin:0}
+.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:0 0 1rem;border-top:5px solid var(--gold)}.answer p{margin:.2rem 0;color:#dfe5ef}.answer p+p{margin-top:.5rem}.answer .big{font-size:1.35rem;font-weight:800;color:#fff;line-height:1.3}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
 .note{background:#fff7e3;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:4px}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}summary{font-weight:700;color:var(--navy);cursor:pointer;min-height:28px}
-a{color:var(--navy)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8b93a5;background:#e6e9ef;color:#3b4252}
-
+a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8390a8;background:#e6e9ef;color:#3b4252}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin-top:.8rem}.links a{display:block;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:.8rem 1rem;color:var(--ink);text-decoration:none}.links a:hover{border-color:var(--blue)}.links b{display:block;color:var(--blue)}.links span{font-size:.95rem}
+.foot{background:var(--navy);color:#c9d3e6;font-size:.92rem}.foot>div{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem}.foot a{color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px}
 @media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}
-.unit{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.9rem}.unit:first-child{border-top:0;margin-top:0;padding-top:0}
-.dims{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;align-items:end}@media(max-width:620px){.dims{grid-template-columns:1fr 1fr}}
-.unit .nm{font-weight:700;margin:0 0 .4rem;font-size:1rem;color:var(--navy)}.btn{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8b93a5;background:#fff;color:var(--navy);font-weight:600;cursor:pointer;margin:.8rem .5rem 0 0}
-.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.tips li{margin:.4rem 0}.scroll{overflow-x:auto}
+.scroll{overflow-x:auto}h1,h2,h3{overflow-wrap:anywhere}
+.btn{font:inherit;font-weight:600;padding:.55rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8390a8;background:#fff;color:var(--navy);cursor:pointer;margin:.6rem .5rem 0 0}.btn:hover{border-color:var(--blue)}.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.unit{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.9rem}.unit:first-child{border-top:0;margin-top:0;padding-top:0}.unit .nm{font-weight:700;margin:0 0 .4rem;color:var(--navy)}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.7rem;align-items:end}.tips{padding-left:1.2rem;margin:.3rem 0}.tips li{margin:.4rem 0}tr.on td{background:#fff3cf}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-tr.on td{background:#fff3cf}
+.calc .dims{grid-template-columns:1fr 1fr}
 </style><link rel="canonical" href="https://plainsum.github.io/tools/dimensional-weight-calculator.html">
 </head>
-<body><div class="site-back" role="navigation" aria-label="Site" style="background:#16233b;padding:0 1rem;font-family:system-ui,sans-serif"><a href="../index.html" style="color:#fff;font-weight:700;text-decoration:none;display:inline-block;padding:.7rem 0;min-height:44px;box-sizing:border-box">&larr; PlainSum Studio</a></div><main>
+<body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="freight-class-calculator.html">Freight class</a><a href="dimensional-weight-calculator.html" aria-current="page">Dimensional weight</a><a href="index.html">All</a></nav></div></header><main>
 <h1>Dimensional weight calculator</h1>
 <p>Carriers charge a light, bulky box by its size. Enter the outside of your box and its weight to see the weight each carrier would bill, and how much smaller the box must be to stop paying for air. Nothing you type leaves your browser.</p>
-<p class="note"><b>USPS changed its rule on July 12, 2026.</b> It now divides by 139 instead of 166 and rounds every side up to a whole inch. Some calculators and guides still show the old rule.</p>
+<div class="calc"><div>
 <fieldset><legend>Your box</legend>
 <div class="dims" id="box">
 <label><span>Length (in)</span><input type="number" inputmode="decimal" id="l" min="0.1" max="130" step="any" value="16"></label>
@@ -41,15 +48,17 @@ tr.on td{background:#fff3cf}
 <p class="fine">Measure the outside at the longest, widest and tallest points, bulges included. For ounces, divide by 16: 8 oz is 0.5 lb.</p>
 </fieldset>
 <p id="error"></p><p id="say" class="sr" role="status"></p>
+</div>
 <div id="results">
 <div class="answer"><p id="head" class="big"></p><p id="sub"></p></div>
+<div class="card"><h2>How to stop paying for air</h2>
+<ul class="tips" id="tips"></ul></div>
 <h2>Billable weight at each carrier</h2>
 <div class="scroll"><table class="tight"><thead><tr><th scope="col">Carrier</th><th scope="col">Divisor</th><th scope="col">Dim weight</th><th scope="col">You pay for</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="fine">Billable weight is the larger of the dimensional weight and the actual weight, rounded up to a whole pound. A negotiated contract can have its own divisor. USPS prices Ground Advantage parcels under a pound by the ounce.</p>
-<h2>How to stop paying for air</h2>
-<ul class="tips" id="tips"></ul>
-</div>
+</div></div>
 <h2>The rule at each carrier</h2>
+<p class="note"><b>USPS changed its rule on July 12, 2026.</b> It now divides by 139 instead of 166 and rounds every side up to a whole inch. Some calculators and guides still show the old rule.</p>
 <div class="scroll"><table class="tight"><thead><tr><th scope="col">Carrier</th><th scope="col">Divide by</th><th scope="col">Applies to</th></tr></thead><tbody>
 <tr><td>USPS</td><td>139, up to 70 lb</td><td>Over 1,728 cubic inches</td></tr>
 <tr><td>FedEx</td><td>139</td><td>Every size</td></tr>
@@ -67,7 +76,7 @@ tr.on td{background:#fff3cf}
 <p>Shipping on pallets? Use the <a href="freight-class-calculator.html">freight class calculator</a>.</p>
 <h2>Sources</h2>
 <p class="fine">Checked December 25, 2026: USPS Domestic Mail Manual <a href="https://pe.usps.com/text/dmm300/283.htm">283 (Ground Advantage)</a> and <a href="https://pe.usps.com/text/dmm300/123.htm">123 (Priority Mail)</a>, <a href="https://www.fedex.com/en-us/shipping/packaging/what-is-dimensional-weight.html">FedEx's explanation</a>, and for the two UPS divisors <a href="https://www.shopify.com/blog/dimensional-weight">Shopify's shipping guide</a>, because UPS's own page didn't open for us. We aren't connected with any of them.</p>
-</main>
+</main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../index.html">PlainSum Studio</a></div></footer>
 <script>
 /* engine: pure functions, no page access */
 const CARRIERS = [['USPS', 139, 1728], ['FedEx', 139, 0], ['UPS, daily rates', 139, 0], ['UPS, retail rates', 166, 0]];
@@ -106,7 +115,7 @@ function render() {
   $('sub').textContent = `The box is ${r.sides.join(' × ')} in after rounding up: ${n(r.cuin)} cubic inches. Actual weight, rounded up: ${lbs(r.actual)}.`;
   $('rows').innerHTML = r.rows.map(x => `<tr><td>${x.name}</td><td>${x.div}</td><td>${x.no ? '–' : x.dim === null ? 'Not used' : n(x.dim) + ' lb'}</td><td>${x.no ? x.no[0].toUpperCase() + x.no.slice(1) : n(x.bill) + ' lb'}</td></tr>`).join('');
   const tips = [], tu = u.bill > r.actual && trim(r.sides, v, r.usps), ta = f.bill > r.actual && trim(r.sides, v, r.all);
-  if (u.bill > r.actual) tips.push(tu ? `USPS: cut the ${SIDE[tu.i]} to ${tu.to} in or less (now ${v[tu.i]}) and you pay for ${lbs(r.actual)}, not ${n(u.bill)}.` : 'USPS: trimming one side isn\'t enough. Look for a clearly smaller box, or a padded envelope if the item allows.');
+  if (u.bill > r.actual) tips.push(tu ? `USPS: cut the ${SIDE[tu.i]} to ${tu.to} in or less (now ${v[tu.i]}) and you pay for ${lbs(r.actual)}, not ${n(u.bill)}.` : 'USPS: cutting one side by up to half isn\'t enough. Look for a clearly smaller box, or a padded envelope if the item allows.');
   if (f.bill > r.actual && !(tu && ta && tu.i === ta.i && tu.to === ta.to)) tips.push(ta ? `FedEx and UPS daily rates: cut the ${SIDE[ta.i]} to ${ta.to} in or less (now ${v[ta.i]}) and you pay for ${lbs(r.actual)}, not ${n(f.bill)}.` : `FedEx and UPS daily rates: to be billed by weight, the box would have to be ${n(139 * r.actual)} cubic inches or less. It is ${n(r.cuin)}.`);
   else if (tu && ta && f.bill > r.actual) tips[0] = tips[0].replace('USPS:', 'USPS, FedEx and UPS daily rates:');
   if (u.no === 'oversized price') tips.push('USPS: length plus girth is over 108 inches, so Ground Advantage charges its oversized price, whatever the weight.');
@@ -115,6 +124,6 @@ function render() {
   if (u.bill !== r.old) tips.push(`Under the USPS rule before July 12, 2026, this box was billed as ${lbs(r.old)}. If your prices were set then, check them.`);
   $('tips').innerHTML = tips.filter(Boolean).map(t => `<li>${t}</li>`).join('');
 }
-$('box').addEventListener('input', render); render();
+$('box').addEventListener('input', render); addEventListener('pageshow', render); render();   // pageshow: the browser has put back what was typed
 </script>
-<footer class="site-legal" style="background:#16233b;color:#c9d3e6;padding:.8rem 1rem;font-family:system-ui,sans-serif;font-size:.92rem"><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../support.html">Support</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../refund-policy.html">Refund policy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../privacy.html">Privacy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../terms.html">Terms</a></footer></body></html>
+</body></html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://plainsum.github.io/tools/mortgage-calculator.html">
+<title>Mortgage Calculator With PMI, Taxes, HOA and Extra Payments</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Mortgage Calculator With PMI, Taxes, HOA and Extra Payments"}]}</script>
+<meta name="description" content="See your full monthly mortgage payment, when PMI ends and what asking early saves, how extra payments shorten the loan, and what price fits your budget.">
+<style>:root{--navy:#14264a;--ink:#1b2333;--muted:#556074;--blue:#1c5fc2;--gold:#f2b134;--paper:#f3f6fb;--line:#d6deea;--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
+main{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem 3rem}main>*{max-width:760px}main>.calc,main>.next,main>.wide{max-width:none}
+h1,h2,h3{color:var(--navy);line-height:1.2}h1{font-size:clamp(1.55rem,5.4vw,2.2rem);letter-spacing:-.02em;margin:.5rem 0 .35rem}h2{font-size:1.3rem;margin:1.8rem 0 .5rem}h1+p{margin:.2rem 0 .4rem}
+.preview{background:var(--navy);color:#fff;padding:.6rem 1.1rem;font-size:.95rem;text-align:center}
+.bar{background:#fff;border-bottom:3px solid var(--blue)}.bar>div{max-width:1120px;margin:0 auto;padding:0 1.1rem;display:flex;flex-wrap:wrap;align-items:center;column-gap:1.6rem}
+.bar a{color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.bar .brand{font-weight:800;font-size:1.1rem}.bar nav{display:flex;flex-wrap:wrap;column-gap:1.1rem;font-size:.95rem}
+.bar nav a:hover{text-decoration:underline}.bar nav a[aria-current]{color:var(--blue);font-weight:700;box-shadow:inset 0 -3px var(--blue)}
+.calc{display:grid;gap:0 1.4rem;margin-top:.8rem}.calc>*{min-width:0}@media(min-width:900px){.calc{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.calc h2:first-child{margin-top:0}}
+fieldset,.card{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 1rem;padding:.8rem 1rem 1rem;min-width:0;box-shadow:0 1px 3px rgba(20,38,74,.06)}fieldset{padding-top:.4rem}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.card>h2:first-child{margin-top:.2rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem;align-items:end}@media(max-width:480px){.grid{grid-template-columns:1fr}.grid.two{grid-template-columns:1fr 1fr;gap:.7rem}}
+label{display:block;font-size:.95rem}label span{font-weight:600}label small{display:block;color:var(--muted)}
+input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8390a8;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
+#error{color:#a0290f;font-weight:700;margin:0 0 .8rem}#error:empty{margin:0}
+.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:0 0 1rem;border-top:5px solid var(--gold)}.answer p{margin:.2rem 0;color:#dfe5ef}.answer p+p{margin-top:.5rem}.answer .big{font-size:1.35rem;font-weight:800;color:#fff;line-height:1.3}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
+.note{background:#fff7e3;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:4px}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}summary{font-weight:700;color:var(--navy);cursor:pointer;min-height:28px}
+a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8390a8;background:#e6e9ef;color:#3b4252}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin-top:.8rem}.links a{display:block;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:.8rem 1rem;color:var(--ink);text-decoration:none}.links a:hover{border-color:var(--blue)}.links b{display:block;color:var(--blue)}.links span{font-size:.95rem}
+.foot{background:var(--navy);color:#c9d3e6;font-size:.92rem}.foot>div{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem}.foot a{color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px}
+@media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}
+.scroll{overflow-x:auto}h1,h2,h3{overflow-wrap:anywhere}
+.pay{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}.pay svg{width:176px;height:176px;flex:none;margin:0 auto}.pay table{flex:1 1 230px;border:0}.pay td,.pay th{padding:.38rem .2rem}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.5rem;vertical-align:-1px}
+.head{margin:0;font-size:1rem;color:var(--muted)}.head b{display:block;font-size:2.3rem;line-height:1.1;letter-spacing:-.02em;color:var(--navy)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.6rem;margin:.8rem 0 0;padding:.8rem 0 0;border-top:1px solid var(--line)}.facts dt{font-size:.84rem;color:var(--muted)}.facts dd{margin:0;font-weight:700;color:var(--navy)}
+.plot{position:relative;touch-action:pan-y}.plot svg{display:block;width:100%}.tip{position:absolute;top:0;background:var(--navy);color:#fff;font-size:.85rem;padding:.35rem .6rem;border-radius:8px;pointer-events:none;white-space:nowrap}
+.key{font-size:.9rem;margin:.2rem 0 .4rem}.key span{margin-right:1.1rem}
+.who{display:flex;flex-wrap:wrap;gap:.6rem;border:0;box-shadow:none;background:none;padding:0;margin:1.6rem 0 .8rem}.who legend{font-size:1.3rem;padding:0;margin-bottom:.5rem}.who label{display:flex;align-items:center;gap:.5rem;background:#fff;border:2px solid var(--line);border-radius:999px;padding:.45rem 1.1rem;min-height:44px;font-weight:600;cursor:pointer}.who label:has(:checked){border-color:var(--blue);background:#e8f0fc}.who input{width:1.1rem;height:1.1rem;accent-color:var(--blue)}
+#peek{display:none}@media(max-width:899px){#peek:not([hidden]){display:flex;position:fixed;inset:auto 0 0;background:var(--navy);color:#fff;text-decoration:none;justify-content:space-between;align-items:center;padding:.6rem 1.1rem;min-height:52px;border-top:3px solid var(--gold);z-index:2}#peek b{font-size:1.2rem}}
+</style></head>
+<body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="mortgage-calculator.html" aria-current="page">Mortgage</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html">HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="index.html">All</a></nav></div></header>
+<main>
+<h1>Mortgage calculator</h1>
+<p>Your full monthly payment, when mortgage insurance ends, and what extra payments save. No sign-up. <a href="#boxes" id="toOwn">Already have a mortgage?</a></p>
+<div class="calc" id="boxes"><div>
+<p class="note" id="ownHint" hidden>Enter the loan you started with. <a href="#next">Your options</a> are below the result.</p>
+<fieldset><legend>Home and loan</legend><div class="grid two">
+ <label><span>Home price ($)</span><input id="price" type="number" min="10000" max="50000000" step="any" value="400000" inputmode="decimal"></label>
+ <label><span>Interest rate (%)</span><input id="rate" type="number" min="0" max="20" step="any" value="6.5" inputmode="decimal"></label>
+ <label><span>Down payment ($)</span><input id="down" type="number" min="0" max="50000000" step="any" value="40000" inputmode="decimal"></label>
+ <label><span>Down payment (%)</span><input id="downPct" type="number" min="0" max="100" step="any" value="10" inputmode="decimal"></label>
+ <label><span>Loan term</span><select id="term"><option value="30">30 years</option><option value="25">25 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></label>
+ <label><span>Extra per month ($)</span><input id="extra" type="number" min="0" max="1000000" step="any" value="0" inputmode="decimal"></label>
+</div></fieldset>
+<fieldset><legend>Taxes, insurance and fees</legend><div class="grid two">
+ <label><span>Property tax (% a year)</span><input id="tax" type="number" min="0" max="10" step="any" value="1.1" inputmode="decimal"></label>
+ <label><span>Home insurance ($ a year)</span><input id="ins" type="number" min="0" max="200000" step="any" value="1800" inputmode="decimal"></label>
+ <label><span>HOA fee ($ a month)</span><input id="hoa" type="number" min="0" max="20000" step="any" value="0" inputmode="decimal"></label>
+ <label><span>PMI rate (% a year)</span><input id="pmiRate" type="number" min="0" max="5" step="any" value="0.5" inputmode="decimal"></label>
+</div><p class="fine" style="margin:.6rem 0 0">These are example numbers, not today's rates. PMI (mortgage insurance) only counts when you put down less than 20%; your lender's quote has the real rate.</p></fieldset>
+</div><div>
+<p id="error" role="alert"></p>
+<div id="results">
+<section class="card" aria-label="Monthly payment"><p class="head" role="status">Your monthly payment <b id="total"></b></p>
+<div class="pay"><svg id="ring" viewBox="0 0 176 176" aria-hidden="true"></svg><table><tbody id="parts"></tbody></table></div>
+<dl class="facts"><div><dt>Loan amount</dt><dd id="loan"></dd></div><div><dt>Total interest</dt><dd id="interest"></dd></div><div><dt>Paid off in</dt><dd><span id="months"></span><br><small id="payoff" style="font-weight:400"></small></dd></div></dl></section>
+<p id="pmiNote" class="note"></p>
+<p id="extraNote" class="note"></p>
+<section class="card" aria-label="Balance over time"><h2 id="plotTitle">What you still owe each year</h2><p class="key" id="key"></p>
+<div class="plot" id="plot"></div>
+<details><summary>Year by year table</summary><div class="scroll"><table class="tight"><thead><tr><th scope="col">Year</th><th scope="col">Principal</th><th scope="col">Interest</th><th scope="col">PMI</th><th scope="col">Still owed</th></tr></thead><tbody id="years"></tbody></table></div></details></section>
+</div></div></div>
+<section class="next" id="next" aria-label="Next steps">
+<fieldset class="who"><legend>What's next for you?</legend><label><input type="radio" name="who" value="buy" checked> I'm buying a home</label><label><input type="radio" name="who" value="own"> I already have a mortgage</label></fieldset>
+<div id="buy" class="card"><h2>What price fits your budget?</h2>
+<div class="grid"><label><span>Most you want to pay each month ($)</span><small>Everything included: loan, tax, insurance, PMI and HOA.</small><input id="budget" data-own type="number" min="1" max="1000000" step="any" value="2500" inputmode="decimal"></label></div>
+<p id="fit" role="status"></p>
+<p class="fine">This is the price that fits the payment, not what a lender will approve. Lenders also look at your income, debts and credit. Compare offers with the same form from each lender: <a href="https://www.consumerfinance.gov/owning-a-home/loan-estimate/">how to read a Loan Estimate (CFPB)</a>.</p></div>
+<div id="own" class="card" hidden><h2>You already have this loan</h2>
+<div class="grid"><label><span>Years you have paid so far</span><select id="paid"></select></label></div>
+<p id="owned" role="status"></p>
+<p class="fine">Paid extra, or refinanced? Use the balance on your statement instead. The new offer shown on each page is an example, so replace it with yours.</p>
+<div class="links"><a class="carry" href="refinance-break-even.html"><b>Lower your rate</b><span>See the rate at which refinancing pays off, and the real break-even date.</span></a><a class="carry" href="heloc-vs-cash-out.html"><b>Borrow against your home</b><span>Compare a HELOC, a home equity loan and a cash-out refinance.</span></a><a class="carry" href="mortgage-recast-calculator.html"><b>Use a lump sum</b><span>Lower your payment with a recast, or finish sooner by paying extra.</span></a></div></div>
+</section>
+<h2>When does PMI end?</h2>
+<p>On most conventional loans for a home you live in, you can ask your servicer in writing to cancel PMI once your balance reaches 80% of the original value. If you don't ask, it ends by itself when the balance is scheduled to reach 78%, or just after the halfway point of the loan if that comes first. To cancel by asking, you need a good payment history, no second mortgage on the home and, if the servicer asks, proof that the home hasn't lost value. You must be up to date on your payments either way. FHA and VA loans have different rules. Source: <a href="https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/">CFPB on removing PMI</a>.</p>
+<h2>Worked example</h2>
+<p>A $400,000 home with 10% down, 6.5% for 30 years, 1.1% property tax, $1,800 a year for insurance and PMI at 0.5%:</p>
+<ul><li>Principal and interest come to $2,275 a month. With tax, insurance and PMI the full payment is $2,942.</li>
+<li>PMI ends by itself after 9 years 1 month. Asking after 7 years 11 months saves $2,100.</li>
+<li>Paying $200 extra each month ends the loan 6 years 1 month sooner and saves $108,917 in interest.</li></ul>
+<h2>Common questions</h2>
+<h3>How is a mortgage payment calculated?</h3>
+<p>Principal and interest use the standard fixed-rate formula: P &times; i &divide; (1 &minus; (1 + i)<sup>&minus;n</sup>), where P is the loan, i is the yearly rate divided by 12, and n is the number of monthly payments. Property tax, insurance, PMI and HOA fees are added on top.</p>
+<h3>Why will my real payment change later?</h3>
+<p>On a fixed-rate loan, principal and interest stay the same. Property tax and insurance usually rise, and PMI ends. This page keeps tax and insurance level, so leave some room.</p>
+<h3>Do extra payments lower my monthly bill?</h3>
+<p>No. They end the loan sooner and cut the interest, but the required payment stays the same unless your servicer recasts the loan. Tell your servicer the extra goes to principal.</p>
+<details><summary>How this is calculated, and what's left out</summary><p>We follow the loan one month at a time without rounding, so a lender's figures can differ by a few dollars. Extra payments start in month one and go to principal. PMI is a level yearly percentage of the starting loan. Not included: closing costs, points, adjustable rates, tax deductions, and PMI paid up front.</p></details>
+<p class="fine">For education only. This isn't an offer of credit, a rate quote or financial advice. We're not a lender or broker and aren't paid by one.</p>
+<a id="peek" href="#error"><span>Monthly payment</span><b id="peekTotal"></b></a>
+</main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../index.html">PlainSum Studio</a></div></footer>
+<script>// Loan arithmetic shared by the loan pages. Pure functions, no page access. Rates are annual percent, terms are months.
+// "Cost" always means interest + mortgage insurance + fees. Principal is left out: paying it down is money you keep.
+const Refi = (() => {
+  // log1p/expm1 keep near-zero rates accurate; below FLAT the interest share is under a trillionth, so use the 0% limit.
+  const FLAT = 1e-12;
+  const pay = (b, r, n) => { const i = r / 1200; return i * n < FLAT ? b / n : b * i / -Math.expm1(-n * Math.log1p(i)); };
+  const bal = (b, r, n, m) => {
+    if (m >= n) return 0;
+    const i = r / 1200; if (i * n < FLAT) return b * (1 - m / n);
+    const L = Math.log1p(i); return b * Math.expm1(-(n - m) * L) / Math.expm1(-n * L);
+  };
+  // The payment due right after m months have passed: nothing once the loan is paid off.
+  const payAfter = (b, r, n, m) => m < n ? pay(b, r, n) : 0;
+  // Interest paid in the first m months of a fully amortizing loan.
+  const interest = (b, r, n, m) => { const k = Math.min(m, n); return pay(b, r, n) * k - (b - bal(b, r, n, k)); };
+  // Largest x in [0, 30] for which ok(x) holds, when ok is true below some rate and false above it. null if never.
+  const highest = ok => {
+    if (!ok(0)) return null; if (ok(30)) return 30;
+    let lo = 0, hi = 30; for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  // Interest and insurance over m months when `loans` are paid with the monthly amounts budget(k), or with what the loans require if that is more.
+  // Extra money goes to the highest rate first. A loan is { b, r, need(k, balance) -> scheduled payment, mi }.
+  const follow = (loans, budget, m) => {
+    const L = loans.map(x => ({ ...x })).sort((x, y) => y.r - x.r); let sum = 0;
+    for (let k = 1; k <= m && L.some(x => x.b > 1e-6); k++) {
+      const open = L.filter(x => x.b > 1e-6), due = open.map(x => x.b * (1 + x.r / 1200)), mi = open.reduce((t, x) => t + (x.mi || 0), 0);
+      sum += mi + open.reduce((t, x, n) => t + due[n] - x.b, 0);
+      const paid = open.map((x, n) => Math.min(due[n], x.need(k, x.b)));
+      let extra = Math.max(0, budget(k) - mi - paid.reduce((t, x) => t + x, 0));
+      open.forEach((x, n) => { const e = Math.min(extra, due[n] - paid[n]); extra -= e; x.b = due[n] - paid[n] - e; });
+    }
+    return sum;
+  };
+  const fixedLoan = (b, r, n, mi = 0) => { const p = pay(b, r, n); return { b, r, mi, need: () => p, at: k => k <= n ? p + mi : 0 }; };
+  const refi = a => {
+    const nb = a.bal + (a.financed ? a.costs : 0);
+    const keep = m => interest(a.bal, a.rate, a.left, m) + a.miNow * Math.min(m, a.left);
+    const move = (m, r = a.newRate) => interest(nb, r, a.term, m) + a.miNew * Math.min(m, a.term) + a.costs;
+    const saves = m => keep(m) - move(m), end = Math.max(a.left, a.term), EPS = 1e-6;
+    let even = null, lost = null;
+    for (let m = 1; m <= end; m++) {
+      if (even === null) { if (saves(m) >= -EPS) even = m; }
+      else if (saves(m) < -EPS) { lost = m; break; }
+    }
+    const payNow = pay(a.bal, a.rate, a.left) + a.miNow, payNew = pay(nb, a.newRate, a.term) + a.miNew, drop = payNow - payNew;
+    // Fair test: give the loan with the lower payment the other loan's monthly payments. Positive `fair` means refinancing still saves.
+    const old = fixedLoan(a.bal, a.rate, a.left, a.miNow), neu = fixedLoan(nb, a.newRate, a.term, a.miNew);
+    const fair = drop < -.5 ? follow([old], neu.at, a.hold) - move(a.hold) : drop > .5 ? keep(a.hold) - follow([neu], old.at, a.hold) - a.costs : null;
+    return { payNow, payNew, drop, fair, interestSaved: interest(a.bal, a.rate, a.left, a.left) - interest(nb, a.newRate, a.term, a.term), simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
+      savesAtHold: saves(a.hold), savesToEnd: saves(end), balKeep: bal(a.bal, a.rate, a.left, a.hold), balNew: bal(nb, a.newRate, a.term, a.hold),
+      target: highest(r => keep(a.hold) >= move(a.hold, r)) };
+  };
+  // Interest on a credit line drawn in full on day one: interest-only for `draw` months, then repaid over `repay`.
+  const line = (b, r, draw, repay, m) => b * r / 1200 * Math.min(m, draw) + (m > draw ? interest(b, r, repay, m - draw) : 0);
+  const equity = a => {
+    const H = a.hold, first = interest(a.bal, a.rate, a.left, H);
+    const keep = (r = a.lineRate) => first + line(a.cash, r, a.draw, a.repay, H) + a.lineCosts;
+    const swap = (r = a.newRate) => interest(a.bal + a.cash, r, a.term, H) + a.newCosts;
+    const fixed = first + interest(a.cash, a.loanRate, a.loanTerm, H) + a.loanCosts;   // home equity loan: fixed rate, repaid from month one
+    const second = Math.min(keep(), fixed);                                            // the cheaper way to leave the first mortgage alone
+    const payKeep = pay(a.bal, a.rate, a.left) + (a.draw ? a.cash * a.lineRate / 1200 : pay(a.cash, a.lineRate, a.repay));
+    const payFixed = pay(a.bal, a.rate, a.left) + pay(a.cash, a.loanRate, a.loanTerm), paySwap = pay(a.bal + a.cash, a.newRate, a.term);
+    const owedFirst = bal(a.bal, a.rate, a.left, H), owedLine = H <= a.draw ? a.cash : bal(a.cash, a.lineRate, a.repay, H - a.draw);
+    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap, owedLine,
+      owedKeep: owedFirst + owedLine, owedFixed: owedFirst + bal(a.cash, a.loanRate, a.loanTerm, H), owedSwap: bal(a.bal + a.cash, a.newRate, a.term, H),
+      fair: (() => {   // every losing option, given the winner's monthly payments; null when that changes nothing
+        const n = a.draw + a.repay, home = fixedLoan(a.bal, a.rate, a.left), loan = fixedLoan(a.cash, a.loanRate, a.loanTerm), all = fixedLoan(a.bal + a.cash, a.newRate, a.term);
+        const io = a.cash * a.lineRate / 1200, after = pay(a.cash, a.lineRate, a.repay);
+        const heloc = { b: a.cash, r: a.lineRate, need: (k, b) => k <= a.draw ? b * a.lineRate / 1200 : pay(b, a.lineRate, Math.max(1, n - k + 1)) };
+        const at = { keep: k => home.at(k) + (k <= a.draw ? io : k <= n ? after : 0), fixed: k => home.at(k) + loan.at(k), swap: all.at };
+        const cost = { keep: keep(), fixed, swap: swap() };
+        const loans = { keep: [home, heloc], fixed: [home, loan], swap: [all] }, fees = { keep: a.lineCosts, fixed: a.loanCosts, swap: a.newCosts };
+        const win = Object.keys(cost).sort((x, y) => cost[x] - cost[y])[0];
+        const tests = Object.keys(cost).filter(x => x !== win).map(x => ({ who: x, cost: follow(loans[x], at[win], H) + fees[x] })).filter(x => x.cost < cost[x.who] - 1);
+        return tests.sort((x, y) => x.cost - y.cost)[0] || null;
+      })(),
+      payLater: payAfter(a.bal, a.rate, a.left, a.draw) + pay(a.cash, a.lineRate, a.repay),
+      swapLater: payAfter(a.bal + a.cash, a.newRate, a.term, a.draw),
+      fixedLater: payAfter(a.bal, a.rate, a.left, a.draw) + payAfter(a.cash, a.loanRate, a.loanTerm, a.draw),
+      evenNew: highest(r => swap(r) <= second), evenLine: highest(r => keep(r) <= Math.min(swap(), fixed)),
+      stress: [0, 1, 2, 3].map(p => ({ up: p, keep: keep(a.lineRate + p) })) };
+  };
+  // A lump sum used three ways, plus doing nothing. Cost = interest over the months kept, plus fees.
+  // `extra`: pay the lump sum but keep making today's payment. `recast`: the lender resets the payment on the lower balance, same rate and end date.
+  const recast = a => {
+    const H = a.hold, b = a.bal - a.lump, now = pay(a.bal, a.rate, a.left), i = a.rate / 1200;
+    const steps = m => { let x = b, sum = 0, k = 0; while (x > 1e-6 && k < m) { const t = x * i; sum += t; x = Math.max(0, x + t - now); k++; } return { sum, k, x }; };
+    const all = steps(a.left), kept = steps(H), low = pay(b, a.rate, a.left), nothing = interest(a.bal, a.rate, a.left, H);
+    const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
+    return { payNow: now, payRecast: low, payRefi: pay(b, a.newRate, a.term), nothing, recast: recastCost, extra: kept.sum, refi: refiCost(),
+      balNothing: bal(a.bal, a.rate, a.left, H), balRecast: bal(b, a.rate, a.left, H), balExtra: kept.x, balRefi: bal(b, a.newRate, a.term, H),
+      sooner: a.left - all.k, lifeRecast: interest(b, a.rate, a.left, a.left) + a.fee, lifeExtra: all.sum,
+      // The present loan, after the lump sum, paid with the refinance's monthly payment until it is paid off.
+      pace: follow([fixedLoan(b, a.rate, a.left)], () => pay(b, a.newRate, a.term), H), target: highest(r => refiCost(r) <= recastCost) };
+  };
+  // A home purchase month by month. PMI applies while the loan is above 80% of the price; it ends by itself when the original schedule
+  // reaches 78%, or just past the halfway point (Homeowners Protection Act). `ask` is the first month the real balance is at 80%.
+  const monthly = (a, price) => { const loan = price - a.down, pmi = loan > .8 * price + .005 ? loan * a.pmiRate / 1200 : 0;
+    return { loan, pi: pay(loan, a.rate, a.term), tax: price * a.tax / 1200, ins: a.ins / 12, pmi, hoa: a.hoa }; };
+  const sum = p => p.pi + p.tax + p.ins + p.pmi + p.hoa;
+  const buy = a => {
+    const p = monthly(a, a.price), i = a.rate / 1200, years = [];
+    let auto = 0, ask = null, b = p.loan, k = 0, interestPaid = 0, pmiPaid = 0;
+    if (p.pmi) { auto = Math.ceil(a.term / 2); for (let m = 1; m <= auto; m++) if (bal(p.loan, a.rate, a.term, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
+    while (b > .005 && k < a.term) {
+      const t = b * i, cut = Math.min(b, p.pi - t + a.extra), mi = k < auto ? p.pmi : 0; b -= cut; k++;
+      if (k % 12 === 1) years.push({ year: years.length + 1, interest: 0, principal: 0, pmi: 0, bal: 0 });
+      const y = years[years.length - 1]; y.interest += t; y.principal += cut; y.pmi += mi; y.bal = b < .005 ? 0 : b;
+      interestPaid += t; pmiPaid += mi; if (p.pmi && ask === null && b <= .8 * a.price + 1e-6) ask = k;
+    }
+    const plain = interest(p.loan, a.rate, a.term, a.term), last = Math.min(auto, k);
+    return { ...p, total: sum(p), months: k, interest: interestPaid, pmiPaid, years, auto: last, ask, askSaves: p.pmi && ask < last ? p.pmi * (last - ask) : 0,
+      sooner: a.term - k, saved: plain - interestPaid };
+  };
+  // The highest price whose full monthly cost fits the budget, with the same down payment in dollars. null if even the costs alone don't fit.
+  const fits = (a, budget) => {
+    const ok = x => sum(monthly(a, x)) <= budget; let lo = a.down, hi = 1e10;
+    if (!ok(lo)) return null; for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  return { pay, bal, interest, line, refi, equity, recast, buy, fits };
+})();
+const $ = id => document.getElementById(id);
+const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
+const rate = x => x.toFixed(3).replace(/0$/, '') + '%';                        // offers come in eighths, so 6.125 must not become 6.12
+const pct = x => rate(Math.floor(x * 1000 + 1e-6) / 1000);                      // round down: never overstate a rate that works
+const span = m => { const y = Math.floor(m / 12), r = m % 12, p = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  return y ? p(y, 'year') + (r ? ' ' + p(r, 'month') : '') : p(r, 'month'); };
+// Reads every numeric field against its own min/max. Returns null and names the first bad field if any is out of range.
+function read() {
+  const v = {}; let bad = null;
+  document.querySelectorAll('input[type=number]:not([data-own])').forEach(i => {
+    const x = i.valueAsNumber, no = !Number.isFinite(x) || x < +i.min || x > +i.max || (i.step === '1' && !Number.isInteger(x));
+    i.setAttribute('aria-invalid', String(no)); if (no && !bad) bad = i; v[i.id] = x;
+  });
+  $('error').textContent = bad ? 'Check "' + bad.labels[0].querySelector('span').textContent + '": enter ' + (bad.step === '1' ? 'a whole number' : 'a number') + ' from ' +
+    (+bad.min).toLocaleString('en-US') + ' to ' + (+bad.max).toLocaleString('en-US') + '.' : '';
+  $('results').hidden = !!bad;
+  return bad ? null : v;
+}
+// Last guard: if any figure is not a real number, show a message instead of a dollar amount.
+function finite(r) {
+  const ok = x => typeof x === 'string' ? true : typeof x === 'number' ? Number.isFinite(x) : x === null || Object.values(x).every(ok), good = ok(r);
+  if (!good) { $('error').textContent = "We can't calculate these numbers. Check your entries."; $('results').hidden = true; window.result = null; }
+  return good;
+}
+// Links between our own calculators carry the loan after the #, which browsers never send to a server.
+function carry(loan) { const h = ['bal', 'rate', 'left'].filter(k => Number.isFinite(loan[k])).map(k => k + '=' + +loan[k].toFixed(3)).join('&');
+  document.querySelectorAll('a.carry').forEach(x => { x.href = x.getAttribute('href').split('#')[0] + '#' + h; }); }
+function arrive() { new URLSearchParams(location.hash.slice(1)).forEach((x, k) => { const i = ['bal', 'rate', 'left'].includes(k) && $(k), n = Number(x);
+  if (i && x !== '' && n >= +i.min && n <= +i.max && (i.step !== '1' || Number.isInteger(n))) i.value = n; }); }
+// The browser puts back what was typed after Back or a reload, and only then fires pageshow: work the answer out again.
+function start(render, arrived = () => {}) {
+  const take = () => { arrive(); if (location.hash) arrived(); };
+  take(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
+  addEventListener('hashchange', () => { take(); render(); }); addEventListener('pageshow', render); render();
+}
+const COLORS = ['--c1', '--c2', '--c3', '--c4', '--c5'], num = id => $(id).valueAsNumber;
+// The two down payment boxes describe one amount. Editing either one, or the price, updates the other.
+const tidy = x => Number.isFinite(x) ? String(+x.toFixed(2)) : '';
+// A new price keeps whichever box was typed last.
+let typed = 'downPct';      // kept in this history entry, so Back remembers it too
+const sync = () => { if (typed === 'down') $('downPct').value = tidy(num('down') / num('price') * 100); else $('down').value = tidy(num('price') * num('downPct') / 100); };
+for (const id of ['down', 'downPct']) $(id).addEventListener('input', () => { typed = id; history.replaceState({ typed }, ''); sync(); });
+$('price').addEventListener('input', sync);
+$('toOwn').addEventListener('click', () => { document.querySelector('input[value=own]').checked = true; document.querySelector('input[value=own]').dispatchEvent(new Event('input')); });
+let paidYears = 0;      // the choice itself, so that trying a shorter term doesn't lose it
+$('paid').addEventListener('input', () => { paidYears = +$('paid').value; });
+addEventListener('pageshow', () => { typed = history.state?.typed || typed; paidYears = +$('paid').value || 0; });
+function ring(parts, total) {
+  let at = 0; const R = 72, C = 2 * Math.PI * R, shown = parts.filter(p => p[1] > 0), gap = shown.length > 1 ? 2 : 0;
+  $('ring').innerHTML = shown.map(p => { const len = p[1] / total * C, s = `<circle cx="88" cy="88" r="${R}" fill="none" stroke="var(${p[2]})" stroke-width="22" stroke-dasharray="${Math.max(.5, len - gap)} ${C}" stroke-dashoffset="${-at}" transform="rotate(-90 88 88)"/>`; at += len; return s; }).join('') +
+    `<text x="88" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="var(--navy)">Where each</text><text x="88" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="var(--navy)">payment goes</text>`;
+}
+let line = null;
+function plot() {
+  if (!line) return;
+  const { loan, term, rows, base } = line, box = $('plot'), W = Math.max(260, box.clientWidth), H = 220, L = 50, B = 26, T = 10, x = y => L + y / term * (W - L - 12), y = v => T + (1 - v / loan) * (H - T - B);
+  const steps = loan / 4, unit = 10 ** Math.floor(Math.log10(steps)), step = [1, 2, 2.5, 5, 10].map(k => k * unit).find(k => k >= steps), short = v => v >= 1e6 ? '$' + +(v / 1e6).toFixed(2) + 'M' : v >= 1000 ? '$' + +(v / 1000).toFixed(1) + 'K' : '$' + Math.round(v);
+  let g = ''; for (let v = 0; v <= loan + 1e-6; v += step) g += `<line x1="${L}" x2="${W - 12}" y1="${y(v)}" y2="${y(v)}" stroke="#d6deea"/><text x="${L - 7}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="#556074">${short(v)}</text>`;
+  for (let k = 0; k <= term; k += term > 15 ? 5 : term > 10 ? 3 : 2) g += `<text x="${x(k)}" y="${H - 6}" text-anchor="middle" font-size="12" fill="#556074">${k || 'Start'}</text>`;
+  const path = r => 'M' + r.map((v, k) => x(k).toFixed(1) + ' ' + y(v).toFixed(1)).join('L');
+  const area = rows.length > 1 ? `<path d="${path(rows)}L${x(rows.length - 1)} ${y(0)}L${x(0)} ${y(0)}Z" fill="var(--c1)" opacity=".1"/>` : '';
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Loan balance by year. The table below has the same numbers.">${g}${area}${base ? `<path d="${path(base)}" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round"/>` : ''}<path d="${path(rows)}" fill="none" stroke="var(--c1)" stroke-width="2.5" stroke-linejoin="round"/><g id="mark" visibility="hidden"><line y1="${T}" y2="${H - B}" stroke="#556074"/><circle r="5" fill="var(--c1)" stroke="#fff" stroke-width="2"/></g></svg><div class="tip" hidden></div>`;
+  const tip = box.querySelector('.tip'), mark = box.querySelector('#mark');
+  box.onpointermove = e => { const k = Math.max(0, Math.min(term, Math.round((e.clientX - box.getBoundingClientRect().left - L) / (W - L - 12) * term))), v = rows[Math.min(k, rows.length - 1)];
+    mark.setAttribute('visibility', 'visible'); mark.firstChild.setAttribute('x1', x(k)); mark.firstChild.setAttribute('x2', x(k)); mark.lastChild.setAttribute('cx', x(k)); mark.lastChild.setAttribute('cy', y(v));
+    tip.hidden = false; tip.textContent = (k ? 'After year ' + k : 'Start') + ': ' + usd(v) + (base ? ' (' + usd(base[k]) + ' without extra)' : ''); tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(k) - tip.offsetWidth / 2)) + 'px'; };
+  box.onpointerleave = () => { tip.hidden = true; mark.setAttribute('visibility', 'hidden'); };
+}
+addEventListener('resize', plot);
+// The phone bar shows the payment only while the real one is still below the screen.
+const peek = () => { $('peek').hidden = $($('results').hidden ? 'error' : 'total').getBoundingClientRect().top < innerHeight - 60; };
+addEventListener('scroll', peek, { passive: true }); addEventListener('resize', peek);
+start(() => {
+  const v = read(); $('peekTotal').textContent = ''; $('next').hidden = true; if (!v) { window.result = null; $('peekTotal').textContent = 'Check your numbers'; peek(); return; }
+  if (v.down >= v.price) { $('error').textContent = 'Check "Down payment ($)": it must be less than the home price.'; $('results').hidden = true; window.result = null; $('peekTotal').textContent = 'Check your numbers'; peek(); return; }
+  const term = +$('term').value, a = { ...v, term: term * 12 }, r = Refi.buy(a); window.result = r; if (!finite(r)) return;
+  const parts = [['Principal and interest', r.pi], ['Property tax', r.tax], ['Home insurance', r.ins], ['Mortgage insurance (PMI)', r.pmi], ['HOA fee', r.hoa]].map((p, n) => [...p, COLORS[n]]);
+  $('total').textContent = $('peekTotal').textContent = usd(r.total); ring(parts, r.total);
+  $('parts').innerHTML = parts.filter((p, n) => !n || p[1] > 0).map(p => `<tr><th scope="row"><span class="sw" style="background:var(${p[2]})"></span>${p[0]}</th><td>${usd(p[1])}</td></tr>`).join('') + (v.extra ? `<tr><th scope="row">Your extra payment, on top</th><td>${usd(v.extra)}</td></tr>` : '');
+  $('loan').textContent = usd(r.loan); $('interest').textContent = usd(r.interest); $('months').textContent = span(r.months);
+  const now = new Date(); $('payoff').textContent = new Date(now.getFullYear(), now.getMonth() + r.months, 1).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) + ' if started now';
+  $('pmiNote').hidden = !r.pmi;
+  $('pmiNote').textContent = !r.pmi ? '' : `PMI adds ${usd(r.pmi)} a month ` + (r.auto >= r.months ? 'until the loan is paid off.' : `and ends by itself after ${span(r.auto)}, when the payment drops to ${usd(r.total - r.pmi)}.`) +
+    (r.askSaves >= 1 ? ` You can ask to cancel it after ${span(r.ask)}, which would save ${usd(r.askSaves)}.` : '');
+  $('extraNote').hidden = !v.extra;
+  $('extraNote').textContent = !v.extra ? '' : r.sooner < 1 ? 'The extra payment is too small to end the loan a month sooner.' : `Paying ${usd(v.extra)} extra each month ends the loan ${span(r.sooner)} sooner` + (r.saved >= 1 ? ` and saves ${usd(r.saved)} in interest.` : '.');
+  $('key').innerHTML = v.extra ? '<span><i class="sw" style="background:var(--c1)"></i>With extra payments</span><span><i class="sw" style="background:var(--c2)"></i>Without</span>' : '';
+  line = { loan: r.loan, term, rows: [r.loan, ...r.years.map(y => y.bal)], base: v.extra ? Array.from({ length: term + 1 }, (_, k) => Refi.bal(r.loan, v.rate, a.term, k * 12)) : null }; plot();
+  $('years').innerHTML = r.years.map(y => `<tr><th scope="row">${y.year}</th><td>${usd(y.principal)}</td><td>${usd(y.interest)}</td><td>${usd(y.pmi)}</td><td>${usd(y.bal)}</td></tr>`).join('');
+  $('next').hidden = false; const own = document.querySelector('input[value=own]').checked; $('buy').hidden = own; $('own').hidden = $('ownHint').hidden = !own;
+  const budget = num('budget'), fine = budget >= 1 && budget <= 1e6, price = fine ? Refi.fits(a, budget) : null; $('budget').setAttribute('aria-invalid', String(!fine));
+  $('fit').textContent = !fine ? 'Enter a monthly amount from 1 to 1,000,000.' : price === null || price - v.down < 1 ? `${usd(budget)} a month doesn't cover a loan after tax, insurance and fees on this home.` : `With ${usd(v.down)} down and the costs above, ${usd(budget)} a month fits a home of about ${usd(Math.floor(price / 1000) * 1000)}.`;
+  // An owner's loan on its regular schedule. The other pages assume it too, so an extra payment above isn't counted here.
+  if ($('paid').options.length !== term) $('paid').innerHTML = Array.from({ length: term }, (_, k) => `<option value="${k}">${k === 0 ? 'Less than a year' : k === 1 ? '1 year' : k + ' years'}</option>`).join('');
+  const was = Math.min(paidYears, term - 1), owe = Refi.bal(r.loan, v.rate, a.term, was * 12), fitsPages = owe >= 1000 && owe <= 1e7, insured = r.pmi && was * 12 < Refi.buy({ ...a, extra: 0 }).auto;
+  $('paid').value = String(was);
+  $('owned').textContent = `For the loan entered above, if you've paid the regular amount each month, you owe about ${usd(owe)} with ${span(a.term - was * 12)} left. ` + (fitsPages ? 'These open with your balance, rate and years left filled in.' : 'These pages take balances from $1,000 to $10,000,000, so yours is not filled in.') +
+    (fitsPages && insured ? " Mortgage insurance isn't filled in. If you still pay it, enter it there, and ask whether a new loan would need it too." : '');
+  carry(fitsPages ? { bal: Math.round(owe), rate: v.rate, left: term - was } : {}); peek();
+});
+</script></body></html>

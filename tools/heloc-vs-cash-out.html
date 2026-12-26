@@ -4,27 +4,36 @@
 <title>HELOC vs. Home Equity Loan vs. Cash-Out Refinance Calculator</title>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "HELOC vs. Home Equity Loan vs. Cash-Out Refinance Calculator"}]}</script>
 <meta name="description" content="Compare a HELOC, a home equity loan and a cash-out refinance over the years you'll keep them, and see how far rates can move before the answer changes.">
-<style>:root{--navy:#16233b;--ink:#1b1f2a;--muted:#5b6272;--gold:#f2b134;--paper:#fbfaf7;--line:#d5d9e2}
+<style>:root{--navy:#14264a;--ink:#1b2333;--muted:#556074;--blue:#1c5fc2;--gold:#f2b134;--paper:#f3f6fb;--line:#d6deea;--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
-main{max-width:760px;margin:0 auto;padding:1rem 1.1rem 3rem}h1,h2{color:var(--navy);font-family:Georgia,'DejaVu Serif',serif;line-height:1.2}h1{font-size:clamp(1.6rem,6vw,2.2rem);margin:.6rem 0}h2{font-size:1.3rem;margin:2rem 0 .5rem}
+main{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem 3rem}main>*{max-width:760px}main>.calc,main>.next,main>.wide{max-width:none}
+h1,h2,h3{color:var(--navy);line-height:1.2}h1{font-size:clamp(1.55rem,5.4vw,2.2rem);letter-spacing:-.02em;margin:.5rem 0 .35rem}h2{font-size:1.3rem;margin:1.8rem 0 .5rem}h1+p{margin:.2rem 0 .4rem}
 .preview{background:var(--navy);color:#fff;padding:.6rem 1.1rem;font-size:.95rem;text-align:center}
-fieldset{border:1px solid var(--line);border-radius:12px;background:#fff;margin:1rem 0;padding:.8rem 1rem 1rem;min-width:0}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem}@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.bar{background:#fff;border-bottom:3px solid var(--blue)}.bar>div{max-width:1120px;margin:0 auto;padding:0 1.1rem;display:flex;flex-wrap:wrap;align-items:center;column-gap:1.6rem}
+.bar a{color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.bar .brand{font-weight:800;font-size:1.1rem}.bar nav{display:flex;flex-wrap:wrap;column-gap:1.1rem;font-size:.95rem}
+.bar nav a:hover{text-decoration:underline}.bar nav a[aria-current]{color:var(--blue);font-weight:700;box-shadow:inset 0 -3px var(--blue)}
+.calc{display:grid;gap:0 1.4rem;margin-top:.8rem}.calc>*{min-width:0}@media(min-width:900px){.calc{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.calc h2:first-child{margin-top:0}}
+fieldset,.card{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 1rem;padding:.8rem 1rem 1rem;min-width:0;box-shadow:0 1px 3px rgba(20,38,74,.06)}fieldset{padding-top:.4rem}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.card>h2:first-child{margin-top:.2rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem;align-items:end}@media(max-width:480px){.grid{grid-template-columns:1fr}.grid.two{grid-template-columns:1fr 1fr;gap:.7rem}}
 label{display:block;font-size:.95rem}label span{font-weight:600}label small{display:block;color:var(--muted)}
-input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8b93a5;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
-input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
-#error{color:#a0290f;font-weight:700;margin:.5rem 0}#error:empty{margin:0}
-.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:1rem 0}.answer p{margin:.2rem 0;color:#dfe5ef}.answer .big{font-size:1.45rem;font-weight:800;color:#fff;line-height:1.3}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
+input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8390a8;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
+#error{color:#a0290f;font-weight:700;margin:0 0 .8rem}#error:empty{margin:0}
+.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:0 0 1rem;border-top:5px solid var(--gold)}.answer p{margin:.2rem 0;color:#dfe5ef}.answer p+p{margin-top:.5rem}.answer .big{font-size:1.35rem;font-weight:800;color:#fff;line-height:1.3}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
 .note{background:#fff7e3;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:4px}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}summary{font-weight:700;color:var(--navy);cursor:pointer;min-height:28px}
-a{color:var(--navy)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8b93a5;background:#e6e9ef;color:#3b4252}
-
-@media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}</style></head>
-<body><header class="preview site-back"><a style="color:#fff;display:inline-block;padding:.5rem .4rem" href="../index.html">PlainSum Studio</a> / <a style="color:#fff;display:inline-block;padding:.5rem .4rem" href="index.html">Free calculators</a></header>
+a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8390a8;background:#e6e9ef;color:#3b4252}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin-top:.8rem}.links a{display:block;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:.8rem 1rem;color:var(--ink);text-decoration:none}.links a:hover{border-color:var(--blue)}.links b{display:block;color:var(--blue)}.links span{font-size:.95rem}
+.foot{background:var(--navy);color:#c9d3e6;font-size:.92rem}.foot>div{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem}.foot a{color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px}
+@media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}
+.scroll{overflow-x:auto}h1,h2,h3{overflow-wrap:anywhere}</style></head>
+<body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html" aria-current="page">HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="index.html">All</a></nav></div></header>
 <main>
 <h1>HELOC, home equity loan or cash-out refinance: which costs you less?</h1>
-<p>A cash-out refinance puts a new rate on everything you owe. A HELOC or a home equity loan leaves your first mortgage alone, but a HELOC's rate can rise. This compares interest and fees over the years you expect to keep the loan, and shows how far rates could move before the answer changes. No sign-up and no personal information.</p>
+<p>Compare interest and fees over the years you'll keep the loan, and see how far rates could move before the answer changes.</p>
 <p class="fine">The numbers below are an example, not today's rates. Replace them with your statement and your quotes.</p>
+<div class="calc"><div>
 <fieldset><legend>Your mortgage now</legend><div class="grid">
  <label><span>Balance you owe ($)</span><input id="bal" type="number" min="1000" max="10000000" step="any" value="250000" inputmode="decimal"></label>
  <label><span>Current rate (%)</span><input id="rate" type="number" min="0" max="20" step="any" value="3.5" inputmode="decimal"></label>
@@ -48,27 +57,32 @@ a{color:var(--navy)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
  <label><span>New term (years)</span><input id="term" type="number" min="1" max="40" step="1" value="30" inputmode="numeric"></label>
  <label><span>Closing costs and points ($)</span><small>Paid in cash. Leave out prepaid taxes and insurance.</small><input id="newCosts" type="number" min="0" max="500000" step="any" value="8000" inputmode="decimal"></label>
 </div></fieldset>
+</div><div>
 <p id="error" role="alert"></p>
 <div id="results">
 <div class="answer" role="status"><p class="big" id="verdict"></p><p id="same"></p><p id="flip"></p></div>
 <h2>Side by side</h2>
-<table class="tight"><thead><tr><td></td><th scope="col">HELOC</th><th scope="col">Equity loan</th><th scope="col">Cash-out</th></tr></thead><tbody>
+<div class="scroll"><table class="tight"><thead><tr><td></td><th scope="col">HELOC</th><th scope="col">Equity loan</th><th scope="col">Cash-out</th></tr></thead><tbody>
 <tr><th scope="row" id="costLabel">Interest and fees</th><td id="ck"></td><td id="cf"></td><td id="cs"></td></tr>
 <tr><th scope="row">Payment at first</th><td id="pk"></td><td id="pf"></td><td id="ps"></td></tr>
 <tr><th scope="row" id="laterLabel">Payment later</th><td id="pl"></td><td id="pf2"></td><td id="ps2"></td></tr>
-<tr><th scope="row" id="owedLabel">Still owed</th><td id="ok"></td><td id="of"></td><td id="os"></td></tr></tbody></table>
+<tr><th scope="row" id="owedLabel">Still owed</th><td id="ok"></td><td id="of"></td><td id="os"></td></tr></tbody></table></div>
 <p class="note" id="owedNote"></p>
 <p class="fine">HELOC and equity loan payments include your current mortgage. An option you repay faster has a higher payment but builds up less interest, even at the same rate.</p>
 <h2>If the HELOC rate rises</h2>
 <p class="fine">A what-if, not a forecast. Each row assumes the higher rate from the first month.</p>
-<table><thead><tr><th scope="col">HELOC rate</th><th scope="col">HELOC cost</th><th scope="col">Cheapest</th></tr></thead><tbody id="stress"></tbody></table>
+<div class="scroll"><table><thead><tr><th scope="col">HELOC rate</th><th scope="col">HELOC cost</th><th scope="col">Cheapest</th></tr></thead><tbody id="stress"></tbody></table></div>
 <details><summary>How this is calculated</summary>
 <p>The mortgage, the home equity loan and the refinance are fixed-rate loans paid monthly. The HELOC is drawn in full on day one, interest-only for the years you enter, then repaid in equal payments. Cost is interest plus fees; principal isn't counted because it reduces what you owe.</p>
 <p>Not included: tax effects, annual HELOC fees, early-closure fees, mortgage insurance and extra payments. The later payment leaves out any loan that has been paid off by then. The fair test follows the winner's payments month by month and puts every extra dollar toward the highest rate first, at a constant HELOC rate. Interest-only payments don't reduce the HELOC, so you'd still owe the full amount when they end.</p></details>
 </div>
+</div></div>
+<section class="next" aria-label="Next steps"><h2>What do you want to do next?</h2><div class="links"><a class="carry" href="refinance-break-even.html"><b>Lower your rate</b><span>See the rate at which refinancing pays off, and the real break-even date.</span></a><a class="carry" href="mortgage-recast-calculator.html"><b>Use a lump sum</b><span>Lower your payment with a recast, or finish sooner by paying extra.</span></a><a href="mortgage-calculator.html"><b>See a full payment</b><span>Work out a new home's payment with tax, insurance, PMI and HOA.</span></a></div></section>
+<h2>What makes them different</h2>
+<p>A cash-out refinance puts a new rate on everything you owe. A HELOC or a home equity loan leaves your first mortgage alone, but a HELOC's rate can rise.</p>
 <p class="fine">For education only. This isn't an offer of credit, a rate quote or financial advice. We're not a lender or broker and aren't paid by one. All three options use your home as collateral, so you could lose it if you can't repay. Government guide: <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/">what a HELOC is (CFPB)</a>. Not taking cash out? <a href="refinance-break-even.html">Find your refinance target rate</a>.</p>
-</main><footer class="site-legal" style="background:#16233b;color:#c9d3e6;padding:.8rem 1rem;font-family:system-ui,sans-serif;font-size:.92rem"><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../support.html">Support</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../refund-policy.html">Refund policy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../privacy.html">Privacy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../terms.html">Terms</a></footer>
-<script>// Loan arithmetic shared by both pages. Pure functions, no page access. Rates are annual percent, terms are months.
+</main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../index.html">PlainSum Studio</a></div></footer>
+<script>// Loan arithmetic shared by the loan pages. Pure functions, no page access. Rates are annual percent, terms are months.
 // "Cost" always means interest + mortgage insurance + fees. Principal is left out: paying it down is money you keep.
 const Refi = (() => {
   // log1p/expm1 keep near-zero rates accurate; below FLAT the interest share is under a trillionth, so use the 0% limit.
@@ -164,7 +178,32 @@ const Refi = (() => {
       // The present loan, after the lump sum, paid with the refinance's monthly payment until it is paid off.
       pace: follow([fixedLoan(b, a.rate, a.left)], () => pay(b, a.newRate, a.term), H), target: highest(r => refiCost(r) <= recastCost) };
   };
-  return { pay, bal, interest, line, refi, equity, recast };
+  // A home purchase month by month. PMI applies while the loan is above 80% of the price; it ends by itself when the original schedule
+  // reaches 78%, or just past the halfway point (Homeowners Protection Act). `ask` is the first month the real balance is at 80%.
+  const monthly = (a, price) => { const loan = price - a.down, pmi = loan > .8 * price + .005 ? loan * a.pmiRate / 1200 : 0;
+    return { loan, pi: pay(loan, a.rate, a.term), tax: price * a.tax / 1200, ins: a.ins / 12, pmi, hoa: a.hoa }; };
+  const sum = p => p.pi + p.tax + p.ins + p.pmi + p.hoa;
+  const buy = a => {
+    const p = monthly(a, a.price), i = a.rate / 1200, years = [];
+    let auto = 0, ask = null, b = p.loan, k = 0, interestPaid = 0, pmiPaid = 0;
+    if (p.pmi) { auto = Math.ceil(a.term / 2); for (let m = 1; m <= auto; m++) if (bal(p.loan, a.rate, a.term, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
+    while (b > .005 && k < a.term) {
+      const t = b * i, cut = Math.min(b, p.pi - t + a.extra), mi = k < auto ? p.pmi : 0; b -= cut; k++;
+      if (k % 12 === 1) years.push({ year: years.length + 1, interest: 0, principal: 0, pmi: 0, bal: 0 });
+      const y = years[years.length - 1]; y.interest += t; y.principal += cut; y.pmi += mi; y.bal = b < .005 ? 0 : b;
+      interestPaid += t; pmiPaid += mi; if (p.pmi && ask === null && b <= .8 * a.price + 1e-6) ask = k;
+    }
+    const plain = interest(p.loan, a.rate, a.term, a.term), last = Math.min(auto, k);
+    return { ...p, total: sum(p), months: k, interest: interestPaid, pmiPaid, years, auto: last, ask, askSaves: p.pmi && ask < last ? p.pmi * (last - ask) : 0,
+      sooner: a.term - k, saved: plain - interestPaid };
+  };
+  // The highest price whose full monthly cost fits the budget, with the same down payment in dollars. null if even the costs alone don't fit.
+  const fits = (a, budget) => {
+    const ok = x => sum(monthly(a, x)) <= budget; let lo = a.down, hi = 1e10;
+    if (!ok(lo)) return null; for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  return { pay, bal, interest, line, refi, equity, recast, buy, fits };
 })();
 const $ = id => document.getElementById(id);
 const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
@@ -175,7 +214,7 @@ const span = m => { const y = Math.floor(m / 12), r = m % 12, p = (n, w) => n + 
 // Reads every numeric field against its own min/max. Returns null and names the first bad field if any is out of range.
 function read() {
   const v = {}; let bad = null;
-  document.querySelectorAll('input[type=number]').forEach(i => {
+  document.querySelectorAll('input[type=number]:not([data-own])').forEach(i => {
     const x = i.valueAsNumber, no = !Number.isFinite(x) || x < +i.min || x > +i.max || (i.step === '1' && !Number.isInteger(x));
     i.setAttribute('aria-invalid', String(no)); if (no && !bad) bad = i; v[i.id] = x;
   });
@@ -190,11 +229,21 @@ function finite(r) {
   if (!good) { $('error').textContent = "We can't calculate these numbers. Check your entries."; $('results').hidden = true; window.result = null; }
   return good;
 }
-function start(render) { document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render)); render(); }
+// Links between our own calculators carry the loan after the #, which browsers never send to a server.
+function carry(loan) { const h = ['bal', 'rate', 'left'].filter(k => Number.isFinite(loan[k])).map(k => k + '=' + +loan[k].toFixed(3)).join('&');
+  document.querySelectorAll('a.carry').forEach(x => { x.href = x.getAttribute('href').split('#')[0] + '#' + h; }); }
+function arrive() { new URLSearchParams(location.hash.slice(1)).forEach((x, k) => { const i = ['bal', 'rate', 'left'].includes(k) && $(k), n = Number(x);
+  if (i && x !== '' && n >= +i.min && n <= +i.max && (i.step !== '1' || Number.isInteger(n))) i.value = n; }); }
+// The browser puts back what was typed after Back or a reload, and only then fires pageshow: work the answer out again.
+function start(render, arrived = () => {}) {
+  const take = () => { arrive(); if (location.hash) arrived(); };
+  take(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
+  addEventListener('hashchange', () => { take(); render(); }); addEventListener('pageshow', render); render();
+}
 start(() => {
   const v = read(); if (!v) { window.result = null; return; }
   const a = { ...v }; for (const k of ['left', 'draw', 'repay', 'loanTerm', 'term', 'hold']) a[k] = v[k] * 12;
-  const r = Refi.equity(a), yrs = span(a.hold), io = a.draw > 0; window.result = r;
+  const r = Refi.equity(a), yrs = span(a.hold), io = a.draw > 0; window.result = r; carry(v);
   if (!finite(r)) return;
   const names = { keep: 'the HELOC', fixed: 'the home equity loan', swap: 'the cash-out refinance' }, short = { keep: 'HELOC', fixed: 'Equity loan', swap: 'Cash-out' };
   const rank = c => Object.keys(names).sort((x, y) => c[x] - c[y]);

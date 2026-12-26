@@ -1,49 +1,56 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Freight Class Calculator for One or More Pallets (Current Scale)</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Freight Class Calculator for One or More Pallets (Current Scale)"}]}</script>
 <meta name="description" content="Free freight class calculator on the 13-step density scale used since July 2025. Add several pallet sizes, and see how much height to cut for a lower class.">
-<style>
-:root{--navy:#16233b;--ink:#1b1f2a;--muted:#5b6272;--gold:#f2b134;--paper:#fbfaf7;--line:#d5d9e2}
+<style>:root{--navy:#14264a;--ink:#1b2333;--muted:#556074;--blue:#1c5fc2;--gold:#f2b134;--paper:#f3f6fb;--line:#d6deea;--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
-main{max-width:760px;margin:0 auto;padding:1rem 1.1rem 3rem}h1,h2{color:var(--navy);font-family:Georgia,'DejaVu Serif',serif;line-height:1.2}h1{font-size:clamp(1.6rem,6vw,2.2rem);margin:.6rem 0}h2{font-size:1.3rem;margin:2rem 0 .5rem}
+main{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem 3rem}main>*{max-width:760px}main>.calc,main>.next,main>.wide{max-width:none}
+h1,h2,h3{color:var(--navy);line-height:1.2}h1{font-size:clamp(1.55rem,5.4vw,2.2rem);letter-spacing:-.02em;margin:.5rem 0 .35rem}h2{font-size:1.3rem;margin:1.8rem 0 .5rem}h1+p{margin:.2rem 0 .4rem}
 .preview{background:var(--navy);color:#fff;padding:.6rem 1.1rem;font-size:.95rem;text-align:center}
-fieldset{border:1px solid var(--line);border-radius:12px;background:#fff;margin:1rem 0;padding:.8rem 1rem 1rem;min-width:0}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem}@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.bar{background:#fff;border-bottom:3px solid var(--blue)}.bar>div{max-width:1120px;margin:0 auto;padding:0 1.1rem;display:flex;flex-wrap:wrap;align-items:center;column-gap:1.6rem}
+.bar a{color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.bar .brand{font-weight:800;font-size:1.1rem}.bar nav{display:flex;flex-wrap:wrap;column-gap:1.1rem;font-size:.95rem}
+.bar nav a:hover{text-decoration:underline}.bar nav a[aria-current]{color:var(--blue);font-weight:700;box-shadow:inset 0 -3px var(--blue)}
+.calc{display:grid;gap:0 1.4rem;margin-top:.8rem}.calc>*{min-width:0}@media(min-width:900px){.calc{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.calc h2:first-child{margin-top:0}}
+fieldset,.card{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 1rem;padding:.8rem 1rem 1rem;min-width:0;box-shadow:0 1px 3px rgba(20,38,74,.06)}fieldset{padding-top:.4rem}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.card>h2:first-child{margin-top:.2rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem;align-items:end}@media(max-width:480px){.grid{grid-template-columns:1fr}.grid.two{grid-template-columns:1fr 1fr;gap:.7rem}}
 label{display:block;font-size:.95rem}label span{font-weight:600}label small{display:block;color:var(--muted)}
-input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8b93a5;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
-input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
-#error{color:#a0290f;font-weight:700;margin:.5rem 0}#error:empty{margin:0}
-.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:1rem 0}.answer p{margin:.2rem 0;color:#dfe5ef}.answer .big{font-size:1.45rem;font-weight:800;color:#fff;line-height:1.3}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
+input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8390a8;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
+#error{color:#a0290f;font-weight:700;margin:0 0 .8rem}#error:empty{margin:0}
+.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:0 0 1rem;border-top:5px solid var(--gold)}.answer p{margin:.2rem 0;color:#dfe5ef}.answer p+p{margin-top:.5rem}.answer .big{font-size:1.35rem;font-weight:800;color:#fff;line-height:1.3}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
 .note{background:#fff7e3;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:4px}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}summary{font-weight:700;color:var(--navy);cursor:pointer;min-height:28px}
-a{color:var(--navy)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8b93a5;background:#e6e9ef;color:#3b4252}
-
+a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8390a8;background:#e6e9ef;color:#3b4252}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin-top:.8rem}.links a{display:block;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:.8rem 1rem;color:var(--ink);text-decoration:none}.links a:hover{border-color:var(--blue)}.links b{display:block;color:var(--blue)}.links span{font-size:.95rem}
+.foot{background:var(--navy);color:#c9d3e6;font-size:.92rem}.foot>div{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem}.foot a{color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px}
 @media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}
-.unit{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.9rem}.unit:first-child{border-top:0;margin-top:0;padding-top:0}
-.dims{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;align-items:end}@media(max-width:620px){.dims{grid-template-columns:1fr 1fr}}
-.unit .nm{font-weight:700;margin:0 0 .4rem;font-size:1rem;color:var(--navy)}.btn{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8b93a5;background:#fff;color:var(--navy);font-weight:600;cursor:pointer;margin:.8rem .5rem 0 0}
-.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.tips li{margin:.4rem 0}.scroll{overflow-x:auto}
+.scroll{overflow-x:auto}h1,h2,h3{overflow-wrap:anywhere}
+.btn{font:inherit;font-weight:600;padding:.55rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8390a8;background:#fff;color:var(--navy);cursor:pointer;margin:.6rem .5rem 0 0}.btn:hover{border-color:var(--blue)}.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.unit{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.9rem}.unit:first-child{border-top:0;margin-top:0;padding-top:0}.unit .nm{font-weight:700;margin:0 0 .4rem;color:var(--navy)}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.7rem;align-items:end}.tips{padding-left:1.2rem;margin:.3rem 0}.tips li{margin:.4rem 0}tr.on td{background:#fff3cf}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-tr.on td{background:#fff3cf}
 </style><link rel="canonical" href="https://plainsum.github.io/tools/freight-class-calculator.html">
 </head>
-<body><div class="site-back" role="navigation" aria-label="Site" style="background:#16233b;padding:0 1rem;font-family:system-ui,sans-serif"><a href="../index.html" style="color:#fff;font-weight:700;text-decoration:none;display:inline-block;padding:.7rem 0;min-height:44px;box-sizing:border-box">&larr; PlainSum Studio</a></div><main>
+<body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="freight-class-calculator.html" aria-current="page">Freight class</a><a href="dimensional-weight-calculator.html">Dimensional weight</a><a href="index.html">All</a></nav></div></header><main>
 <h1>Freight class calculator</h1>
 <p>Enter each pallet or crate as it will ship. You get its density and class on the 13-step scale that LTL carriers have used for density-rated goods since July 19, 2025, plus how far you are from the next class up or down. Nothing you type leaves your browser.</p>
+<div class="calc"><div>
 <fieldset><legend>Your shipment</legend>
 <div id="units"></div>
 <button class="btn" type="button" id="add">Add another size</button>
 <p class="fine">Measure the longest, widest and tallest points, with the pallet and wrap included. Weigh it the same way. Enter pounds and inches, for one pallet.</p>
 </fieldset>
-<p id="error"></p><p id="say" class="sr" role="status"></p>
+<p id="error"></p><p id="say" class="sr" role="status"></p></div>
 <div id="results">
 <div class="answer"><p id="head" class="big"></p><p id="sub"></p></div>
+<div class="card"><h2>What would change the class</h2>
+<ul class="tips" id="tips"></ul></div>
 <h2>Each size</h2>
 <div class="scroll"><table class="tight"><thead><tr><th scope="col">Size</th><th scope="col">Volume of one</th><th scope="col">Density</th><th scope="col">Class</th></tr></thead><tbody id="rows"></tbody></table></div>
-<h2>What would change the class</h2>
-<ul class="tips" id="tips"></ul>
 <p id="mixed" class="note" hidden></p>
-</div>
+</div></div>
 <h2>Freight class by density</h2>
 <p>Density is weight in pounds divided by volume in cubic feet. The rows your sizes fall in are highlighted.</p>
 <div class="scroll"><table class="tight"><thead><tr><th scope="col">Pounds per cubic foot</th><th scope="col">Class now</th><th scope="col">Older 18-step guideline</th></tr></thead><tbody id="scale"></tbody></table></div>
@@ -64,7 +71,7 @@ tr.on td{background:#fff3cf}
 <p>Sending single boxes instead? Use the <a href="dimensional-weight-calculator.html">dimensional weight calculator</a>.</p>
 <h2>Sources</h2>
 <p class="fine">Checked December 25, 2026: <a href="https://www.fedexfreight.com/en-us/rate-ship/quote/class-calculator">FedEx Freight's class table and measuring notes</a>, <a href="https://nmfta.org/wp-content/uploads/2026/02/FCDC-Density-Guidelines-1.pdf">NMFTA's 18-step density guidelines</a>, <a href="https://nmfta.org/wp-content/media/2026/11/Docket-2026-3-Subject-01-Item-Rule-640.pdf">the present rules on several pallets and mixed goods</a>, <a href="https://rxo.com/resources/shipper/ltl-freight-class/">RXO on the 18 classes and NMFC numbers</a> and <a href="https://m.media-amazon.com/images/G/01/AmazonFreight/Freight_Class_Help_Content.pdf">Amazon Freight's guide</a>. We aren't connected with any of them. This is general information, not a classification ruling.</p>
-</main>
+</main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../index.html">PlainSum Studio</a></div></footer>
 <script>
 /* engine: pure functions, no page access */
 const NOW = [[50,50],[35,55],[30,60],[22.5,65],[15,70],[12,85],[10,92.5],[8,100],[6,125],[4,175],[2,250],[1,300],[0,400]];
@@ -92,7 +99,7 @@ let next = 0, timer;
 const say = () => { clearTimeout(timer); timer = setTimeout(() => { $('say').textContent = $('error').textContent || $('head').textContent + '. ' + $('sub').textContent; }, 900); };
 function addUnit(v, focus) {
   const k = ++next, d = document.createElement('div'); d.className = 'unit'; d.setAttribute('role', 'group');
-  d.innerHTML = '<p class="nm"></p><div class="dims">' + FIELDS.map(([f, t, lo, hi, st]) => `<label><span>${t}</span><input type="number" inputmode="decimal" data-f="${f}" id="${f}${k}" min="${lo}" max="${hi}" step="${st}" value="${v[f] ?? ''}"></label>`).join('') + '</div><button type="button" class="btn rm">Remove this size</button>';
+  d.innerHTML = '<p class="nm"></p><div class="dims">' + FIELDS.map(([f, t, lo, hi, st]) => `<label><span>${t}</span><input autocomplete="off" type="number" inputmode="decimal" data-f="${f}" id="${f}${k}" min="${lo}" max="${hi}" step="${st}" value="${v[f] ?? ''}"></label>`).join('') + '</div><button type="button" class="btn rm">Remove this size</button>';
   d.addEventListener('input', render);
   d.querySelector('.rm').addEventListener('click', () => { d.remove(); render(); $('add').focus(); });
   $('units').append(d); render(); if (focus) d.querySelector('input').focus();
@@ -113,7 +120,10 @@ function read() {
   $('error').textContent = bad || ''; $('results').hidden = !!bad;
   return bad ? null : units;
 }
+let ready;
+const keep = () => { try { ready && history.replaceState({ units: [...document.querySelectorAll('.unit')].map(d => Object.fromEntries([...d.querySelectorAll('input')].map(i => [i.dataset.f, i.value]))) }, ''); } catch {} };   // a browser may refuse very frequent saves; the answer must still update
 function render() {
+  keep();
   const units = read(); drawScale([]); say(); if (!units) return;
   const { rows, total } = shipment(units), many = rows.length > 1, classes = [...new Set(rows.map(r => r.cls))];
   $('head').textContent = many && classes.length > 1 ? 'Estimated classes: ' + rows.map((r, i) => `${r.cls} (size ${i + 1})`).join(', ') : 'Estimated freight class: ' + classes[0];
@@ -141,6 +151,8 @@ function drawScale(ds) {
     return `<tr${on ? ' class="on"' : ''}><td>${hi === undefined ? '50 or more' : lo === 0 ? 'Under 1' : `${lo} to under ${hi}`}${on ? ' (yours)' : ''}</td><td>${at(NOW)}</td><td>${at(OLD)}</td></tr>`; }).join('');
 }
 $('add').addEventListener('click', () => addUnit({ n: 1, l: 48, w: 40, h: '', lb: '' }, true));
-addUnit({ n: 1, l: 48, w: 40, h: 50, lb: 420 });
+// The sizes live in this tab's history entry, so Back and reload bring all of them back.
+const saved = history.state?.units; ready = false;
+(saved || [{ n: 1, l: 48, w: 40, h: 50, lb: 420 }]).forEach(u => addUnit(u)); ready = true;
 </script>
-<footer class="site-legal" style="background:#16233b;color:#c9d3e6;padding:.8rem 1rem;font-family:system-ui,sans-serif;font-size:.92rem"><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../support.html">Support</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../refund-policy.html">Refund policy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../privacy.html">Privacy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../terms.html">Terms</a></footer></body></html>
+</body></html>
