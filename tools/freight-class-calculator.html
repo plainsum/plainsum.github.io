@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freight Class Calculator for One or More Pallets (Current Scale)</title>
+<meta name="description" content="Free freight class calculator on the 13-step density scale used since July 2025. Add several pallet sizes, and see how much height to cut for a lower class.">
+<style>
+:root{--navy:#16233b;--ink:#1b1f2a;--muted:#5b6272;--gold:#f2b134;--paper:#fbfaf7;--line:#d5d9e2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
+main{max-width:760px;margin:0 auto;padding:1rem 1.1rem 3rem}h1,h2{color:var(--navy);font-family:Georgia,'DejaVu Serif',serif;line-height:1.2}h1{font-size:clamp(1.6rem,6vw,2.2rem);margin:.6rem 0}h2{font-size:1.3rem;margin:2rem 0 .5rem}
+.preview{background:var(--navy);color:#fff;padding:.6rem 1.1rem;font-size:.95rem;text-align:center}
+fieldset{border:1px solid var(--line);border-radius:12px;background:#fff;margin:1rem 0;padding:.8rem 1rem 1rem;min-width:0}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem}@media(max-width:480px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.95rem}label span{font-weight:600}label small{display:block;color:var(--muted)}
+input[type=number],select{width:100%;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8b93a5;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f}
+#error{color:#a0290f;font-weight:700;margin:.5rem 0}#error:empty{margin:0}
+.answer{background:var(--navy);color:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:1rem 0}.answer p{margin:.2rem 0;color:#dfe5ef}.answer .big{font-size:1.45rem;font-weight:800;color:#fff;line-height:1.3}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}th,td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:right;font-size:.95rem}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--navy)}
+.note{background:#fff7e3;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:4px}details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0}summary{font-weight:700;color:var(--navy);cursor:pointer;min-height:28px}
+a{color:var(--navy)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8b93a5;background:#e6e9ef;color:#3b4252}
+
+@media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}
+.unit{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.9rem}.unit:first-child{border-top:0;margin-top:0;padding-top:0}
+.dims{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;align-items:end}@media(max-width:620px){.dims{grid-template-columns:1fr 1fr}}
+.unit .nm{font-weight:700;margin:0 0 .4rem;font-size:1rem;color:var(--navy)}.btn{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:8px;border:1px solid #8b93a5;background:#fff;color:var(--navy);font-weight:600;cursor:pointer;margin:.8rem .5rem 0 0}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.tips li{margin:.4rem 0}.scroll{overflow-x:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+tr.on td{background:#fff3cf}
+</style><link rel="canonical" href="https://plainsum.github.io/tools/freight-class-calculator.html">
+</head>
+<body><div class="site-back" role="navigation" aria-label="Site" style="background:#16233b;padding:0 1rem;font-family:system-ui,sans-serif"><a href="../index.html" style="color:#fff;font-weight:700;text-decoration:none;display:inline-block;padding:.7rem 0;min-height:44px;box-sizing:border-box">&larr; PlainSum Studio</a></div><main>
+<h1>Freight class calculator</h1>
+<p>Enter each pallet or crate as it will ship. You get its density and class on the 13-step scale that LTL carriers have used for density-rated goods since July 19, 2025, plus how far you are from the next class up or down. Nothing you type leaves your browser.</p>
+<fieldset><legend>Your shipment</legend>
+<div id="units"></div>
+<button class="btn" type="button" id="add">Add another size</button>
+<p class="fine">Measure the longest, widest and tallest points, with the pallet and wrap included. Weigh it the same way. Enter pounds and inches, for one pallet.</p>
+</fieldset>
+<p id="error"></p><p id="say" class="sr" role="status"></p>
+<div id="results">
+<div class="answer"><p id="head" class="big"></p><p id="sub"></p></div>
+<h2>Each size</h2>
+<div class="scroll"><table class="tight"><thead><tr><th scope="col">Size</th><th scope="col">Volume of one</th><th scope="col">Density</th><th scope="col">Class</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>What would change the class</h2>
+<ul class="tips" id="tips"></ul>
+<p id="mixed" class="note" hidden></p>
+</div>
+<h2>Freight class by density</h2>
+<p>Density is weight in pounds divided by volume in cubic feet. The rows your sizes fall in are highlighted.</p>
+<div class="scroll"><table class="tight"><thead><tr><th scope="col">Pounds per cubic foot</th><th scope="col">Class now</th><th scope="col">Older 18-step guideline</th></tr></thead><tbody id="scale"></tbody></table></div>
+<h2>Why another calculator may give you a different class</h2>
+<p>Two scales are commonly quoted. NMFTA, which runs the classification system, moved many goods onto one 13-step density scale on July 19, 2025; it replaced one with 11 steps. NMFTA also publishes an older 18-step guideline, and some calculators and brokers still quote that. At 8.5 pounds per cubic foot, the current scale says class 100 and the older guideline says 110. Between 1 and 2 pounds, it's 300 against 400.</p>
+<p>If a quote doesn't match, ask the carrier which scale it used, and which item number.</p>
+<h2>When density isn't enough</h2>
+<p>This is an estimate for goods classed by density. Some goods have a fixed class or their own density steps, and goods that are fragile, hard to handle, hard to stack or valuable can be classed higher. The item number (NMFC number) for your goods decides. Your carrier can look it up, and it goes on the bill of lading.</p>
+<h2>Worked example</h2>
+<p>These are the numbers the calculator opens with. A 48 &times; 40 inch pallet, 50 inches tall, takes up 48 &times; 40 &times; 50 &divide; 1,728 = 55.56 cubic feet. At 420 pounds that is 7.56 pounds per cubic foot: class 125. Repacked to 47 inches tall at the same weight, it would be just over 8 pounds per cubic foot: class 100.</p>
+<h2>Common questions</h2>
+<details><summary>Do I include the pallet?</summary><p>Yes. Measure and weigh the pallet, the wrap and anything that sticks out. Carriers measure what they load.</p></details>
+<details><summary>What if my pallets are different sizes?</summary><p>Add a line for each size. The classification rules say to work out density for each pallet. The total weight and total volume may be used only when the shipping papers show nothing but a total weight. Amazon Freight's guide adds everything up, so ask if a quote looks different. The calculator shows both.</p></details>
+<details><summary>What if one pallet holds goods with different classes?</summary><p>Usually the whole pallet takes the highest class of the goods on it. The rules (NMFC Item 640) also let each item keep its own class if the bill of lading and a packing slip list every item and its weight, among other conditions. Ask your carrier first. This calculator can't see what is on the pallet.</p></details>
+<details><summary>Is a lower class always cheaper?</summary><p>Usually, for the same weight and route. A discount or a negotiated flat rate can change that, so compare quotes.</p></details>
+<h2>Sources</h2>
+<p class="fine">Checked December 25, 2026: <a href="https://www.fedexfreight.com/en-us/rate-ship/quote/class-calculator">FedEx Freight's class table and measuring notes</a>, <a href="https://nmfta.org/wp-content/uploads/2026/02/FCDC-Density-Guidelines-1.pdf">NMFTA's 18-step density guidelines</a>, <a href="https://nmfta.org/wp-content/media/2026/11/Docket-2026-3-Subject-01-Item-Rule-640.pdf">the present rules on several pallets and mixed goods</a> and <a href="https://m.media-amazon.com/images/G/01/AmazonFreight/Freight_Class_Help_Content.pdf">Amazon Freight's guide</a>. We aren't connected with any of them. This is general information, not a classification ruling.</p>
+</main>
+<script>
+/* engine: pure functions, no page access */
+const NOW = [[50,50],[35,55],[30,60],[22.5,65],[15,70],[12,85],[10,92.5],[8,100],[6,125],[4,175],[2,250],[1,300],[0,400]];
+const OLD = [[50,50],[35,55],[30,60],[22.5,65],[15,70],[13.5,77.5],[12,85],[10.5,92.5],[9,100],[8,110],[7,125],[6,150],[5,175],[4,200],[3,250],[2,300],[1,400],[0,500]];
+// Compare weight with volume directly, so a density of exactly 8 is never lost to a rounded division.
+const step = (scale, lb, cuin) => scale.findIndex(s => lb * 1728 >= s[0] * cuin * (1 - 1e-12));
+const classOf = (scale, lb, cuin) => scale[step(scale, lb, cuin)][1];
+function shipment(units) {
+  const rows = units.map(u => {
+    const cuin = u.l * u.w * u.h, i = step(NOW, u.lb, cuin), up = NOW[i - 1];
+    const grown = (u.l + 1) * (u.w + 1) * (u.h + 1);
+    return { ...u, cuft: cuin / 1728, density: u.lb * 1728 / cuin, step: i, cls: NOW[i][1], old: classOf(OLD, u.lb, cuin),
+      better: up ? { cls: up[1], exact: u.lb * 1728 / (up[0] * Math.ceil(u.l) * Math.ceil(u.w)) } : null, inchMore: classOf(NOW, u.lb, grown) };
+  });
+  const lb = units.reduce((s, u) => s + u.lb * u.n, 0), cuin = units.reduce((s, u) => s + u.l * u.w * u.h * u.n, 0);
+  return { rows, total: { n: units.reduce((s, u) => s + u.n, 0), lb, cuft: cuin / 1728, density: lb * 1728 / cuin, cls: classOf(NOW, lb, cuin) } };
+}
+
+const $ = id => document.getElementById(id);
+const FIELDS = [['n','How many',1,500,1],['l','Length (in)',1,636,'any'],['w','Width (in)',1,102,'any'],['h','Height (in)',1,110,'any'],['lb','Weight each (lb)',1,20000,'any']];
+const fmt = (x, d) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const down = (x, d) => fmt(Math.floor(x * 10 ** d + 1e-9) / 10 ** d, d);   // never show 8.00 for a density that is still under 8
+let next = 0, timer;
+// Screen readers hear the result once typing pauses, not at every key.
+const say = () => { clearTimeout(timer); timer = setTimeout(() => { $('say').textContent = $('error').textContent || $('head').textContent + '. ' + $('sub').textContent; }, 900); };
+function addUnit(v, focus) {
+  const k = ++next, d = document.createElement('div'); d.className = 'unit'; d.setAttribute('role', 'group');
+  d.innerHTML = '<p class="nm"></p><div class="dims">' + FIELDS.map(([f, t, lo, hi, st]) => `<label><span>${t}</span><input type="number" inputmode="decimal" data-f="${f}" id="${f}${k}" min="${lo}" max="${hi}" step="${st}" value="${v[f] ?? ''}"></label>`).join('') + '</div><button type="button" class="btn rm">Remove this size</button>';
+  d.addEventListener('input', render);
+  d.querySelector('.rm').addEventListener('click', () => { d.remove(); render(); $('add').focus(); });
+  $('units').append(d); render(); if (focus) d.querySelector('input').focus();
+}
+function read() {
+  let bad = null;
+  const all = [...document.querySelectorAll('.unit')], many = all.length > 1;
+  const units = all.map((d, i) => {
+    d.querySelector('.nm').textContent = 'Size ' + (i + 1); d.setAttribute('aria-label', 'Size ' + (i + 1)); d.querySelector('.rm').hidden = !many;
+    const u = {};
+    d.querySelectorAll('input').forEach(el => {
+      const x = el.valueAsNumber, no = !Number.isFinite(x) || x < +el.min || x > +el.max || (el.step === '1' && !Number.isInteger(x));
+      el.setAttribute('aria-invalid', String(no)); u[el.dataset.f] = x;
+      if (no && !bad) bad = (many ? 'Size ' + (i + 1) + ': check' : 'Check') + ' "' + el.labels[0].textContent + '". Enter ' + (el.step === '1' ? 'a whole number' : 'a number') + ' from ' + (+el.min).toLocaleString('en-US') + ' to ' + (+el.max).toLocaleString('en-US') + '.';
+    });
+    return u;
+  });
+  $('error').textContent = bad || ''; $('results').hidden = !!bad;
+  return bad ? null : units;
+}
+function render() {
+  const units = read(); drawScale([]); say(); if (!units) return;
+  const { rows, total } = shipment(units), many = rows.length > 1, classes = [...new Set(rows.map(r => r.cls))];
+  $('head').textContent = many && classes.length > 1 ? 'Estimated classes: ' + rows.map((r, i) => `${r.cls} (size ${i + 1})`).join(', ') : 'Estimated freight class: ' + classes[0];
+  $('sub').textContent = `${total.n} ${total.n === 1 ? 'piece' : 'pieces'}, ${fmt(total.lb, Number.isInteger(total.lb) ? 0 : 1)} lb, ${fmt(total.cuft, 2)} cubic feet, ${down(total.density, 2)} lb per cubic foot${many ? ' overall' : ''}.`;
+  $('rows').innerHTML = rows.map((r, i) => `<tr><td>${i + 1}: ${r.n} &times; (${r.l} &times; ${r.w} &times; ${r.h} in)</td><td>${fmt(r.cuft, 2)} ft&sup3;</td><td>${down(r.density, 2)}</td><td>${r.cls}</td></tr>`).join('');
+  const tips = [];
+  rows.forEach((r, i) => {
+    const who = many ? `Size ${i + 1}: ` : '', x = r.better && r.better.exact, whole = r.better && Math.floor(x + 1e-9);
+    if (!r.better) tips.push(who + 'already in the lowest class, 50.');
+    else if (x < r.h / 2) tips.push(`${who}class ${r.better.cls} is out of reach by repacking alone. It would have to be under half its present height at the same weight.`);
+    else if (whole < 6) tips.push(`${who}for class ${r.better.cls} it would have to be about ${fmt(x, 1)} in tall at the same weight, which may not be practical.`);
+    else tips.push(`${who}at ${whole} in tall or less (now ${r.h} in) and the same weight, it would be class ${r.better.cls} or lower. Look for empty space at the top. This allows for a carrier rounding every side up to a whole inch; leave some margin if you can.`);
+    tips.push(r.inchMore !== r.cls ? `${who}close to the edge. If length, width and height each measured 1 in more, it would become class ${r.inchMore}. Measure again, and photograph the tape and the scale.` : `${who}if length, width and height each measured 1 in more, the class would not change.`);
+    if (r.old !== r.cls) tips.push(`${who}the older 18-step guideline would say class ${r.old}.`);
+  });
+  $('tips').innerHTML = tips.map(t => `<li>${t[0].toUpperCase() + t.slice(1)}</li>`).join('');
+  $('mixed').hidden = !many;
+  if (many) $('mixed').textContent = `The general rule is to class each pallet by its own density, as above, so put every pallet's weight and size on the bill of lading. Only when the paperwork shows just one total weight may the total be used. That would be ${down(total.density, 2)} lb per cubic foot, class ${total.cls}.`;
+  drawScale(rows.map(r => r.density));
+}
+function drawScale(ds) {
+  const edges = [...new Set([...NOW, ...OLD].map(s => s[0]))].sort((a, b) => b - a);
+  $('scale').innerHTML = edges.map((lo, i) => { const hi = edges[i - 1], on = ds.some(d => d >= lo * (1 - 1e-12) && (hi === undefined || d < hi * (1 - 1e-12)));
+    const at = (s) => s.find(x => lo >= x[0])[1];
+    return `<tr${on ? ' class="on"' : ''}><td>${hi === undefined ? '50 or more' : lo === 0 ? 'Under 1' : `${lo} to under ${hi}`}${on ? ' (yours)' : ''}</td><td>${at(NOW)}</td><td>${at(OLD)}</td></tr>`; }).join('');
+}
+$('add').addEventListener('click', () => addUnit({ n: 1, l: 48, w: 40, h: '', lb: '' }, true));
+addUnit({ n: 1, l: 48, w: 40, h: 50, lb: 420 });
+</script>
+<footer class="site-legal" style="background:#16233b;color:#c9d3e6;padding:.8rem 1rem;font-family:system-ui,sans-serif;font-size:.92rem"><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../support.html">Support</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../refund-policy.html">Refund policy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../privacy.html">Privacy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../terms.html">Terms</a></footer></body></html>

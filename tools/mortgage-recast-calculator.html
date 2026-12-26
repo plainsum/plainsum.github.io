@@ -3,7 +3,7 @@
 <link rel="canonical" href="https://plainsum.github.io/tools/mortgage-recast-calculator.html">
 <title>Mortgage Recast Calculator: Recast, Pay Extra or Refinance?</title>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Mortgage Recast Calculator: Recast, Pay Extra or Refinance?"}]}</script>
-<meta name="description" content="See your new payment after a mortgage recast, and what the same lump sum saves if you skip the recast or refinance instead. No sign-up.">
+<meta name="description" content="See your new payment after a mortgage recast, and what the same lump sum saves if you skip the recast or refinance instead. Includes recast fees at 7 lenders. No sign-up.">
 <style>:root{--navy:#16233b;--ink:#1b1f2a;--muted:#5b6272;--gold:#f2b134;--paper:#fbfaf7;--line:#d5d9e2}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
 main{max-width:760px;margin:0 auto;padding:1rem 1.1rem 3rem}h1,h2{color:var(--navy);font-family:Georgia,'DejaVu Serif',serif;line-height:1.2}h1{font-size:clamp(1.6rem,6vw,2.2rem);margin:.6rem 0}h2{font-size:1.3rem;margin:2rem 0 .5rem}
@@ -42,7 +42,8 @@ a{color:var(--navy)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 </div></fieldset>
 <p id="error" role="alert"></p>
 <div id="results">
-<div class="answer" role="status"><p class="big" id="verdict"></p><p id="same"></p><p id="target"></p></div>
+<div class="answer" role="status"><p class="big" id="verdict"></p><p id="same"></p><p id="target"></p>
+<p id="pace" hidden></p></div>
 <h2>Side by side</h2>
 <table class="tight"><thead><tr><td></td><th scope="col">Recast</th><th scope="col">Pay extra, no recast</th><th scope="col">Refinance</th></tr></thead><tbody>
 <tr><th scope="row">Monthly payment</th><td id="pr"></td><td id="pe"></td><td id="pn"></td></tr>
@@ -59,6 +60,17 @@ a{color:var(--navy)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <ul><li>With a $250 recast fee, your payment falls from $2,026 to $1,688, or $338 less a month.</li>
 <li>If you pay the $50,000 but keep paying $2,026, the loan ends 7 years 11 months sooner. It costs $92,615 less in interest and fees over its life than recasting.</li>
 <li>Refinancing to 6% for 30 years with $6,000 in costs brings the payment to $1,499. Over 10 years it costs about $1,511 less than the recast, but you'd still owe about $15,436 more.</li></ul>
+<h2 id="lenders">Recast fees and minimums at 7 lenders</h2>
+<p>From each lender's own page or fee schedule, read on December 25, 2026. Terms change and depend on who owns your loan, so confirm with your servicer.</p>
+<table class="tight"><thead><tr><th scope="col">Lender</th><th scope="col">Fee</th><th scope="col">Smallest lump sum</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.chase.com/personal/mortgage/recast">Chase</a></th><td>None in its example; &ldquo;fees may apply&rdquo;</td><td>None</td></tr>
+<tr><th scope="row"><a href="https://www.citizensbank.com/dam/6a53971d-329f-486d-911e-b42100cd8a1a/common-servicing-fees-original-file.pdf">Citizens</a></th><td>$150</td><td>$5,000</td></tr>
+<tr><th scope="row"><a href="https://www.pennymac.com/faqs/billing-22-recast-minimum">Pennymac</a></th><td><a href="https://www.pennymac.com/faqs/billing-20-recast-fee">$250</a></td><td>$10,000</td></tr>
+<tr><th scope="row"><a href="https://www.shellpointmtg.com/frequently-asked-questions/">Shellpoint</a></th><td>$250, not in every state</td><td>$10,000 or 10% of the balance, whichever is more</td></tr>
+<tr><th scope="row"><a href="https://www.truist.com/content/dam/truist-bank/us/en/documents/rates-fees/personal/truist-standard-mortgage-servicing-fees.pdf">Truist</a></th><td>Up to $250</td><td>10% of the balance</td></tr>
+<tr><th scope="row"><a href="https://www.usbank.com/dam/en/documents/pdfs/home-loans/mortgage-fee-schedule.pdf">U.S. Bank</a></th><td>$250</td><td>Not stated</td></tr>
+<tr><th scope="row"><a href="https://www.wellsfargo.com/mortgage/learn/home-financing-and-cash-flow/">Wells Fargo (jumbo loans)</a></th><td>$0</td><td>$10,000</td></tr></tbody></table>
+<p class="fine">We aren't connected with any of these lenders. Yours not here? Ask your servicer: "Can my loan be recast, what is the fee, and what is the smallest payment you accept?"</p>
 <h2>Common questions</h2>
 <h3>Can every mortgage be recast?</h3>
 <p>No. Lenders generally offer it on conventional loans. FHA, VA and USDA loans generally can't be recast. Your servicer decides, and sets the smallest lump sum and the fee, so ask before you send the money.</p>
@@ -119,7 +131,7 @@ const Refi = (() => {
     // Fair test: give the loan with the lower payment the other loan's monthly payments. Positive `fair` means refinancing still saves.
     const old = fixedLoan(a.bal, a.rate, a.left, a.miNow), neu = fixedLoan(nb, a.newRate, a.term, a.miNew);
     const fair = drop < -.5 ? follow([old], neu.at, a.hold) - move(a.hold) : drop > .5 ? keep(a.hold) - follow([neu], old.at, a.hold) - a.costs : null;
-    return { payNow, payNew, drop, fair, simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
+    return { payNow, payNew, drop, fair, interestSaved: interest(a.bal, a.rate, a.left, a.left) - interest(nb, a.newRate, a.term, a.term), simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
       savesAtHold: saves(a.hold), savesToEnd: saves(end), balKeep: bal(a.bal, a.rate, a.left, a.hold), balNew: bal(nb, a.newRate, a.term, a.hold),
       target: highest(r => keep(a.hold) >= move(a.hold, r)) };
   };
@@ -133,7 +145,9 @@ const Refi = (() => {
     const second = Math.min(keep(), fixed);                                            // the cheaper way to leave the first mortgage alone
     const payKeep = pay(a.bal, a.rate, a.left) + (a.draw ? a.cash * a.lineRate / 1200 : pay(a.cash, a.lineRate, a.repay));
     const payFixed = pay(a.bal, a.rate, a.left) + pay(a.cash, a.loanRate, a.loanTerm), paySwap = pay(a.bal + a.cash, a.newRate, a.term);
-    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap,
+    const owedFirst = bal(a.bal, a.rate, a.left, H), owedLine = H <= a.draw ? a.cash : bal(a.cash, a.lineRate, a.repay, H - a.draw);
+    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap, owedLine,
+      owedKeep: owedFirst + owedLine, owedFixed: owedFirst + bal(a.cash, a.loanRate, a.loanTerm, H), owedSwap: bal(a.bal + a.cash, a.newRate, a.term, H),
       fair: (() => {   // every losing option, given the winner's monthly payments; null when that changes nothing
         const n = a.draw + a.repay, home = fixedLoan(a.bal, a.rate, a.left), loan = fixedLoan(a.cash, a.loanRate, a.loanTerm), all = fixedLoan(a.bal + a.cash, a.newRate, a.term);
         const io = a.cash * a.lineRate / 1200, after = pay(a.cash, a.lineRate, a.repay);
@@ -160,13 +174,16 @@ const Refi = (() => {
     const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
     return { payNow: now, payRecast: low, payRefi: pay(b, a.newRate, a.term), nothing, recast: recastCost, extra: kept.sum, refi: refiCost(),
       balNothing: bal(a.bal, a.rate, a.left, H), balRecast: bal(b, a.rate, a.left, H), balExtra: kept.x, balRefi: bal(b, a.newRate, a.term, H),
-      sooner: a.left - all.k, lifeRecast: interest(b, a.rate, a.left, a.left) + a.fee, lifeExtra: all.sum, target: highest(r => refiCost(r) <= recastCost) };
+      sooner: a.left - all.k, lifeRecast: interest(b, a.rate, a.left, a.left) + a.fee, lifeExtra: all.sum,
+      // The present loan, after the lump sum, paid with the refinance's monthly payment until it is paid off.
+      pace: follow([fixedLoan(b, a.rate, a.left)], () => pay(b, a.newRate, a.term), H), target: highest(r => refiCost(r) <= recastCost) };
   };
   return { pay, bal, interest, line, refi, equity, recast };
 })();
 const $ = id => document.getElementById(id);
 const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
-const pct = x => (Math.floor(x * 100 + 1e-7) / 100).toFixed(2) + '%';          // round down: never overstate a rate that works
+const rate = x => x.toFixed(3).replace(/0$/, '') + '%';                        // offers come in eighths, so 6.125 must not become 6.12
+const pct = x => rate(Math.floor(x * 1000 + 1e-6) / 1000);                      // round down: never overstate a rate that works
 const span = m => { const y = Math.floor(m / 12), r = m % 12, p = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   return y ? p(y, 'year') + (r ? ' ' + p(r, 'month') : '') : p(r, 'month'); };
 // Reads every numeric field against its own min/max. Returns null and names the first bad field if any is out of range.
@@ -193,13 +210,22 @@ start(() => {
   if (v.lump >= v.bal) { $('error').textContent = 'Check "Lump sum ($)": it must be less than the balance you owe.'; $('results').hidden = true; window.result = null; return; }
   const a = { ...v, left: v.left * 12, term: v.term * 12, hold: v.hold * 12 }, r = Refi.recast(a), yrs = span(a.hold);
   window.result = r; if (!finite(r)) return;
-  $('verdict').textContent = `A recast lowers your payment from ${usd(r.payNow)} to ${usd(r.payRecast)}, or ${usd(r.payNow - r.payRecast)} less a month.`;
-  $('same').textContent = r.sooner > 0 ? `If you pay the lump sum but keep paying ${usd(r.payNow)}, the loan ends ${span(r.sooner)} sooner and costs ${usd(r.lifeRecast - r.lifeExtra)} less in interest and fees over its life than recasting.` : 'The lump sum is too small to end the loan a month sooner.';
+  $('verdict').textContent = r.payNow - r.payRecast < .5 ? 'This lump sum is too small to change your payment by a dollar.' : `A recast lowers your payment from ${usd(r.payNow)} to ${usd(r.payRecast)}, or ${usd(r.payNow - r.payRecast)} less a month.`;
+  $('same').textContent = r.sooner > 0 ? `If you pay the lump sum but keep paying ${usd(r.payNow)}, the loan ends ${span(r.sooner)} sooner` + (r.lifeRecast - r.lifeExtra < 1 ? '.' : ` and costs ${usd(r.lifeRecast - r.lifeExtra)} less in interest and fees over its life than recasting.`) : 'The lump sum is too small to end the loan a month sooner.';
   $('target').textContent = r.target === null ? `With these closing costs, no refinance rate beats the recast within ${yrs}.` : r.target >= 30 ? '' : `Refinancing beats the recast over ${yrs} only at ${pct(r.target)} or lower, with this term and these costs.`;
+  // A shorter or dearer refinance can win just by collecting more each month. Show what the same payment does on the present loan.
+  const up = r.payRefi - r.payRecast, better = r.refi - r.pace; $('pace').hidden = up < .5;
+  $('pace').textContent = up < .5 ? '' : `Refinancing also costs ${usd(up)} more a month than the recast. If you paid ${usd(r.payRefi)} a month on your present loan instead, after the lump sum, it would cost ${usd(r.pace)} in interest over ${yrs}: ` +
+    (Math.abs(better) < 1 ? 'the same as refinancing.' : `${usd(Math.abs(better))} ${better > 0 ? 'less' : 'more'} than refinancing.`);
   $('pr').textContent = usd(r.payRecast); $('pe').textContent = usd(r.payNow); $('pn').textContent = usd(r.payRefi);
   $('costLabel').textContent = `Interest and fees over ${yrs}`; $('cr').textContent = usd(r.recast); $('ce').textContent = usd(r.extra); $('cn').textContent = usd(r.refi);
   $('owedLabel').textContent = `Still owed after ${yrs}`; $('br').textContent = usd(r.balRecast); $('be').textContent = usd(r.balExtra); $('bn').textContent = usd(r.balRefi);
-  const best = Math.min(r.recast, r.extra, r.refi), cheap = best === r.extra ? 'keeping your old payment' : best === r.refi ? 'refinancing' : 'the recast';
-  $('why').textContent = `Lowest interest and fees over ${yrs}: ${cheap}. ` + (cheap === 'the recast' ? '' : 'The recast makes sense if a smaller monthly payment matters more to you than the lowest cost.');
+  const best = Math.min(r.recast, r.extra, r.refi), low = [['keeping your old payment', r.extra], ['refinancing', r.refi], ['the recast', r.recast]].filter(x => x[1] - best < 1);
+  const pointless = r.recast - best < 1 || r.payNow - r.payRecast < .5;      // the recast ties for lowest, or barely moves the payment
+  // Say which option really has the smallest payment: a refinance over more years can undercut the recast.
+  const refiLess = r.payRefi < r.payRecast - .5, more = r.refi - r.recast, owe = r.balRefi - r.balRecast;
+  $('why').textContent = (low.length === 3 ? `All three cost the same over ${yrs}. ` : `Lowest interest and fees over ${yrs}: ${low.map(x => x[0]).join(' and ')}. `) + (!refiLess ? (pointless ? '' : 'The recast makes sense if a smaller monthly payment matters more to you than the lowest cost.') :
+    `Refinancing has the smallest payment, ${usd(r.payRecast - r.payRefi)} a month below the recast` + (Math.abs(more) < 1 ? ', at the same cost' : `, and costs ${usd(Math.abs(more))} ${more > 0 ? 'more' : 'less'}`) + ` over ${yrs}` +
+    (owe >= 1 ? `, ${more >= 1 ? 'and' : 'but'} you'd still owe ${usd(owe)} more then.` : '.') + ' The recast keeps the loan and rate you have.');
 });
 </script></body></html>

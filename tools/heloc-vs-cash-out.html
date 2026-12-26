@@ -55,7 +55,9 @@ a{color:var(--navy)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <table class="tight"><thead><tr><td></td><th scope="col">HELOC</th><th scope="col">Equity loan</th><th scope="col">Cash-out</th></tr></thead><tbody>
 <tr><th scope="row" id="costLabel">Interest and fees</th><td id="ck"></td><td id="cf"></td><td id="cs"></td></tr>
 <tr><th scope="row">Payment at first</th><td id="pk"></td><td id="pf"></td><td id="ps"></td></tr>
-<tr><th scope="row" id="laterLabel">Payment later</th><td id="pl"></td><td id="pf2"></td><td id="ps2"></td></tr></tbody></table>
+<tr><th scope="row" id="laterLabel">Payment later</th><td id="pl"></td><td id="pf2"></td><td id="ps2"></td></tr>
+<tr><th scope="row" id="owedLabel">Still owed</th><td id="ok"></td><td id="of"></td><td id="os"></td></tr></tbody></table>
+<p class="note" id="owedNote"></p>
 <p class="fine">HELOC and equity loan payments include your current mortgage. An option you repay faster has a higher payment but builds up less interest, even at the same rate.</p>
 <h2>If the HELOC rate rises</h2>
 <p class="fine">A what-if, not a forecast. Each row assumes the higher rate from the first month.</p>
@@ -115,7 +117,7 @@ const Refi = (() => {
     // Fair test: give the loan with the lower payment the other loan's monthly payments. Positive `fair` means refinancing still saves.
     const old = fixedLoan(a.bal, a.rate, a.left, a.miNow), neu = fixedLoan(nb, a.newRate, a.term, a.miNew);
     const fair = drop < -.5 ? follow([old], neu.at, a.hold) - move(a.hold) : drop > .5 ? keep(a.hold) - follow([neu], old.at, a.hold) - a.costs : null;
-    return { payNow, payNew, drop, fair, simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
+    return { payNow, payNew, drop, fair, interestSaved: interest(a.bal, a.rate, a.left, a.left) - interest(nb, a.newRate, a.term, a.term), simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
       savesAtHold: saves(a.hold), savesToEnd: saves(end), balKeep: bal(a.bal, a.rate, a.left, a.hold), balNew: bal(nb, a.newRate, a.term, a.hold),
       target: highest(r => keep(a.hold) >= move(a.hold, r)) };
   };
@@ -129,7 +131,9 @@ const Refi = (() => {
     const second = Math.min(keep(), fixed);                                            // the cheaper way to leave the first mortgage alone
     const payKeep = pay(a.bal, a.rate, a.left) + (a.draw ? a.cash * a.lineRate / 1200 : pay(a.cash, a.lineRate, a.repay));
     const payFixed = pay(a.bal, a.rate, a.left) + pay(a.cash, a.loanRate, a.loanTerm), paySwap = pay(a.bal + a.cash, a.newRate, a.term);
-    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap,
+    const owedFirst = bal(a.bal, a.rate, a.left, H), owedLine = H <= a.draw ? a.cash : bal(a.cash, a.lineRate, a.repay, H - a.draw);
+    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap, owedLine,
+      owedKeep: owedFirst + owedLine, owedFixed: owedFirst + bal(a.cash, a.loanRate, a.loanTerm, H), owedSwap: bal(a.bal + a.cash, a.newRate, a.term, H),
       fair: (() => {   // every losing option, given the winner's monthly payments; null when that changes nothing
         const n = a.draw + a.repay, home = fixedLoan(a.bal, a.rate, a.left), loan = fixedLoan(a.cash, a.loanRate, a.loanTerm), all = fixedLoan(a.bal + a.cash, a.newRate, a.term);
         const io = a.cash * a.lineRate / 1200, after = pay(a.cash, a.lineRate, a.repay);
@@ -156,13 +160,16 @@ const Refi = (() => {
     const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
     return { payNow: now, payRecast: low, payRefi: pay(b, a.newRate, a.term), nothing, recast: recastCost, extra: kept.sum, refi: refiCost(),
       balNothing: bal(a.bal, a.rate, a.left, H), balRecast: bal(b, a.rate, a.left, H), balExtra: kept.x, balRefi: bal(b, a.newRate, a.term, H),
-      sooner: a.left - all.k, lifeRecast: interest(b, a.rate, a.left, a.left) + a.fee, lifeExtra: all.sum, target: highest(r => refiCost(r) <= recastCost) };
+      sooner: a.left - all.k, lifeRecast: interest(b, a.rate, a.left, a.left) + a.fee, lifeExtra: all.sum,
+      // The present loan, after the lump sum, paid with the refinance's monthly payment until it is paid off.
+      pace: follow([fixedLoan(b, a.rate, a.left)], () => pay(b, a.newRate, a.term), H), target: highest(r => refiCost(r) <= recastCost) };
   };
   return { pay, bal, interest, line, refi, equity, recast };
 })();
 const $ = id => document.getElementById(id);
 const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
-const pct = x => (Math.floor(x * 100 + 1e-7) / 100).toFixed(2) + '%';          // round down: never overstate a rate that works
+const rate = x => x.toFixed(3).replace(/0$/, '') + '%';                        // offers come in eighths, so 6.125 must not become 6.12
+const pct = x => rate(Math.floor(x * 1000 + 1e-6) / 1000);                      // round down: never overstate a rate that works
 const span = m => { const y = Math.floor(m / 12), r = m % 12, p = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   return y ? p(y, 'year') + (r ? ' ' + p(r, 'month') : '') : p(r, 'month'); };
 // Reads every numeric field against its own min/max. Returns null and names the first bad field if any is out of range.
@@ -192,11 +199,11 @@ start(() => {
   const names = { keep: 'the HELOC', fixed: 'the home equity loan', swap: 'the cash-out refinance' }, short = { keep: 'HELOC', fixed: 'Equity loan', swap: 'Cash-out' };
   const rank = c => Object.keys(names).sort((x, y) => c[x] - c[y]);
   const [one, two, three] = rank(r), gap = r[two] - r[one], tie = Math.abs(gap) < 1;
-  $('verdict').textContent = tie ? `Over ${yrs}, ${names[one]} and ${names[two]} cost the same.` : `Over ${yrs}, ${names[one]} costs the least: ${usd(gap)} less than ${names[two]} and ${usd(r[three] - r[one])} less than ${names[three]}.`;
+  $('verdict').textContent = tie ? r[three] - r[one] < 1 ? `Over ${yrs}, all three cost the same.` : `Over ${yrs}, ${names[one]} and ${names[two]} cost the same.` : `Over ${yrs}, ${names[one]} costs the least: ${usd(gap)} less than ${names[two]} and ${usd(r[three] - r[one])} less than ${names[three]}.`;
   const t = tie ? null : r.fair, d = t ? r[one] - t.cost : 0;
   $('same').hidden = Math.abs(d) < 1;
   $('same').textContent = Math.abs(d) < 1 ? '' : `Fair test: ${names[one]} has higher payments than ${names[t.who]} for at least part of that time. If you made the same monthly payments with ${names[t.who]} (or more, when it requires more), it would cost ${usd(t.cost)}: ${usd(Math.abs(d))} ${d > 0 ? 'less' : 'more'} than ${names[one]}.`;
-  if (d >= 1) $('verdict').textContent += ' It wins only because you\'d repay faster.';
+  if (d >= 1) $('verdict').textContent += ' It wins only because its payments are higher for at least part of that time.';
   const f = [];
   f.push(r.evenNew === null ? `No cash-out rate would win over ${yrs}.` : r.evenNew >= 20 ? 'Cash-out wins at any rate up to 20%.' : `At these payments, cash-out wins only at ${pct(r.evenNew)} or lower.`);
   if (one === 'keep' && !tie && r.evenLine < 30) f.push(`The HELOC stays cheapest until its rate averages more than ${pct(r.evenLine)}.`);
@@ -204,7 +211,10 @@ start(() => {
   $('costLabel').textContent = `Interest and fees over ${yrs}`; $('ck').textContent = usd(r.keep); $('cs').textContent = usd(r.swap); $('cf').textContent = usd(r.fixed);
   $('pk').textContent = usd(r.payKeep); $('ps').textContent = usd(r.paySwap); $('pf').textContent = usd(r.payFixed); $('pf2').textContent = usd(r.fixedLater); $('ps2').textContent = usd(r.swapLater);
   $('laterLabel').textContent = io ? `Payment after ${span(a.draw)}` : 'Payment later'; $('pl').textContent = usd(r.payLater);
+  $('owedLabel').textContent = `Still owed after ${yrs}`; $('ok').textContent = usd(r.owedKeep); $('of').textContent = usd(r.owedFixed); $('os').textContent = usd(r.owedSwap);
+  $('owedNote').hidden = a.hold > a.draw;
+  $('owedNote').textContent = a.hold > a.draw ? '' : `After ${yrs} of interest-only payments you'd still owe all ${usd(a.cash)} on the HELOC. A lower cost here doesn't mean the money has been repaid.`;
   const best = k => { const c = { keep: k, fixed: r.fixed, swap: r.swap }, [x, y] = rank(c); return c[y] - c[x] < 1 ? 'Same cost' : short[x]; };
-  $('stress').innerHTML = r.stress.map(s => `<tr><th scope="row">${(a.lineRate + s.up).toFixed(2)}%</th><td>${usd(s.keep)}</td><td>${best(s.keep)}</td></tr>`).join('');
+  $('stress').innerHTML = r.stress.map(s => `<tr><th scope="row">${rate(a.lineRate + s.up)}</th><td>${usd(s.keep)}</td><td>${best(s.keep)}</td></tr>`).join('');
 });
 </script></body></html>

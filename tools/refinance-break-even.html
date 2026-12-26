@@ -59,7 +59,7 @@ a{color:var(--navy)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <p>You owe $320,000 at 7.25% with 24 years left. A lender offers 6.5% for 30 years with $7,000 in costs.</p>
 <ul><li>Your payment falls by about $325 a month, so the usual method says you break even in 1 year 10 months.</li>
 <li>Counting interest and fees, it takes 3 years 3 months, because part of the lower payment is slower repayment.</li>
-<li>If you keep the loan 5 years, you save about $3,093. Any new rate up to 6.69% would still leave you no worse off.</li>
+<li>If you keep the loan 5 years, you save about $3,093. Any new rate up to 6.692% would still leave you no worse off.</li>
 <li>After 17 years 4 months, the refinance has become the more expensive loan.</li></ul>
 <h2>Common questions</h2>
 <h3>Is a 1% lower rate the right rule?</h3>
@@ -119,7 +119,7 @@ const Refi = (() => {
     // Fair test: give the loan with the lower payment the other loan's monthly payments. Positive `fair` means refinancing still saves.
     const old = fixedLoan(a.bal, a.rate, a.left, a.miNow), neu = fixedLoan(nb, a.newRate, a.term, a.miNew);
     const fair = drop < -.5 ? follow([old], neu.at, a.hold) - move(a.hold) : drop > .5 ? keep(a.hold) - follow([neu], old.at, a.hold) - a.costs : null;
-    return { payNow, payNew, drop, fair, simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
+    return { payNow, payNew, drop, fair, interestSaved: interest(a.bal, a.rate, a.left, a.left) - interest(nb, a.newRate, a.term, a.term), simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
       savesAtHold: saves(a.hold), savesToEnd: saves(end), balKeep: bal(a.bal, a.rate, a.left, a.hold), balNew: bal(nb, a.newRate, a.term, a.hold),
       target: highest(r => keep(a.hold) >= move(a.hold, r)) };
   };
@@ -133,7 +133,9 @@ const Refi = (() => {
     const second = Math.min(keep(), fixed);                                            // the cheaper way to leave the first mortgage alone
     const payKeep = pay(a.bal, a.rate, a.left) + (a.draw ? a.cash * a.lineRate / 1200 : pay(a.cash, a.lineRate, a.repay));
     const payFixed = pay(a.bal, a.rate, a.left) + pay(a.cash, a.loanRate, a.loanTerm), paySwap = pay(a.bal + a.cash, a.newRate, a.term);
-    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap,
+    const owedFirst = bal(a.bal, a.rate, a.left, H), owedLine = H <= a.draw ? a.cash : bal(a.cash, a.lineRate, a.repay, H - a.draw);
+    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap, owedLine,
+      owedKeep: owedFirst + owedLine, owedFixed: owedFirst + bal(a.cash, a.loanRate, a.loanTerm, H), owedSwap: bal(a.bal + a.cash, a.newRate, a.term, H),
       fair: (() => {   // every losing option, given the winner's monthly payments; null when that changes nothing
         const n = a.draw + a.repay, home = fixedLoan(a.bal, a.rate, a.left), loan = fixedLoan(a.cash, a.loanRate, a.loanTerm), all = fixedLoan(a.bal + a.cash, a.newRate, a.term);
         const io = a.cash * a.lineRate / 1200, after = pay(a.cash, a.lineRate, a.repay);
@@ -160,13 +162,16 @@ const Refi = (() => {
     const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
     return { payNow: now, payRecast: low, payRefi: pay(b, a.newRate, a.term), nothing, recast: recastCost, extra: kept.sum, refi: refiCost(),
       balNothing: bal(a.bal, a.rate, a.left, H), balRecast: bal(b, a.rate, a.left, H), balExtra: kept.x, balRefi: bal(b, a.newRate, a.term, H),
-      sooner: a.left - all.k, lifeRecast: interest(b, a.rate, a.left, a.left) + a.fee, lifeExtra: all.sum, target: highest(r => refiCost(r) <= recastCost) };
+      sooner: a.left - all.k, lifeRecast: interest(b, a.rate, a.left, a.left) + a.fee, lifeExtra: all.sum,
+      // The present loan, after the lump sum, paid with the refinance's monthly payment until it is paid off.
+      pace: follow([fixedLoan(b, a.rate, a.left)], () => pay(b, a.newRate, a.term), H), target: highest(r => refiCost(r) <= recastCost) };
   };
   return { pay, bal, interest, line, refi, equity, recast };
 })();
 const $ = id => document.getElementById(id);
 const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
-const pct = x => (Math.floor(x * 100 + 1e-7) / 100).toFixed(2) + '%';          // round down: never overstate a rate that works
+const rate = x => x.toFixed(3).replace(/0$/, '') + '%';                        // offers come in eighths, so 6.125 must not become 6.12
+const pct = x => rate(Math.floor(x * 1000 + 1e-6) / 1000);                      // round down: never overstate a rate that works
 const span = m => { const y = Math.floor(m / 12), r = m % 12, p = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   return y ? p(y, 'year') + (r ? ' ' + p(r, 'month') : '') : p(r, 'month'); };
 // Reads every numeric field against its own min/max. Returns null and names the first bad field if any is out of range.
@@ -205,14 +210,17 @@ start(() => {
   if (r.target !== null && r.target > a.rate + .005) $('target').textContent += " That's above your current rate, " + (a.miNew < a.miNow ? `because you'd ${a.miNew ? 'pay less for' : 'drop'} mortgage insurance${a.term < a.left ? ' and repay sooner' : ''}.` : 'which works only because you repay sooner.');
   $('simple').textContent = r.simple === null ? 'Never: payment does not drop' : r.simple === 0 ? 'Right away' : span(r.simple);
   $('even').textContent = r.even === null ? 'Never' : r.even === 1 ? 'Within the first month' : span(r.even);
-  const w = [], longer = a.term > a.left, flat = Math.abs(r.drop) < .5;
-  if (r.even === null) w.push(r.simple !== null ? 'Your payment drops, but you never ' + (a.costs ? 'recover the costs' : 'come out ahead') + (f > 0 ? ' if you pay only the new, lower amount.' : '.') + (longer && a.newRate < a.rate ? ' The longer loan adds more interest than the lower rate saves.' : '') : 'Neither method reaches break-even.');
+  const w = [], longer = a.term > a.left, flat = Math.abs(r.drop) < .5, moreMi = a.miNew * a.term - a.miNow * a.left > .5;
+  // Blame the longer loan only when it really charges more interest over its life; otherwise the costs or the insurance are the reason.
+  const why = () => r.interestSaved < -.5 ? (longer && a.newRate < a.rate ? ' The longer loan adds more interest than the lower rate saves.' : '') :
+    r.interestSaved > .5 && (a.costs || moreMi) ? ` The interest you'd save is less than the ${[a.costs ? 'closing costs' : '', moreMi ? 'added mortgage insurance' : ''].filter(Boolean).join(' and ')}.` : '';
+  if (r.even === null) w.push(r.simple !== null ? 'Your payment drops, but you never ' + (a.costs ? 'recover the costs' : 'come out ahead') + (f > 0 ? ' if you pay only the new, lower amount.' : '.') + why() : 'Neither method reaches break-even.');
   else if (flat && Math.abs(r.savesAtHold) < 1) w.push('The two loans cost the same.');
   else if (r.simple === null) w.push(`${flat ? 'Your payment stays about the same' : 'Your payment goes up'}, and you ${r.even === 1 ? 'are ahead on interest and fees from the start' : `get ahead on interest and fees only if you keep the loan for ${span(r.even)}`}.`);
   else if (r.even > Math.max(r.simple, 1)) w.push(`The usual method is ${span(r.even - r.simple)} too early here.` + (longer ? ' Part of your lower payment comes from repaying more slowly.' : ''));
   else if (r.even < r.simple) w.push('You come out ahead sooner than the usual method says, because the new loan charges less interest than the payment drop shows.');
   if (r.even !== null && r.even > a.hold) w.push(`You'd have to keep the loan ${span(r.even)}, longer than the ${yrs} you entered.`);
-  if (r.lost !== null) w.push(`The saving doesn't last: after ${span(r.lost - 1)}, ${longer && v.miNew > v.miNow ? 'the extra years of interest and the new mortgage insurance make' : longer ? 'the extra years of interest make' : v.miNew > v.miNow ? 'the new mortgage insurance makes' : 'the costs make'} the refinance the more expensive loan.`);
+  if (r.lost !== null) w.push(`The saving doesn't last: after ${span(r.lost - 1)}, ${longer && v.miNew > v.miNow ? 'the extra years of interest and the new mortgage insurance make' : longer && v.miNew ? 'the extra years of interest and mortgage insurance make' : longer ? 'the extra years of interest make' : v.miNew > v.miNow ? 'the new mortgage insurance makes' : 'the costs make'} the refinance the more expensive loan.`);
   $('why').textContent = w.join(' ') || 'Both methods agree here.';
   $('pk').textContent = usd(r.payNow); $('pn').textContent = usd(r.payNew);
   $('owedLabel').textContent = `Still owed after ${yrs}`; $('bk').textContent = usd(r.balKeep); $('bn').textContent = usd(r.balNew);
