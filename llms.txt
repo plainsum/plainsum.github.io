@@ -1,6 +1,6 @@
 # PlainSum
 
-> Free calculators for mortgages, home equity, small-business shipping and pricing, homeschool GPA and Florida condo rules. No sign-up; the math runs in the visitor's browser. Each page shows its formula, worked examples and the sources it relies on.
+> Free calculators for mortgages, home equity, small-business shipping and pricing, homeschool GPA and Florida condo rules. No sign-up; the math runs in the visitor's browser. The loan pages explain their formula and what they leave out; the shipping and Florida pages link the carrier rules and statutes they apply.
 
 ## Mortgage and home equity
 

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://plainsum.github.io/about.html</loc></url>
   <url><loc>https://plainsum.github.io/guides/how-to-calculate-homeschool-gpa.html</loc></url>
   <url><loc>https://plainsum.github.io/guides/how-to-price-house-cleaning.html</loc></url>
   <url><loc>https://plainsum.github.io/guides/index.html</loc></url>
@@ -24,9 +25,9 @@
   <url><loc>https://plainsum.github.io/tools/heloc-vs-cash-out.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://plainsum.github.io/tools/homeschool-gpa-calculator.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://plainsum.github.io/tools/index.html</loc></url>
-  <url><loc>https://plainsum.github.io/tools/mortgage-calculator.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://plainsum.github.io/tools/mortgage-calculator.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://plainsum.github.io/tools/mortgage-recast-calculator.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://plainsum.github.io/tools/refinance-break-even.html</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://plainsum.github.io/tools/rent-or-buy-calculator.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://plainsum.github.io/tools/rent-or-buy-calculator.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://plainsum.github.io/daily/</loc></url>
 </urlset>
