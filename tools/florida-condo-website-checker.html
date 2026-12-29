@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Florida Condo Website Requirements Checker, 718.111(12)(g)</title>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Florida Condo Website Requirements Checker, 718.111(12)(g)"}]}</script>
-<meta name="description" content="Tick what your Florida condo association website or app posts today and see which records in 718.111(12)(g) are missing. Free, nothing is sent.">
+<title>Florida Condo and HOA Website Requirements Checker</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Florida Condo and HOA Website Requirements Checker"}]}</script>
+<meta name="description" content="Condo or HOA: tick what your Florida association's website posts today and see which records the law still asks for. Free, nothing is sent.">
 <style>:root{--navy:#14264a;--ink:#1b2333;--muted:#556074;--blue:#1c5fc2;--gold:#f2b134;--paper:#f3f6fb;--line:#d6deea;--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
 main{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem 3rem}main>*{max-width:760px}main>.calc,main>.next,main>.wide{max-width:none}
@@ -33,26 +33,32 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 .item{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.item input{width:1.35rem;height:1.35rem;flex:0 0 auto;margin:.1rem 0 0}.item span{overflow-wrap:anywhere;font-weight:400}
 .cite,.item .cite{display:inline-block;font-size:.8rem;color:var(--muted);background:var(--paper);border-radius:4px;padding:0 .35rem;white-space:nowrap}
 .app{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1rem;align-items:end}@media(max-width:560px){.app{grid-template-columns:1fr}}label.f{font-weight:600}
-#missing{padding-left:1.4rem}#missing li{margin:.35rem 0;font-size:.95rem}#appNote{font-weight:600}.printonly{display:none}
+#missing{padding-left:1.4rem}#missing li{margin:.35rem 0;font-size:.95rem}#appNote{font-weight:600}.printonly{display:none}[data-only][hidden]{display:none!important}select{font:inherit}
 @media print{body{background:#fff}main{max-width:none;padding:0}.bar,.foot,.noprint,.cta,.btns{display:none!important}.printonly,.calc{display:block}.answer{background:#fff;border:1px solid #000}.out,.out b{color:#000}fieldset{break-inside:avoid;box-shadow:none}a{color:#000}}
 </style><link rel="canonical" href="https://plainsum.github.io/tools/florida-condo-website-checker.html">
 </head>
 <body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="florida-condo-website-checker.html" aria-current="page">Website checker</a><a href="florida-condo-records-request-deadline.html">Records deadline</a><a href="index.html">All</a></nav></div></header><main>
-<h1>Florida condo association website requirements checker</h1>
-<p>Florida Statutes section 718.111(12)(g) requires many condominium associations to post specific records on a website or mobile app. Tick what your association's site posts <strong>today</strong> to see your coverage and a list of missing items, each with the statute subsection it comes from. Everything runs in your browser; nothing is sent or stored.</p>
+<h1>Florida condo and HOA website requirements checker</h1>
+<p>Florida law requires many condominium associations (section 718.111(12)(g)) and homeowners' associations (section 720.303(4)(b)) to post specific records on a website or mobile app. The two lists differ. Choose your type, then tick what your association's site posts <strong>today</strong> to see your coverage and a list of missing items, each with the statute subsection it comes from. Everything runs in your browser; nothing is sent or stored.</p>
 <p class="printonly" id="printHead"></p>
 
 <h2>1. Does the requirement apply?</h2>
-<div class="app">
+<label class="f">Association type<select id="kind"><option value="condo">Condo (ch. 718)</option><option value="hoa">HOA (ch. 720)</option></select></label>
+<div class="app" data-only="condo">
  <label class="f">Number of units in the condominium<input id="units" type="number" min="1" step="1" value="40"></label>
  <label class="f" style="display:flex;gap:.5rem;align-items:center;margin-top:1.6rem"><input id="timeshare" type="checkbox" style="width:1.2rem;height:1.2rem"> The condominium contains timeshare units</label>
+</div>
+<div class="app" data-only="hoa" hidden>
+ <label class="f">Number of parcels (lots or homes) in the association<input id="parcels" type="number" min="1" step="1"></label>
 </div>
 <p id="appNote" aria-live="polite"></p>
 
 <h2>2. What does your site post today?</h2>
 <div class="calc"><div>
-<fieldset id="setup"><legend>Website or app setup</legend></fieldset>
-<fieldset id="docs"><legend>Documents (current copies, digital format)</legend></fieldset>
+<fieldset id="setup" data-only="condo"><legend>Website or app setup</legend></fieldset>
+<fieldset id="docs" data-only="condo"><legend>Documents (current copies, digital format)</legend></fieldset>
+<fieldset id="hoaSetup" data-only="hoa" hidden><legend>Website or app setup</legend></fieldset>
+<fieldset id="hoaDocs" data-only="hoa" hidden><legend>Documents</legend></fieldset>
 </div><div>
 <div class="answer out" aria-live="polite">
  <div>Coverage score<b id="oScore">–</b></div><div>Items in place<b id="oHave">–</b></div><div>Items missing<b id="oMiss">–</b></div>
@@ -64,21 +70,28 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 </div></div>
 
 <h2>Timing rules to keep in mind</h2>
-<ul>
+<ul data-only="condo">
  <li>Unless a shorter period applies, a listed record must be posted within <strong>30 days</strong> after the association receives or creates it. <span class="cite">718.111(12)(g)1.</span></li>
  <li>Unit owner meeting notice and agenda: posted <strong>no later than 14 days</strong> before the meeting, in plain view on the front page or on a conspicuous subpage labeled "Notices" linked from the front page. Documents to be voted on or listed on the agenda: at least <strong>7 days</strong> before the meeting. <span class="cite">718.111(12)(g)2.m.</span></li>
  <li>Board meeting notice, agenda and required documents: posted no later than the date notice is required under s. 718.112(2)(c), which requires notice posted conspicuously on the condominium property at least <strong>48 continuous hours</strong> before the meeting (except in an emergency), and <strong>14 days</strong> for meetings on nonemergency special assessments or rules on unit use. <span class="cite">718.111(12)(g)2.n.; 718.112(2)(c)1.</span></li>
  <li>Bid summaries for materials, equipment or services over $500 stay on the site for 1 year (or post complete bids instead). <span class="cite">718.111(12)(g)2.g.</span></li>
  <li>Records owners may not access (s. 718.111(12)(c)) must not be posted, and protected information in required documents must be redacted. <span class="cite">718.111(12)(g)3.</span></li>
 </ul>
+<ul data-only="hoa" hidden>
+ <li>Members' meeting notice and agenda: posted <strong>at least 14 days</strong> before the meeting, in plain view on the homepage or on a conspicuous subpage labeled "Notices" linked from the homepage. Documents to be voted on or listed on the agenda: at least <strong>7 days</strong> before the meeting. <span class="cite">720.303(4)(b)1.l.</span></li>
+ <li>Board meeting notice, agenda and required documents: posted online no later than the date notice itself is due. Unless the bylaws provide otherwise, that is <strong>48 hours</strong> before the meeting when notice is posted in the community, or <strong>7 days</strong> when it is mailed or delivered instead, except in an emergency. For special assessments or changes to rules on parcel use, written notice must be mailed, delivered or emailed to owners and also posted on the property (or broadcast on the community's closed-circuit TV) at least <strong>14 days</strong> before. <span class="cite">720.303(4)(b)1.m.; 720.303(2)(c)</span></li>
+ <li>For the other documents, this section sets no number of days to post a new version. The condominium law's 30-day limit isn't in it.</li>
+ <li>Meeting minutes aren't on the HOA posting list, but they are association records an owner can ask to see. <span class="cite">720.303(4)(a)6.</span></li>
+ <li>Records owners may not see (s. 720.303(5)(g)) must not be posted, and protected information in required documents must be redacted. <span class="cite">720.303(4)(b)4.</span></li>
+</ul>
 
 <div class="btns noprint"><button id="print" type="button">Print summary</button><button id="all" type="button">Tick all</button><button id="clear" type="button">Clear all</button></div>
 
 <div class="cta"><strong>Want a second pair of eyes?</strong> We'll check your association's public website against this list for free, then offer a written item-by-item check if you want one.<br>
-<a id="ctaLink" href="../services/florida-condo-website-check.html">See the Florida condo website check</a></div>
+<a id="ctaLink" href="../services/florida-condo-website-check.html">See the Florida condo and HOA website check</a></div>
 
-<p>Got a written records request from an owner? <a href="florida-condo-records-request-deadline.html">Work out the 10-day deadline</a>.</p>
-<div class="disc fine"><strong>General information, not legal advice.</strong> This checklist paraphrases Florida Statutes s. 718.111(12)(g) and s. 718.112(2)(c)–(d) as published by the Florida Senate (2026 Florida Statutes, accessed 2026-12-16). Statutes change; other requirements may apply to your association. Confirm your obligations with the association's attorney. Sources: <a href="https://www.flsenate.gov/Laws/Statutes/2026/718.111">flsenate.gov/Laws/Statutes/2026/718.111</a>, <a href="https://www.flsenate.gov/Laws/Statutes/2026/718.112">flsenate.gov/Laws/Statutes/2026/718.112</a>.</div>
+<p>Got a written records request from an owner? <a id="dueLink" href="florida-condo-records-request-deadline.html">Work out the 10-day deadline</a>.</p>
+<div class="disc fine"><strong>General information, not legal advice.</strong> This checklist paraphrases Florida Statutes s. 718.111(12)(g), s. 718.112(2)(c)–(d) and s. 720.303(2) and (4) as published by the Florida Senate (2026 Florida Statutes, read December 29, 2026). Statutes change; other requirements may apply to your association. Confirm your obligations with the association's attorney. Sources: <a href="https://www.flsenate.gov/Laws/Statutes/2026/718.111">flsenate.gov/Laws/Statutes/2026/718.111</a>, <a href="https://www.flsenate.gov/Laws/Statutes/2026/718.112">flsenate.gov/Laws/Statutes/2026/718.112</a>, <a href="https://www.flsenate.gov/Laws/Statutes/2026/720.303">flsenate.gov/Laws/Statutes/2026/720.303</a>.</div>
 </main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../index.html">PlainSum Studio</a></div></footer>
 <script>
 (function(){
@@ -110,17 +123,44 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
   ['q','All building permits issued for ongoing or planned construction'],
   ['r','All affidavits required by chapter 718']
  ];
- var ITEMS=[];
- function add(box,id,text,cite){
+ // HOA list: s. 720.303(4)(b)-(c). Shorter than the condo list, with a few items of its own.
+ var HOA_SETUP=[
+  ['site','An association website, or an app that can be downloaded on a mobile device, where the documents below are posted','720.303(4)(b)1.'],
+  ['protected','A protected area (subpage, portal or other location) that the general public cannot access, limited to parcel owners and association employees','720.303(4)(b)2.'],
+  ['login','A process to give a parcel owner a username and password to the protected sections on written request','720.303(4)(b)3.'],
+  ['notices','Members\' meeting notices shown on the homepage, or on a subpage labeled "Notices" that is conspicuously linked from the homepage','720.303(4)(b)1.l.'],
+  ['rules','The association\'s written rules on how, and for how long, its records are kept','720.303(4)(c)']
+ ];
+ var HOA_DOCS=[
+  ['a','Articles of incorporation and every amendment'],
+  ['b','Recorded bylaws and every amendment'],
+  ['c','Declaration of covenants and every amendment'],
+  ['d','Current rules of the association'],
+  ['e','List of current executory contracts/documents, and after bidding closes, a list of bids received in the past year'],
+  ['f','Annual budget (s. 720.303(6)) and any proposed budget for the annual meeting'],
+  ['g','Financial report (s. 720.303(7)) and any monthly income or expense statement to be considered at a meeting'],
+  ['h','Current insurance policies'],
+  ['i','Certification of each director (s. 720.3033(1)(a))'],
+  ['j','Contracts or transactions with a director, officer or entity in which a director is financially interested (as described in the statute)'],
+  ['k','Contracts or documents on conflicts of interest or possible conflicts (ss. 468.436(2)(b)6., 720.3033(2))'],
+  ['l','Notice and agenda of every members\' meeting, at least 14 days before; documents to be voted on or on the agenda at least 7 days before'],
+  ['m','Notice, agenda and required documents for every board meeting, by the date notice is required under s. 720.303(2)']
+ ];
+ var ALL=[],ITEMS=[],kind=document.getElementById('kind');
+ function add(type,box,id,text,cite){
   var l=document.createElement('label');l.className='item';
   var c=document.createElement('input');c.type='checkbox';c.id='i_'+id;c.dataset.id=id;
   var sp=document.createElement('span');sp.textContent=text+' ';
   var ct=document.createElement('span');ct.className='cite';ct.textContent=cite;sp.appendChild(ct);
-  l.appendChild(c);l.appendChild(sp);box.appendChild(l);ITEMS.push({id:id,text:text,cite:cite,el:c});c.addEventListener('change',calc);
+  l.appendChild(c);l.appendChild(sp);box.appendChild(l);ALL.push({type:type,id:id,text:text,cite:cite,el:c});c.addEventListener('change',calc);
  }
- SETUP.forEach(function(x){add(document.getElementById('setup'),x[0],x[1],x[2]);});
- DOCS.forEach(function(x){add(document.getElementById('docs'),'doc_'+x[0],x[1],S+'2.'+x[0]+'.');});
+ SETUP.forEach(function(x){add('condo',document.getElementById('setup'),x[0],x[1],x[2]);});
+ DOCS.forEach(function(x){add('condo',document.getElementById('docs'),'doc_'+x[0],x[1],S+'2.'+x[0]+'.');});
+ HOA_SETUP.forEach(function(x){add('hoa',document.getElementById('hoaSetup'),'hoa_'+x[0],x[1],x[2]);});
+ HOA_DOCS.forEach(function(x){add('hoa',document.getElementById('hoaDocs'),'hoa_doc_'+x[0],x[1],'720.303(4)(b)1.'+x[0]+'.');});
  function calc(){
+  var hoa=kind.value==='hoa';ITEMS=ALL.filter(function(i){return i.type===kind.value;});
+  document.querySelectorAll('[data-only]').forEach(function(e){e.hidden=e.dataset.only!==kind.value;});
   var have=ITEMS.filter(function(i){return i.el.checked;}),miss=ITEMS.filter(function(i){return !i.el.checked;});
   var score=Math.round(100*have.length/ITEMS.length);
   document.getElementById('oScore').textContent=score+'%';
@@ -129,16 +169,24 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
   var ol=document.getElementById('missing');ol.textContent='';
   miss.forEach(function(i){var li=document.createElement('li');li.dataset.id=i.id;li.textContent=i.text+' — '+i.cite;ol.appendChild(li);});
   document.getElementById('none').hidden=miss.length>0;
-  var u=document.getElementById('units').valueAsNumber,known=u>=1&&Number.isInteger(u),ts=document.getElementById('timeshare').checked,n=document.getElementById('appNote');
-  var applies=known&&u>=25&&!ts;
-  if(applies){n.innerHTML='<span class="warn">Likely applies:</span> the statute covers associations managing a condominium with 25 or more units that does not contain timeshare units.';}
+  var u=document.getElementById(hoa?'parcels':'units').valueAsNumber,known=u>=1&&Number.isInteger(u),ts=!hoa&&document.getElementById('timeshare').checked,n=document.getElementById('appNote');
+  var applies=known&&u>=(hoa?100:25)&&!ts;
+  if(hoa){n.innerHTML=applies?'<span class="warn">Likely applies:</span> the statute covers homeowners\' associations with 100 or more parcels.':known?'The statute\'s website rule covers 100 or more parcels, so it may not apply here. One line has no size limit: 720.303(4)(c) says every association makes its written record-keeping rules available to owners through its website or app. Ask your attorney how that applies to you.':'Enter the number of parcels, as a whole number, to see whether the requirement is likely to apply.';}
+  else if(applies){n.innerHTML='<span class="warn">Likely applies:</span> the statute covers associations managing a condominium with 25 or more units that does not contain timeshare units.';}
   else if(!known&&!ts){n.textContent='Enter the number of units, as a whole number, to see whether the requirement is likely to apply.';}
   else if(ts){n.textContent='The statute\'s website rule covers condominiums that do not contain timeshare units, so it may not apply here. Confirm with your attorney.';}
-  else{n.textContent='The statute\'s website rule covers 25 or more units, so it may not apply here. Some smaller associations still post these records voluntarily; confirm with your attorney.';}
-  document.getElementById('printHead').textContent='Summary printed '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})+' · '+(known?u:'?')+' units'+(ts?' (timeshare)':'')+' · Coverage '+score+'% ('+have.length+' of '+ITEMS.length+')';
-  window.checkResult={score:score,total:ITEMS.length,have:have.map(function(i){return i.id;}),missing:miss.map(function(i){return i.id;}),applies:applies};
+  else{n.textContent='The statute\'s website rule covers a condominium with 25 or more units, so it may not apply here. Some smaller associations still post these records voluntarily; confirm with your attorney.';}
+  document.getElementById('printHead').textContent='Summary printed '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})+' · '+(hoa?'HOA · ':'Condominium · ')+(known?u:'?')+(hoa?' parcels':' units')+(ts?' (timeshare)':'')+' · Coverage '+score+'% ('+have.length+' of '+ITEMS.length+')';
+  history.replaceState({checker:{kind:kind.value,units:document.getElementById('units').value,parcels:document.getElementById('parcels').value,timeshare:document.getElementById('timeshare').checked,on:ALL.filter(function(i){return i.el.checked;}).map(function(i){return i.id;})}},'');
+  document.getElementById('dueLink').href='florida-condo-records-request-deadline.html'+(hoa?'#hoa':'');
+  window.checkResult={type:kind.value,score:score,total:ITEMS.length,have:have.map(function(i){return i.id;}),missing:miss.map(function(i){return i.id;}),applies:applies};
   return window.checkResult;
  }
+ // Reload and Back: the answers live in this page's own history entry, because the browser doesn't put them back itself.
+ var FIELDS=['units','parcels'],was=history.state&&history.state.checker;
+ if(was){kind.value=was.kind;FIELDS.forEach(function(f){document.getElementById(f).value=was[f];});document.getElementById('timeshare').checked=was.timeshare;ALL.forEach(function(i){i.el.checked=was.on.indexOf(i.id)>=0;});}
+ else if(location.hash==='#hoa')kind.value='hoa';
+ kind.addEventListener('change',calc);document.getElementById('parcels').addEventListener('input',calc);
  document.getElementById('units').addEventListener('input',calc);document.getElementById('timeshare').addEventListener('change',calc);
  document.getElementById('print').addEventListener('click',function(){calc();window.print();});
  document.getElementById('all').addEventListener('click',function(){ITEMS.forEach(function(i){i.el.checked=true;});calc();});

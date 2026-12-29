@@ -41,7 +41,7 @@ fieldset label{font-weight:600}
  <label>Price per sq ft ($)<input id="rate" type="number" min="0" step="0.01" value="0.16"></label>
  <label>Supplies (% of price)<input id="supplies" type="number" min="0" step="0.5" value="6"></label>
  <label>Round-trip miles<input id="miles" type="number" min="0" step="1" value="18"></label>
- <label>Vehicle cost per mile ($)<input id="cpm" type="number" min="0" step="0.01" value="0.70"></label>
+ <label>Vehicle cost per mile ($)<input id="cpm" type="number" min="0" step="0.001" value="0.70"></label>
  <label>Frequency discount (%)<input id="disc" type="number" min="0" max="50" step="1" value="0"></label>
  <label>Target per labor hour ($)<input id="target" type="number" min="0" step="1" value="45"></label>
 </div></fieldset></div>
@@ -57,6 +57,8 @@ fieldset label{font-weight:600}
 <h2>Worked example</h2>
 <p>These are the numbers the calculator opens with. A 2,000 sq ft deep clean at 350 sq ft per labor hour takes 5.71 labor hours. At $0.16 per sq ft the price is $320.</p>
 <p>Supplies at 6% cost $19.20, and driving 18 miles at $0.70 costs $12.60. That leaves $288.20, or $50.44 per labor hour. To earn $45 an hour on this job, you could go no lower than $286.97.</p>
+<h2>What should I enter for vehicle cost per mile?</h2>
+<p>Your real cost if you know it: a year of fuel, insurance, repairs and lost value, divided by the miles you drove. If you don't, the IRS business rate is a common stand-in. It is <a href="https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027">76.5 cents a mile for 2027</a> and was 76 cents from July to December 2026. At 76.5 cents, the 18 miles above cost $13.77.</p>
 <h2>How do I find my cleaning speed?</h2>
 <p>Time your next few jobs. Divide the square feet by the total labor hours: two cleaners for two hours is four labor hours. Time deep cleans separately, because they are slower. The <a href="../guides/how-to-price-house-cleaning.html">house cleaning pricing guide</a> walks through the full method, including discounts and minimum charges.</p>
 <p><small>Minimums round up to whole cents. Hourly figures exclude taxes, overhead and unpaid travel time. Example defaults only, not market prices. Set prices for your area and your real costs. No data is collected or stored.</small></p>
@@ -68,38 +70,39 @@ fieldset label{font-weight:600}
  function calc(){
   const inputs=ids.map(id=>document.getElementById(id));
   const ver=document.getElementById('verdict');
-  // Whole units for area and speed. Other inputs permit hundredths.
+  // Whole units for area and speed. Other inputs permit hundredths, and cost per mile thousandths (the IRS rate for 2027 is $0.765).
+  const parts=el=>el.id==='cpm'?1000:100, fine=el=>{const x=el.valueAsNumber*parts(el);return Math.abs(x-Math.round(x))>1e-6;};
   const bad=inputs.filter((el,i)=>{
    const v=el.valueAsNumber;
    const invalid=!Number.isFinite(v)||v<Number(el.min)||v>1000000||
      (el.id==='supplies'&&v>=100)||(el.id==='disc'&&v>50)||
-     (i<2?!Number.isInteger(v):Math.abs(v*100-Math.round(v*100))>1e-7);
+     (i<2?!Number.isInteger(v):fine(el));
    el.setAttribute('aria-invalid',String(invalid));
    return invalid;
   });
-  const tooFine=el=>{const v=el.valueAsNumber;return inputs.indexOf(el)>1&&v>=Number(el.min)&&v<=(el.id==='disc'?50:el.id==='supplies'?99.99:1000000)&&Math.abs(v*100-Math.round(v*100))>1e-7;};
+  const tooFine=el=>{const v=el.valueAsNumber;return inputs.indexOf(el)>1&&v>=Number(el.min)&&v<=(el.id==='disc'?50:el.id==='supplies'?99.99:1000000)&&fine(el);};
   if(bad.length){
    document.querySelectorAll('.out b').forEach(el=>el.textContent='–');
    ver.className='card warn';
    ver.textContent='Check '+bad[0].parentElement.textContent.trim()+'. '+(
-     tooFine(bad[0])?'Use at most two decimals.':
+     tooFine(bad[0])?'Use at most '+(bad[0].id==='cpm'?'three':'two')+' decimals.':
      bad[0].id==='supplies'?'Use 0 to 99.99%.':
      bad[0].id==='disc'?'Use 0 to 50%.':
-     'Enter a value from '+bad[0].min+' to 1,000,000'+(inputs.indexOf(bad[0])<2?' in whole units.':' with at most two decimals.'));
+     'Enter a value from '+bad[0].min+' to 1,000,000'+(inputs.indexOf(bad[0])<2?' in whole units.':' with at most '+(bad[0].id==='cpm'?'three':'two')+' decimals.'));
    window.calcResult=null;return null;
   }
   ver.className='card';
   const [area,speed,rate,sup,miles,cpm,disc,target]=inputs.map((el,i)=>
-    BigInt(Math.round(el.valueAsNumber*(i<2?1:100))));
+    BigInt(Math.round(el.valueAsNumber*(i<2?1:parts(el)))));
   const ceil=(a,b)=>(a+b-1n)/b;
   // Keep the unrounded travel and percentage costs in the threshold calculation.
-  const top=target*area*10000n+miles*cpm*speed*100n;
-  const bottom=speed*(10000n-sup);
+  const top=target*area*100000n+miles*cpm*speed*100n;
+  const bottom=speed*(100000n-sup*10n);
   const floor=ceil(top,bottom);
   const list=ceil(floor*10000n,10000n-disc);
   const quote=(area*rate*(10000n-disc)+5000n)/10000n;
   const hours=Number(area)/Number(speed), price=Number(quote)/100;
-  const costs=Number(quote*sup+miles*cpm*100n)/1000000;
+  const costs=Number(quote*sup+miles*cpm*10n)/1000000;
   const perHour=(price-costs)/hours;
   const needed=Number(top)/Number(bottom)/100;
   const r={price,hours,costs,perHour,needed,floorCents:Number(floor),listCents:Number(list)};

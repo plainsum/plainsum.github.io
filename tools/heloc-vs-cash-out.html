@@ -27,7 +27,7 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin-top:.8rem}.links a{display:block;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:.8rem 1rem;color:var(--ink);text-decoration:none}.links a:hover{border-color:var(--blue)}.links b{display:block;color:var(--blue)}.links span{font-size:.95rem}
 .foot{background:var(--navy);color:#c9d3e6;font-size:.92rem}.foot>div{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem}.foot a{color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px}
 @media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}
-.scroll{overflow-x:auto}h1,h2,h3{overflow-wrap:anywhere}</style></head>
+.scroll{overflow-x:auto}h1,h2,h3{overflow-wrap:anywhere}input:disabled{background:#e6e9ef;color:#59647a;cursor:not-allowed}</style></head>
 <body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="rent-or-buy-calculator.html">Rent or buy</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html" aria-current="page">HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="index.html">All</a></nav></div></header>
 <main>
 <h1>HELOC, home equity loan or cash-out refinance: which costs you less?</h1>
@@ -35,9 +35,9 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <p class="fine">The numbers below are an example, not today's rates. Replace them with your statement and your quotes.</p>
 <div class="calc"><div>
 <fieldset><legend>Your mortgage now</legend><div class="grid">
- <label><span>Balance you owe ($)</span><input id="bal" type="number" min="1000" max="10000000" step="any" value="250000" inputmode="decimal"></label>
+ <label><span>Balance you owe ($)</span><small>Enter 0 if your home is paid off.</small><input id="bal" type="number" min="0" max="10000000" step="any" value="250000" inputmode="decimal"></label>
  <label><span>Current rate (%)</span><input id="rate" type="number" min="0" max="20" step="any" value="3.5" inputmode="decimal"></label>
- <label><span>Years left</span><input id="left" type="number" min="1" max="40" step="1" value="24" inputmode="numeric"></label>
+ <label><span>Years left</span><small>Part years work: 28 years 6 months is 28.5.</small><input id="left" type="number" min="1" max="40" step="any" value="24" inputmode="decimal"></label>
  <label><span>Cash you need ($)</span><input id="cash" type="number" min="1000" max="5000000" step="any" value="60000" inputmode="decimal"></label>
  <label><span>Years you expect to keep the loan</span><small>Until you sell, refinance or pay it off. Used for all three options.</small><input id="hold" type="number" min="1" max="40" step="1" value="7" inputmode="numeric"></label>
 </div></fieldset>
@@ -68,7 +68,7 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <tr><th scope="row" id="laterLabel">Payment later</th><td id="pl"></td><td id="pf2"></td><td id="ps2"></td></tr>
 <tr><th scope="row" id="owedLabel">Still owed</th><td id="ok"></td><td id="of"></td><td id="os"></td></tr></tbody></table></div>
 <p class="note" id="owedNote"></p>
-<p class="fine">HELOC and equity loan payments include your current mortgage. An option you repay faster has a higher payment but builds up less interest, even at the same rate.</p>
+<p class="fine"><span id="withFirst">HELOC and equity loan payments include your current mortgage.</span> An option you repay faster has a higher payment but builds up less interest, even at the same rate.</p>
 <h2>If the HELOC rate rises</h2>
 <p class="fine">A what-if, not a forecast. Each row assumes the higher rate from the first month.</p>
 <div class="scroll"><table><thead><tr><th scope="col">HELOC rate</th><th scope="col">HELOC cost</th><th scope="col">Cheapest</th></tr></thead><tbody id="stress"></tbody></table></div>
@@ -80,6 +80,8 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <section class="next" aria-label="Next steps"><h2>What do you want to do next?</h2><div class="links"><a class="carry" href="refinance-break-even.html"><b>Lower your rate</b><span>See the rate at which refinancing pays off, and the real break-even date.</span></a><a class="carry" href="mortgage-recast-calculator.html"><b>Use a lump sum</b><span>Lower your payment with a recast, or finish sooner by paying extra.</span></a><a href="mortgage-calculator.html"><b>See a full payment</b><span>Work out a new home's payment with tax, insurance, PMI and HOA.</span></a></div></section>
 <h2>What makes them different</h2>
 <p>A cash-out refinance puts a new rate on everything you owe. A HELOC or a home equity loan leaves your first mortgage alone, but a HELOC's rate can rise.</p>
+<h2>Home equity loan or HELOC on a paid-off house</h2>
+<p>If you owe nothing on the home, enter 0 as the balance. The refinance then becomes a new mortgage for only the cash you need, so there's no low first rate to lose. That removes the biggest drawback of a cash-out refinance, and its closing costs matter more. Not every lender offers all three on a home without a mortgage, so ask before you compare quotes.</p>
 <h2>Is the interest tax deductible?</h2>
 <p>It depends on what you spend the money on, not on which of the three you choose. Interest on the cash you take out counts as deductible home mortgage interest only if you itemize and use that money to buy, build or substantially improve the home that secures the loan, which must be your main or second home. Paying off cards or buying a car with it doesn't count. Different rules can apply to money used for a business, investments or college. The limit is $750,000 of home loans in total ($375,000 if married filing separately), or more for loans from before December 16, 2017. Source: <a href="https://www.irs.gov/publications/p936">IRS Publication 936</a>. The costs above don't include any tax saving.</p>
 <p class="fine">For education only. This isn't an offer of credit, a rate quote or financial advice. We're not a lender or broker and aren't paid by one. All three options use your home as collateral, so you could lose it if you can't repay. Government guide: <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/">what a HELOC is (CFPB)</a>. Not taking cash out? <a href="refinance-break-even.html">Find your refinance target rate</a>.</p>
@@ -168,9 +170,9 @@ const Refi = (() => {
       stress: [0, 1, 2, 3].map(p => ({ up: p, keep: keep(a.lineRate + p) })) };
   };
   // A lump sum used three ways, plus doing nothing. Cost = interest over the months kept, plus fees.
-  // `extra`: pay the lump sum but keep making today's payment. `recast`: the lender resets the payment on the lower balance, same rate and end date.
+  // `extra`: pay the lump sum but keep making today's payment. `pay` is today's real payment when earlier extra payments left it above what the balance needs. `recast`: the lender resets the payment on the lower balance, same rate and end date.
   const recast = a => {
-    const H = a.hold, b = a.bal - a.lump, now = pay(a.bal, a.rate, a.left), i = a.rate / 1200;
+    const H = a.hold, b = a.bal - a.lump, now = Math.max(a.pay || 0, pay(a.bal, a.rate, a.left)), i = a.rate / 1200;
     const steps = m => { let x = b, sum = 0, k = 0; while (x > 1e-6 && k < m) { const t = x * i; sum += t; x = Math.max(0, x + t - now); k++; } return { sum, k, x }; };
     const all = steps(a.left), kept = steps(H), low = pay(b, a.rate, a.left), nothing = interest(a.bal, a.rate, a.left, H);
     const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
@@ -266,9 +268,11 @@ function start(render, arrived = () => {}) {
   addEventListener('hashchange', () => { take(); render(); }); addEventListener('pageshow', render); render();
 }
 start(() => {
-  const v = read(); if (!v) { window.result = null; return; }
-  const a = { ...v }; for (const k of ['left', 'draw', 'repay', 'loanTerm', 'term', 'hold']) a[k] = v[k] * 12;
-  const r = Refi.equity(a), yrs = span(a.hold), io = a.draw > 0; window.result = r; carry(v);
+  const free = $('bal').value !== '' && +$('bal').value === 0;      // a paid-off home has no rate or years left to ask about
+  for (const k of ['rate', 'left']) { $(k).disabled = free; $(k).toggleAttribute('data-own', free); if (free) $(k).setAttribute('aria-invalid', 'false'); }
+  const v = read(); if (v && free) Object.assign(v, { rate: 0, left: 1 }); if (!v) { window.result = null; return; }
+  const a = { ...v }; for (const k of ['left', 'draw', 'repay', 'loanTerm', 'term', 'hold']) a[k] = Math.round(v[k] * 12);
+  const r = Refi.equity(a), yrs = span(a.hold), io = a.draw > 0; window.result = r; carry(free ? {} : v); $('withFirst').hidden = free;
   if (!finite(r)) return;
   const names = { keep: 'the HELOC', fixed: 'the home equity loan', swap: 'the cash-out refinance' }, short = { keep: 'HELOC', fixed: 'Equity loan', swap: 'Cash-out' };
   const rank = c => Object.keys(names).sort((x, y) => c[x] - c[y]);

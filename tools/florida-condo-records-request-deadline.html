@@ -41,7 +41,7 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <label for="rec">Date the written request was received<input id="rec" type="date"></label>
 <label for="hol">Holidays your association does not count (optional, one per line, like 2027-01-18 or 1/18/2027)<textarea id="hol" rows="3" placeholder="2027-01-18"></textarea></label>
 <p id="holNote" class="warn" role="status"></p>
-<label for="mtg" data-only="condo">Upcoming unit owner meeting (optional; associations with 25+ units)<input id="mtg" type="date"></label>
+<label for="mtg"><span data-only="condo">Upcoming unit owner meeting (optional; condominiums with 25 or more units)</span><span data-only="hoa" hidden>Upcoming members' meeting (optional; HOAs with 100 or more parcels)</span><input id="mtg" type="date"></label>
 </div>
 <div class="answer out" id="out" aria-live="polite"><div><b>—</b><span>Enter the date the request arrived</span></div></div></div>
 <h2>What the dates mean</h2>
@@ -51,13 +51,13 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <li><strong>Minimum damages (only for a willful failure):</strong> an owner denied access may recover actual damages or minimum damages of $50 per calendar day for up to 10 days, starting on the 11th working day. A person who prevails in an enforcement action may also recover reasonable attorney fees from the person in control of the records who, directly or indirectly, knowingly denied access.</li>
 <li><strong>Checklist:</strong> with the response, give the requester a checklist of the records made available and any records not made available, and keep it for 7 years. Delivering it creates a rebuttable presumption that the association complied.</li>
 <li><strong>Website shortcut:</strong> if the requested records are posted on the association's website or app, the association may meet the request by directing the owner there.</li>
-<li><strong>Owner meetings (associations under the website rule, 25 or more units):</strong> post the notice and agenda on the website at least 14 days before, and documents to be voted on at least 7 days before (718.111(12)(g)2.m.).</li>
+<li><strong>Owner meetings (condominiums under the website rule, 25 or more units):</strong> post the notice and agenda on the website at least 14 days before, and documents to be voted on at least 7 days before (718.111(12)(g)2.m.).</li>
 </ul>
 <ul data-only="hoa" id="hoa-notes" hidden>
 <li><strong>Access deadline:</strong> records available within 10 business days after the board or its designee receives the parcel owner's written request (720.303(5)(a)).</li>
 <li><strong>Presumption:</strong> missing that deadline creates a rebuttable presumption of willful failure only if the written request was submitted by certified mail, return receipt requested (720.303(5)(b)).</li>
 <li><strong>Minimum damages (only for a willful failure):</strong> a member denied access may recover actual damages or minimum damages of $50 per calendar day for up to 10 days, starting on the 11th business day after receipt of the request (720.303(5)(c)).</li>
-<li><strong>Records:</strong> association records are kept in Florida for at least 7 years. HOAs with 100 or more parcels must also post the documents listed in 720.303(4)(b) on a website or app.</li>
+<li><strong>Records:</strong> most association records are kept for at least 7 years; bids and voting papers for at least 1 year. HOAs with 100 or more parcels must also post the documents listed in 720.303(4)(b) on a website or app, a members' meeting notice and agenda at least 14 days ahead, and documents to be voted on at least 7 days ahead: <a href="florida-condo-website-checker.html#hoa">check your HOA's list</a>.</li>
 </ul>
 <h2 id="letter">Records request letter for owners</h2>
 <p>Copy the letter, fill in the parts in [brackets] and keep a copy. The association type chosen above decides which letter you see.</p>
@@ -112,7 +112,7 @@ I may use my own phone to photograph or scan them, which the law allows at no ch
 <details><summary>What can the association charge for copies?</summary><p data-only="condo">Copies are at the owner's reasonable expense. The condo records section sets no price per page. Taking your own photos or scans with a phone or other portable device is free.</p><p data-only="hoa" hidden>Up to 25 cents a page on the association's own copier. If finding and copying the records takes more than half an hour, it can also charge for staff time, at no more than $20 an hour, but not when 25 or fewer pages are copied. If it has no copier where the records are kept, or you want more than 25 pages, it can use a copy shop and charge the actual cost. Taking your own photos or scans with a phone or other portable device is free.</p></details>
 <details><summary>Can the association refuse some records?</summary><p>Yes. Both laws close some records to owners, such as papers protected by lawyer-client privilege and personnel records of employees.<span data-only="condo"> A renter can see only the declaration, the bylaws and rules, and certain inspection reports.</span></p></details>
 <p class="fine">Working and business days are not defined in these chapters, so this calculator counts Monday to Friday and skips any holidays you list. Source: Fla. Stat. <a href="https://www.flsenate.gov/Laws/Statutes/2026/718.111">718.111(12)</a> and <a href="https://www.flsenate.gov/Laws/Statutes/2026/720.303">720.303(4)-(5)</a> (2026). Letter and answers checked against both sections on December 26, 2026. This is general information, not legal advice. For a dispute, ask a Florida attorney. Nothing you enter leaves this page.</p>
-<p class="fine">Also free: the <a href="florida-condo-website-checker.html">Florida condo website checker</a>.</p>
+<p class="fine">Also free: the <a href="florida-condo-website-checker.html">Florida condo and HOA website checker</a>.</p>
 </main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../index.html">PlainSum Studio</a></div></footer>
 <script>
 const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))},iso=d=>d.toISOString().slice(0,10),add=(d,n)=>new Date(d.getTime()+n*864e5);
@@ -120,7 +120,7 @@ const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:
 function work(s,n,h){let d=D(s),l=n;while(l){d=add(d,1);const w=d.getUTCDay();if(w>0&&w<6&&!h.has(iso(d)))l--}return d}
 function calc(){const hoa=document.getElementById('reg').value==='hoa',unit=hoa?'business':'working';
  document.querySelectorAll('[data-only]').forEach(el=>{el.hidden=el.dataset.only!==(hoa?'hoa':'condo')});
- const r=document.getElementById('rec').value,m=hoa?'':document.getElementById('mtg').value;
+ const r=document.getElementById('rec').value,m=document.getElementById('mtg').value;
  // Every date on a line counts, with or without words around it. A line with no date, or an impossible one, is named, never skipped in silence.
  const read=x=>{const a=x.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/),b=x.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/),p=a?a.slice(1):b?[b[3],b[1],b[2]]:null;
   if(!p)return null;const s=p[0]+'-'+p[1].padStart(2,'0')+'-'+p[2].padStart(2,'0');return iso(D(s))===s?s:null};
@@ -131,12 +131,14 @@ function calc(){const hoa=document.getElementById('reg').value==='hoa',unit=hoa?
    [fmt(st),'If the failure is willful, $50/day minimum damages start (11th '+unit+' day)'],
    [fmt(cap),'Last day counted for minimum damages (minimum damages cap at $500; actual damages are separate)'],
    hoa?['Sent how?','The willfulness presumption applies only to requests sent by certified mail, return receipt requested']:['7 years','Keep the records checklist after you respond'])}
- if(m){cells.push([fmt(add(D(m),-14)),'Owner meeting notice and agenda posted by'],[fmt(add(D(m),-7)),'Documents to be voted on posted by'])}
+ if(m){cells.push([fmt(add(D(m),-14)),(hoa?'Members\'':'Owner')+' meeting notice and agenda posted online by'],[fmt(add(D(m),-7)),'Documents to be voted on posted online by'])}
  document.getElementById('out').innerHTML=cells.length?cells.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join(''):'<div><b>—</b><span>Enter the date the request arrived</span></div>'}
 document.getElementById('copy').addEventListener('click',async()=>{const el=document.getElementById(document.getElementById('reg').value+'-letter'),say=t=>{document.getElementById('copied').textContent=t};
  try{await navigator.clipboard.writeText(el.textContent);say(el.id==='hoa-letter'?'Copied. Paste it into a document, print it and send it by certified mail, return receipt requested.':'Copied. Paste it into a document or an email.')}
  catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);say('The letter is selected. Copy it with your keyboard or menu.')}});
 document.getElementById('reg').addEventListener('change',()=>{document.getElementById('copied').textContent=''});
-['reg','rec','hol','mtg'].forEach(i=>document.getElementById(i).addEventListener('input',calc));addEventListener('pageshow',calc);calc();
+['reg','rec','hol','mtg'].forEach(i=>document.getElementById(i).addEventListener('input',calc));addEventListener('pageshow',calc);
+if(location.hash==='#hoa'&&!history.state)document.getElementById('reg').value='hoa';   // from the website checker; a later choice wins
+document.getElementById('reg').addEventListener('change',()=>history.replaceState({reg:1},''));calc();
 </script>
 </body></html>

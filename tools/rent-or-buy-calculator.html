@@ -43,7 +43,7 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 </div></fieldset>
 <fieldset><legend>The home</legend><div class="grid two">
  <label><span>Home price ($)</span><input id="price" type="number" min="10000" max="50000000" step="any" value="400000" inputmode="decimal"></label>
- <label><span>Down payment ($)</span><input id="down" type="number" min="0" max="50000000" step="any" value="80000" inputmode="decimal"></label>
+ <label><span>Down payment ($)</span><small>Paying cash? Enter the full price.</small><input id="down" type="number" min="0" max="50000000" step="any" value="80000" inputmode="decimal"></label>
  <label><span>Interest rate (%)</span><input id="rate" type="number" min="0" max="20" step="any" value="6.5" inputmode="decimal"></label>
  <label><span>Loan term</span><select id="term"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></label>
 </div>
@@ -178,9 +178,9 @@ const Refi = (() => {
       stress: [0, 1, 2, 3].map(p => ({ up: p, keep: keep(a.lineRate + p) })) };
   };
   // A lump sum used three ways, plus doing nothing. Cost = interest over the months kept, plus fees.
-  // `extra`: pay the lump sum but keep making today's payment. `recast`: the lender resets the payment on the lower balance, same rate and end date.
+  // `extra`: pay the lump sum but keep making today's payment. `pay` is today's real payment when earlier extra payments left it above what the balance needs. `recast`: the lender resets the payment on the lower balance, same rate and end date.
   const recast = a => {
-    const H = a.hold, b = a.bal - a.lump, now = pay(a.bal, a.rate, a.left), i = a.rate / 1200;
+    const H = a.hold, b = a.bal - a.lump, now = Math.max(a.pay || 0, pay(a.bal, a.rate, a.left)), i = a.rate / 1200;
     const steps = m => { let x = b, sum = 0, k = 0; while (x > 1e-6 && k < m) { const t = x * i; sum += t; x = Math.max(0, x + t - now); k++; } return { sum, k, x }; };
     const all = steps(a.left), kept = steps(H), low = pay(b, a.rate, a.left), nothing = interest(a.bal, a.rate, a.left, H);
     const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
@@ -289,7 +289,7 @@ addEventListener('resize', plot);
 const yrs = n => n + (n === 1 ? ' year' : ' years');
 start(() => {
   const v = read(); if (!v) { const bad = document.querySelector('[aria-invalid=true]'); if ($('more').contains(bad)) $('more').open = true; window.result = null; return; }
-  if (v.down >= v.price) { $('error').textContent = 'Check "Down payment ($)": it must be less than the home price.'; $('results').hidden = true; window.result = null; return; }
+  if (v.down > v.price) { $('error').textContent = 'Check "Down payment ($)": it must not be more than the home price.'; $('results').hidden = true; window.result = null; return; }
   const a = { ...v, term: +$('term').value * 12 }, r = Refi.rentorbuy(a); window.result = r; if (!finite(r)) return;
   const who = r.lead > 0 ? 'buying' : 'renting';
   $('verdict').textContent = Math.abs(r.lead) < 1 ? `After ${yrs(v.stay)}, buying and renting come out the same.` : `After ${yrs(v.stay)}, ${who} leaves you ${usd(Math.abs(r.lead))} better off.`;

@@ -37,7 +37,7 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <fieldset><legend>Your mortgage now</legend><div class="grid">
  <label><span>Balance you owe ($)</span><input id="bal" type="number" min="1000" max="10000000" step="any" value="320000" inputmode="decimal"></label>
  <label><span>Current rate (%)</span><input id="rate" type="number" min="0" max="20" step="any" value="7.25" inputmode="decimal"></label>
- <label><span>Years left</span><input id="left" type="number" min="1" max="40" step="1" value="24" inputmode="numeric"></label>
+ <label><span>Years left</span><small>Part years work: 28 years 6 months is 28.5.</small><input id="left" type="number" min="1" max="40" step="any" value="24" inputmode="decimal"></label>
  <label><span>Mortgage insurance per month ($)</span><input id="miNow" type="number" min="0" max="5000" step="any" value="0" inputmode="decimal"></label>
 </div></fieldset>
 <fieldset><legend>The refinance offer</legend><div class="grid">
@@ -169,9 +169,9 @@ const Refi = (() => {
       stress: [0, 1, 2, 3].map(p => ({ up: p, keep: keep(a.lineRate + p) })) };
   };
   // A lump sum used three ways, plus doing nothing. Cost = interest over the months kept, plus fees.
-  // `extra`: pay the lump sum but keep making today's payment. `recast`: the lender resets the payment on the lower balance, same rate and end date.
+  // `extra`: pay the lump sum but keep making today's payment. `pay` is today's real payment when earlier extra payments left it above what the balance needs. `recast`: the lender resets the payment on the lower balance, same rate and end date.
   const recast = a => {
-    const H = a.hold, b = a.bal - a.lump, now = pay(a.bal, a.rate, a.left), i = a.rate / 1200;
+    const H = a.hold, b = a.bal - a.lump, now = Math.max(a.pay || 0, pay(a.bal, a.rate, a.left)), i = a.rate / 1200;
     const steps = m => { let x = b, sum = 0, k = 0; while (x > 1e-6 && k < m) { const t = x * i; sum += t; x = Math.max(0, x + t - now); k++; } return { sum, k, x }; };
     const all = steps(a.left), kept = steps(H), low = pay(b, a.rate, a.left), nothing = interest(a.bal, a.rate, a.left, H);
     const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
@@ -268,7 +268,7 @@ function start(render, arrived = () => {}) {
 }
 start(() => {
   const v = read(); if (!v) { window.result = null; return; }
-  const a = { ...v, left: v.left * 12, term: v.term * 12, hold: v.hold * 12, financed: $('financed').value === '1' }, r = Refi.refi(a), yrs = span(a.hold);
+  const a = { ...v, left: Math.round(v.left * 12), term: v.term * 12, hold: v.hold * 12, financed: $('financed').value === '1' }, r = Refi.refi(a), yrs = span(a.hold);
   window.result = r; carry(v);
   if (!finite(r)) return;
   const saves = r.savesAtHold, up = r.drop < 0, f = r.fair, flips = f !== null && Math.abs(saves) >= 1 && Math.abs(f) >= 1 && (f > 0) !== (saves > 0);

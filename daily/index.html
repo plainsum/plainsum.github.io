@@ -21,7 +21,7 @@
   .rules h2 { font-size:1em; margin:.2em 0 .4em; }
   .rules ul { margin:0; padding-left:1.2em; }
   .rules li { margin:.2em 0; }
-  #board { display:grid; gap:0; margin:0 auto; touch-action:manipulation; user-select:none; }
+  #board { display:grid; gap:0; margin:0 auto; touch-action:manipulation; user-select:none; justify-content:center; }
   .cell { display:flex; align-items:center; justify-content:center; font-weight:700; background:#fff; border:1px solid #9aa3b2; font-size:calc(var(--cell) * .55); width:var(--cell); height:var(--cell); cursor:pointer; }
   .cell.given { background:var(--tint); cursor:default; }
   .cell.sel { box-shadow: inset 0 0 0 4px var(--accent); }
@@ -34,6 +34,8 @@
   #done { display:none; background:#fff; border:2px solid var(--ok); border-radius:14px; padding:14px; margin:14px 0; text-align:center; }
   #done pre { font:inherit; white-space:pre-wrap; background:var(--tint); padding:10px; border-radius:8px; text-align:left; }
   .about { max-width:640px; margin:20px auto; padding:0 16px 30px; color:var(--muted); font-size:.85em; }
+  .tools { justify-content:center; }
+  #older { text-align:center; }
   .sr { position:absolute; left:-9999px; }
 </style>
 <link rel="canonical" href="https://plainsum.github.io/daily/">
@@ -49,22 +51,23 @@
       <button id="smaller" aria-label="A− Smaller text">A−</button>
       <button id="larger" aria-label="A+ Larger text">A+</button>
     </div>
-    <div>
-      <button id="check">Check</button>
-      <button id="hint">Hint</button>
-      <button id="reset">Clear</button>
-    </div>
   </div>
   <section class="rules" id="rules" aria-live="polite"></section>
+  <p id="older" hidden><span></span> <button>Finish it</button></p>
   <div id="board" role="grid" aria-label="Puzzle grid"></div>
-  <div id="pad" aria-label="Number pad"></div>
+  <div id="pad" role="group" aria-label="Number pad"></div>
+  <div class="bar tools">
+    <button id="check" disabled>Check</button>
+    <button id="hint" disabled>Hint</button>
+    <button id="reset" disabled>Clear</button>
+  </div>
   <div id="status" role="status"></div>
   <section id="done" aria-live="polite">
     <h2>Solved!</h2>
     <pre id="share"></pre>
     <button class="primary" id="copy">Copy result</button>
     <p id="streak"></p>
-    <p id="after">A new grid arrives tomorrow. Prefer paper? Large-print books and printable packs are on our <a href="../puzzles/">PlainSum</a> page.</p>
+    <p id="after"><span id="when">A new grid arrives tomorrow.</span> <button id="today" hidden>Play today's grid</button> Prefer paper? Large-print books and printable packs are on our <a href="../puzzles/">PlainSum</a> page.</p>
   </section>
 <div class="about">
   Every puzzle has exactly one solution and can be solved by logic alone, without guessing. Your progress and streak are kept only on this device; there is no tracking.
@@ -82,20 +85,21 @@
                   "A number outside the grid tells how many buildings you see from that side: taller buildings hide shorter ones behind them."]
   };
   const NAMES = { binary: "Binary", skyscrapers: "Skyscraper" };
-  let P, day, grid, last = 0, wonAt = 0, sel = null, hints = 0, checks = 0, start = 0, elapsed = 0, timerId = null, finished = false;
+  let P, day, grid, last = 0, wonAt = 0, sel = null, marks = new Set(), undo = null, hints = 0, checks = 0, start = 0, elapsed = 0, width = 0, timerId = null, finished = false;
 
   const pad2 = (n) => String(n).padStart(2, "0");
   const iso = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   const fmt = (s) => `${Math.floor(s / 60)}:${pad2(Math.floor(s % 60))}`;
   // Progress lives in memory first, so the game still works when storage is blocked (private mode, portal iframes).
   const mem = {};
+  const unsaved = new Set();   // keys whose last write failed: only for these is memory newer than storage
   const store = (k, v) => {
     if (v === undefined) {
-      try { const x = localStorage.getItem("qgd:" + k); if (x !== null) return JSON.parse(x); } catch (e) { /* storage blocked */ }
+      if (!unsaved.has(k)) try { const x = localStorage.getItem("qgd:" + k); if (x !== null) return JSON.parse(x); } catch (e) { /* storage blocked */ }
       return k in mem ? JSON.parse(mem[k]) : null;
     }
     mem[k] = JSON.stringify(v);
-    try { localStorage.setItem("qgd:" + k, mem[k]); } catch (e) { /* storage blocked: memory only */ }
+    try { localStorage.setItem("qgd:" + k, mem[k]); unsaved.delete(k); } catch (e) { unsaved.add(k); }
   };
 
   function pickLevel(levels) {
@@ -105,12 +109,24 @@
     return levels[n - 1];
   }
 
+  const dayBefore = (s) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() - 1); return iso(d); };
+
   function pickDay(days) {
     const today = iso(new Date());
     const want = new URLSearchParams(location.search).get("d");
     const ok = days.filter((d) => d.date <= today);           // never show future puzzles
     const hit = want && ok.find((d) => d.date === want);
-    return hit || ok[ok.length - 1] || days[0];               // before launch: show day 1 as a preview
+    return hit || dayOn(days, today);
+  }
+
+  function dayOn(days, today) {
+    const ok = days.filter((d) => d.date <= today);
+    if (!ok.length) return days[0];                           // before launch: show day 1 as a preview
+    const newest = ok[ok.length - 1];
+    if (newest.date === today || ok.length < days.length) return newest;
+    // Past the end of the file: start it again (whole weeks, so the weekday rhythm holds) instead of freezing on the last day.
+    const n = Math.round((new Date(today + "T12:00:00") - new Date(days[0].date + "T12:00:00")) / 864e5);
+    return Object.assign({}, days[n % days.length], { date: today, number: n + 1 });
   }
 
   function isGiven(r, c) {
@@ -121,21 +137,22 @@
   function build() {
     const n = day.size, sky = day.kind === "skyscrapers", span = sky ? n + 2 : n;
     const cell = Math.min(64 * getFs(), Math.floor((Math.min(window.innerWidth, 640) - 40) / span));
-    const b = $("board");
+    const b = $("board"), refocus = b.contains(document.activeElement);
+    width = window.innerWidth;
     b.style.setProperty("--cell", cell + "px");
     b.style.gridTemplateColumns = `repeat(${span}, ${cell}px)`;
     b.innerHTML = "";
-    const clue = (v) => { const e = document.createElement("div"); e.className = "clue"; e.setAttribute("role", "gridcell"); e.textContent = v ?? ""; if (v != null && v !== "") e.setAttribute("aria-label", "Clue: " + v); return e; };
+    const clue = (v, where) => { const e = document.createElement("div"); e.className = "clue"; e.setAttribute("role", "gridcell"); e.textContent = v ?? ""; if (v != null && v !== "") e.setAttribute("aria-label", `Clue from the ${where}: ${v}`); return e; };
     for (let R = 0; R < span; R++) {
       const line = document.createElement("div"); line.setAttribute("role", "row"); line.style.display = "contents"; b.appendChild(line);   // screen readers need rows; the layout stays one grid
       for (let C = 0; C < span; C++) {
         if (sky) {
           const corner = (R === 0 || R === n + 1) && (C === 0 || C === n + 1);
           if (corner) { line.appendChild(clue("")); continue; }
-          if (R === 0) { line.appendChild(clue(day.puzzle.top[C - 1])); continue; }
-          if (R === n + 1) { line.appendChild(clue(day.puzzle.bottom[C - 1])); continue; }
-          if (C === 0) { line.appendChild(clue(day.puzzle.left[R - 1])); continue; }
-          if (C === n + 1) { line.appendChild(clue(day.puzzle.right[R - 1])); continue; }
+          if (R === 0) { line.appendChild(clue(day.puzzle.top[C - 1], "top, column " + C)); continue; }
+          if (R === n + 1) { line.appendChild(clue(day.puzzle.bottom[C - 1], "bottom, column " + C)); continue; }
+          if (C === 0) { line.appendChild(clue(day.puzzle.left[R - 1], "left, row " + R)); continue; }
+          if (C === n + 1) { line.appendChild(clue(day.puzzle.right[R - 1], "right, row " + R)); continue; }
         }
         const r = sky ? R - 1 : R, c = sky ? C - 1 : C;
         const e = document.createElement("div");
@@ -153,15 +170,18 @@
     for (const v of vals) { const k = document.createElement("button"); k.textContent = v; k.onclick = () => put(v); padEl.appendChild(k); }
     const er = document.createElement("button"); er.textContent = "Erase"; er.onclick = () => put(null); padEl.appendChild(er);
     paint();
+    if (refocus && sel) focusCell(sel[0], sel[1]);
   }
 
-  function paint(errs = new Set()) {
+  const focusCell = (r, c) => { const el = document.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`); if (el) el.focus(); };
+
+  function paint() {
     document.querySelectorAll(".cell").forEach((e) => {
       const r = +e.dataset.r, c = +e.dataset.c, v = grid[r][c];
       e.textContent = v === null ? "" : v;
       e.classList.toggle("sel", !!sel && sel[0] === r && sel[1] === c);
-      e.classList.toggle("err", errs.has(r + "," + c));
-      e.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}: ${v === null ? "empty" : v}${isGiven(r, c) ? ", given" : ""}`);
+      const bad = marks.has(r + "," + c); e.classList.toggle("err", bad);
+      e.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}: ${v === null ? "empty" : v}${isGiven(r, c) ? ", given" : ""}${bad ? ", check again" : ""}`);
     });
   }
 
@@ -169,22 +189,26 @@
     if (finished || isGiven(r, c)) return;
     if (day.kind === "binary" && sel && sel[0] === r && sel[1] === c) {
       const v = grid[r][c]; grid[r][c] = v === null ? 0 : v === 0 ? 1 : null;   // tap again cycles empty → 0 → 1
-      after();
+      changed(r, c);
     }
-    sel = [r, c]; paint();
-    const el = document.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`); if (el) el.focus();
+    sel = [r, c]; paint(); focusCell(r, c);
   }
 
   function put(v) {
     if (finished || !sel || isGiven(sel[0], sel[1])) return;
-    grid[sel[0]][sel[1]] = v; after();
+    grid[sel[0]][sel[1]] = v; changed(sel[0], sel[1]);
   }
+
+  // A mark from Check stays until its own cell changes, so it survives scrolling, resizing and moving around.
+  function changed(r, c) { marks.delete(r + "," + c); setUndo(null); after(); }
+  function setUndo(g) { undo = g; $("reset").textContent = g ? "Undo clear" : "Clear"; }
+  const again = () => `${marks.size} cell${marks.size > 1 ? "s" : ""} to look at again.`;
 
   function after() {
     if (!start) { start = last = Date.now(); timerId = setInterval(tick, 1000); }
     save(); paint();
     if (grid.every((row, r) => row.every((v, c) => v === day.solution[r][c]))) win();
-    else $("status").textContent = "";
+    else $("status").textContent = marks.size ? again() : "";
   }
 
   // Counts time spent with the page in view: a longer gap means the page was hidden or the device asleep.
@@ -192,10 +216,10 @@
 
   function check() {
     checks++;
-    const errs = new Set();
-    grid.forEach((row, r) => row.forEach((v, c) => { if (v !== null && v !== day.solution[r][c]) errs.add(r + "," + c); }));
-    paint(errs);
-    $("status").textContent = errs.size ? `${errs.size} cell${errs.size > 1 ? "s" : ""} to look at again.` : "Everything so far is correct.";
+    marks.clear();
+    grid.forEach((row, r) => row.forEach((v, c) => { if (v !== null && v !== day.solution[r][c]) marks.add(r + "," + c); }));
+    paint();
+    $("status").textContent = marks.size ? again() : "Everything so far is correct.";
   }
 
   function hint() {
@@ -205,24 +229,31 @@
     if (!empty.length) return;
     const [r, c] = empty[0];
     grid[r][c] = day.solution[r][c]; hints++; sel = [r, c];
-    after();
-    $("status").textContent = `Hint: row ${r + 1}, column ${c + 1}.`;
+    changed(r, c);
+    if (!finished) $("status").textContent = `Hint: row ${r + 1}, column ${c + 1}.`;
   }
 
   function win() {
     finished = true; wonAt = Date.now(); clearInterval(timerId); tick();
     if (PORTAL) { winLevel(); return; }
     const last = store("last"), streak = store("streak") || 0;
-    const prev = new Date(day.date + "T12:00:00"); prev.setDate(prev.getDate() - 1);
-    const s = last >= day.date ? streak : last === iso(prev) ? streak + 1 : 1;   // an older puzzle never touches the streak
+    const s = last >= day.date ? streak : last === dayBefore(day.date) ? streak + 1 : 1;   // an older puzzle never touches the streak
     if (!(last >= day.date)) { store("last", day.date); store("streak", s); }
     const marks = hints === 0 ? "🟩🟩🟩" : hints <= 2 ? "🟩🟩⬜" : "🟩⬜⬜";
     const text = `PlainSum Daily #${day.number}\n${NAMES[day.kind]} ${day.size}×${day.size} (${day.grade})\n⏱ ${fmt(elapsed)} · ${hints} hint${hints === 1 ? "" : "s"} ${marks}`;
     $("share").textContent = text;
     $("streak").textContent = `Daily streak: ${s} day${s === 1 ? "" : "s"}.`;
+    whenNext();
     $("done").style.display = "block";
     $("status").textContent = "Solved. Well done.";
-    save(true);
+    save(true); offerOlder();
+  }
+
+  // Finished after midnight, or an older grid: the next one is already here.
+  function whenNext() {
+    const today = iso(new Date()), early = today < P.days[0].date, ready = !early && day.date < today && !(store("g:" + today) || {}).done;
+    $("when").textContent = early ? `Your next new grid arrives on ${longDay(P.days[1])}.` : ready ? "Today's grid is ready." : "A new grid arrives tomorrow.";
+    $("today").hidden = !ready;
   }
 
   function winLevel() {
@@ -249,34 +280,83 @@
   function save(done) { store("g:" + day.date, { grid, hints, done: !!done || finished, elapsed }); }
 
   function getFs() { return +(store("fs") || 1); }
-  function setFs(v) { v = Math.max(0.9, Math.min(1.6, v)); store("fs", v); document.documentElement.style.setProperty("--fs", v); build(); }
+  function setFs(v) { v = Math.max(0.9, Math.min(1.6, v)); store("fs", v); document.documentElement.style.setProperty("--fs", v); if (day) build(); }
+
+  // Moving to a cell with Tab selects it, so the grid can be played without a mouse. Not done on focus: a tap focuses
+  // the cell first, and the tap would then count as the second one.
+  function selectFocused() {
+    const f = document.activeElement;
+    if (!finished && f && f.classList.contains("cell")) sel = [+f.dataset.r, +f.dataset.c];
+  }
+  document.addEventListener("keyup", (e) => { if (e.key === "Tab") { selectFocused(); paint(); } });
 
   document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;   // browser shortcuts such as Ctrl+0 aren't moves
+    selectFocused();
     if (!sel || finished) return;
+    if ((e.key === "Enter" || e.key === " ") && document.activeElement.classList.contains("cell")) { e.preventDefault(); tap(sel[0], sel[1]); return; }
     const n = day.size, mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
-    if (mv) { e.preventDefault(); sel = [(sel[0] + mv[0] + n) % n, (sel[1] + mv[1] + n) % n]; paint(); const el = document.querySelector(`.cell[data-r="${sel[0]}"][data-c="${sel[1]}"]`); if (el) el.focus(); return; }
+    if (mv) { e.preventDefault(); sel = [(sel[0] + mv[0] + n) % n, (sel[1] + mv[1] + n) % n]; paint(); focusCell(sel[0], sel[1]); return; }
     if (e.key === "Backspace" || e.key === "Delete") { put(null); return; }
     const d = parseInt(e.key, 10);
     if (!isNaN(d) && (day.kind === "binary" ? d <= 1 : d >= 1 && d <= n)) put(d);
   });
 
   $("check").onclick = check; $("hint").onclick = hint;
-  $("reset").onclick = () => { if (finished) return; grid = day.puzzle.givens.map((row) => row.map((v) => v)); after(); };
+  $("reset").onclick = () => { 
+    if (finished) return;
+    const was = grid;
+    if (undo) { grid = undo; setUndo(null); }
+    else if (started()) { grid = blank(); setUndo(was); }
+    else return;
+    marks.clear(); after();
+    if (undo) $("status").textContent = "Cleared. Undo clear brings your numbers back.";
+  };
+  if ($("today")) $("today").onclick = () => { try { history.replaceState(null, "", location.pathname); } catch (e) { /* sandboxed frame */ } openPuzzle(dayOn(P.days, iso(new Date()))); window.scrollTo(0, 0); };
   $("smaller").onclick = () => setFs(getFs() - 0.1); $("larger").onclick = () => setFs(getFs() + 0.1);
   $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("share").textContent + "\n" + location.origin + location.pathname); $("copy").textContent = "Copied"; } catch (e) { $("copy").textContent = "Select the text above to copy"; } };
-  window.addEventListener("resize", () => day && build());
+  window.addEventListener("resize", () => { if (day && window.innerWidth !== width) build(); });   // a phone's address bar changes only the height
+
+  const blank = () => day.puzzle.givens.map((row) => row.map((v) => v));
+  const started = () => grid.some((row, r) => row.some((v, c) => v !== null && !isGiven(r, c)));
+  const usable = (s, d) => !!s && Array.isArray(s.grid) && s.grid.length === d.size && s.grid.every((row) => Array.isArray(row) && row.length === d.size);
+
+  // Another tab may have played this grid: take over what it saved, and never replace a finished grid with an unfinished one.
+  function sync() {
+    if (!day) return;
+    const s = store("g:" + day.date);
+    if (!usable(s, day) || (!!s.done === finished && JSON.stringify(s.grid) === JSON.stringify(grid))) return;
+    if (finished) save(true); else openPuzzle(day);
+  }
+  window.addEventListener("storage", (e) => { if (day && e.key === "qgd:g:" + day.date) sync(); });
+
+  // Left one unfinished yesterday? Offer it, since the page opens on today's.
+  function offerOlder() {
+    const box = $("older"), date = dayBefore(day.date), s = !PORTAL && day.date === iso(new Date()) && date >= P.days[0].date && store("g:" + date);
+    const d = s && dayOn(P.days, date), open = d && usable(s, d) && !s.done && s.grid.some((row, r) => row.some((v, c) => v !== null && (d.puzzle.givens[r][c] ?? null) === null));
+    box.hidden = !open;
+    if (open) { box.firstElementChild.textContent = `You left yesterday's grid, #${d.number}, unfinished.${store("last") === dayBefore(date) ? " Finish it first to keep your streak." : ""}`; box.lastElementChild.onclick = () => openPuzzle(d); }
+  }
+
+  const longDay = (d) => new Date(d.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" });
+
+  function dayInfo() {
+    const early = !PORTAL && iso(new Date()) < P.days[0].date;
+    $("dayinfo").textContent = `${PORTAL ? "Level " + day.number + " of " + P.days.length : "#" + day.number} · ${NAMES[day.kind]} ${day.size}×${day.size} · ${day.grade}${early ? ` · Preview: a new puzzle every day from ${longDay(P.days[0])}` : ""}`;
+  }
 
   function openPuzzle(d) {
-    day = d; clearInterval(timerId); timerId = null; start = 0; sel = null; checks = 0; finished = false;
+    day = d; clearInterval(timerId); timerId = null; start = 0; sel = null; checks = 0; finished = false; marks.clear(); setUndo(null);
     $("done").style.display = "none"; $("status").textContent = "";
     if (PORTAL) $("after").textContent = "";   // the daily page keeps its book link
-    const saved = store("g:" + day.date);
-    grid = saved ? saved.grid : day.puzzle.givens.map((row) => row.map((v) => v));
+    let saved = store("g:" + day.date); if (!usable(saved, day)) saved = null;
+    for (const id of ["check", "hint", "reset"]) $(id).disabled = false;
+    grid = saved ? saved.grid : blank();
     hints = saved ? saved.hints : 0; elapsed = saved ? saved.elapsed || 0 : 0;
-    $("dayinfo").textContent = `${PORTAL ? "Level " + day.number + " of " + P.days.length : "#" + day.number} · ${NAMES[day.kind]} ${day.size}×${day.size} · ${day.grade}`;
+    dayInfo(); offerOlder();
     $("timer").textContent = fmt(elapsed);
     $("rules").innerHTML = `<h2>How to play: ${NAMES[day.kind]}</h2><ul>${RULES[day.kind].map((x) => `<li>${x.replace("1 to N", "1 to " + day.size)}</li>`).join("")}</ul>` +
-      `<p style="margin:.4em 0 0;color:var(--muted)">${day.kind === "binary" ? "Tap a cell, then tap it again to cycle 0 → 1 → empty, or use the pad." : "Tap a cell, then a number."} Keyboard: arrows and number keys.</p>`;
+      `<p style="margin:.4em 0 0;color:var(--muted)">${day.kind === "binary" ? "Tap a cell, then tap it again to cycle 0 → 1 → empty, or use the pad." : "Tap a cell, then a number."} Keyboard: Tab to the grid, then arrows and number keys.</p>`;
     document.documentElement.style.setProperty("--fs", getFs());
     build();
     if (saved && saved.done) { win(); wonAt = 0; }
@@ -284,14 +364,20 @@
 
   // Left open overnight: move to the new day's puzzle, but never away from one that is under way or was asked for by date.
   const newDay = () => {
-    if (!P || PORTAL || document.hidden || (finished && Date.now() - wonAt < 18e5) || (!finished && grid.some((row, r) => row.some((v, c) => v !== null && !isGiven(r, c)))) || new URLSearchParams(location.search).get("d")) return;
-    const d = pickDay(P.days); if (d !== day) openPuzzle(d);
+    if (!P || document.hidden) return;
+    sync();
+    if (PORTAL) return;
+    if (finished) whenNext();
+    dayInfo();   // the preview note must go on the first day even if the puzzle stays
+    if ((finished && Date.now() - wonAt < 18e5) || (!finished && (undo || started())) || new URLSearchParams(location.search).get("d")) return;
+    const d = pickDay(P.days); if (d.date !== day.date) openPuzzle(d);
   };
   for (const [on, what] of [[window, "focus"], [window, "pageshow"], [document, "visibilitychange"]]) on.addEventListener(what, newDay);
+  setInterval(() => { if (finished || !sel) newDay(); }, 60000);   // a page left in view changes too, but not under someone who has picked a cell
 
   fetch(PORTAL ? "levels.json" : "puzzles.json").then((r) => r.json()).then((data) => {
     P = data; openPuzzle(PORTAL ? pickLevel(P.days) : pickDay(P.days));
-  }).catch(() => { $("status").textContent = "Could not load today's puzzle."; });
+  }).catch(() => { $("dayinfo").textContent = "Not loaded"; $("status").textContent = "The puzzle could not be loaded. Check your connection, then reload this page."; });
 })();
 </script>
 <footer class="site-legal" style="background:#16233b;color:#c9d3e6;padding:.8rem 1rem;font-family:system-ui,sans-serif;font-size:.92rem"><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../support.html">Support</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../refund-policy.html">Refund policy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../privacy.html">Privacy</a><a style="color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px;box-sizing:border-box" href="../terms.html">Terms</a></footer></body>

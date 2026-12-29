@@ -98,7 +98,12 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <p>The deduction also covers FHA mortgage insurance and the VA and USDA fees. Private or FHA insurance paid up front is spread over 7 years, or the life of the loan if shorter; VA and USDA fees aren't.</p>
 <p>The deduction shrinks once your adjusted gross income passes $100,000 and is gone above $109,000 ($50,000 and $54,500 if married filing separately). It helps only if your itemized total beats the standard deduction. Sources: <a href="https://www.irs.gov/pub/irs-dft/p936--dft.pdf">IRS Publication 936, 2026 draft</a>, and <a href="https://www.law.cornell.edu/uscode/text/26/163">section 163(h) of the tax code</a>. Check the final IRS version before you file.</p>
 <h3>How much extra can the lender keep in escrow?</h3>
-<p>Many lenders collect property tax and home insurance with your payment and hold the money in an escrow account. Federal rules cap the cushion at one-sixth of a year's escrow bills, about two months' worth. The balance can be higher than that while money builds up for a bill. State law or your mortgage can set a lower limit. If tax or insurance goes up, your payment can rise to cover the new bills and any shortage. Source: <a href="https://www.law.cornell.edu/cfr/text/12/1024.17">12 CFR 1024.17</a>.</p>
+<p>Many lenders collect property tax and home insurance with your payment and hold the money in an escrow account. Federal rules cap the cushion at one-sixth of a year's escrow bills, about two months' worth. The balance can be higher than that while money builds up for a bill. State law or your mortgage can set a lower limit. Source: <a href="https://www.law.cornell.edu/cfr/text/12/1024.17">12 CFR 1024.17</a>.</p>
+<h3>Why did my escrow payment go up?</h3>
+<p>Usually because property tax or home insurance went up. That can raise your payment twice: once for the higher bills, and once more to refill the account if it came up short. For example, if your yearly bills rise by $600, that adds $50 a month. If the account is also $600 short and you repay that over 12 months, it adds another $50 a month, which stops when the shortage is repaid.</p>
+<p>If the shortage is one month's escrow payment or more, the servicer can't demand it all at once. It must let you spread it over at least 12 months. A smaller shortage can be due within 30 days. If the account has fallen below zero, the servicer can ask for that part sooner. If the yearly review finds $50 or more too much and your payments are up to date, the servicer must refund it within 30 days. Sources: <a href="https://www.consumerfinance.gov/ask-cfpb/why-did-my-monthly-mortgage-payment-go-up-or-change-en-213/">CFPB on payment changes</a> and <a href="https://www.law.cornell.edu/cfr/text/12/1024.17">12 CFR 1024.17(f)</a>.</p>
+<h3>Do FHA loans have PMI?</h3>
+<p>No. They have FHA's own mortgage insurance, called MIP, and it's harder to drop. On most FHA loans since June 2013, the yearly premium lasts 11 years if you borrowed 90% of the home's value or less, and the whole loan (up to 30 years) if you borrowed more. Reaching 80% doesn't end it. The usual way out is to refinance into a conventional loan, which has its own closing costs. The PMI end date on this page doesn't apply to FHA loans. Source: <a href="https://www.hud.gov/sites/documents/13-04ml.pdf">HUD Mortgagee Letter 2013-04</a>.</p>
 <h3>Why will my real payment change later?</h3>
 <p>On a fixed-rate loan, principal and interest stay the same. Property tax and insurance usually rise, and PMI ends. This page keeps tax and insurance level, so leave some room.</p>
 <h3>Do extra payments lower my monthly bill?</h3>
@@ -191,9 +196,9 @@ const Refi = (() => {
       stress: [0, 1, 2, 3].map(p => ({ up: p, keep: keep(a.lineRate + p) })) };
   };
   // A lump sum used three ways, plus doing nothing. Cost = interest over the months kept, plus fees.
-  // `extra`: pay the lump sum but keep making today's payment. `recast`: the lender resets the payment on the lower balance, same rate and end date.
+  // `extra`: pay the lump sum but keep making today's payment. `pay` is today's real payment when earlier extra payments left it above what the balance needs. `recast`: the lender resets the payment on the lower balance, same rate and end date.
   const recast = a => {
-    const H = a.hold, b = a.bal - a.lump, now = pay(a.bal, a.rate, a.left), i = a.rate / 1200;
+    const H = a.hold, b = a.bal - a.lump, now = Math.max(a.pay || 0, pay(a.bal, a.rate, a.left)), i = a.rate / 1200;
     const steps = m => { let x = b, sum = 0, k = 0; while (x > 1e-6 && k < m) { const t = x * i; sum += t; x = Math.max(0, x + t - now); k++; } return { sum, k, x }; };
     const all = steps(a.left), kept = steps(H), low = pay(b, a.rate, a.left), nothing = interest(a.bal, a.rate, a.left, H);
     const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
