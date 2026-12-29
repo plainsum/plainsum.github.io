@@ -37,7 +37,7 @@ td,th,td:first-child,th:first-child{text-align:left;padding:.35rem .25rem;font-w
 @media(min-width:900px){.calc{grid-template-columns:1fr}}@media(min-width:1040px){.calc{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
 @media(max-width:560px){thead{display:none}tr{display:grid;grid-template-columns:3.8rem 4.3rem minmax(0,1fr) 48px;border-bottom:1px solid var(--line);padding:.4rem 0}td,td:first-child{min-width:0!important;border:0;padding:.3rem .15rem}td select{padding:.4rem .2rem}td:first-child{grid-column:1/4}td:nth-child(4){grid-column:3/5}td:nth-child(5){order:-1;grid-column:4;text-align:right}td:first-child{order:-2}td:nth-child(n+2):nth-child(-n+4)::before{font-size:.85rem;color:var(--muted)}td:nth-child(2)::before{content:"Credits"}td:nth-child(3)::before{content:"Grade"}td:nth-child(4)::before{content:"Level"}}@media(max-width:370px){td:nth-child(4){grid-column:1/-1}}
 .rm{font:inherit;font-size:1.3rem;min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);cursor:pointer}.rm:focus-visible{outline:3px solid var(--blue)}
-</style><link rel="canonical" href="https://plainsum.github.io/tools/homeschool-gpa-calculator.html">
+.scale{columns:2;column-gap:2rem;padding-left:1.1rem}@media(max-width:400px){.scale{columns:1}}</style><link rel="canonical" href="https://plainsum.github.io/tools/homeschool-gpa-calculator.html">
 </head>
 <body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="homeschool-gpa-calculator.html" aria-current="page">Homeschool GPA</a><a href="../guides/how-to-calculate-homeschool-gpa.html">GPA guide</a><a href="index.html">All</a></nav></div></header><main>
 <h1>Free homeschool GPA calculator</h1>
@@ -52,6 +52,14 @@ td,th,td:first-child,th:first-child{text-align:left;padding:.35rem .25rem;font-w
 <p>Biology is an honors course here, which adds 0.5. The total becomes 16.5, and the weighted GPA is 3.67.</p>
 <h2>Weighted or unweighted: which goes on the transcript?</h2>
 <p>If you weight, show both and state the scale, for example "GPA 3.56 on a 4.0 scale". Add the bonus only to passing grades. The <a href="../guides/how-to-calculate-homeschool-gpa.html">homeschool GPA guide</a> covers credits, failed courses and what else a transcript needs.</p>
+<h2>What grade points does this calculator use?</h2>
+<p>A common 4.0 scale with plus and minus grades. An A+ counts the same as an A, because 4.0 is the top of the scale.</p>
+<ul class="scale" aria-label="Grade points per letter grade"><li><b>A+ or A:</b> 4.0</li><li><b>A-:</b> 3.7</li><li><b>B+:</b> 3.3</li><li><b>B:</b> 3.0</li><li><b>B-:</b> 2.7</li><li><b>C+:</b> 2.3</li><li><b>C:</b> 2.0</li><li><b>C-:</b> 1.7</li><li><b>D+:</b> 1.3</li><li><b>D:</b> 1.0</li><li><b>D-:</b> 0.7</li><li><b>F:</b> 0 (counts in the GPA, earns no credit)</li><li><b>P (pass):</b> credit only, left out of the GPA</li></ul>
+<p>Weighted GPA adds 0.5 for honors and 1.0 for AP and dual-enrollment courses, on passing grades only. If your own scale differs, state it on the transcript; the number means little without it.</p>
+<h2>Will colleges use the GPA I calculate?</h2>
+<p>They read it, but many work out their own. The University of California, for example, recalculates every applicant's GPA from the college-preparatory ("A-G") courses taken from the summer after 9th grade through the summer after 11th, with A=4, B=3, C=2 and D=1, and adds one point for each semester of an honors-level course, up to 8 points in total (<a href="https://admission.universityofcalifornia.edu/admission-requirements/freshman-requirements/gpa-requirement.html">UC's GPA requirement</a>). So list every course with its grade and credits, not just the final GPA, and check each college's own method.</p>
+<h2>How do I count a half-year course?</h2>
+<p>Enter 0.5 credits. A one-semester course then carries half the weight of a full-year course in both GPAs, as in the worked example's Art I. A course with 0 credits doesn't change the GPA.</p>
 <p><small>General information. Grading conventions vary; check what the colleges your student applies to expect.</small></p>
 <p class="updated">Last updated <time datetime="2026-12-29">December 29, 2026</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="../index.html">PlainSum Studio</a></div></footer>
 <script>
