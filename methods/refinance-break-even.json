@@ -13,55 +13,73 @@
    "name": "bal",
    "unit": "USD",
    "description": "balance owed",
-   "example": 320000
+   "example": 320000,
+   "minimum": 1000.0,
+   "maximum": 10000000.0
   },
   {
    "name": "rate",
    "unit": "percent a year",
    "description": "current rate",
-   "example": 7.25
+   "example": 7.25,
+   "minimum": 0.0,
+   "maximum": 20.0
   },
   {
    "name": "left",
    "unit": "months",
    "description": "months left on the loan",
-   "example": 288
+   "example": 288,
+   "minimum": 12.0,
+   "maximum": 480.0
   },
   {
    "name": "miNow",
    "unit": "USD a month",
    "description": "mortgage insurance now",
-   "example": 0
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 5000.0
   },
   {
    "name": "newRate",
    "unit": "percent a year",
    "description": "new rate",
-   "example": 6.5
+   "example": 6.5,
+   "minimum": 0.0,
+   "maximum": 20.0
   },
   {
    "name": "term",
    "unit": "months",
    "description": "new term",
-   "example": 360
+   "example": 360,
+   "minimum": 12.0,
+   "maximum": 480.0
   },
   {
    "name": "costs",
    "unit": "USD",
    "description": "closing costs",
-   "example": 7000
+   "example": 7000,
+   "minimum": 0.0,
+   "maximum": 500000.0
   },
   {
    "name": "miNew",
    "unit": "USD a month",
    "description": "mortgage insurance on the new loan",
-   "example": 0
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 5000.0
   },
   {
    "name": "hold",
    "unit": "months",
    "description": "how long you will keep the loan",
-   "example": 60
+   "example": 60,
+   "minimum": 12.0,
+   "maximum": 480.0
   },
   {
    "name": "financed",
@@ -70,6 +88,92 @@
    "example": false
   }
  ],
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "bal": {
+    "type": "number",
+    "description": "balance owed (USD)",
+    "default": 320000,
+    "minimum": 1000.0,
+    "maximum": 10000000.0
+   },
+   "rate": {
+    "type": "number",
+    "description": "current rate (percent a year)",
+    "default": 7.25,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "left": {
+    "type": "number",
+    "description": "months left on the loan (months)",
+    "default": 288,
+    "minimum": 12.0,
+    "maximum": 480.0
+   },
+   "miNow": {
+    "type": "number",
+    "description": "mortgage insurance now (USD a month)",
+    "default": 0,
+    "minimum": 0.0,
+    "maximum": 5000.0
+   },
+   "newRate": {
+    "type": "number",
+    "description": "new rate (percent a year)",
+    "default": 6.5,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "term": {
+    "type": "integer",
+    "description": "new term (months)",
+    "default": 360,
+    "minimum": 12,
+    "maximum": 480
+   },
+   "costs": {
+    "type": "number",
+    "description": "closing costs (USD)",
+    "default": 7000,
+    "minimum": 0.0,
+    "maximum": 500000.0
+   },
+   "miNew": {
+    "type": "number",
+    "description": "mortgage insurance on the new loan (USD a month)",
+    "default": 0,
+    "minimum": 0.0,
+    "maximum": 5000.0
+   },
+   "hold": {
+    "type": "integer",
+    "description": "how long you will keep the loan (months)",
+    "default": 60,
+    "minimum": 12,
+    "maximum": 480
+   },
+   "financed": {
+    "type": "boolean",
+    "description": "closing costs added to the new loan (boolean)",
+    "default": false
+   }
+  },
+  "required": [
+   "bal",
+   "rate",
+   "left",
+   "miNow",
+   "newRate",
+   "term",
+   "costs",
+   "miNew",
+   "hold",
+   "financed"
+  ],
+  "additionalProperties": false
+ },
  "outputs": {
   "payNow": "payment now (USD a month)",
   "payNew": "new payment (USD a month)",
@@ -106,6 +210,6 @@
    "target": 6.69
   }
  },
- "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the ranges on the page are not supported.",
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the stated ranges are not supported.",
  "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). engine.js: MIT License, see its header."
 }

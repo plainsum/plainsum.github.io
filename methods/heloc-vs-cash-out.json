@@ -12,93 +12,251 @@
    "name": "bal",
    "unit": "USD",
    "description": "first-mortgage balance",
-   "example": 250000
+   "example": 250000,
+   "minimum": 0.0,
+   "maximum": 10000000.0
   },
   {
    "name": "rate",
    "unit": "percent a year",
    "description": "first-mortgage rate",
-   "example": 3.5
+   "example": 3.5,
+   "minimum": 0.0,
+   "maximum": 20.0
   },
   {
    "name": "left",
    "unit": "months",
    "description": "months left",
-   "example": 288
+   "example": 288,
+   "minimum": 12.0,
+   "maximum": 480.0
   },
   {
    "name": "cash",
    "unit": "USD",
    "description": "cash needed",
-   "example": 60000
+   "example": 60000,
+   "minimum": 1000.0,
+   "maximum": 5000000.0
   },
   {
    "name": "hold",
    "unit": "months",
    "description": "how long you will keep it",
-   "example": 84
+   "example": 84,
+   "minimum": 12.0,
+   "maximum": 480.0
   },
   {
    "name": "lineRate",
    "unit": "percent a year",
    "description": "HELOC rate",
-   "example": 8.5
+   "example": 8.5,
+   "minimum": 0.0,
+   "maximum": 25.0
   },
   {
    "name": "lineCosts",
    "unit": "USD",
    "description": "HELOC costs",
-   "example": 500
+   "example": 500,
+   "minimum": 0.0,
+   "maximum": 100000.0
   },
   {
    "name": "draw",
    "unit": "months",
    "description": "interest-only draw period",
-   "example": 120
+   "example": 120,
+   "minimum": 0.0,
+   "maximum": 240.0
   },
   {
    "name": "repay",
    "unit": "months",
    "description": "HELOC repayment period",
-   "example": 240
+   "example": 240,
+   "minimum": 12.0,
+   "maximum": 360.0
   },
   {
    "name": "loanRate",
    "unit": "percent a year",
    "description": "home equity loan rate",
-   "example": 8.75
+   "example": 8.75,
+   "minimum": 0.0,
+   "maximum": 25.0
   },
   {
    "name": "loanTerm",
    "unit": "months",
    "description": "home equity loan term",
-   "example": 180
+   "example": 180,
+   "minimum": 12.0,
+   "maximum": 360.0
   },
   {
    "name": "loanCosts",
    "unit": "USD",
    "description": "home equity loan costs",
-   "example": 1000
+   "example": 1000,
+   "minimum": 0.0,
+   "maximum": 100000.0
   },
   {
    "name": "newRate",
    "unit": "percent a year",
    "description": "cash-out refinance rate",
-   "example": 6.75
+   "example": 6.75,
+   "minimum": 0.0,
+   "maximum": 20.0
   },
   {
    "name": "term",
    "unit": "months",
    "description": "cash-out refinance term",
-   "example": 360
+   "example": 360,
+   "minimum": 12.0,
+   "maximum": 480.0
   },
   {
    "name": "newCosts",
    "unit": "USD",
    "description": "cash-out refinance costs",
-   "example": 8000
+   "example": 8000,
+   "minimum": 0.0,
+   "maximum": 500000.0
   }
  ],
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "bal": {
+    "type": "number",
+    "description": "first-mortgage balance (USD)",
+    "default": 250000,
+    "minimum": 0.0,
+    "maximum": 10000000.0
+   },
+   "rate": {
+    "type": "number",
+    "description": "first-mortgage rate (percent a year)",
+    "default": 3.5,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "left": {
+    "type": "number",
+    "description": "months left (months)",
+    "default": 288,
+    "minimum": 12.0,
+    "maximum": 480.0
+   },
+   "cash": {
+    "type": "number",
+    "description": "cash needed (USD)",
+    "default": 60000,
+    "minimum": 1000.0,
+    "maximum": 5000000.0
+   },
+   "hold": {
+    "type": "integer",
+    "description": "how long you will keep it (months)",
+    "default": 84,
+    "minimum": 12,
+    "maximum": 480
+   },
+   "lineRate": {
+    "type": "number",
+    "description": "HELOC rate (percent a year)",
+    "default": 8.5,
+    "minimum": 0.0,
+    "maximum": 25.0
+   },
+   "lineCosts": {
+    "type": "number",
+    "description": "HELOC costs (USD)",
+    "default": 500,
+    "minimum": 0.0,
+    "maximum": 100000.0
+   },
+   "draw": {
+    "type": "integer",
+    "description": "interest-only draw period (months)",
+    "default": 120,
+    "minimum": 0,
+    "maximum": 240
+   },
+   "repay": {
+    "type": "integer",
+    "description": "HELOC repayment period (months)",
+    "default": 240,
+    "minimum": 12,
+    "maximum": 360
+   },
+   "loanRate": {
+    "type": "number",
+    "description": "home equity loan rate (percent a year)",
+    "default": 8.75,
+    "minimum": 0.0,
+    "maximum": 25.0
+   },
+   "loanTerm": {
+    "type": "integer",
+    "description": "home equity loan term (months)",
+    "default": 180,
+    "minimum": 12,
+    "maximum": 360
+   },
+   "loanCosts": {
+    "type": "number",
+    "description": "home equity loan costs (USD)",
+    "default": 1000,
+    "minimum": 0.0,
+    "maximum": 100000.0
+   },
+   "newRate": {
+    "type": "number",
+    "description": "cash-out refinance rate (percent a year)",
+    "default": 6.75,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "term": {
+    "type": "integer",
+    "description": "cash-out refinance term (months)",
+    "default": 360,
+    "minimum": 12,
+    "maximum": 480
+   },
+   "newCosts": {
+    "type": "number",
+    "description": "cash-out refinance costs (USD)",
+    "default": 8000,
+    "minimum": 0.0,
+    "maximum": 500000.0
+   }
+  },
+  "required": [
+   "bal",
+   "rate",
+   "left",
+   "cash",
+   "hold",
+   "lineRate",
+   "lineCosts",
+   "draw",
+   "repay",
+   "loanRate",
+   "loanTerm",
+   "loanCosts",
+   "newRate",
+   "term",
+   "newCosts"
+  ],
+  "additionalProperties": false
+ },
  "outputs": {
   "keep": "HELOC path: interest on the first mortgage and the HELOC, plus fees, over the holding period (USD)",
   "fixed": "home equity loan path: interest on the first mortgage and the loan, plus fees (USD)",
@@ -141,6 +299,6 @@
    "evenNew": 3.94
   }
  },
- "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the ranges on the page are not supported.",
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the stated ranges are not supported.",
  "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). engine.js: MIT License, see its header."
 }

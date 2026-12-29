@@ -13,57 +13,155 @@
    "name": "bal",
    "unit": "USD",
    "description": "balance owed",
-   "example": 300000
+   "example": 300000,
+   "minimum": 1000.0,
+   "maximum": 10000000.0
   },
   {
    "name": "rate",
    "unit": "percent a year",
    "description": "rate",
-   "example": 6.5
+   "example": 6.5,
+   "minimum": 0.0,
+   "maximum": 20.0
   },
   {
    "name": "left",
    "unit": "months",
    "description": "months left",
-   "example": 300
+   "example": 300,
+   "minimum": 12.0,
+   "maximum": 480.0
   },
   {
    "name": "lump",
    "unit": "USD",
    "description": "lump sum",
-   "example": 50000
+   "example": 50000,
+   "minimum": 0.0,
+   "maximum": 10000000.0
   },
   {
    "name": "fee",
    "unit": "USD",
    "description": "recast fee",
-   "example": 250
+   "example": 250,
+   "minimum": 0.0,
+   "maximum": 10000.0
   },
   {
    "name": "hold",
    "unit": "months",
    "description": "months you will keep the loan",
-   "example": 120
+   "example": 120,
+   "minimum": 12.0,
+   "maximum": 480.0
   },
   {
    "name": "newRate",
    "unit": "percent a year",
    "description": "refinance rate to compare",
-   "example": 6
+   "example": 6,
+   "minimum": 0.0,
+   "maximum": 20.0
   },
   {
    "name": "term",
    "unit": "months",
    "description": "refinance term",
-   "example": 360
+   "example": 360,
+   "minimum": 12.0,
+   "maximum": 480.0
   },
   {
    "name": "costs",
    "unit": "USD",
    "description": "refinance costs",
-   "example": 6000
+   "example": 6000,
+   "minimum": 0.0,
+   "maximum": 500000.0
   }
  ],
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "bal": {
+    "type": "number",
+    "description": "balance owed (USD)",
+    "default": 300000,
+    "minimum": 1000.0,
+    "maximum": 10000000.0
+   },
+   "rate": {
+    "type": "number",
+    "description": "rate (percent a year)",
+    "default": 6.5,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "left": {
+    "type": "number",
+    "description": "months left (months)",
+    "default": 300,
+    "minimum": 12.0,
+    "maximum": 480.0
+   },
+   "lump": {
+    "type": "number",
+    "description": "lump sum (USD)",
+    "default": 50000,
+    "minimum": 0.0,
+    "maximum": 10000000.0
+   },
+   "fee": {
+    "type": "number",
+    "description": "recast fee (USD)",
+    "default": 250,
+    "minimum": 0.0,
+    "maximum": 10000.0
+   },
+   "hold": {
+    "type": "integer",
+    "description": "months you will keep the loan (months)",
+    "default": 120,
+    "minimum": 12,
+    "maximum": 480
+   },
+   "newRate": {
+    "type": "number",
+    "description": "refinance rate to compare (percent a year)",
+    "default": 6,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "term": {
+    "type": "integer",
+    "description": "refinance term (months)",
+    "default": 360,
+    "minimum": 12,
+    "maximum": 480
+   },
+   "costs": {
+    "type": "number",
+    "description": "refinance costs (USD)",
+    "default": 6000,
+    "minimum": 0.0,
+    "maximum": 500000.0
+   }
+  },
+  "required": [
+   "bal",
+   "rate",
+   "left",
+   "lump",
+   "fee",
+   "hold",
+   "newRate",
+   "term",
+   "costs"
+  ],
+  "additionalProperties": false
+ },
  "outputs": {
   "payNow": "payment now (USD a month)",
   "payRecast": "payment after the recast (USD a month)",
@@ -97,6 +195,6 @@
    "refi": 145079.47
   }
  },
- "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the ranges on the page are not supported.",
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the stated ranges are not supported.",
  "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). engine.js: MIT License, see its header."
 }

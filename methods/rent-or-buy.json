@@ -12,105 +12,289 @@
    "name": "price",
    "unit": "USD",
    "description": "home price",
-   "example": 400000
+   "example": 400000,
+   "minimum": 10000.0,
+   "maximum": 50000000.0
   },
   {
    "name": "down",
    "unit": "USD",
    "description": "down payment",
-   "example": 80000
+   "example": 80000,
+   "minimum": 0.0,
+   "maximum": 50000000.0
   },
   {
    "name": "rate",
    "unit": "percent a year",
    "description": "mortgage rate",
-   "example": 6.5
+   "example": 6.5,
+   "minimum": 0.0,
+   "maximum": 20.0
   },
   {
    "name": "term",
    "unit": "months",
    "description": "loan term",
-   "example": 360
+   "example": 360,
+   "enum": [
+    180.0,
+    240.0,
+    360.0
+   ]
   },
   {
    "name": "rent",
    "unit": "USD a month",
    "description": "rent now",
-   "example": 2200
+   "example": 2200,
+   "minimum": 1.0,
+   "maximum": 1000000.0
   },
   {
    "name": "stay",
    "unit": "whole years, 1-30",
    "description": "years you will stay",
-   "example": 7
+   "example": 7,
+   "minimum": 1.0,
+   "maximum": 30.0
   },
   {
    "name": "tax",
    "unit": "percent of price a year",
    "description": "property tax",
-   "example": 1.1
+   "example": 1.1,
+   "minimum": 0.0,
+   "maximum": 10.0
   },
   {
    "name": "ins",
    "unit": "USD a year",
    "description": "home insurance",
-   "example": 1800
+   "example": 1800,
+   "minimum": 0.0,
+   "maximum": 200000.0
   },
   {
    "name": "upkeep",
    "unit": "percent of price a year",
    "description": "maintenance",
-   "example": 1
+   "example": 1,
+   "minimum": 0.0,
+   "maximum": 10.0
   },
   {
    "name": "hoa",
    "unit": "USD a month",
    "description": "HOA dues",
-   "example": 0
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 20000.0
   },
   {
    "name": "growth",
    "unit": "percent a year",
    "description": "home price growth",
-   "example": 3
+   "example": 3,
+   "minimum": -10.0,
+   "maximum": 15.0
   },
   {
    "name": "rentUp",
    "unit": "percent a year",
    "description": "rent increase",
-   "example": 3
+   "example": 3,
+   "minimum": -10.0,
+   "maximum": 15.0
   },
   {
    "name": "invest",
    "unit": "percent a year",
    "description": "return on invested savings",
-   "example": 5
+   "example": 5,
+   "minimum": 0.0,
+   "maximum": 15.0
   },
   {
    "name": "closeBuy",
    "unit": "percent of price",
    "description": "buying costs",
-   "example": 3
+   "example": 3,
+   "minimum": 0.0,
+   "maximum": 10.0
   },
   {
    "name": "sell",
    "unit": "percent of price",
    "description": "selling costs",
-   "example": 6
+   "example": 6,
+   "minimum": 0.0,
+   "maximum": 15.0
   },
   {
    "name": "rentIns",
    "unit": "USD a year",
    "description": "renter's insurance",
-   "example": 200
+   "example": 200,
+   "minimum": 0.0,
+   "maximum": 20000.0
   },
   {
    "name": "pmiRate",
    "unit": "percent of loan a year",
    "description": "PMI rate",
-   "example": 0.5
+   "example": 0.5,
+   "minimum": 0.0,
+   "maximum": 5.0
   }
  ],
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "price": {
+    "type": "number",
+    "description": "home price (USD)",
+    "default": 400000,
+    "minimum": 10000.0,
+    "maximum": 50000000.0
+   },
+   "down": {
+    "type": "number",
+    "description": "down payment (USD)",
+    "default": 80000,
+    "minimum": 0.0,
+    "maximum": 50000000.0
+   },
+   "rate": {
+    "type": "number",
+    "description": "mortgage rate (percent a year)",
+    "default": 6.5,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "term": {
+    "type": "number",
+    "description": "loan term (months)",
+    "default": 360,
+    "enum": [
+     180,
+     240,
+     360
+    ]
+   },
+   "rent": {
+    "type": "number",
+    "description": "rent now (USD a month)",
+    "default": 2200,
+    "minimum": 1.0,
+    "maximum": 1000000.0
+   },
+   "stay": {
+    "type": "integer",
+    "description": "years you will stay (whole years, 1-30)",
+    "default": 7,
+    "minimum": 1,
+    "maximum": 30
+   },
+   "tax": {
+    "type": "number",
+    "description": "property tax (percent of price a year)",
+    "default": 1.1,
+    "minimum": 0.0,
+    "maximum": 10.0
+   },
+   "ins": {
+    "type": "number",
+    "description": "home insurance (USD a year)",
+    "default": 1800,
+    "minimum": 0.0,
+    "maximum": 200000.0
+   },
+   "upkeep": {
+    "type": "number",
+    "description": "maintenance (percent of price a year)",
+    "default": 1,
+    "minimum": 0.0,
+    "maximum": 10.0
+   },
+   "hoa": {
+    "type": "number",
+    "description": "HOA dues (USD a month)",
+    "default": 0,
+    "minimum": 0.0,
+    "maximum": 20000.0
+   },
+   "growth": {
+    "type": "number",
+    "description": "home price growth (percent a year)",
+    "default": 3,
+    "minimum": -10.0,
+    "maximum": 15.0
+   },
+   "rentUp": {
+    "type": "number",
+    "description": "rent increase (percent a year)",
+    "default": 3,
+    "minimum": -10.0,
+    "maximum": 15.0
+   },
+   "invest": {
+    "type": "number",
+    "description": "return on invested savings (percent a year)",
+    "default": 5,
+    "minimum": 0.0,
+    "maximum": 15.0
+   },
+   "closeBuy": {
+    "type": "number",
+    "description": "buying costs (percent of price)",
+    "default": 3,
+    "minimum": 0.0,
+    "maximum": 10.0
+   },
+   "sell": {
+    "type": "number",
+    "description": "selling costs (percent of price)",
+    "default": 6,
+    "minimum": 0.0,
+    "maximum": 15.0
+   },
+   "rentIns": {
+    "type": "number",
+    "description": "renter's insurance (USD a year)",
+    "default": 200,
+    "minimum": 0.0,
+    "maximum": 20000.0
+   },
+   "pmiRate": {
+    "type": "number",
+    "description": "PMI rate (percent of loan a year)",
+    "default": 0.5,
+    "minimum": 0.0,
+    "maximum": 5.0
+   }
+  },
+  "required": [
+   "price",
+   "down",
+   "rate",
+   "term",
+   "rent",
+   "stay",
+   "tax",
+   "ins",
+   "upkeep",
+   "hoa",
+   "growth",
+   "rentUp",
+   "invest",
+   "closeBuy",
+   "sell",
+   "rentIns",
+   "pmiRate"
+  ],
+  "additionalProperties": false
+ },
  "outputs": {
   "lead": "buyer's wealth minus renter's after `stay` years (USD; positive favours buying)",
   "even": "first year from which buying stays ahead through year 30 (or null)",
@@ -146,7 +330,7 @@
    "cash": 92000
   }
  },
- "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the ranges on the page are not supported.",
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the stated ranges are not supported.",
  "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). engine.js: MIT License, see its header.",
  "no_source_reason": "arithmetic on the reader's own figures; no rule or rate to cite"
 }

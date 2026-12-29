@@ -32,4 +32,6 @@
 ## For developers and AI agents
 
 - [Calculation methods](https://plainsum.github.io/methods/index.json): inputs with units, outputs, sources and a checked worked example for each loan calculator
-- [Engine](https://plainsum.github.io/methods/engine.js): the exact JavaScript the loan pages run
+- [Engine](https://plainsum.github.io/methods/engine.js): the exact JavaScript the loan pages run (MIT License)
+- [Tool definitions](https://plainsum.github.io/methods/tools.json): JSON Schema for each method, usable as agent tool or function definitions (no hosted endpoint; run the engine)
+- [Methods page](https://plainsum.github.io/methods/index.html): the same, readable

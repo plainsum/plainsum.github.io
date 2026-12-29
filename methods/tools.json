@@ -1,0 +1,552 @@
+{
+ "about": "Tool definitions for AI agents. Each input_schema is JSON Schema (usable as Anthropic tool input_schema or OpenAI function parameters). These are static files: there is no hosted endpoint, so run the engine locally (MIT License) to execute a call.",
+ "engine": "https://plainsum.github.io/methods/engine.js",
+ "tools": [
+  {
+   "name": "plainsum_mortgage_payment",
+   "description": "What is my monthly mortgage payment with tax, insurance, PMI and HOA? Standard amortization: payment = L\u00b7i / (1 \u2212 (1+i)^\u2212n), i = rate/1200. PMI follows the Homeowners Protection Act dates. Returns: pi: principal and interest a month (USD); total: full monthly payment (USD); pmi: PMI a month (USD); auto: month PMI ends by itself (balance scheduled to reach 78% of original value, or the loan's midpoint); ask: month the owner can ask to cancel PMI (balance reaches 80% of original value); interest: total interest paid (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.buy); method card https://plainsum.github.io/methods/mortgage-payment.json.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "price": {
+      "type": "number",
+      "description": "purchase price (USD)",
+      "default": 400000,
+      "minimum": 10000.0,
+      "maximum": 50000000.0
+     },
+     "down": {
+      "type": "number",
+      "description": "down payment (USD)",
+      "default": 40000,
+      "minimum": 0.0,
+      "maximum": 50000000.0
+     },
+     "rate": {
+      "type": "number",
+      "description": "interest rate (percent a year)",
+      "default": 6.5,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "term": {
+      "type": "number",
+      "description": "loan term (months)",
+      "default": 360,
+      "enum": [
+       120,
+       180,
+       240,
+       300,
+       360
+      ]
+     },
+     "tax": {
+      "type": "number",
+      "description": "property tax (percent of price a year)",
+      "default": 1.1,
+      "minimum": 0.0,
+      "maximum": 10.0
+     },
+     "ins": {
+      "type": "number",
+      "description": "home insurance (USD a year)",
+      "default": 1800,
+      "minimum": 0.0,
+      "maximum": 200000.0
+     },
+     "hoa": {
+      "type": "number",
+      "description": "HOA dues (USD a month)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 20000.0
+     },
+     "pmiRate": {
+      "type": "number",
+      "description": "PMI rate; charged only if the starting loan is above 80% of the price, until the month in `auto` (percent of loan a year)",
+      "default": 0.5,
+      "minimum": 0.0,
+      "maximum": 5.0
+     },
+     "extra": {
+      "type": "number",
+      "description": "extra principal each month (USD a month)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 1000000.0
+     }
+    },
+    "required": [
+     "price",
+     "down",
+     "rate",
+     "term",
+     "tax",
+     "ins",
+     "hoa",
+     "pmiRate",
+     "extra"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "plainsum_refinance_break_even",
+   "description": "Should I refinance? Both loans amortized month by month; costs compared as interest and fees paid over the holding period, plus the simple costs/saving rule. Returns: payNow: payment now (USD a month); payNew: new payment (USD a month); drop: monthly saving (USD); simple: simple break-even: months for the saving to repay the costs; even: month when the refinance's total cost (interest, insurance, costs) first falls below keeping the loan; lost: month when the longer new term makes it cost more again (null if never); target: highest new rate that still pays off over the holding period (percent; searched 0-30%, null if none). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.refi); method card https://plainsum.github.io/methods/refinance-break-even.json.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "bal": {
+      "type": "number",
+      "description": "balance owed (USD)",
+      "default": 320000,
+      "minimum": 1000.0,
+      "maximum": 10000000.0
+     },
+     "rate": {
+      "type": "number",
+      "description": "current rate (percent a year)",
+      "default": 7.25,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "left": {
+      "type": "number",
+      "description": "months left on the loan (months)",
+      "default": 288,
+      "minimum": 12.0,
+      "maximum": 480.0
+     },
+     "miNow": {
+      "type": "number",
+      "description": "mortgage insurance now (USD a month)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 5000.0
+     },
+     "newRate": {
+      "type": "number",
+      "description": "new rate (percent a year)",
+      "default": 6.5,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "term": {
+      "type": "integer",
+      "description": "new term (months)",
+      "default": 360,
+      "minimum": 12,
+      "maximum": 480
+     },
+     "costs": {
+      "type": "number",
+      "description": "closing costs (USD)",
+      "default": 7000,
+      "minimum": 0.0,
+      "maximum": 500000.0
+     },
+     "miNew": {
+      "type": "number",
+      "description": "mortgage insurance on the new loan (USD a month)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 5000.0
+     },
+     "hold": {
+      "type": "integer",
+      "description": "how long you will keep the loan (months)",
+      "default": 60,
+      "minimum": 12,
+      "maximum": 480
+     },
+     "financed": {
+      "type": "boolean",
+      "description": "closing costs added to the new loan (boolean)",
+      "default": false
+     }
+    },
+    "required": [
+     "bal",
+     "rate",
+     "left",
+     "miNow",
+     "newRate",
+     "term",
+     "costs",
+     "miNew",
+     "hold",
+     "financed"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "plainsum_mortgage_recast",
+   "description": "Should I recast or pay extra with a lump sum? A recast re-amortizes the lower balance at the same rate and end date: the payment falls by the payment on the lump sum. Returns: payNow: payment now (USD a month); payRecast: payment after the recast (USD a month); payRefi: payment after refinancing (USD a month); recast: interest and fee over the holding period with a recast (USD); extra: interest with the lump sum paid and the old payment kept (USD); refi: interest and costs over the holding period if the lump sum is paid first and the rest refinanced (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.recast); method card https://plainsum.github.io/methods/mortgage-recast.json.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "bal": {
+      "type": "number",
+      "description": "balance owed (USD)",
+      "default": 300000,
+      "minimum": 1000.0,
+      "maximum": 10000000.0
+     },
+     "rate": {
+      "type": "number",
+      "description": "rate (percent a year)",
+      "default": 6.5,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "left": {
+      "type": "number",
+      "description": "months left (months)",
+      "default": 300,
+      "minimum": 12.0,
+      "maximum": 480.0
+     },
+     "lump": {
+      "type": "number",
+      "description": "lump sum (USD)",
+      "default": 50000,
+      "minimum": 0.0,
+      "maximum": 10000000.0
+     },
+     "fee": {
+      "type": "number",
+      "description": "recast fee (USD)",
+      "default": 250,
+      "minimum": 0.0,
+      "maximum": 10000.0
+     },
+     "hold": {
+      "type": "integer",
+      "description": "months you will keep the loan (months)",
+      "default": 120,
+      "minimum": 12,
+      "maximum": 480
+     },
+     "newRate": {
+      "type": "number",
+      "description": "refinance rate to compare (percent a year)",
+      "default": 6,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "term": {
+      "type": "integer",
+      "description": "refinance term (months)",
+      "default": 360,
+      "minimum": 12,
+      "maximum": 480
+     },
+     "costs": {
+      "type": "number",
+      "description": "refinance costs (USD)",
+      "default": 6000,
+      "minimum": 0.0,
+      "maximum": 500000.0
+     }
+    },
+    "required": [
+     "bal",
+     "rate",
+     "left",
+     "lump",
+     "fee",
+     "hold",
+     "newRate",
+     "term",
+     "costs"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "plainsum_heloc_vs_cash_out",
+   "description": "HELOC or cash-out refinance: which costs less? Each option amortized month by month over the holding period. The HELOC is drawn in full on day one, is interest-only during the draw period, then amortizes; its rate is held constant (the page shows what a rise does). Returns: keep: HELOC path: interest on the first mortgage and the HELOC, plus fees, over the holding period (USD); fixed: home equity loan path: interest on the first mortgage and the loan, plus fees (USD); swap: cash-out refinance: interest on the one new loan, plus costs (USD); payKeep: monthly payments with the HELOC, first mortgage included (USD); payFixed: same with the home equity loan; paySwap: cash-out refinance payment; evenNew: cash-out rate at or below which the refinance would cost least (percent; searched 0-30%, null if none). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.equity); method card https://plainsum.github.io/methods/heloc-vs-cash-out.json.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "bal": {
+      "type": "number",
+      "description": "first-mortgage balance (USD)",
+      "default": 250000,
+      "minimum": 0.0,
+      "maximum": 10000000.0
+     },
+     "rate": {
+      "type": "number",
+      "description": "first-mortgage rate (percent a year)",
+      "default": 3.5,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "left": {
+      "type": "number",
+      "description": "months left (months)",
+      "default": 288,
+      "minimum": 12.0,
+      "maximum": 480.0
+     },
+     "cash": {
+      "type": "number",
+      "description": "cash needed (USD)",
+      "default": 60000,
+      "minimum": 1000.0,
+      "maximum": 5000000.0
+     },
+     "hold": {
+      "type": "integer",
+      "description": "how long you will keep it (months)",
+      "default": 84,
+      "minimum": 12,
+      "maximum": 480
+     },
+     "lineRate": {
+      "type": "number",
+      "description": "HELOC rate (percent a year)",
+      "default": 8.5,
+      "minimum": 0.0,
+      "maximum": 25.0
+     },
+     "lineCosts": {
+      "type": "number",
+      "description": "HELOC costs (USD)",
+      "default": 500,
+      "minimum": 0.0,
+      "maximum": 100000.0
+     },
+     "draw": {
+      "type": "integer",
+      "description": "interest-only draw period (months)",
+      "default": 120,
+      "minimum": 0,
+      "maximum": 240
+     },
+     "repay": {
+      "type": "integer",
+      "description": "HELOC repayment period (months)",
+      "default": 240,
+      "minimum": 12,
+      "maximum": 360
+     },
+     "loanRate": {
+      "type": "number",
+      "description": "home equity loan rate (percent a year)",
+      "default": 8.75,
+      "minimum": 0.0,
+      "maximum": 25.0
+     },
+     "loanTerm": {
+      "type": "integer",
+      "description": "home equity loan term (months)",
+      "default": 180,
+      "minimum": 12,
+      "maximum": 360
+     },
+     "loanCosts": {
+      "type": "number",
+      "description": "home equity loan costs (USD)",
+      "default": 1000,
+      "minimum": 0.0,
+      "maximum": 100000.0
+     },
+     "newRate": {
+      "type": "number",
+      "description": "cash-out refinance rate (percent a year)",
+      "default": 6.75,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "term": {
+      "type": "integer",
+      "description": "cash-out refinance term (months)",
+      "default": 360,
+      "minimum": 12,
+      "maximum": 480
+     },
+     "newCosts": {
+      "type": "number",
+      "description": "cash-out refinance costs (USD)",
+      "default": 8000,
+      "minimum": 0.0,
+      "maximum": 500000.0
+     }
+    },
+    "required": [
+     "bal",
+     "rate",
+     "left",
+     "cash",
+     "hold",
+     "lineRate",
+     "lineCosts",
+     "draw",
+     "repay",
+     "loanRate",
+     "loanTerm",
+     "loanCosts",
+     "newRate",
+     "term",
+     "newCosts"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "plainsum_rent_or_buy",
+   "description": "Is buying better than renting? Month by month, both start with the same cash; whoever pays less invests the difference. The buyer sells at the end and pays off the loan. Returns: lead: buyer's wealth minus renter's after `stay` years (USD; positive favours buying); even: first year from which buying stays ahead through year 30 (or null); same: rent at which both come out equal (USD a month); cash: cash needed to buy (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.rentorbuy); method card https://plainsum.github.io/methods/rent-or-buy.json.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "price": {
+      "type": "number",
+      "description": "home price (USD)",
+      "default": 400000,
+      "minimum": 10000.0,
+      "maximum": 50000000.0
+     },
+     "down": {
+      "type": "number",
+      "description": "down payment (USD)",
+      "default": 80000,
+      "minimum": 0.0,
+      "maximum": 50000000.0
+     },
+     "rate": {
+      "type": "number",
+      "description": "mortgage rate (percent a year)",
+      "default": 6.5,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "term": {
+      "type": "number",
+      "description": "loan term (months)",
+      "default": 360,
+      "enum": [
+       180,
+       240,
+       360
+      ]
+     },
+     "rent": {
+      "type": "number",
+      "description": "rent now (USD a month)",
+      "default": 2200,
+      "minimum": 1.0,
+      "maximum": 1000000.0
+     },
+     "stay": {
+      "type": "integer",
+      "description": "years you will stay (whole years, 1-30)",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 30
+     },
+     "tax": {
+      "type": "number",
+      "description": "property tax (percent of price a year)",
+      "default": 1.1,
+      "minimum": 0.0,
+      "maximum": 10.0
+     },
+     "ins": {
+      "type": "number",
+      "description": "home insurance (USD a year)",
+      "default": 1800,
+      "minimum": 0.0,
+      "maximum": 200000.0
+     },
+     "upkeep": {
+      "type": "number",
+      "description": "maintenance (percent of price a year)",
+      "default": 1,
+      "minimum": 0.0,
+      "maximum": 10.0
+     },
+     "hoa": {
+      "type": "number",
+      "description": "HOA dues (USD a month)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 20000.0
+     },
+     "growth": {
+      "type": "number",
+      "description": "home price growth (percent a year)",
+      "default": 3,
+      "minimum": -10.0,
+      "maximum": 15.0
+     },
+     "rentUp": {
+      "type": "number",
+      "description": "rent increase (percent a year)",
+      "default": 3,
+      "minimum": -10.0,
+      "maximum": 15.0
+     },
+     "invest": {
+      "type": "number",
+      "description": "return on invested savings (percent a year)",
+      "default": 5,
+      "minimum": 0.0,
+      "maximum": 15.0
+     },
+     "closeBuy": {
+      "type": "number",
+      "description": "buying costs (percent of price)",
+      "default": 3,
+      "minimum": 0.0,
+      "maximum": 10.0
+     },
+     "sell": {
+      "type": "number",
+      "description": "selling costs (percent of price)",
+      "default": 6,
+      "minimum": 0.0,
+      "maximum": 15.0
+     },
+     "rentIns": {
+      "type": "number",
+      "description": "renter's insurance (USD a year)",
+      "default": 200,
+      "minimum": 0.0,
+      "maximum": 20000.0
+     },
+     "pmiRate": {
+      "type": "number",
+      "description": "PMI rate (percent of loan a year)",
+      "default": 0.5,
+      "minimum": 0.0,
+      "maximum": 5.0
+     }
+    },
+    "required": [
+     "price",
+     "down",
+     "rate",
+     "term",
+     "rent",
+     "stay",
+     "tax",
+     "ins",
+     "upkeep",
+     "hoa",
+     "growth",
+     "rentUp",
+     "invest",
+     "closeBuy",
+     "sell",
+     "rentIns",
+     "pmiRate"
+    ],
+    "additionalProperties": false
+   }
+  }
+ ]
+}

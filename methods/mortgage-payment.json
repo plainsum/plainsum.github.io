@@ -13,57 +13,165 @@
    "name": "price",
    "unit": "USD",
    "description": "purchase price",
-   "example": 400000
+   "example": 400000,
+   "minimum": 10000.0,
+   "maximum": 50000000.0
   },
   {
    "name": "down",
    "unit": "USD",
    "description": "down payment",
-   "example": 40000
+   "example": 40000,
+   "minimum": 0.0,
+   "maximum": 50000000.0
   },
   {
    "name": "rate",
    "unit": "percent a year",
    "description": "interest rate",
-   "example": 6.5
+   "example": 6.5,
+   "minimum": 0.0,
+   "maximum": 20.0
   },
   {
    "name": "term",
    "unit": "months",
    "description": "loan term",
-   "example": 360
+   "example": 360,
+   "enum": [
+    120.0,
+    180.0,
+    240.0,
+    300.0,
+    360.0
+   ]
   },
   {
    "name": "tax",
    "unit": "percent of price a year",
    "description": "property tax",
-   "example": 1.1
+   "example": 1.1,
+   "minimum": 0.0,
+   "maximum": 10.0
   },
   {
    "name": "ins",
    "unit": "USD a year",
    "description": "home insurance",
-   "example": 1800
+   "example": 1800,
+   "minimum": 0.0,
+   "maximum": 200000.0
   },
   {
    "name": "hoa",
    "unit": "USD a month",
    "description": "HOA dues",
-   "example": 0
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 20000.0
   },
   {
    "name": "pmiRate",
    "unit": "percent of loan a year",
    "description": "PMI rate; charged only if the starting loan is above 80% of the price, until the month in `auto`",
-   "example": 0.5
+   "example": 0.5,
+   "minimum": 0.0,
+   "maximum": 5.0
   },
   {
    "name": "extra",
    "unit": "USD a month",
    "description": "extra principal each month",
-   "example": 0
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 1000000.0
   }
  ],
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "price": {
+    "type": "number",
+    "description": "purchase price (USD)",
+    "default": 400000,
+    "minimum": 10000.0,
+    "maximum": 50000000.0
+   },
+   "down": {
+    "type": "number",
+    "description": "down payment (USD)",
+    "default": 40000,
+    "minimum": 0.0,
+    "maximum": 50000000.0
+   },
+   "rate": {
+    "type": "number",
+    "description": "interest rate (percent a year)",
+    "default": 6.5,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "term": {
+    "type": "number",
+    "description": "loan term (months)",
+    "default": 360,
+    "enum": [
+     120,
+     180,
+     240,
+     300,
+     360
+    ]
+   },
+   "tax": {
+    "type": "number",
+    "description": "property tax (percent of price a year)",
+    "default": 1.1,
+    "minimum": 0.0,
+    "maximum": 10.0
+   },
+   "ins": {
+    "type": "number",
+    "description": "home insurance (USD a year)",
+    "default": 1800,
+    "minimum": 0.0,
+    "maximum": 200000.0
+   },
+   "hoa": {
+    "type": "number",
+    "description": "HOA dues (USD a month)",
+    "default": 0,
+    "minimum": 0.0,
+    "maximum": 20000.0
+   },
+   "pmiRate": {
+    "type": "number",
+    "description": "PMI rate; charged only if the starting loan is above 80% of the price, until the month in `auto` (percent of loan a year)",
+    "default": 0.5,
+    "minimum": 0.0,
+    "maximum": 5.0
+   },
+   "extra": {
+    "type": "number",
+    "description": "extra principal each month (USD a month)",
+    "default": 0,
+    "minimum": 0.0,
+    "maximum": 1000000.0
+   }
+  },
+  "required": [
+   "price",
+   "down",
+   "rate",
+   "term",
+   "tax",
+   "ins",
+   "hoa",
+   "pmiRate",
+   "extra"
+  ],
+  "additionalProperties": false
+ },
  "outputs": {
   "pi": "principal and interest a month (USD)",
   "total": "full monthly payment (USD)",
@@ -98,6 +206,6 @@
    "interest": 459160.16
   }
  },
- "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the ranges on the page are not supported.",
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the stated ranges are not supported.",
  "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). engine.js: MIT License, see its header."
 }

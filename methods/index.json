@@ -2,7 +2,9 @@
  "publisher": "PlainSum",
  "about": "https://plainsum.github.io/about.html",
  "engine": "https://plainsum.github.io/methods/engine.js",
- "how": "Each card lists inputs with units, outputs, sources and a worked example with the engine's expected output. In Node: const Refi = require('./engine.js'); Refi.<function>(inputs).",
+ "tools": "https://plainsum.github.io/methods/tools.json",
+ "page": "https://plainsum.github.io/methods/index.html",
+ "how": "Each card lists inputs with units and ranges, a JSON Schema for them, outputs, sources and a worked example with the engine's expected output. In Node: const Refi = require('./engine.js'); Refi.<function>(inputs).",
  "methods": [
   {
    "id": "mortgage-payment",
