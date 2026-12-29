@@ -1,0 +1,102 @@
+{
+ "id": "mortgage-recast",
+ "page": "https://plainsum.github.io/tools/mortgage-recast-calculator.html",
+ "engine": "https://plainsum.github.io/methods/engine.js",
+ "function": "Refi.recast(inputs)",
+ "answers": [
+  "Should I recast or pay extra with a lump sum?",
+  "Recast or refinance?",
+  "How much does a recast lower my payment?"
+ ],
+ "inputs": [
+  {
+   "name": "bal",
+   "unit": "USD",
+   "description": "balance owed",
+   "example": 300000
+  },
+  {
+   "name": "rate",
+   "unit": "percent a year",
+   "description": "rate",
+   "example": 6.5
+  },
+  {
+   "name": "left",
+   "unit": "months",
+   "description": "months left",
+   "example": 300
+  },
+  {
+   "name": "lump",
+   "unit": "USD",
+   "description": "lump sum",
+   "example": 50000
+  },
+  {
+   "name": "fee",
+   "unit": "USD",
+   "description": "recast fee",
+   "example": 250
+  },
+  {
+   "name": "hold",
+   "unit": "months",
+   "description": "years you will keep the loan, in months",
+   "example": 120
+  },
+  {
+   "name": "newRate",
+   "unit": "percent a year",
+   "description": "refinance rate to compare",
+   "example": 6
+  },
+  {
+   "name": "term",
+   "unit": "months",
+   "description": "refinance term",
+   "example": 360
+  },
+  {
+   "name": "costs",
+   "unit": "USD",
+   "description": "refinance costs",
+   "example": 6000
+  }
+ ],
+ "outputs": {
+  "payNow": "payment now (USD a month)",
+  "payRecast": "payment after the recast (USD a month)",
+  "payRefi": "payment after refinancing (USD a month)",
+  "recast": "interest and fee over the holding period with a recast (USD)",
+  "extra": "interest with the lump sum paid and the old payment kept (USD)",
+  "refi": "interest and costs over the holding period with a refinance (USD)"
+ },
+ "method": "A recast re-amortizes the lower balance at the same rate and end date: the payment falls by the payment on the lump sum.",
+ "sources": [
+  "https://www.usbank.com/dam/en/documents/pdfs/home-loans/mortgage-fee-schedule.pdf"
+ ],
+ "example": {
+  "inputs": {
+   "bal": 300000,
+   "rate": 6.5,
+   "left": 300,
+   "lump": 50000,
+   "fee": 250,
+   "hold": 120,
+   "newRate": 6,
+   "term": 360,
+   "costs": 6000
+  },
+  "expected": {
+   "payNow": 2025.62,
+   "payRecast": 1688.02,
+   "payRefi": 1498.88,
+   "recast": 146590.55,
+   "extra": 129999.47,
+   "refi": 145079.47
+  }
+ },
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates.",
+ "license": "Free to use with credit to PlainSum and a link to the page."
+}

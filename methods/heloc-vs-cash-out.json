@@ -1,0 +1,146 @@
+{
+ "id": "heloc-vs-cash-out",
+ "page": "https://plainsum.github.io/tools/heloc-vs-cash-out.html",
+ "engine": "https://plainsum.github.io/methods/engine.js",
+ "function": "Refi.equity(inputs)",
+ "answers": [
+  "HELOC or cash-out refinance: which costs less?",
+  "HELOC, home equity loan or cash-out refinance?"
+ ],
+ "inputs": [
+  {
+   "name": "bal",
+   "unit": "USD",
+   "description": "first-mortgage balance",
+   "example": 250000
+  },
+  {
+   "name": "rate",
+   "unit": "percent a year",
+   "description": "first-mortgage rate",
+   "example": 3.5
+  },
+  {
+   "name": "left",
+   "unit": "months",
+   "description": "months left",
+   "example": 288
+  },
+  {
+   "name": "cash",
+   "unit": "USD",
+   "description": "cash needed",
+   "example": 60000
+  },
+  {
+   "name": "hold",
+   "unit": "months",
+   "description": "how long you will keep it",
+   "example": 84
+  },
+  {
+   "name": "lineRate",
+   "unit": "percent a year",
+   "description": "HELOC rate",
+   "example": 8.5
+  },
+  {
+   "name": "lineCosts",
+   "unit": "USD",
+   "description": "HELOC costs",
+   "example": 500
+  },
+  {
+   "name": "draw",
+   "unit": "months",
+   "description": "interest-only draw period",
+   "example": 120
+  },
+  {
+   "name": "repay",
+   "unit": "months",
+   "description": "HELOC repayment period",
+   "example": 240
+  },
+  {
+   "name": "loanRate",
+   "unit": "percent a year",
+   "description": "home equity loan rate",
+   "example": 8.75
+  },
+  {
+   "name": "loanTerm",
+   "unit": "months",
+   "description": "home equity loan term",
+   "example": 180
+  },
+  {
+   "name": "loanCosts",
+   "unit": "USD",
+   "description": "home equity loan costs",
+   "example": 1000
+  },
+  {
+   "name": "newRate",
+   "unit": "percent a year",
+   "description": "cash-out refinance rate",
+   "example": 6.75
+  },
+  {
+   "name": "term",
+   "unit": "months",
+   "description": "cash-out refinance term",
+   "example": 360
+  },
+  {
+   "name": "newCosts",
+   "unit": "USD",
+   "description": "cash-out refinance costs",
+   "example": 8000
+  }
+ ],
+ "outputs": {
+  "keep": "HELOC: interest and fees over the holding period (USD)",
+  "fixed": "home equity loan: same (USD)",
+  "swap": "cash-out refinance: same (USD)",
+  "payKeep": "monthly payments with the HELOC, first mortgage included (USD)",
+  "payFixed": "same with the home equity loan",
+  "paySwap": "cash-out refinance payment",
+  "evenNew": "cash-out rate at or below which the refinance would cost least (percent)"
+ },
+ "method": "Each option amortized month by month over the holding period; the HELOC is interest-only during the draw period, then amortizes.",
+ "sources": [
+  "https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/",
+  "https://www.irs.gov/publications/p936"
+ ],
+ "example": {
+  "inputs": {
+   "bal": 250000,
+   "rate": 3.5,
+   "left": 288,
+   "cash": 60000,
+   "hold": 84,
+   "lineRate": 8.5,
+   "lineCosts": 500,
+   "draw": 120,
+   "repay": 240,
+   "loanRate": 8.75,
+   "loanTerm": 180,
+   "loanCosts": 1000,
+   "newRate": 6.75,
+   "term": 360,
+   "newCosts": 8000
+  },
+  "expected": {
+   "keep": 91328.02,
+   "fixed": 87797.37,
+   "swap": 148336.11,
+   "payKeep": 1709.28,
+   "payFixed": 1883.95,
+   "paySwap": 2010.65,
+   "evenNew": 3.94
+  }
+ },
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates.",
+ "license": "Free to use with credit to PlainSum and a link to the page."
+}

@@ -28,3 +28,8 @@
 ## Guides
 
 - [All guides](https://plainsum.github.io/guides/index.html): worked examples behind the calculators
+
+## For developers and AI agents
+
+- [Calculation methods](https://plainsum.github.io/methods/index.json): inputs with units, outputs, sources and a checked worked example for each loan calculator
+- [Engine](https://plainsum.github.io/methods/engine.js): the exact JavaScript the loan pages run

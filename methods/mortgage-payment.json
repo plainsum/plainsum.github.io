@@ -1,0 +1,103 @@
+{
+ "id": "mortgage-payment",
+ "page": "https://plainsum.github.io/tools/mortgage-calculator.html",
+ "engine": "https://plainsum.github.io/methods/engine.js",
+ "function": "Refi.buy(inputs)",
+ "answers": [
+  "What is my monthly mortgage payment with tax, insurance, PMI and HOA?",
+  "When does PMI end?",
+  "How much does paying extra save?"
+ ],
+ "inputs": [
+  {
+   "name": "price",
+   "unit": "USD",
+   "description": "purchase price",
+   "example": 400000
+  },
+  {
+   "name": "down",
+   "unit": "USD",
+   "description": "down payment",
+   "example": 40000
+  },
+  {
+   "name": "rate",
+   "unit": "percent a year",
+   "description": "interest rate",
+   "example": 6.5
+  },
+  {
+   "name": "term",
+   "unit": "months",
+   "description": "loan term",
+   "example": 360
+  },
+  {
+   "name": "tax",
+   "unit": "percent of price a year",
+   "description": "property tax",
+   "example": 1.1
+  },
+  {
+   "name": "ins",
+   "unit": "USD a year",
+   "description": "home insurance",
+   "example": 1800
+  },
+  {
+   "name": "hoa",
+   "unit": "USD a month",
+   "description": "HOA dues",
+   "example": 0
+  },
+  {
+   "name": "pmiRate",
+   "unit": "percent of loan a year",
+   "description": "PMI rate, charged while the loan is above 80% of price",
+   "example": 0.5
+  },
+  {
+   "name": "extra",
+   "unit": "USD a month",
+   "description": "extra principal each month",
+   "example": 0
+  }
+ ],
+ "outputs": {
+  "pi": "principal and interest a month (USD)",
+  "total": "full monthly payment (USD)",
+  "pmi": "PMI a month (USD)",
+  "auto": "month PMI ends by itself (balance scheduled to reach 78% of original value, or the loan's midpoint)",
+  "ask": "month the owner can ask to cancel PMI (balance reaches 80% of original value)",
+  "interest": "total interest paid (USD)"
+ },
+ "method": "Standard amortization: payment = L\u00b7i / (1 \u2212 (1+i)^\u2212n), i = rate/1200. PMI follows the Homeowners Protection Act dates.",
+ "sources": [
+  "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/",
+  "https://www.law.cornell.edu/uscode/text/12/4902"
+ ],
+ "example": {
+  "inputs": {
+   "price": 400000,
+   "down": 40000,
+   "rate": 6.5,
+   "term": 360,
+   "tax": 1.1,
+   "ins": 1800,
+   "hoa": 0,
+   "pmiRate": 0.5,
+   "extra": 0
+  },
+  "expected": {
+   "pi": 2275.44,
+   "total": 2942.11,
+   "pmi": 150,
+   "auto": 109,
+   "ask": 95,
+   "interest": 459160.16
+  }
+ },
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates.",
+ "license": "Free to use with credit to PlainSum and a link to the page."
+}

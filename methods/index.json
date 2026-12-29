@@ -1,0 +1,56 @@
+{
+ "publisher": "PlainSum",
+ "about": "https://plainsum.github.io/about.html",
+ "engine": "https://plainsum.github.io/methods/engine.js",
+ "how": "Each card lists inputs with units, outputs, sources and a worked example with the engine's expected output. In Node: const Refi = require('./engine.js'); Refi.<function>(inputs).",
+ "methods": [
+  {
+   "id": "mortgage-payment",
+   "answers": [
+    "What is my monthly mortgage payment with tax, insurance, PMI and HOA?",
+    "When does PMI end?",
+    "How much does paying extra save?"
+   ],
+   "card": "https://plainsum.github.io/methods/mortgage-payment.json",
+   "page": "https://plainsum.github.io/tools/mortgage-calculator.html"
+  },
+  {
+   "id": "refinance-break-even",
+   "answers": [
+    "Should I refinance?",
+    "How many months until refinancing pays off?",
+    "At what rate does a refinance pay off over the years I keep it?"
+   ],
+   "card": "https://plainsum.github.io/methods/refinance-break-even.json",
+   "page": "https://plainsum.github.io/tools/refinance-break-even.html"
+  },
+  {
+   "id": "mortgage-recast",
+   "answers": [
+    "Should I recast or pay extra with a lump sum?",
+    "Recast or refinance?",
+    "How much does a recast lower my payment?"
+   ],
+   "card": "https://plainsum.github.io/methods/mortgage-recast.json",
+   "page": "https://plainsum.github.io/tools/mortgage-recast-calculator.html"
+  },
+  {
+   "id": "heloc-vs-cash-out",
+   "answers": [
+    "HELOC or cash-out refinance: which costs less?",
+    "HELOC, home equity loan or cash-out refinance?"
+   ],
+   "card": "https://plainsum.github.io/methods/heloc-vs-cash-out.json",
+   "page": "https://plainsum.github.io/tools/heloc-vs-cash-out.html"
+  },
+  {
+   "id": "rent-or-buy",
+   "answers": [
+    "Is buying better than renting?",
+    "How many years until buying beats renting?"
+   ],
+   "card": "https://plainsum.github.io/methods/rent-or-buy.json",
+   "page": "https://plainsum.github.io/tools/rent-or-buy-calculator.html"
+  }
+ ]
+}

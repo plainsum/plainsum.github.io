@@ -1,0 +1,152 @@
+{
+ "id": "rent-or-buy",
+ "page": "https://plainsum.github.io/tools/rent-or-buy-calculator.html",
+ "engine": "https://plainsum.github.io/methods/engine.js",
+ "function": "Refi.rentorbuy(inputs)",
+ "answers": [
+  "Is buying better than renting?",
+  "How many years until buying beats renting?"
+ ],
+ "inputs": [
+  {
+   "name": "price",
+   "unit": "USD",
+   "description": "home price",
+   "example": 400000
+  },
+  {
+   "name": "down",
+   "unit": "USD",
+   "description": "down payment",
+   "example": 80000
+  },
+  {
+   "name": "rate",
+   "unit": "percent a year",
+   "description": "mortgage rate",
+   "example": 6.5
+  },
+  {
+   "name": "term",
+   "unit": "months",
+   "description": "loan term",
+   "example": 360
+  },
+  {
+   "name": "rent",
+   "unit": "USD a month",
+   "description": "rent now",
+   "example": 2200
+  },
+  {
+   "name": "stay",
+   "unit": "years",
+   "description": "years you will stay",
+   "example": 7
+  },
+  {
+   "name": "tax",
+   "unit": "percent of price a year",
+   "description": "property tax",
+   "example": 1.1
+  },
+  {
+   "name": "ins",
+   "unit": "USD a year",
+   "description": "home insurance",
+   "example": 1800
+  },
+  {
+   "name": "upkeep",
+   "unit": "percent of price a year",
+   "description": "maintenance",
+   "example": 1
+  },
+  {
+   "name": "hoa",
+   "unit": "USD a month",
+   "description": "HOA dues",
+   "example": 0
+  },
+  {
+   "name": "growth",
+   "unit": "percent a year",
+   "description": "home price growth",
+   "example": 3
+  },
+  {
+   "name": "rentUp",
+   "unit": "percent a year",
+   "description": "rent increase",
+   "example": 3
+  },
+  {
+   "name": "invest",
+   "unit": "percent a year",
+   "description": "return on invested savings",
+   "example": 5
+  },
+  {
+   "name": "closeBuy",
+   "unit": "percent of price",
+   "description": "buying costs",
+   "example": 3
+  },
+  {
+   "name": "sell",
+   "unit": "percent of price",
+   "description": "selling costs",
+   "example": 6
+  },
+  {
+   "name": "rentIns",
+   "unit": "USD a year",
+   "description": "renter's insurance",
+   "example": 200
+  },
+  {
+   "name": "pmiRate",
+   "unit": "percent of loan a year",
+   "description": "PMI rate",
+   "example": 0.5
+  }
+ ],
+ "outputs": {
+  "lead": "buyer's wealth minus renter's after `stay` years (USD; positive favours buying)",
+  "even": "first year buying comes out ahead (or null)",
+  "same": "rent at which both come out equal (USD a month)",
+  "cash": "cash needed to buy (USD)"
+ },
+ "method": "Month by month, both start with the same cash; whoever pays less invests the difference. The buyer sells at the end and pays off the loan.",
+ "sources": [],
+ "example": {
+  "inputs": {
+   "price": 400000,
+   "down": 80000,
+   "rate": 6.5,
+   "term": 360,
+   "rent": 2200,
+   "stay": 7,
+   "tax": 1.1,
+   "ins": 1800,
+   "upkeep": 1,
+   "hoa": 0,
+   "growth": 3,
+   "rentUp": 3,
+   "invest": 5,
+   "closeBuy": 3,
+   "sell": 6,
+   "rentIns": 200,
+   "pmiRate": 0.5
+  },
+  "expected": {
+   "lead": -8655.67,
+   "even": 9,
+   "same": 2279.59,
+   "cash": 92000
+  }
+ },
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates.",
+ "license": "Free to use with credit to PlainSum and a link to the page.",
+ "no_source_reason": "arithmetic on the reader's own figures; no rule or rate to cite"
+}

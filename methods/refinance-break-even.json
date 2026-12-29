@@ -1,0 +1,109 @@
+{
+ "id": "refinance-break-even",
+ "page": "https://plainsum.github.io/tools/refinance-break-even.html",
+ "engine": "https://plainsum.github.io/methods/engine.js",
+ "function": "Refi.refi(inputs)",
+ "answers": [
+  "Should I refinance?",
+  "How many months until refinancing pays off?",
+  "At what rate does a refinance pay off over the years I keep it?"
+ ],
+ "inputs": [
+  {
+   "name": "bal",
+   "unit": "USD",
+   "description": "balance owed",
+   "example": 320000
+  },
+  {
+   "name": "rate",
+   "unit": "percent a year",
+   "description": "current rate",
+   "example": 7.25
+  },
+  {
+   "name": "left",
+   "unit": "months",
+   "description": "months left on the loan",
+   "example": 288
+  },
+  {
+   "name": "miNow",
+   "unit": "USD a month",
+   "description": "mortgage insurance now",
+   "example": 0
+  },
+  {
+   "name": "newRate",
+   "unit": "percent a year",
+   "description": "new rate",
+   "example": 6.5
+  },
+  {
+   "name": "term",
+   "unit": "months",
+   "description": "new term",
+   "example": 360
+  },
+  {
+   "name": "costs",
+   "unit": "USD",
+   "description": "closing costs",
+   "example": 7000
+  },
+  {
+   "name": "miNew",
+   "unit": "USD a month",
+   "description": "mortgage insurance on the new loan",
+   "example": 0
+  },
+  {
+   "name": "hold",
+   "unit": "months",
+   "description": "how long you will keep the loan",
+   "example": 60
+  },
+  {
+   "name": "financed",
+   "unit": "boolean",
+   "description": "closing costs added to the new loan",
+   "example": false
+  }
+ ],
+ "outputs": {
+  "payNow": "payment now (USD a month)",
+  "payNew": "new payment (USD a month)",
+  "drop": "monthly saving (USD)",
+  "simple": "simple break-even: months for the saving to repay the costs",
+  "even": "month when total cost of refinancing falls below keeping the loan",
+  "target": "highest new rate that still pays off over the holding period (percent)"
+ },
+ "method": "Both loans amortized month by month; costs compared as interest and fees paid over the holding period, plus the simple costs/saving rule.",
+ "sources": [
+  "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
+ ],
+ "example": {
+  "inputs": {
+   "bal": 320000,
+   "rate": 7.25,
+   "left": 288,
+   "miNow": 0,
+   "newRate": 6.5,
+   "term": 360,
+   "costs": 7000,
+   "miNew": 0,
+   "hold": 60,
+   "financed": false
+  },
+  "expected": {
+   "payNow": 2347.54,
+   "payNew": 2022.62,
+   "drop": 324.92,
+   "simple": 22,
+   "even": 39,
+   "target": 6.69
+  }
+ },
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates.",
+ "license": "Free to use with credit to PlainSum and a link to the page."
+}
