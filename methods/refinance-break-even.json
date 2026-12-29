@@ -75,8 +75,9 @@
   "payNew": "new payment (USD a month)",
   "drop": "monthly saving (USD)",
   "simple": "simple break-even: months for the saving to repay the costs",
-  "even": "month when total cost of refinancing falls below keeping the loan",
-  "target": "highest new rate that still pays off over the holding period (percent)"
+  "even": "month when the refinance's total cost (interest, insurance, costs) first falls below keeping the loan",
+  "lost": "month when the longer new term makes it cost more again (null if never)",
+  "target": "highest new rate that still pays off over the holding period (percent; searched 0-30%, null if none)"
  },
  "method": "Both loans amortized month by month; costs compared as interest and fees paid over the holding period, plus the simple costs/saving rule.",
  "sources": [
@@ -101,9 +102,10 @@
    "drop": 324.92,
    "simple": 22,
    "even": 39,
+   "lost": 209,
    "target": 6.69
   }
  },
- "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates.",
- "license": "Free to use with credit to PlainSum and a link to the page."
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the ranges on the page are not supported.",
+ "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). engine.js: MIT License, see its header."
 }

@@ -100,15 +100,15 @@
   }
  ],
  "outputs": {
-  "keep": "HELOC: interest and fees over the holding period (USD)",
-  "fixed": "home equity loan: same (USD)",
-  "swap": "cash-out refinance: same (USD)",
+  "keep": "HELOC path: interest on the first mortgage and the HELOC, plus fees, over the holding period (USD)",
+  "fixed": "home equity loan path: interest on the first mortgage and the loan, plus fees (USD)",
+  "swap": "cash-out refinance: interest on the one new loan, plus costs (USD)",
   "payKeep": "monthly payments with the HELOC, first mortgage included (USD)",
   "payFixed": "same with the home equity loan",
   "paySwap": "cash-out refinance payment",
-  "evenNew": "cash-out rate at or below which the refinance would cost least (percent)"
+  "evenNew": "cash-out rate at or below which the refinance would cost least (percent; searched 0-30%, null if none)"
  },
- "method": "Each option amortized month by month over the holding period; the HELOC is interest-only during the draw period, then amortizes.",
+ "method": "Each option amortized month by month over the holding period. The HELOC is drawn in full on day one, is interest-only during the draw period, then amortizes; its rate is held constant (the page shows what a rise does).",
  "sources": [
   "https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/",
   "https://www.irs.gov/publications/p936"
@@ -141,6 +141,6 @@
    "evenNew": 3.94
   }
  },
- "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates.",
- "license": "Free to use with credit to PlainSum and a link to the page."
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the ranges on the page are not supported.",
+ "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). engine.js: MIT License, see its header."
 }

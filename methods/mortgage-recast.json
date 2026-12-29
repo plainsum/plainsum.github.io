@@ -42,7 +42,7 @@
   {
    "name": "hold",
    "unit": "months",
-   "description": "years you will keep the loan, in months",
+   "description": "months you will keep the loan",
    "example": 120
   },
   {
@@ -70,7 +70,7 @@
   "payRefi": "payment after refinancing (USD a month)",
   "recast": "interest and fee over the holding period with a recast (USD)",
   "extra": "interest with the lump sum paid and the old payment kept (USD)",
-  "refi": "interest and costs over the holding period with a refinance (USD)"
+  "refi": "interest and costs over the holding period if the lump sum is paid first and the rest refinanced (USD)"
  },
  "method": "A recast re-amortizes the lower balance at the same rate and end date: the payment falls by the payment on the lump sum.",
  "sources": [
@@ -97,6 +97,6 @@
    "refi": 145079.47
   }
  },
- "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates.",
- "license": "Free to use with credit to PlainSum and a link to the page."
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the ranges on the page are not supported.",
+ "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). engine.js: MIT License, see its header."
 }

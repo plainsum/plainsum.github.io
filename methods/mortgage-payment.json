@@ -54,7 +54,7 @@
   {
    "name": "pmiRate",
    "unit": "percent of loan a year",
-   "description": "PMI rate, charged while the loan is above 80% of price",
+   "description": "PMI rate; charged only if the starting loan is above 80% of the price, until the month in `auto`",
    "example": 0.5
   },
   {
@@ -98,6 +98,6 @@
    "interest": 459160.16
   }
  },
- "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates.",
- "license": "Free to use with credit to PlainSum and a link to the page."
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the ranges on the page are not supported.",
+ "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). engine.js: MIT License, see its header."
 }

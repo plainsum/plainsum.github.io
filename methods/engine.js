@@ -1,3 +1,21 @@
+/*! PlainSum calculation engine. Method cards: https://plainsum.github.io/methods/index.json
+ *
+ * MIT License
+ *
+ * Copyright (c) 2026 PlainSum
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files
+ * (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge,
+ * publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+ * subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR
+ * ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH
+ * THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
 // Loan arithmetic shared by the loan pages. Pure functions, no page access. Rates are annual percent, terms are months.
 // "Cost" always means interest + mortgage insurance + fees. Principal is left out: paying it down is money you keep.
 const Refi = (() => {
@@ -119,6 +137,9 @@ const Refi = (() => {
     if (!ok(lo)) return null; for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
     return lo;
   };
+  // Lender's debt-to-income test: the most the full housing payment can be when total monthly debts, the new payment included,
+  // may be at most `limit` percent of gross monthly income. null when other debts already use the whole limit.
+  const dti = (income, debts, limit) => { const room = income * limit / 100 - debts; return room > 0 ? room : null; };
   // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
   // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
   const rentbuy = a => {
@@ -142,6 +163,6 @@ const Refi = (() => {
     let same = null, lo = 0, hi = a.price; if (lead(0) < 0 && lead(hi) > 0) { for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (lead(mid) < 0) lo = mid; else hi = mid; } same = hi; }
     return { ...r, buy: at.buy, rentWealth: at.rent, lead: at.buy - at.rent, even, same };
   };
-  return { pay, bal, interest, line, refi, equity, recast, buy, fits, rentbuy, rentorbuy };
+  return { pay, bal, interest, line, refi, equity, recast, buy, fits, dti, rentbuy, rentorbuy };
 })();
 if (typeof module !== 'undefined') module.exports = Refi;

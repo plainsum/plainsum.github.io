@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://plainsum.github.io/tools/mortgage-calculator.html">
 <title>Mortgage Calculator With PMI, Taxes, HOA and Extra Payments</title>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://plainsum.github.io/tools/mortgage-calculator.html#app", "name": "Mortgage calculator", "url": "https://plainsum.github.io/tools/mortgage-calculator.html", "description": "See your full monthly mortgage payment, when PMI ends and what asking early saves, how extra payments shorten the loan, and what price fits your budget.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://plainsum.github.io/#org"}, "dateModified": "2026-12-28"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "Mortgage calculator", "item": "https://plainsum.github.io/tools/mortgage-calculator.html"}]}, {"@type": "Organization", "@id": "https://plainsum.github.io/#org", "name": "PlainSum Studio", "url": "https://plainsum.github.io/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://plainsum.github.io/tools/mortgage-calculator.html#app", "name": "Mortgage calculator", "url": "https://plainsum.github.io/tools/mortgage-calculator.html", "description": "See your full monthly mortgage payment, when PMI ends and what asking early saves, how extra payments shorten the loan, and what price fits your budget.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://plainsum.github.io/#org"}, "dateModified": "2026-12-29"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "Mortgage calculator", "item": "https://plainsum.github.io/tools/mortgage-calculator.html"}]}, {"@type": "Organization", "@id": "https://plainsum.github.io/#org", "name": "PlainSum Studio", "url": "https://plainsum.github.io/"}]}</script>
 <meta property="og:title" content="Mortgage Calculator With PMI, Taxes, HOA and Extra Payments"><meta property="og:description" content="See your full monthly mortgage payment, when PMI ends and what asking early saves, how extra payments shorten the loan, and what price fits your budget."><meta property="og:url" content="https://plainsum.github.io/tools/mortgage-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="PlainSum">
 <meta name="description" content="See your full monthly mortgage payment, when PMI ends and what asking early saves, how extra payments shorten the loan, and what price fits your budget.">
 <style>:root{--navy:#14264a;--ink:#1b2333;--muted:#556074;--blue:#1c5fc2;--gold:#f2b134;--paper:#f3f6fb;--line:#d6deea;--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac}
@@ -77,6 +77,12 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <div id="buy" class="card"><h2>What price fits your budget?</h2>
 <div class="grid"><label><span>Most you want to pay each month ($)</span><small>Everything included: loan, tax, insurance, PMI and HOA.</small><input id="budget" data-own type="number" min="1" max="1000000" step="any" value="2500" inputmode="decimal"></label></div>
 <p id="fit" role="status"></p>
+<h3>What would a lender's debt-to-income limit allow?</h3>
+<p>Lenders divide all your monthly debt payments, the new housing payment included, by your gross monthly income (<a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/">CFPB</a>). Fannie Mae's published maximum is 36% for loans underwritten by hand, up to 45% with strong credit and savings, and 50% through its automated system (<a href="https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios">Selling Guide B3-6-02</a>). Other loan types and lenders set their own limits.</p>
+<div class="grid"><label><span>Gross monthly income ($)</span><small>Before tax, all borrowers.</small><input id="income" data-own type="number" min="0" max="10000000" step="any" value="" placeholder="e.g. 9000" inputmode="decimal"></label>
+<label><span>Other monthly debt payments ($)</span><small>Car, student loans, card minimums, child support.</small><input id="debts" data-own type="number" min="0" max="10000000" step="any" value="0" inputmode="decimal"></label>
+<label><span>Debt-to-income limit</span><select id="limit"><option value="36">36%</option><option value="45">45%</option><option value="50">50%</option></select></label></div>
+<p id="dtiFit" role="status"></p>
 <p class="fine">This is the price that fits the payment, not what a lender will approve. Lenders also look at your income, debts and credit. Compare offers with the same form from each lender: <a href="https://www.consumerfinance.gov/owning-a-home/loan-estimate/">how to read a Loan Estimate (CFPB)</a>.</p><div class="links"><a href="rent-or-buy-calculator.html"><b>Rent or buy?</b><span>See who ends up with more money after the years you'll stay.</span></a></div></div>
 <div id="own" class="card" hidden><h2>You already have this loan</h2>
 <div class="grid"><label><span>Years you have paid so far</span><select id="paid"></select></label></div>
@@ -114,7 +120,7 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <details><summary>How this is calculated, and what's left out</summary><p>We follow the loan one month at a time without rounding, so a lender's figures can differ by a few dollars. Extra payments start in month one and go to principal. PMI is a level yearly percentage of the starting loan. Not included: closing costs, points, adjustable rates, tax deductions, and PMI paid up front.</p></details>
 <p class="fine">For education only. This isn't an offer of credit, a rate quote or financial advice. We're not a lender or broker and aren't paid by one.</p>
 <a id="peek" href="#error"><span>Monthly payment</span><b id="peekTotal"></b></a>
-<p class="updated">Last updated <time datetime="2026-12-28">December 28, 2026</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="../index.html">PlainSum Studio</a></div></footer>
+<p class="updated">Last updated <time datetime="2026-12-29">December 29, 2026</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="../index.html">PlainSum Studio</a></div></footer>
 <script>// Loan arithmetic shared by the loan pages. Pure functions, no page access. Rates are annual percent, terms are months.
 // "Cost" always means interest + mortgage insurance + fees. Principal is left out: paying it down is money you keep.
 const Refi = (() => {
@@ -236,6 +242,9 @@ const Refi = (() => {
     if (!ok(lo)) return null; for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
     return lo;
   };
+  // Lender's debt-to-income test: the most the full housing payment can be when total monthly debts, the new payment included,
+  // may be at most `limit` percent of gross monthly income. null when other debts already use the whole limit.
+  const dti = (income, debts, limit) => { const room = income * limit / 100 - debts; return room > 0 ? room : null; };
   // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
   // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
   const rentbuy = a => {
@@ -259,7 +268,7 @@ const Refi = (() => {
     let same = null, lo = 0, hi = a.price; if (lead(0) < 0 && lead(hi) > 0) { for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (lead(mid) < 0) lo = mid; else hi = mid; } same = hi; }
     return { ...r, buy: at.buy, rentWealth: at.rent, lead: at.buy - at.rent, even, same };
   };
-  return { pay, bal, interest, line, refi, equity, recast, buy, fits, rentbuy, rentorbuy };
+  return { pay, bal, interest, line, refi, equity, recast, buy, fits, dti, rentbuy, rentorbuy };
 })();
 const $ = id => document.getElementById(id);
 const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
@@ -353,6 +362,14 @@ start(() => {
   $('next').hidden = false; const own = document.querySelector('input[value=own]').checked; $('buy').hidden = own; $('own').hidden = $('ownHint').hidden = !own;
   const budget = num('budget'), fine = budget >= 1 && budget <= 1e6, price = fine ? Refi.fits(a, budget) : null; $('budget').setAttribute('aria-invalid', String(!fine));
   $('fit').textContent = !fine ? 'Enter a monthly amount from 1 to 1,000,000.' : price === null || price - v.down < 1 ? `${usd(budget)} a month doesn't cover a loan after tax, insurance and fees on this home.` : `With ${usd(v.down)} down and the costs above, ${usd(budget)} a month fits a home of about ${usd(Math.floor(price / 1000) * 1000)}.`;
+  const income = $('income').valueAsNumber, debts = $('debts').valueAsNumber || 0, limit = +$('limit').value;
+  const incOk = Number.isFinite(income) && income > 0 && income <= 1e7 && debts >= 0 && debts <= 1e7;
+  $('income').setAttribute('aria-invalid', String($('income').value !== '' && !incOk));
+  const room = incOk ? Refi.dti(income, debts, limit) : null, dPrice = room ? Refi.fits(a, room) : null;
+  $('dtiFit').textContent = $('income').value === '' ? 'Enter your income to see what the limit allows.' : !incOk ? 'Enter an income from 1 to 10,000,000 and debts from 0.' :
+    room === null ? `At ${limit}%, your other debts already use the whole limit.` :
+    `At ${limit}%, the housing payment can be up to ${usd(room)} a month` + (dPrice === null || dPrice - v.down < 1 ? ", which doesn't cover a loan on this home after tax and insurance." :
+    `: with ${usd(v.down)} down, a home of about ${usd(Math.floor(dPrice / 1000) * 1000)}. A lender also checks credit, savings and the loan type.`);
   // An owner's loan on its regular schedule. The other pages assume it too, so an extra payment above isn't counted here.
   if ($('paid').options.length !== term) $('paid').innerHTML = Array.from({ length: term }, (_, k) => `<option value="${k}">${k === 0 ? 'Less than a year' : k === 1 ? '1 year' : k + ' years'}</option>`).join('');
   const was = Math.min(paidYears, term - 1), owe = Refi.bal(r.loan, v.rate, a.term, was * 12), fitsPages = owe >= 1000 && owe <= 1e7, insured = r.pmi && was * 12 < Refi.buy({ ...a, extra: 0 }).auto;

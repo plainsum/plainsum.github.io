@@ -40,7 +40,7 @@
   },
   {
    "name": "stay",
-   "unit": "years",
+   "unit": "whole years, 1-30",
    "description": "years you will stay",
    "example": 7
   },
@@ -113,7 +113,7 @@
  ],
  "outputs": {
   "lead": "buyer's wealth minus renter's after `stay` years (USD; positive favours buying)",
-  "even": "first year buying comes out ahead (or null)",
+  "even": "first year from which buying stays ahead through year 30 (or null)",
   "same": "rent at which both come out equal (USD a month)",
   "cash": "cash needed to buy (USD)"
  },
@@ -146,7 +146,7 @@
    "cash": 92000
   }
  },
- "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates.",
- "license": "Free to use with credit to PlainSum and a link to the page.",
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the ranges on the page are not supported.",
+ "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). engine.js: MIT License, see its header.",
  "no_source_reason": "arithmetic on the reader's own figures; no rule or rate to cite"
 }

@@ -35,7 +35,7 @@ a{color:var(--blue)}.fine{color:var(--muted);font-size:.9rem}button[disabled]{fo
 <main>
 <h1>Refinance break-even calculator: at what rate should you refinance?</h1>
 <p>Find the rate that makes refinancing worth it, counting interest and fees, not only the payment drop.</p>
-<p class="answer"><strong>Short answer:</strong> refinancing pays off when the interest and fees you save over the years you keep the loan are more than its closing costs. For example, $320,000 at 7.25% with 24 years left, refinanced to 6.5% for $7,000: the payment drops $325 a month and the costs are recovered in 39 months, counting interest (the simple costs-divided-by-savings rule says 22). Kept 5 years, it pays off at any new rate up to 6.69%.</p>
+<p class="answer"><strong>Short answer:</strong> a refinance pays off when the interest you save over the years you keep the loan is more than its closing costs. For example, $320,000 at 7.25% with 24 years left, refinanced to 6.5% for $7,000: the payment drops $325 a month and the costs are recovered in 39 months, counting interest (the simple costs-divided-by-savings rule says 22). Kept 5 years, it pays off at any new rate up to 6.69%. Kept past about 17 years, the new 30-year term makes it cost more than the old loan.</p>
 <p class="fine">The numbers below are an example, not today's rates. Replace them with your statement and your Loan Estimate.</p>
 <div class="calc"><div>
 <fieldset><legend>Your mortgage now</legend><div class="grid">
@@ -210,6 +210,9 @@ const Refi = (() => {
     if (!ok(lo)) return null; for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
     return lo;
   };
+  // Lender's debt-to-income test: the most the full housing payment can be when total monthly debts, the new payment included,
+  // may be at most `limit` percent of gross monthly income. null when other debts already use the whole limit.
+  const dti = (income, debts, limit) => { const room = income * limit / 100 - debts; return room > 0 ? room : null; };
   // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
   // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
   const rentbuy = a => {
@@ -233,7 +236,7 @@ const Refi = (() => {
     let same = null, lo = 0, hi = a.price; if (lead(0) < 0 && lead(hi) > 0) { for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (lead(mid) < 0) lo = mid; else hi = mid; } same = hi; }
     return { ...r, buy: at.buy, rentWealth: at.rent, lead: at.buy - at.rent, even, same };
   };
-  return { pay, bal, interest, line, refi, equity, recast, buy, fits, rentbuy, rentorbuy };
+  return { pay, bal, interest, line, refi, equity, recast, buy, fits, dti, rentbuy, rentorbuy };
 })();
 const $ = id => document.getElementById(id);
 const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
