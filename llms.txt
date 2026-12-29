@@ -1,0 +1,30 @@
+# PlainSum
+
+> Free calculators for mortgages, home equity, small-business shipping and pricing, homeschool GPA and Florida condo rules. No sign-up; the math runs in the visitor's browser. Each page shows its formula, worked examples and the sources it relies on.
+
+## Mortgage and home equity
+
+- [Mortgage calculator](https://plainsum.github.io/tools/mortgage-calculator.html): Your full payment with tax, insurance, PMI and HOA, when PMI ends, and what extra payments save.
+- [Rent or buy calculator](https://plainsum.github.io/tools/rent-or-buy-calculator.html): Who ends up with more money after the years you'll stay, and the rent at which both are equal.
+- [Refinance break-even calculator](https://plainsum.github.io/tools/refinance-break-even.html): Find the rate at which refinancing pays off, and a break-even date that counts interest.
+- [HELOC vs. cash-out refinance](https://plainsum.github.io/tools/heloc-vs-cash-out.html): Compare a HELOC, a home equity loan and a cash-out refinance over the years you'll keep them.
+- [Mortgage recast calculator](https://plainsum.github.io/tools/mortgage-recast-calculator.html): See your new payment, and what the same lump sum does if you pay extra or refinance instead.
+
+## Small business
+
+- [Cleaning price calculator](https://plainsum.github.io/tools/cleaning-price-calculator.html): Price a job from your speed and costs, and see your profit per hour.
+- [Freight class calculator](https://plainsum.github.io/tools/freight-class-calculator.html): Density and class for one or more pallets, and how much height to cut for a lower class.
+- [Dimensional weight calculator](https://plainsum.github.io/tools/dimensional-weight-calculator.html): What USPS, UPS and FedEx would bill for your box, and which side to trim to stop paying for air.
+
+## School
+
+- [Homeschool GPA calculator](https://plainsum.github.io/tools/homeschool-gpa-calculator.html): Weighted and unweighted GPA on a 4.0 scale.
+
+## Florida condos and HOAs
+
+- [Florida condo and HOA website checker](https://plainsum.github.io/tools/florida-condo-website-checker.html): Tick what your association posts today and see what the law still asks for.
+- [Florida condo and HOA records deadline](https://plainsum.github.io/tools/florida-condo-records-request-deadline.html): Enter the date an owner's written request arrived and see the 10-day access deadline.
+
+## Guides
+
+- [All guides](https://plainsum.github.io/guides/index.html): worked examples behind the calculators
