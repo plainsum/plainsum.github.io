@@ -7,6 +7,7 @@
 - [Mortgage calculator](https://plainsum.github.io/tools/mortgage-calculator.html): Your full payment with tax, insurance, PMI and HOA, when PMI ends, and what extra payments save.
 - [Rent or buy calculator](https://plainsum.github.io/tools/rent-or-buy-calculator.html): Who ends up with more money after the years you'll stay, and the rent at which both are equal.
 - [PMI removal calculator](https://plainsum.github.io/tools/pmi-removal-calculator.html): The month you can ask to cancel PMI, when it ends by itself, and what extra payments save.
+- [Mortgage points calculator](https://plainsum.github.io/tools/mortgage-points-calculator.html): When paying points for a lower rate pays back, counting the lower balance, and what you lose leaving early.
 - [VA loan calculator](https://plainsum.github.io/tools/va-loan-calculator.html): Your VA payment with the funding fee from VA's chart, who is exempt, and the FHA comparison.
 - [FHA loan calculator](https://plainsum.github.io/tools/fha-loan-calculator.html): Your FHA payment with the up-front and monthly mortgage insurance, and how long it lasts.
 - [ARM vs. fixed mortgage calculator](https://plainsum.github.io/tools/arm-vs-fixed-mortgage-calculator.html): The highest payment an adjustable rate allows, and how long it stays cheaper even in the worst case.

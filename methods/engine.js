@@ -190,6 +190,22 @@ const Refi = (() => {
     const pi = cents(pay(loan, a.rate, a.term)), tax = a.price * a.tax / 1200, ins = a.ins / 12;
     return { base, pct, fee, loan, pi, tax, ins, hoa: a.hoa, payment: pi + tax + ins + a.hoa, cash: a.price - base + (a.financed ? 0 : fee), interest: pi * a.term - loan };
   };
+  // Discount points: pay `points` % of the loan at closing for rate `with` instead of `rate`. gain(k) is what you are ahead after k payments
+  // if you then sell or refinance: payments saved plus the lower balance you owe, minus the price of the points. With `earn` (% a year), the
+  // price of the points and each month's saving are grown at that rate, as if invested. `even` is the first month gain >= 0 (null if never);
+  // `simple` is the usual cost / payment drop. `fair` is the rate with points at which the points just pay back by `keep` years.
+  const points = a => {
+    const n = a.term, cost = a.loan * a.points / 100, p0 = pay(a.loan, a.rate, n), p1 = pay(a.loan, a.with, n), drop = p0 - p1, g = 1 + (a.earn || 0) / 1200;
+    const walk = (r1, upto, each = () => {}) => { const q1 = pay(a.loan, r1, n), i0 = a.rate / 1200, i1 = r1 / 1200; let b0 = a.loan, b1 = a.loan, saved = 0, grown = cost, out = 0;
+      for (let k = 1; k <= upto; k++) { b0 = Math.max(0, b0 * (1 + i0) - p0); b1 = Math.max(0, b1 * (1 + i1) - q1); saved = saved * g + (p0 - q1); grown *= g; out = saved + b0 - b1 - grown; each(k, out); }
+      return out; };
+    const gain = [-cost]; let even = null; walk(a.with, n, (k, x) => { gain.push(x); if (even === null && x >= -1e-9) even = k; });
+    const keep = Math.min(n, Math.round(a.keep * 12));
+    let lo = 0, hi = a.rate, fair = null;
+    if (cost > 0 && walk(0, keep) > 0) { for (let t = 0; t < 60; t++) { const mid = (lo + hi) / 2; if (walk(mid, keep) >= 0) lo = mid; else hi = mid; } fair = lo; }
+    return { cost, p0, p1, drop, simple: drop > 0 ? cost / drop : null, even, gain, keep, atKeep: gain[keep], atEnd: gain[n], fair,
+      interest0: p0 * n - a.loan, interest1: p1 * n - a.loan };
+  };
   // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
   // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
   const rentbuy = a => {
@@ -253,6 +269,6 @@ const Refi = (() => {
     return { pay: p, none: false, ask, askExtra, auto, mid, balNow, saves: askExtra < auto ? a.pmi * (auto - askExtra) : 0, total: a.pmi * (auto - 1),   // charged with payments 1..auto-1, as in buy()
       lump: Math.max(0, balNow - .8 * a.value), months: k, first };
   };
-  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, mipMonths, fhaMip, fha, vaFee, va, fitsFha, rentbuy, rentorbuy };
+  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, mipMonths, fhaMip, fha, vaFee, va, points, fitsFha, rentbuy, rentorbuy };
 })();
 if (typeof module !== 'undefined') module.exports = Refi;
