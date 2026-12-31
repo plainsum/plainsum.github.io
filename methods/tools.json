@@ -547,6 +547,128 @@
     ],
     "additionalProperties": false
    }
+  },
+  {
+   "name": "plainsum_arm_vs_fixed",
+   "description": "Is an adjustable-rate mortgage worth the risk? Month by month. At each change the ARM's rate moves toward the target, limited by the caps, and the payment is reset to repay the balance over the months left. Compared on interest, points and fees paid; principal is left out. The worst case raises the rate by the full cap at every change. The lender's floor and rounding to an eighth are not modeled. Returns: payFixed: fixed-rate payment (USD a month); payStart: ARM's first payment (USD a month); peak: highest ARM payment the caps allow over the whole term (USD a month); peakAt: month from which that payment can be due; peakRate: highest rate the ARM can reach (percent); safe: last month through which the ARM has cost less even if its rate rises as fast as the caps allow (null if it never costs more, or never costs less); tip: highest later rate at which the ARM costs no more over the holding period (percent; null if the stay ends before a change matters, or no rate works). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.arm); method card https://plainsum.github.io/methods/arm-vs-fixed.json.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "loan": {
+      "type": "number",
+      "description": "loan amount (USD)",
+      "default": 400000,
+      "minimum": 1000.0,
+      "maximum": 10000000.0
+     },
+     "term": {
+      "type": "integer",
+      "description": "term of both loans (months)",
+      "default": 360,
+      "minimum": 60,
+      "maximum": 480
+     },
+     "fixedRate": {
+      "type": "number",
+      "description": "fixed rate (percent a year)",
+      "default": 6.5,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "fixedCosts": {
+      "type": "number",
+      "description": "points and lender fees on the fixed loan (USD)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 500000.0
+     },
+     "start": {
+      "type": "number",
+      "description": "ARM starting rate (percent a year)",
+      "default": 5.75,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "lock": {
+      "type": "number",
+      "description": "time before the ARM's rate can change (months)",
+      "default": 60,
+      "enum": [
+       36,
+       60,
+       84,
+       120
+      ]
+     },
+     "first": {
+      "type": "number",
+      "description": "cap on the first change (percentage points)",
+      "default": 2,
+      "minimum": 0.0,
+      "maximum": 15.0
+     },
+     "later": {
+      "type": "number",
+      "description": "cap on each later change (percentage points)",
+      "default": 1,
+      "minimum": 0.0,
+      "maximum": 15.0
+     },
+     "life": {
+      "type": "number",
+      "description": "most the rate can rise above the starting rate (percentage points)",
+      "default": 5,
+      "minimum": 0.0,
+      "maximum": 15.0
+     },
+     "every": {
+      "type": "number",
+      "description": "time between later changes (number of months)",
+      "default": 6,
+      "enum": [
+       6,
+       12
+      ]
+     },
+     "guess": {
+      "type": "number",
+      "description": "rate the ARM moves to after the fixed period (index plus margin) (percent a year)",
+      "default": 6.75,
+      "minimum": 0.0,
+      "maximum": 35.0
+     },
+     "armCosts": {
+      "type": "number",
+      "description": "points and lender fees on the ARM (USD)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 500000.0
+     },
+     "hold": {
+      "type": "integer",
+      "description": "how long you will keep the loan, at most the term (months)",
+      "default": 96,
+      "minimum": 12,
+      "maximum": 480
+     }
+    },
+    "required": [
+     "loan",
+     "term",
+     "fixedRate",
+     "fixedCosts",
+     "start",
+     "lock",
+     "first",
+     "later",
+     "life",
+     "every",
+     "guess",
+     "armCosts",
+     "hold"
+    ],
+    "additionalProperties": false
+   }
   }
  ]
 }

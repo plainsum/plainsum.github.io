@@ -53,6 +53,16 @@
    ],
    "card": "https://plainsum.github.io/methods/rent-or-buy.json",
    "page": "https://plainsum.github.io/tools/rent-or-buy-calculator.html"
+  },
+  {
+   "id": "arm-vs-fixed",
+   "answers": [
+    "Is an adjustable-rate mortgage worth the risk?",
+    "How high can my ARM payment go?",
+    "How long does an ARM stay cheaper than a fixed-rate loan?"
+   ],
+   "card": "https://plainsum.github.io/methods/arm-vs-fixed.json",
+   "page": "https://plainsum.github.io/tools/arm-vs-fixed-mortgage-calculator.html"
   }
  ]
 }

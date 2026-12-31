@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free House Cleaning Price Calculator (Profit per Hour)</title>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://plainsum.github.io/tools/cleaning-price-calculator.html#app", "name": "Free house cleaning price calculator", "url": "https://plainsum.github.io/tools/cleaning-price-calculator.html", "description": "Free house cleaning price calculator: enter square feet, your cleaning speed and costs to see the price, labor hours and your real profit per hour.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://plainsum.github.io/#org"}, "dateModified": "2026-12-29"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "Free house cleaning price calculator", "item": "https://plainsum.github.io/tools/cleaning-price-calculator.html"}]}, {"@type": "Organization", "@id": "https://plainsum.github.io/#org", "name": "PlainSum Studio", "url": "https://plainsum.github.io/"}]}</script>
-<meta property="og:title" content="Free House Cleaning Price Calculator (Profit per Hour)"><meta property="og:description" content="Free house cleaning price calculator: enter square feet, your cleaning speed and costs to see the price, labor hours and your real profit per hour."><meta property="og:url" content="https://plainsum.github.io/tools/cleaning-price-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="PlainSum">
-<meta name="description" content="Free house cleaning price calculator: enter square feet, your cleaning speed and costs to see the price, labor hours and your real profit per hour.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://plainsum.github.io/tools/cleaning-price-calculator.html#app", "name": "Free house cleaning price calculator", "url": "https://plainsum.github.io/tools/cleaning-price-calculator.html", "description": "Free house cleaning price calculator: enter square feet, your cleaning speed, costs and drive to see the price, labor hours and your real pay per hour.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://plainsum.github.io/#org"}, "dateModified": "2026-12-31"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum Studio", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "Free house cleaning price calculator", "item": "https://plainsum.github.io/tools/cleaning-price-calculator.html"}]}, {"@type": "Organization", "@id": "https://plainsum.github.io/#org", "name": "PlainSum Studio", "url": "https://plainsum.github.io/"}]}</script>
+<meta property="og:title" content="Free House Cleaning Price Calculator (Profit per Hour)"><meta property="og:description" content="Free house cleaning price calculator: enter square feet, your cleaning speed, costs and drive to see the price, labor hours and your real pay per hour."><meta property="og:url" content="https://plainsum.github.io/tools/cleaning-price-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="PlainSum">
+<meta name="description" content="Free house cleaning price calculator: enter square feet, your cleaning speed, costs and drive to see the price, labor hours and your real pay per hour.">
 <style>:root{--navy:#14264a;--ink:#1b2333;--muted:#556074;--blue:#1c5fc2;--gold:#f2b134;--paper:#f3f6fb;--line:#d6deea;--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'DejaVu Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
 main{max-width:1120px;margin:0 auto;padding:.8rem 1.1rem 3rem}main>*{max-width:760px}main>.calc,main>.next,main>.wide{max-width:none}
@@ -37,7 +37,7 @@ fieldset label{font-weight:600}
 </head>
 <body><header class="bar site-back"><div><a class="brand" href="index.html">PlainSum Calculators</a><nav aria-label="Calculators"><a href="cleaning-price-calculator.html" aria-current="page">Cleaning price</a><a href="../guides/how-to-price-house-cleaning.html">Pricing guide</a><a href="index.html">All</a></nav></div></header><main>
 <h1>Free house cleaning price calculator</h1>
-<p>Most pricing advice gives a number per square foot. This calculator starts from <strong>your</strong> cleaning speed and costs, so you can see what a price actually pays you per hour before you quote. Everything runs in your browser; nothing is sent anywhere.</p>
+<p>Most pricing advice gives a number per square foot. This calculator starts from <strong>your</strong> cleaning speed and costs, so you can see what a price actually pays you per hour, unpaid driving included, before you quote. Everything runs in your browser; nothing is sent anywhere.</p>
 <div class="calc"><div><fieldset><legend>Your job</legend><div class="grid two">
  <label>Home size (sq ft)<input id="sqft" type="number" min="100" step="50" value="2000"></label>
  <label>Your speed (sq ft per labor hour)<input id="speed" type="number" min="50" step="10" value="350"></label>
@@ -45,6 +45,7 @@ fieldset label{font-weight:600}
  <label>Supplies (% of price)<input id="supplies" type="number" min="0" step="0.5" value="6"></label>
  <label>Round-trip miles<input id="miles" type="number" min="0" step="1" value="18"></label>
  <label>Vehicle cost per mile ($)<input id="cpm" type="number" min="0" step="0.001" value="0.70"></label>
+ <label>Round-trip driving time (minutes, all cleaners added)<input id="drive" type="number" min="0" step="1" value="45"></label>
  <label>Frequency discount (%)<input id="disc" type="number" min="0" max="50" step="1" value="0"></label>
  <label>Target per labor hour ($)<input id="target" type="number" min="0" step="1" value="45"></label>
 </div></fieldset></div>
@@ -55,35 +56,67 @@ fieldset label{font-weight:600}
  <div>Minimum before discount<b id="oList">–</b></div>
 </div>
 <p id="verdict" class="card" role="status"></p>
+<p id="drivePay" class="card" role="status"></p>
 <div class="cta"><strong>Want this for every job?</strong> The Cleaning Quote &amp; Profit Kit (Excel and Google Sheets, $12) adds rooms, add-ons, minimums, recurring discounts, a job log, unpaid invoices and a profit dashboard.<br>
 <a id="ctaLink" href="../products/cleaning-quote-profit-kit.html">See the quote kit</a></div></div></div>
 <h2>Worked example</h2>
 <p>These are the numbers the calculator opens with. A 2,000 sq ft deep clean at 350 sq ft per labor hour takes 5.71 labor hours. At $0.16 per sq ft the price is $320.</p>
 <p>Supplies at 6% cost $19.20, and driving 18 miles at $0.70 costs $12.60. That leaves $288.20, or $50.44 per labor hour. To earn $45 an hour on this job, you could go no lower than $286.97.</p>
+<h2>How much should you charge for house cleaning?</h2>
+<p>Enough to cover your labor hours, supplies and driving. This table shows the lowest price, rounded up to a dollar, that leaves <strong>$45 per labor hour</strong> after 6% for supplies and $12.60 for driving. If your speed falls between two columns, use the slower one, with the higher price. Deep cleans are slower than regular visits.</p>
+<div class="scroll"><table class="tight" id="lowest"><thead><tr><th scope="col">Home size</th><th scope="col">250 sq ft an hour</th><th scope="col">350 sq ft an hour</th><th scope="col">500 sq ft an hour</th><th scope="col">700 sq ft an hour</th></tr></thead><tbody>
+<tr><th scope="row">1,000 sq ft</th><td>$205</td><td>$151</td><td>$110</td><td>$82</td></tr>
+<tr><th scope="row">1,500 sq ft</th><td>$301</td><td>$219</td><td>$158</td><td>$116</td></tr>
+<tr><th scope="row">2,000 sq ft</th><td>$397</td><td>$287</td><td>$205</td><td>$151</td></tr>
+<tr><th scope="row">2,500 sq ft</th><td>$493</td><td>$356</td><td>$253</td><td>$185</td></tr>
+<tr><th scope="row">3,000 sq ft</th><td>$588</td><td>$424</td><td>$301</td><td>$219</td></tr></tbody></table></div>
+<p>These aren't market prices. They tell you when a job falls below $45 an hour, not what customers near you will accept. The $45 still has to cover wages, payroll taxes, insurance, overhead and unpaid driving time, so raise it above if that isn't enough.</p>
+<h2>What do I really earn per hour cleaning houses?</h2>
+<p>Less than the price divided by the cleaning hours. Here is the job above for one self-employed cleaner who also spends 45 minutes driving there and back:</p>
+<div class="scroll"><table class="tight" id="real"><thead><tr><th scope="col">Step</th><th scope="col">Left</th><th scope="col">Hours</th><th scope="col">Per hour</th></tr></thead><tbody>
+<tr><th scope="row">The price</th><td>$320.00</td><td>5.71</td><td>$56.00</td></tr>
+<tr><th scope="row">After supplies and miles</th><td>$288.20</td><td>5.71</td><td>$50.44</td></tr>
+<tr><th scope="row">Counting the drive</th><td>$288.20</td><td>6.46</td><td>$44.58</td></tr>
+<tr><th scope="row">After self-employment tax</th><td>$247.48</td><td>6.46</td><td>$38.28</td></tr></tbody></table></div>
+<p>So a $56 hour is really about <b>$38, before income tax</b>, insurance, quoting and bookkeeping time. The self-employment tax here is <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">15.3%</a> of <a href="https://www.irs.gov/taxtopics/tc554">92.35%</a> of what's left after expenses, or about 14.1%. Your return may deduct driving at the IRS rate instead of your own cost, and trips from home may not count at all, which changes the tax a little.</p>
+<p>For your own job, enter the driving time in the calculator. It shows the last two steps, and the price that pays your target for the drive as well. If two cleaners ride together, and you pay both for the drive, count it twice.</p>
+<p>Driving hurts small jobs most. If you earn $45 per labor hour after supplies and miles, a 2-hour job with 30 minutes of driving pays $36 an hour, and with a full hour of driving $30. A 6-hour job with the same drives pays $41.54 and $38.57. Booking jobs near each other raises your pay without raising your price.</p>
+<h2>How much discount can I give for weekly or biweekly cleaning?</h2>
+<p>Only as much as a shorter visit pays for. Take the deep clean above as the first visit: $320 for 5 hours 43 minutes of labor, plus 45 minutes of driving. This is how much less cleaning time later visits must take for your pay per hour to stay the same:</p>
+<div class="scroll"><table class="tight" id="recurring"><thead><tr><th scope="col">Discount</th><th scope="col">Price</th><th scope="col">Time to save</th><th scope="col">Counting the drive</th></tr></thead><tbody>
+<tr><th scope="row">5%</th><td>$304</td><td>18 min</td><td>20 min</td></tr>
+<tr><th scope="row">10%</th><td>$288</td><td>36 min</td><td>40 min</td></tr>
+<tr><th scope="row">15%</th><td>$272</td><td>54 min</td><td>1 hr 1 min</td></tr>
+<tr><th scope="row">20%</th><td>$256</td><td>1 hr 12 min</td><td>1 hr 21 min</td></tr>
+<tr><th scope="row">25%</th><td>$240</td><td>1 hr 29 min</td><td>1 hr 41 min</td></tr></tbody></table></div>
+<p>Use the last column unless the customer pays for the drive separately. The drive is as long and costs as much for a short visit as for a long one, so you need to save a bigger share of the time than the discount: with the drive counted, 10% off needs about 12% less cleaning time, and 20% off about 24% less.</p>
+<p>So start from time, not from a percentage. Charge the full price for the first visits while you time them, then set the discount from the labor hours you measured: put your new speed and the discount in the calculator. If two people clean together, add up both people's time. If the customer later skips visits and the home takes longer again, the discount no longer pays for itself.</p>
 <h2>What should I enter for vehicle cost per mile?</h2>
 <p>Your real cost if you know it: a year of fuel, insurance, repairs and lost value, divided by the miles you drove. If you don't, the IRS business rate is a common stand-in. It is <a href="https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027">76.5 cents a mile for 2027</a> and was 76 cents from July to December 2026. At 76.5 cents, the 18 miles above cost $13.77.</p>
+<h2>How long does it take to clean a house?</h2>
+<p>Square feet divided by your speed. At 500 sq ft per labor hour, a 1,000 sq ft home takes 2 labor hours, 2,000 sq ft takes 4 and 3,000 sq ft takes 6. At 250, a pace for slow, detailed work, those times double. Two cleaners finish in about half the time on the clock, but the labor hours you pay for stay the same. These speeds are examples. Clutter, pets and extra bathrooms can slow you a lot, so measure your own.</p>
 <h2>How do I find my cleaning speed?</h2>
 <p>Time your next few jobs. Divide the square feet by the total labor hours: two cleaners for two hours is four labor hours. Time deep cleans separately, because they are slower. The <a href="../guides/how-to-price-house-cleaning.html">house cleaning pricing guide</a> walks through the full method, including discounts and minimum charges.</p>
-<p><small>Minimums round up to whole cents. Hourly figures exclude taxes, overhead and unpaid travel time. Example defaults only, not market prices. Set prices for your area and your real costs. No data is collected or stored.</small></p>
-<p class="updated">Last updated <time datetime="2026-12-29">December 29, 2026</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="../index.html">PlainSum Studio</a></div></footer>
+<p><small>Minimums round up to whole cents. The figure after self-employment tax is for one self-employed person; it leaves out income tax and overhead. With employees, use your payroll costs instead. Example defaults only, not market prices. Set prices for your area and your real costs. No data is collected or stored.</small></p>
+<p class="updated">Last updated <time datetime="2026-12-31">December 31, 2026</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="../index.html">PlainSum Studio</a></div></footer>
 <script>
 (function(){
- var ids=['sqft','speed','rate','supplies','miles','cpm','disc','target'];
+ var ids=['sqft','speed','rate','supplies','miles','cpm','drive','disc','target'], whole=['sqft','speed','drive'];
  function money(x){var c=Math.round((x+1e-9)*100);return (c<0?'-$':'$')+(Math.abs(c)/100).toFixed(2);}
  function calc(){
   const inputs=ids.map(id=>document.getElementById(id));
   const ver=document.getElementById('verdict');
-  // Whole units for area and speed. Other inputs permit hundredths, and cost per mile thousandths (the IRS rate for 2027 is $0.765).
+  // Whole units for area, speed and minutes. Other inputs permit hundredths, and cost per mile thousandths (the IRS rate for 2027 is $0.765).
   const parts=el=>el.id==='cpm'?1000:100, fine=el=>{const x=el.valueAsNumber*parts(el);return Math.abs(x-Math.round(x))>1e-6;};
-  const bad=inputs.filter((el,i)=>{
+  const bad=inputs.filter(el=>{
    const v=el.valueAsNumber;
    const invalid=!Number.isFinite(v)||v<Number(el.min)||v>1000000||
      (el.id==='supplies'&&v>=100)||(el.id==='disc'&&v>50)||
-     (i<2?!Number.isInteger(v):fine(el));
+     (whole.includes(el.id)?!Number.isInteger(v):fine(el));
    el.setAttribute('aria-invalid',String(invalid));
    return invalid;
   });
-  const tooFine=el=>{const v=el.valueAsNumber;return inputs.indexOf(el)>1&&v>=Number(el.min)&&v<=(el.id==='disc'?50:el.id==='supplies'?99.99:1000000)&&fine(el);};
+  const tooFine=el=>{const v=el.valueAsNumber;return !whole.includes(el.id)&&v>=Number(el.min)&&v<=(el.id==='disc'?50:el.id==='supplies'?99.99:1000000)&&fine(el);};
   if(bad.length){
    document.querySelectorAll('.out b').forEach(el=>el.textContent='–');
    ver.className='card warn';
@@ -91,24 +124,27 @@ fieldset label{font-weight:600}
      tooFine(bad[0])?'Use at most '+(bad[0].id==='cpm'?'three':'two')+' decimals.':
      bad[0].id==='supplies'?'Use 0 to 99.99%.':
      bad[0].id==='disc'?'Use 0 to 50%.':
-     'Enter a value from '+bad[0].min+' to 1,000,000'+(inputs.indexOf(bad[0])<2?' in whole units.':' with at most '+(bad[0].id==='cpm'?'three':'two')+' decimals.'));
+     'Enter a value from '+bad[0].min+' to 1,000,000'+(whole.includes(bad[0].id)?' in whole units.':' with at most '+(bad[0].id==='cpm'?'three':'two')+' decimals.'));
+   document.getElementById('drivePay').textContent='';
    window.calcResult=null;return null;
   }
   ver.className='card';
-  const [area,speed,rate,sup,miles,cpm,disc,target]=inputs.map((el,i)=>
-    BigInt(Math.round(el.valueAsNumber*(i<2?1:parts(el)))));
+  const [area,speed,rate,sup,miles,cpm,drive,disc,target]=inputs.map(el=>
+    BigInt(Math.round(el.valueAsNumber*(whole.includes(el.id)?1:parts(el)))));
   const ceil=(a,b)=>(a+b-1n)/b;
   // Keep the unrounded travel and percentage costs in the threshold calculation.
   const top=target*area*100000n+miles*cpm*speed*100n;
   const bottom=speed*(100000n-sup*10n);
   const floor=ceil(top,bottom);
+  const driveFloor=ceil(top*60n+target*drive*speed*100000n,bottom*60n);      // the same, with the drive paid like cleaning time
   const list=ceil(floor*10000n,10000n-disc);
   const quote=(area*rate*(10000n-disc)+5000n)/10000n;
   const hours=Number(area)/Number(speed), price=Number(quote)/100;
   const costs=Number(quote*sup+miles*cpm*10n)/1000000;
   const perHour=(price-costs)/hours;
   const needed=Number(top)/Number(bottom)/100;
-  const r={price,hours,costs,perHour,needed,floorCents:Number(floor),listCents:Number(list)};
+  const withDrive=(price-costs)/(hours+Number(drive)/60), afterTax=withDrive>0?withDrive*(1-0.9235*0.153):withDrive;
+  const r={price,hours,costs,perHour,withDrive,afterTax,driveFloorCents:Number(driveFloor),needed,floorCents:Number(floor),listCents:Number(list)};
   document.getElementById('oPrice').textContent=money(price);
   document.getElementById('oHours').textContent=hours.toFixed(2);
   document.getElementById('oCosts').textContent=money(costs);
@@ -119,8 +155,10 @@ fieldset label{font-weight:600}
    ver.className='card warn';
    ver.textContent='Below your target. Quote at least '+money(r.floorCents/100)+' after discounts.';
   } else {
-   ver.textContent='This price meets your target per labor hour.';
+   ver.textContent='This price meets your target per labor hour, before driving time.';
   }
+  document.getElementById('drivePay').textContent=(drive?'With '+drive+(drive===1n?' minute':' minutes')+' of driving counted':'With no driving time')+', this job pays '+money(withDrive)+' an hour'+
+   (withDrive>0?'. If you work alone and are self-employed, that is about '+money(afterTax)+' after self-employment tax':'')+'.'+(drive?' To make '+money(Number(target)/100)+' an hour before tax with the drive counted, quote at least '+money(Number(driveFloor)/100)+(disc?' after the discount, or '+money(Number(ceil(driveFloor*10000n,10000n-disc))/100)+' before it.':'.'):'');
   window.calcResult=r;return r;
  }
  ids.forEach(function(id){document.getElementById(id).addEventListener('input',calc);});

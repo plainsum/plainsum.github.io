@@ -1,0 +1,283 @@
+{
+ "id": "arm-vs-fixed",
+ "page": "https://plainsum.github.io/tools/arm-vs-fixed-mortgage-calculator.html",
+ "engine": "https://plainsum.github.io/methods/engine.js",
+ "function": "Refi.arm(inputs)",
+ "answers": [
+  "Is an adjustable-rate mortgage worth the risk?",
+  "How high can my ARM payment go?",
+  "How long does an ARM stay cheaper than a fixed-rate loan?"
+ ],
+ "inputs": [
+  {
+   "name": "loan",
+   "unit": "USD",
+   "description": "loan amount",
+   "example": 400000,
+   "minimum": 1000.0,
+   "maximum": 10000000.0
+  },
+  {
+   "name": "term",
+   "unit": "months",
+   "description": "term of both loans",
+   "example": 360,
+   "minimum": 60.0,
+   "maximum": 480.0
+  },
+  {
+   "name": "fixedRate",
+   "unit": "percent a year",
+   "description": "fixed rate",
+   "example": 6.5,
+   "minimum": 0.0,
+   "maximum": 20.0
+  },
+  {
+   "name": "fixedCosts",
+   "unit": "USD",
+   "description": "points and lender fees on the fixed loan",
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 500000.0
+  },
+  {
+   "name": "start",
+   "unit": "percent a year",
+   "description": "ARM starting rate",
+   "example": 5.75,
+   "minimum": 0.0,
+   "maximum": 20.0
+  },
+  {
+   "name": "lock",
+   "unit": "months",
+   "description": "time before the ARM's rate can change",
+   "example": 60,
+   "enum": [
+    36.0,
+    60.0,
+    84.0,
+    120.0
+   ]
+  },
+  {
+   "name": "first",
+   "unit": "percentage points",
+   "description": "cap on the first change",
+   "example": 2,
+   "minimum": 0.0,
+   "maximum": 15.0
+  },
+  {
+   "name": "later",
+   "unit": "percentage points",
+   "description": "cap on each later change",
+   "example": 1,
+   "minimum": 0.0,
+   "maximum": 15.0
+  },
+  {
+   "name": "life",
+   "unit": "percentage points",
+   "description": "most the rate can rise above the starting rate",
+   "example": 5,
+   "minimum": 0.0,
+   "maximum": 15.0
+  },
+  {
+   "name": "every",
+   "unit": "number of months",
+   "description": "time between later changes",
+   "example": 6,
+   "enum": [
+    6.0,
+    12.0
+   ]
+  },
+  {
+   "name": "guess",
+   "unit": "percent a year",
+   "description": "rate the ARM moves to after the fixed period (index plus margin)",
+   "example": 6.75,
+   "minimum": 0.0,
+   "maximum": 35.0
+  },
+  {
+   "name": "armCosts",
+   "unit": "USD",
+   "description": "points and lender fees on the ARM",
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 500000.0
+  },
+  {
+   "name": "hold",
+   "unit": "months",
+   "description": "how long you will keep the loan, at most the term",
+   "example": 96,
+   "minimum": 12.0,
+   "maximum": 480.0
+  }
+ ],
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "loan": {
+    "type": "number",
+    "description": "loan amount (USD)",
+    "default": 400000,
+    "minimum": 1000.0,
+    "maximum": 10000000.0
+   },
+   "term": {
+    "type": "integer",
+    "description": "term of both loans (months)",
+    "default": 360,
+    "minimum": 60,
+    "maximum": 480
+   },
+   "fixedRate": {
+    "type": "number",
+    "description": "fixed rate (percent a year)",
+    "default": 6.5,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "fixedCosts": {
+    "type": "number",
+    "description": "points and lender fees on the fixed loan (USD)",
+    "default": 0,
+    "minimum": 0.0,
+    "maximum": 500000.0
+   },
+   "start": {
+    "type": "number",
+    "description": "ARM starting rate (percent a year)",
+    "default": 5.75,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "lock": {
+    "type": "number",
+    "description": "time before the ARM's rate can change (months)",
+    "default": 60,
+    "enum": [
+     36,
+     60,
+     84,
+     120
+    ]
+   },
+   "first": {
+    "type": "number",
+    "description": "cap on the first change (percentage points)",
+    "default": 2,
+    "minimum": 0.0,
+    "maximum": 15.0
+   },
+   "later": {
+    "type": "number",
+    "description": "cap on each later change (percentage points)",
+    "default": 1,
+    "minimum": 0.0,
+    "maximum": 15.0
+   },
+   "life": {
+    "type": "number",
+    "description": "most the rate can rise above the starting rate (percentage points)",
+    "default": 5,
+    "minimum": 0.0,
+    "maximum": 15.0
+   },
+   "every": {
+    "type": "number",
+    "description": "time between later changes (number of months)",
+    "default": 6,
+    "enum": [
+     6,
+     12
+    ]
+   },
+   "guess": {
+    "type": "number",
+    "description": "rate the ARM moves to after the fixed period (index plus margin) (percent a year)",
+    "default": 6.75,
+    "minimum": 0.0,
+    "maximum": 35.0
+   },
+   "armCosts": {
+    "type": "number",
+    "description": "points and lender fees on the ARM (USD)",
+    "default": 0,
+    "minimum": 0.0,
+    "maximum": 500000.0
+   },
+   "hold": {
+    "type": "integer",
+    "description": "how long you will keep the loan, at most the term (months)",
+    "default": 96,
+    "minimum": 12,
+    "maximum": 480
+   }
+  },
+  "required": [
+   "loan",
+   "term",
+   "fixedRate",
+   "fixedCosts",
+   "start",
+   "lock",
+   "first",
+   "later",
+   "life",
+   "every",
+   "guess",
+   "armCosts",
+   "hold"
+  ],
+  "additionalProperties": false
+ },
+ "outputs": {
+  "payFixed": "fixed-rate payment (USD a month)",
+  "payStart": "ARM's first payment (USD a month)",
+  "peak": "highest ARM payment the caps allow over the whole term (USD a month)",
+  "peakAt": "month from which that payment can be due",
+  "peakRate": "highest rate the ARM can reach (percent)",
+  "safe": "last month through which the ARM has cost less even if its rate rises as fast as the caps allow (null if it never costs more, or never costs less)",
+  "tip": "highest later rate at which the ARM costs no more over the holding period (percent; null if the stay ends before a change matters, or no rate works)"
+ },
+ "method": "Month by month. At each change the ARM's rate moves toward the target, limited by the caps, and the payment is reset to repay the balance over the months left. Compared on interest, points and fees paid; principal is left out. The worst case raises the rate by the full cap at every change. The lender's floor and rounding to an eighth are not modeled.",
+ "sources": [
+  "https://www.consumerfinance.gov/ask-cfpb/what-is-a-rate-cap-en-1951/",
+  "https://selling-guide.fanniemae.com/1032991911"
+ ],
+ "example": {
+  "inputs": {
+   "loan": 400000,
+   "term": 360,
+   "fixedRate": 6.5,
+   "fixedCosts": 0,
+   "start": 5.75,
+   "lock": 60,
+   "first": 2,
+   "later": 1,
+   "life": 5,
+   "every": 6,
+   "guess": 6.75,
+   "armCosts": 0,
+   "hold": 96
+  },
+  "expected": {
+   "payFixed": 2528.27,
+   "payStart": 2334.29,
+   "peak": 3551.69,
+   "peakAt": 79,
+   "peakRate": 10.75,
+   "safe": 80,
+   "tip": 7.94
+  }
+ },
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the stated ranges are not supported.",
+ "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). engine.js: MIT License, see its header."
+}

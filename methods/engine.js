@@ -138,8 +138,19 @@ const Refi = (() => {
     return lo;
   };
   // Lender's debt-to-income test: the most the full housing payment can be when total monthly debts, the new payment included,
-  // may be at most `limit` percent of gross monthly income. null when other debts already use the whole limit.
-  const dti = (income, debts, limit) => { const room = income * limit / 100 - debts; return room > 0 ? room : null; };
+  // may be at most `limit` percent of gross monthly income and, for FHA, the housing payment alone at most `house` percent.
+  // null when other debts already use the whole limit.
+  const dti = (income, debts, limit, house = 100) => { const room = Math.min(income * limit / 100 - debts, income * house / 100); return room > 0 ? room : null; };
+  // FHA's yearly premium in percent of the loan (HUD Handbook 4000.1 of August 12, 2026, Appendix 1.0). `ltv` is loan / price in percent.
+  const mip = (loan, ltv, term) => { const big = loan > 726200, over = x => ltv > x + 1e-9;
+    return term > 180 ? (big ? .2 : 0) + (over(95) ? .55 : .5) : big ? (over(90) ? .65 : over(78) ? .4 : .15) : over(90) ? .4 : .15; };
+  // The highest FHA price for a housing payment: 1.75% up-front premium added to the loan, yearly premium at any down payment. PMI doesn't apply.
+  const fitsFha = (a, budget) => {
+    const cost = x => { const loan = x - a.down, m = monthly({ ...a, pmiRate: 0 }, x); return m.tax + m.ins + m.hoa + pay(loan * 1.0175, a.rate, a.term) + loan * mip(loan, 100 * loan / x, a.term) / 1200; };
+    let lo = a.down, hi = 1e10; if (!(cost(lo) <= budget)) return null;
+    for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (cost(mid) <= budget) lo = mid; else hi = mid; }
+    return lo;
+  };
   // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
   // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
   const rentbuy = a => {
@@ -163,6 +174,29 @@ const Refi = (() => {
     let same = null, lo = 0, hi = a.price; if (lead(0) < 0 && lead(hi) > 0) { for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (lead(mid) < 0) lo = mid; else hi = mid; } same = hi; }
     return { ...r, buy: at.buy, rentWealth: at.rent, lead: at.buy - at.rent, even, same };
   };
-  return { pay, bal, interest, line, refi, equity, recast, buy, fits, dti, rentbuy, rentorbuy };
+  // Adjustable-rate mortgage against a fixed one. The ARM keeps `start` for `lock` months, then can change every `every` months: by at most
+  // `first` points the first time and `later` points after that, and never above `start` + `life`. Each change re-spreads the balance over the months left.
+  // `guess` is where the rate heads after the fixed period (index + margin). Worst case: it rises as fast as the caps allow. Cost = interest + fees.
+  const arm = a => {
+    const n = a.term, most = a.start + a.life, payFixed = pay(a.loan, a.fixedRate, n), fixed = m => interest(a.loan, a.fixedRate, n, m) + a.fixedCosts;
+    const walk = (target, upto, each = () => {}) => {
+      let b = a.loan, r = a.start, p = pay(b, r, n), sum = a.armCosts, top = p, topAt = 1, high = r;
+      for (let k = 1; k <= upto; k++) {
+        if (k > a.lock && (k - a.lock - 1) % a.every === 0) {
+          const cap = k === a.lock + 1 ? a.first : a.later, to = Math.max(0, Math.min(r + cap, most, Math.max(r - cap, target)));
+          if (to !== r) { r = to; p = pay(b, r, n - k + 1); if (p > top + 1e-6) { top = p; topAt = k; } high = Math.max(high, r); }
+        }
+        const i = b * r / 1200; sum += i; b += i - p; each(k, fixed(k) - sum);
+      }
+      return { saves: fixed(upto) - sum, top, topAt, high, last: r, bal: Math.max(0, b) };
+    };
+    let even = a.armCosts <= a.fixedCosts ? 0 : null, safe = null, ahead = a.fixedCosts - a.armCosts;                        // worst case: ahead from month `even`, up to and including month `safe`
+    const life = walk(Infinity, n, (k, s) => { ahead = Math.max(ahead, s); if (even === null) { if (s >= -1e-6) even = k; } else if (safe === null && s < -1e-6) safe = k - 1; });
+    const worst = walk(Infinity, a.hold), guess = walk(a.guess, a.hold), same = walk(a.start, a.hold);
+    // The highest later rate at which the ARM still costs no more over the stay. null when no change falls inside the stay, or when no rate works.
+    const tip = a.hold <= a.lock || worst.saves >= 0 ? null : highest(r => walk(r, a.hold).saves >= 0);
+    return { payFixed, payStart: pay(a.loan, a.start, n), worst, guess, same, peak: life.top, peakAt: life.topAt, peakRate: life.high, even, safe, ahead, tip, balFixed: bal(a.loan, a.fixedRate, n, a.hold) };
+  };
+  return { arm, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, fitsFha, rentbuy, rentorbuy };
 })();
 if (typeof module !== 'undefined') module.exports = Refi;
