@@ -5,7 +5,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://plainsum.github.io/tools/pmi-removal-calculator.html#app", "name": "PMI removal calculator: when does PMI go away?", "url": "https://plainsum.github.io/tools/pmi-removal-calculator.html", "description": "See the month you can ask your lender to cancel PMI, when it ends by itself, and how much extra payments or a higher home value save. Free, no sign-up.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://plainsum.github.io/#org"}, "dateModified": "2026-12-31"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "PMI removal calculator: when does PMI go away?", "item": "https://plainsum.github.io/tools/pmi-removal-calculator.html"}]}, {"@type": "Organization", "@id": "https://plainsum.github.io/#org", "name": "PlainSum", "url": "https://plainsum.github.io/"}]}</script>
 <meta property="og:title" content="PMI Removal Calculator: When Does PMI Go Away?"><meta property="og:description" content="See the month you can ask your lender to cancel PMI, when it ends by itself, and how much extra payments or a higher home value save. Free, no sign-up."><meta property="og:url" content="https://plainsum.github.io/tools/pmi-removal-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="PlainSum">
 <meta name="description" content="See the month you can ask your lender to cancel PMI, when it ends by itself, and how much extra payments or a higher home value save. Free, no sign-up.">
-<link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'schibsted-grotesk';src:url(../assets/fonts/schibsted-grotesk.woff2) format('woff2');font-weight:200 900;font-display:swap}
+<link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'schibsted-grotesk';src:url(../assets/fonts/schibsted-grotesk.woff2) format('woff2');font-weight:200 900;font-display:swap}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-size:17px;line-height:1.55}
 h1,h2,h3,p{margin:0}a{color:inherit}[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -15,7 +15,7 @@ input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit
 /* The number as people write it ($400,000). It gives way to the plain number while the box is being edited. */
 .f{position:relative;display:block}.f .shown{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;white-space:nowrap;overflow:hidden}
 .f input:not(:focus):not([aria-invalid=true]){color:transparent}.f input:focus~.shown,.f input[aria-invalid=true]~.shown{display:none}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary h3{display:inline}
 .panel .f{width:fit-content;max-width:100%;margin-top:.4rem}.panel .f input{margin:0}
 .hold #results,.hold #life,.hold #next{opacity:.4}.hold #error{display:none}#total{scroll-margin-top:5rem}
@@ -88,13 +88,16 @@ fieldset.row>legend.name{float:left;width:100%;padding-bottom:.2rem}fieldset.row
 .head b.date{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.05}
 .hint{color:var(--soft);font-size:.88rem;margin-top:.2rem}
 .pick{min-height:46px;padding:0 .8rem;border:1px solid transparent;border-radius:10px;background:var(--wash);font:inherit;font-size:1.1rem;font-weight:700;color:var(--ink)}.pick:hover{border-color:#9db0a7}.pick:focus{background:#fff;border-color:var(--deep)}
+@media(max-width:600px){.ask>p.answer:has(+details.worked:not([open])){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.lede .intro{display:none}}
+body:not(.used) #peek{display:none!important}
+.result:has(#results[hidden])::before{content:"Check the highlighted number to see your answer.";display:block;color:#d5e3dc;font-size:1.1rem;padding:1rem 0}
 </style><meta property="og:image" content="https://plainsum.github.io/assets/og/tools--pmi-removal-calculator.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="PMI removal calculator: when does PMI go away?"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body><header class="top site-back"><a class="brand" href="../index.html">PlainSum</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="rent-or-buy-calculator.html">Rent or buy</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html">HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="pmi-removal-calculator.html" aria-current=page>PMI</a><a href="index.html">All calculators</a></nav></header>
 <main>
 <div class="calc" id="boxes"><div class="ask"><h1>PMI removal calculator: when does PMI go away?</h1>
 <p class="answer"><strong>Short answer:</strong> on a conventional loan for your home, PMI ends by itself when your balance is scheduled to reach 78% of the home's original value, or after the loan's halfway point at the latest, if your payments are up to date. You can ask your lender in writing to cancel it sooner, at 80%.</p><details class="worked"><summary>See it worked through</summary><p>For example, on $360,000 borrowed against a $400,000 home at 6.5% for 30 years, you can ask after 7 years 11 months of payments instead of waiting 9 years 1 month: $2,100 less PMI at $150 a month.</p></details>
-<p class="lede">For conventional loans with borrower-paid PMI. Use the numbers from your closing papers. No sign-up.</p>
+<p class="lede"><span class="intro">For conventional loans with borrower-paid PMI. Use the numbers from your closing papers. No sign-up.</span></p>
 <div class="rows">
 <div class="row"><div class="line"><label for="value"><span>Original home value</span></label><span class="f"><input id="value" type="number" min="10000" max="50000000" step="any" value="400000" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div><p class="hint">The lower of the price you paid and the appraisal. If you refinanced, the appraisal for the refinance.</p></div>
 <div class="row"><div class="line"><label for="loan"><span>Original loan amount</span></label><span class="f"><input id="loan" type="number" min="1000" max="50000000" step="any" value="360000" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div></div>
@@ -149,7 +152,7 @@ fieldset.row>legend.name{float:left;width:100%;padding-bottom:.2rem}fieldset.row
 </div></div>
 <section class="next wide" aria-label="Next steps"><h2>What do you want to do next?</h2><div class="links"><a class="carry" href="refinance-break-even.html"><b>Lower your rate</b><span>See the rate at which refinancing pays off, and the real break-even date.</span></a><a class="carry" href="heloc-vs-cash-out.html"><b>Borrow against your home</b><span>Compare a HELOC, a home equity loan and a cash-out refinance.</span></a><a class="carry" href="mortgage-recast-calculator.html"><b>Use a lump sum</b><span>Lower your payment with a recast, or finish sooner by paying extra.</span></a><a href="mortgage-calculator.html"><b>See a full payment</b><span>Work out a new home's payment with tax, insurance, PMI and HOA.</span></a></div></section>
 <a id="peek" href="#results"><span>Ask to cancel PMI</span><b id="peekWhen"></b></a>
-<p class="updated">Last updated <time datetime="2026-12-31">December 31, 2026</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="../index.html">PlainSum</a></div></footer>
+<p class="updated">Last updated <time datetime="2026-12-31">December 31, 2026</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="index.html">All calculators</a></div></footer>
 <script>// Loan arithmetic shared by the loan pages. Pure functions, no page access. Rates are annual percent, terms are months.
 // "Cost" always means interest + mortgage insurance + fees. Principal is left out: paying it down is money you keep.
 const Refi = (() => {
@@ -384,9 +387,25 @@ function arrive() { new URLSearchParams(location.hash.slice(1)).forEach((x, k) =
     i.value = i.tagName === 'SELECT' ? x : n; i.dispatchEvent(new Event('input', { bubbles: true })); } }); }
 // The browser puts back what was typed after Back or a reload, and only then fires pageshow: work the answer out again.
 function start(render, arrived = () => {}) {
-  const take = () => { arrive(); if (location.hash) arrived(); };
+  const take = () => { arrive(); if (location.hash) arrived(); }, draw = sumBar();
   take(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
-  addEventListener('hashchange', () => { take(); render(); }); addEventListener('pageshow', render); render();
+  document.addEventListener('input', draw);   // runs after the page's own handler, so the bar shows the new answer
+  addEventListener('hashchange', () => { take(); render(); draw(); }); addEventListener('pageshow', () => { render(); draw(); }); render();
+  // A wheel over a focused number field scrolls the page instead of changing the number.
+  addEventListener('wheel', () => { const i = document.activeElement; if (i && i.type === 'number' && i.matches(':hover')) i.blur(); }, { passive: true });
+}
+// On a phone the answer sits below many inputs: once the reader edits one, a bar at the bottom shows the answer's first line.
+// Pages with their own bar (#peek) keep it. Nothing shows before the first edit, so the bar never covers an input at load.
+function sumBar() {
+  const res = $('results'); if (!res || $('peek')) return () => {};
+  const a = document.createElement('a'); a.id = 'sumBar'; a.href = '#results'; a.hidden = true; document.body.append(a);
+  let used = false;
+  const draw = e => { if (e && e.type === 'input') used = true;
+    const head = res.querySelector('.big') || res.querySelector('.answer p') || res.querySelector('.answer');
+    a.textContent = head ? head.textContent.trim().split(/(?<=\.)\s/)[0] : '';   // the first sentence
+    a.hidden = !used || res.hidden || !a.textContent || innerWidth >= 900 || res.getBoundingClientRect().top < innerHeight - 70; };
+  addEventListener('scroll', () => draw(), { passive: true }); addEventListener('resize', () => draw());
+  return draw;
 }
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // The month a payment is due: payment 1 is due in the first payment's month.
@@ -394,14 +413,16 @@ const due = m => { const [y, mo] = $('first').value.split('-').map(Number), k = 
 const paidSoFar = () => { const [y, mo] = $('first').value.split('-').map(Number), d = new Date(); return Math.max(0, (d.getFullYear() * 12 + d.getMonth()) - (y * 12 + mo - 1) + 1); };
 const show = () => document.querySelectorAll('.f').forEach(f => { const i = f.querySelector('input'), x = i.valueAsNumber;
   f.querySelector('.shown').textContent = !Number.isFinite(x) ? '' : i.id === 'rate' ? +x.toFixed(3) + '%' : '$' + x.toLocaleString('en-US', { maximumFractionDigits: 0 }); });
+// 'used': the phone bar never covers inputs before the first edit
+document.addEventListener('input', () => document.body.classList.add('used'));
 start(() => {
-  show(); const v = read(); $('peekWhen').textContent = ''; if (!v) { window.result = null; return; }
+  show(); const v = read(); $('peekWhen').textContent = 'Check inputs'; if (!v) { window.result = null; return; }
   if (!/^\d{4}-\d{2}$/.test($('first').value)) { $('error').textContent = 'Check "First payment": choose a month and year.'; $('results').hidden = true; window.result = null; return; }
   if (v.loan >= v.value) { $('error').textContent = 'Check "Original loan amount": it must be less than the original home value.'; $('loan').setAttribute('aria-invalid', 'true'); $('results').hidden = true; window.result = null; return; }
   const term = +$('term').value * 12, paid = Math.min(term, paidSoFar());
   const r = Refi.pmiEnd({ value: v.value, loan: v.loan, rate: v.rate, term, extra: v.extra, pmi: v.pmi, paid }); window.result = r; if (!finite(r)) return;
   const at = m => `${due(m)}<br><small>after ${span(m)} of payments</small>`;
-  if (r.none) { $('headLabel').textContent = 'No PMI to remove'; $('when').textContent = ''; $('say').textContent = 'You borrowed 80% or less of the original value, so lenders don\'t usually charge PMI on this loan.';
+  if (r.none) { $('peekWhen').textContent = 'No PMI'; $('headLabel').textContent = 'No PMI to remove'; $('when').textContent = ''; $('say').textContent = 'You borrowed 80% or less of the original value, so lenders don\'t usually charge PMI on this loan.';
     ['askAt', 'autoAt', 'midAt'].forEach(id => { $(id).textContent = '—'; }); $('saveNote').textContent = $('lumpNote').textContent = ''; $('valueNote').hidden = true; return; }
   const nowAsk = paid >= r.askExtra, ended = paid >= r.auto, late = r.askExtra >= r.auto;   // late: the midpoint or payoff comes before 80%
   $('headLabel').textContent = ended ? 'PMI should have ended by itself' : late ? 'PMI ends by itself in' : nowAsk ? 'You can ask to cancel PMI now' : 'You can ask to cancel PMI in';

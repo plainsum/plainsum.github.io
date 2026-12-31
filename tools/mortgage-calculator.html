@@ -5,7 +5,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://plainsum.github.io/tools/mortgage-calculator.html#app", "name": "Mortgage calculator", "url": "https://plainsum.github.io/tools/mortgage-calculator.html", "description": "See your full monthly mortgage payment, when PMI ends and what asking early saves, how extra payments shorten the loan, and what price fits your budget.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://plainsum.github.io/#org"}, "dateModified": "2026-12-31"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "Mortgage calculator", "item": "https://plainsum.github.io/tools/mortgage-calculator.html"}]}, {"@type": "Organization", "@id": "https://plainsum.github.io/#org", "name": "PlainSum", "url": "https://plainsum.github.io/"}]}</script>
 <meta property="og:title" content="Mortgage Calculator With PMI, Taxes, HOA and Extra Payments"><meta property="og:description" content="See your full monthly mortgage payment, when PMI ends and what asking early saves, how extra payments shorten the loan, and what price fits your budget."><meta property="og:url" content="https://plainsum.github.io/tools/mortgage-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="PlainSum">
 <meta name="description" content="See your full monthly mortgage payment, when PMI ends and what asking early saves, how extra payments shorten the loan, and what price fits your budget.">
-<link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'schibsted-grotesk';src:url(../assets/fonts/schibsted-grotesk.woff2) format('woff2');font-weight:200 900;font-display:swap}
+<link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'schibsted-grotesk';src:url(../assets/fonts/schibsted-grotesk.woff2) format('woff2');font-weight:200 900;font-display:swap}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-size:17px;line-height:1.55}
 h1,h2,h3,p{margin:0}a{color:inherit}[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -15,7 +15,7 @@ input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit
 /* The number as people write it ($400,000). It gives way to the plain number while the box is being edited. */
 .f{position:relative;display:block}.f .shown{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;white-space:nowrap;overflow:hidden}
 .f input:not(:focus):not([aria-invalid=true]){color:transparent}.f input:focus~.shown,.f input[aria-invalid=true]~.shown{display:none}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary h3{display:inline}
 .panel .f{width:fit-content;max-width:100%;margin-top:.4rem}.panel .f input{margin:0}
 .hold #results,.hold #life,.hold #next{opacity:.4}.hold #error{display:none}#total{scroll-margin-top:5rem}
@@ -88,6 +88,9 @@ fieldset.row>legend.name{float:left;width:100%;padding-bottom:.2rem}fieldset.row
 .head b.date{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.05}
 .hint{color:var(--soft);font-size:.88rem;margin-top:.2rem}
 .pick{min-height:46px;padding:0 .8rem;border:1px solid transparent;border-radius:10px;background:var(--wash);font:inherit;font-size:1.1rem;font-weight:700;color:var(--ink)}.pick:hover{border-color:#9db0a7}.pick:focus{background:#fff;border-color:var(--deep)}
+@media(max-width:600px){.ask>p.answer:has(+details.worked:not([open])){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.lede .intro{display:none}}
+body:not(.used) #peek{display:none!important}
+.result:has(#results[hidden])::before{content:"Check the highlighted number to see your answer.";display:block;color:#d5e3dc;font-size:1.1rem;padding:1rem 0}
 </style><script>if (/[?&]embed=1(&|$)/.test(location.search)) { document.documentElement.classList.add('embed'); addEventListener('DOMContentLoaded', () => { document.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; }); const tell = () => parent.postMessage({ plainsumHeight: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom + scrollY) }, '*'); new ResizeObserver(tell).observe(document.querySelector('main')); tell(); }); }</script><style>.embed-credit{display:none}.embed body>*:not(main),.embed main>*:not(.calc):not(h1):not(.embed-credit){display:none!important}.embed main{padding-bottom:0!important}.embed main>h1{font-size:1.5rem;margin:.8rem 1rem .4rem}.embed .embed-credit{display:block;margin:0;padding:.7rem 1rem;font-size:.95rem;border-top:1px solid #dfe6e2}.embed .embed-credit a{font-weight:700}.embed-offer{max-width:860px;margin:2.5rem auto 0;padding:1.4rem clamp(1.1rem,4vw,1.6rem);border:1px solid #dfe6e2;border-radius:14px}.embed-offer h2{margin:0 0 .5rem}.embed-offer textarea{display:block;width:100%;min-height:7.5rem;margin:.8rem 0;padding:.7rem;font:14px/1.45 ui-monospace,Menlo,monospace;border:1px solid #8a9c93;border-radius:10px;resize:vertical}.embed-offer button{min-height:44px;padding:0 1.1rem;border:0;border-radius:10px;background:#0c3529;color:#fff;font:inherit;font-weight:700;cursor:pointer}</style><meta property="og:image" content="https://plainsum.github.io/assets/og/tools--mortgage-calculator.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mortgage calculator"><meta name="twitter:card" content="summary_large_image">
 </head><body>
 <header class="top site-back"><a class="brand" href="../index.html">PlainSum</a><nav aria-label="Calculators"><a href="mortgage-calculator.html" aria-current=page>Mortgage</a><a href="rent-or-buy-calculator.html">Rent or buy</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html">HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="pmi-removal-calculator.html">PMI</a><a href="index.html">All calculators</a></nav></header>
@@ -221,7 +224,7 @@ fieldset.row>legend.name{float:left;width:100%;padding-bottom:.2rem}fieldset.row
 &lt;p style=&quot;font-size:14px&quot;&gt;Free &lt;a href=&quot;https://plainsum.github.io/tools/mortgage-calculator.html&quot;&gt;mortgage calculator&lt;/a&gt; by PlainSum&lt;/p&gt;
 &lt;script&gt;addEventListener(&#x27;message&#x27;, e =&gt; { if (e.origin !== &#x27;https://plainsum.github.io&#x27; || !e.data || !e.data.plainsumHeight) return; document.querySelectorAll(&#x27;iframe.plainsum&#x27;).forEach(f =&gt; { if (f.contentWindow === e.source) f.style.height = Math.min(e.data.plainsumHeight, 4000) + &#x27;px&#x27;; }); });&lt;/script&gt;</textarea><button type="button" id="embedCopy">Copy the code</button> <span id="embedDone" role="status"></span></section><script>document.getElementById('embedCopy').addEventListener('click', async () => { const t = document.getElementById('embedCode'); t.select(); try { await navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } document.getElementById('embedDone').textContent = 'Copied.'; });</script><p class="embed-credit"><a href="https://plainsum.github.io/tools/mortgage-calculator.html" target="_blank" rel="noopener">Mortgage calculator by PlainSum</a>: free, no sign-up, nothing you type is sent anywhere.</p><p class="updated">Last updated <time datetime="2026-12-31">December 31, 2026</time>. Free, no sign-up, and the math runs in your browser.</p>
 <a id="peek" href="#error"><span>Monthly payment</span><b id="peekTotal"></b></a></main>
-<footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="../index.html">PlainSum</a></div></footer>
+<footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="index.html">All calculators</a></div></footer>
 <script>// Loan arithmetic shared by the loan pages. Pure functions, no page access. Rates are annual percent, terms are months.
 // "Cost" always means interest + mortgage insurance + fees. Principal is left out: paying it down is money you keep.
 const Refi = (() => {
@@ -456,9 +459,25 @@ function arrive() { new URLSearchParams(location.hash.slice(1)).forEach((x, k) =
     i.value = i.tagName === 'SELECT' ? x : n; i.dispatchEvent(new Event('input', { bubbles: true })); } }); }
 // The browser puts back what was typed after Back or a reload, and only then fires pageshow: work the answer out again.
 function start(render, arrived = () => {}) {
-  const take = () => { arrive(); if (location.hash) arrived(); };
+  const take = () => { arrive(); if (location.hash) arrived(); }, draw = sumBar();
   take(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
-  addEventListener('hashchange', () => { take(); render(); }); addEventListener('pageshow', render); render();
+  document.addEventListener('input', draw);   // runs after the page's own handler, so the bar shows the new answer
+  addEventListener('hashchange', () => { take(); render(); draw(); }); addEventListener('pageshow', () => { render(); draw(); }); render();
+  // A wheel over a focused number field scrolls the page instead of changing the number.
+  addEventListener('wheel', () => { const i = document.activeElement; if (i && i.type === 'number' && i.matches(':hover')) i.blur(); }, { passive: true });
+}
+// On a phone the answer sits below many inputs: once the reader edits one, a bar at the bottom shows the answer's first line.
+// Pages with their own bar (#peek) keep it. Nothing shows before the first edit, so the bar never covers an input at load.
+function sumBar() {
+  const res = $('results'); if (!res || $('peek')) return () => {};
+  const a = document.createElement('a'); a.id = 'sumBar'; a.href = '#results'; a.hidden = true; document.body.append(a);
+  let used = false;
+  const draw = e => { if (e && e.type === 'input') used = true;
+    const head = res.querySelector('.big') || res.querySelector('.answer p') || res.querySelector('.answer');
+    a.textContent = head ? head.textContent.trim().split(/(?<=\.)\s/)[0] : '';   // the first sentence
+    a.hidden = !used || res.hidden || !a.textContent || innerWidth >= 900 || res.getBoundingClientRect().top < innerHeight - 70; };
+  addEventListener('scroll', () => draw(), { passive: true }); addEventListener('resize', () => draw());
+  return draw;
 }
 const COLORS = ['--c1', '--c2', '--c3', '--c4', '--c5'], num = id => $(id).valueAsNumber;
 // The two down payment boxes describe one amount. Editing either one, or the price, updates the other.
@@ -607,7 +626,7 @@ const hold = e => { clearTimeout(wait); if (window.result) { good = $('total').t
 document.addEventListener('input', hold); document.addEventListener('focusout', settle);
 for (const n of ['scroll', 'resize']) addEventListener(n, phoneBar, { passive: true });
 document.querySelectorAll('input[name=termPick]').forEach(r => r.addEventListener('input', () => push('term', r.value)));
-document.addEventListener('input', () => { show(); phoneBar(); }); addEventListener('pageshow', () => { show(); good = window.result ? $('total').textContent : ''; phoneBar(); }); show(); good = window.result ? $('total').textContent : '';
+document.addEventListener('input', () => { document.body.classList.add('used'); show(); phoneBar(); }); addEventListener('pageshow', () => { show(); good = window.result ? $('total').textContent : ''; phoneBar(); }); show(); good = window.result ? $('total').textContent : '';
 
 // The live script fills the key for its own chart after drawing; this one is redrawn last.
 const redraw = () => { if (holding) return; if (!window.result) line = null; plot(); plotOwn(); }; document.addEventListener('input', redraw); addEventListener('pageshow', redraw); redraw();
