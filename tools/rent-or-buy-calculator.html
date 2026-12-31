@@ -66,7 +66,7 @@ main summary{min-height:44px;padding-block:.55rem}main label small,.panel label 
 #plot svg{display:block;width:100%}fieldset details{margin:.9rem 0 0}
 </style><meta property="og:image" content="https://plainsum.github.io/assets/og/tools--rent-or-buy-calculator.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rent or buy calculator"><meta name="twitter:card" content="summary_large_image">
 </head>
-<body><header class="bar site-back"><div><a class="brand" href="../index.html">PlainSum</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="rent-or-buy-calculator.html" aria-current="page">Rent or buy</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html">HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="pmi-removal-calculator.html">PMI</a><a href="index.html">All calculators</a></nav><details class="menu"><summary>Menu</summary><nav aria-label="All calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="refinance-break-even.html">Refinance break-even</a><a href="pmi-removal-calculator.html">PMI removal</a><a href="heloc-vs-cash-out.html">HELOC or cash-out</a><a href="mortgage-recast-calculator.html">Recast</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="rent-or-buy-calculator.html" aria-current="page">Rent or buy</a><a href="freight-class-calculator.html">Freight class</a><a href="dimensional-weight-calculator.html">Dimensional weight</a><a href="homeschool-gpa-calculator.html">Homeschool GPA</a><a href="cleaning-price-calculator.html">Cleaning price</a><a href="index.html">All calculators</a></nav></details></div></header>
+<body><header class="bar site-back"><div><a class="brand" href="../index.html">PlainSum</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="rent-or-buy-calculator.html" aria-current="page">Rent or buy</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html">HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="pmi-removal-calculator.html">PMI</a><a href="fha-loan-calculator.html">FHA</a><a href="index.html">All calculators</a></nav><details class="menu"><summary>Menu</summary><nav aria-label="All calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="refinance-break-even.html">Refinance break-even</a><a href="pmi-removal-calculator.html">PMI removal</a><a href="fha-loan-calculator.html">FHA loan</a><a href="heloc-vs-cash-out.html">HELOC or cash-out</a><a href="mortgage-recast-calculator.html">Recast</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="rent-or-buy-calculator.html" aria-current="page">Rent or buy</a><a href="freight-class-calculator.html">Freight class</a><a href="dimensional-weight-calculator.html">Dimensional weight</a><a href="homeschool-gpa-calculator.html">Homeschool GPA</a><a href="cleaning-price-calculator.html">Cleaning price</a><a href="index.html">All calculators</a></nav></details></div></header>
 <main>
 <h1>Rent or buy calculator</h1>
 <p>See who ends up with more money after the years you plan to stay: you as a buyer, or you as a renter who invests the difference. No sign-up.</p>
@@ -266,7 +266,10 @@ const Refi = (() => {
   // null when other debts already use the whole limit.
   const dti = (income, debts, limit, house = 100) => { const room = Math.min(income * limit / 100 - debts, income * house / 100); return room > 0 ? room : null; };
   // FHA's yearly premium in percent of the loan (HUD Handbook 4000.1 of August 12, 2026, Appendix 1.0). `ltv` is loan / price in percent.
-  const mip = (loan, ltv, term) => { const big = loan > 726200, over = x => ltv > x + 1e-9;
+  // FHA's yearly premium rate, % a year (HUD Mortgagee Letter 2023-05, Handbook 4000.1 Appendix 1.0). The higher rates apply above the
+  // national conforming loan limit, which HUD uses as the threshold: $855,400 for 2027 (FHFA, Nov 24, 2026); it was $832,750 in 2026.
+  const FHA_LIMIT = 855400;
+  const mip = (loan, ltv, term) => { const big = loan > FHA_LIMIT, over = x => ltv > x + 1e-9;
     return term > 180 ? (big ? .2 : 0) + (over(95) ? .55 : .5) : big ? (over(90) ? .65 : over(78) ? .4 : .15) : over(90) ? .4 : .15; };
   // The highest FHA price for a housing payment: 1.75% up-front premium added to the loan, yearly premium at any down payment. PMI doesn't apply.
   const fitsFha = (a, budget) => {
@@ -274,6 +277,32 @@ const Refi = (() => {
     let lo = a.down, hi = 1e10; if (!(cost(lo) <= budget)) return null;
     for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (cost(mid) <= budget) lo = mid; else hi = mid; }
     return lo;
+  };
+  // How long FHA's yearly premium lasts, in months: 11 years when the loan was 90% of the value or less, else the whole term (same table).
+  const mipMonths = (loan, ltv, term) => (ltv <= 90 + 1e-9 ? Math.min(132, term) : term);
+  // HUD's own monthly premium method (hud.gov "Monthly (Periodic) Mortgage Insurance Premium Calculation"): each year averages 12 balances
+  // of the original schedule, worked in cents (year 1: the loan amount and the balances after payments 1-11), times the yearly rate; if
+  // the up-front premium was added to the loan, divide by 1 + that factor; then divide by 12. Every step rounds to the cent.
+  const cents = x => Math.round((x + Math.sign(x) * 1e-9) * 100) / 100;
+  const fhaMip = (loan, rate, term, pct, factor = 0, pi = cents(pay(loan, rate, term))) => {
+    const out = []; let b = loan, k = 0;
+    for (let y = 0; y < Math.ceil(term / 12); y++) {
+      let sum = 0;
+      for (let m = 0; m < 12; m++, k++) { sum += Math.max(0, b); if (k < term) b = b + cents(cents(b * rate) / 1200) - pi; }
+      out.push(cents(cents(cents(sum / 12 * pct / 100) / (1 + factor)) / 12));
+    }
+    return out;
+  };
+  // An FHA purchase: base loan = price - down payment; 1.75% up-front premium, added to the loan or paid at closing; the yearly premium
+  // by HUD's method, for as long as HUD's table says. FHA's minimum down payment is 3.5% (credit score 580 or higher).
+  const fha = a => {
+    const base = a.price * (1 - a.downPct / 100), ltv = 100 * base / a.price, upfront = cents(base * .0175), loan = a.financed ? base + upfront : base;
+    const pct = mip(base, ltv, a.term), months = mipMonths(base, ltv, a.term), pi = cents(pay(loan, a.rate, a.term));
+    const years = fhaMip(loan, a.rate, a.term, pct, a.financed ? .0175 : 0, pi), monthly = years[0];
+    let total = 0; for (let k = 0; k < months; k++) total += years[Math.floor(k / 12)];
+    const tax = a.price * a.tax / 1200, ins = a.ins / 12;
+    return { base, ltv, upfront, loan, pct, months, pi, monthly, years, totalMip: cents(total), tax, ins, hoa: a.hoa, payment: pi + monthly + tax + ins + a.hoa,
+             cash: a.price - base + (a.financed ? 0 : upfront), interest: pi * a.term - loan, above: base > FHA_LIMIT, limit: FHA_LIMIT };
   };
   // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
   // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
@@ -338,7 +367,7 @@ const Refi = (() => {
     return { pay: p, none: false, ask, askExtra, auto, mid, balNow, saves: askExtra < auto ? a.pmi * (auto - askExtra) : 0, total: a.pmi * (auto - 1),   // charged with payments 1..auto-1, as in buy()
       lump: Math.max(0, balNow - .8 * a.value), months: k, first };
   };
-  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, fitsFha, rentbuy, rentorbuy };
+  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, mipMonths, fhaMip, fha, fitsFha, rentbuy, rentorbuy };
 })();
 const $ = id => document.getElementById(id);
 const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };

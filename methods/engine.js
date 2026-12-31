@@ -142,7 +142,10 @@ const Refi = (() => {
   // null when other debts already use the whole limit.
   const dti = (income, debts, limit, house = 100) => { const room = Math.min(income * limit / 100 - debts, income * house / 100); return room > 0 ? room : null; };
   // FHA's yearly premium in percent of the loan (HUD Handbook 4000.1 of August 12, 2026, Appendix 1.0). `ltv` is loan / price in percent.
-  const mip = (loan, ltv, term) => { const big = loan > 726200, over = x => ltv > x + 1e-9;
+  // FHA's yearly premium rate, % a year (HUD Mortgagee Letter 2023-05, Handbook 4000.1 Appendix 1.0). The higher rates apply above the
+  // national conforming loan limit, which HUD uses as the threshold: $855,400 for 2027 (FHFA, Nov 24, 2026); it was $832,750 in 2026.
+  const FHA_LIMIT = 855400;
+  const mip = (loan, ltv, term) => { const big = loan > FHA_LIMIT, over = x => ltv > x + 1e-9;
     return term > 180 ? (big ? .2 : 0) + (over(95) ? .55 : .5) : big ? (over(90) ? .65 : over(78) ? .4 : .15) : over(90) ? .4 : .15; };
   // The highest FHA price for a housing payment: 1.75% up-front premium added to the loan, yearly premium at any down payment. PMI doesn't apply.
   const fitsFha = (a, budget) => {
@@ -150,6 +153,32 @@ const Refi = (() => {
     let lo = a.down, hi = 1e10; if (!(cost(lo) <= budget)) return null;
     for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (cost(mid) <= budget) lo = mid; else hi = mid; }
     return lo;
+  };
+  // How long FHA's yearly premium lasts, in months: 11 years when the loan was 90% of the value or less, else the whole term (same table).
+  const mipMonths = (loan, ltv, term) => (ltv <= 90 + 1e-9 ? Math.min(132, term) : term);
+  // HUD's own monthly premium method (hud.gov "Monthly (Periodic) Mortgage Insurance Premium Calculation"): each year averages 12 balances
+  // of the original schedule, worked in cents (year 1: the loan amount and the balances after payments 1-11), times the yearly rate; if
+  // the up-front premium was added to the loan, divide by 1 + that factor; then divide by 12. Every step rounds to the cent.
+  const cents = x => Math.round((x + Math.sign(x) * 1e-9) * 100) / 100;
+  const fhaMip = (loan, rate, term, pct, factor = 0, pi = cents(pay(loan, rate, term))) => {
+    const out = []; let b = loan, k = 0;
+    for (let y = 0; y < Math.ceil(term / 12); y++) {
+      let sum = 0;
+      for (let m = 0; m < 12; m++, k++) { sum += Math.max(0, b); if (k < term) b = b + cents(cents(b * rate) / 1200) - pi; }
+      out.push(cents(cents(cents(sum / 12 * pct / 100) / (1 + factor)) / 12));
+    }
+    return out;
+  };
+  // An FHA purchase: base loan = price - down payment; 1.75% up-front premium, added to the loan or paid at closing; the yearly premium
+  // by HUD's method, for as long as HUD's table says. FHA's minimum down payment is 3.5% (credit score 580 or higher).
+  const fha = a => {
+    const base = a.price * (1 - a.downPct / 100), ltv = 100 * base / a.price, upfront = cents(base * .0175), loan = a.financed ? base + upfront : base;
+    const pct = mip(base, ltv, a.term), months = mipMonths(base, ltv, a.term), pi = cents(pay(loan, a.rate, a.term));
+    const years = fhaMip(loan, a.rate, a.term, pct, a.financed ? .0175 : 0, pi), monthly = years[0];
+    let total = 0; for (let k = 0; k < months; k++) total += years[Math.floor(k / 12)];
+    const tax = a.price * a.tax / 1200, ins = a.ins / 12;
+    return { base, ltv, upfront, loan, pct, months, pi, monthly, years, totalMip: cents(total), tax, ins, hoa: a.hoa, payment: pi + monthly + tax + ins + a.hoa,
+             cash: a.price - base + (a.financed ? 0 : upfront), interest: pi * a.term - loan, above: base > FHA_LIMIT, limit: FHA_LIMIT };
   };
   // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
   // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
@@ -214,6 +243,6 @@ const Refi = (() => {
     return { pay: p, none: false, ask, askExtra, auto, mid, balNow, saves: askExtra < auto ? a.pmi * (auto - askExtra) : 0, total: a.pmi * (auto - 1),   // charged with payments 1..auto-1, as in buy()
       lump: Math.max(0, balNow - .8 * a.value), months: k, first };
   };
-  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, fitsFha, rentbuy, rentorbuy };
+  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, mipMonths, fhaMip, fha, fitsFha, rentbuy, rentorbuy };
 })();
 if (typeof module !== 'undefined') module.exports = Refi;
