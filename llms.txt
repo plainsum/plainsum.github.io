@@ -6,6 +6,7 @@
 
 - [Mortgage calculator](https://plainsum.github.io/tools/mortgage-calculator.html): Your full payment with tax, insurance, PMI and HOA, when PMI ends, and what extra payments save.
 - [Rent or buy calculator](https://plainsum.github.io/tools/rent-or-buy-calculator.html): Who ends up with more money after the years you'll stay, and the rent at which both are equal.
+- [PMI removal calculator](https://plainsum.github.io/tools/pmi-removal-calculator.html): The month you can ask to cancel PMI, when it ends by itself, and what extra payments save.
 - [ARM vs. fixed mortgage calculator](https://plainsum.github.io/tools/arm-vs-fixed-mortgage-calculator.html): The highest payment an adjustable rate allows, and how long it stays cheaper even in the worst case.
 - [Refinance break-even calculator](https://plainsum.github.io/tools/refinance-break-even.html): Find the rate at which refinancing pays off, and a break-even date that counts interest.
 - [HELOC vs. cash-out refinance](https://plainsum.github.io/tools/heloc-vs-cash-out.html): Compare a HELOC, a home equity loan and a cash-out refinance over the years you'll keep them.
@@ -15,6 +16,7 @@
 
 - [Cleaning price calculator](https://plainsum.github.io/tools/cleaning-price-calculator.html): Price a job from your speed and costs, and see your profit per hour.
 - [Freight class calculator](https://plainsum.github.io/tools/freight-class-calculator.html): Density and class for one or more pallets, and how much height to cut for a lower class.
+- [Freight class density scale 2025](https://plainsum.github.io/tools/freight-class-density-scale-2025.html): What changed on July 19, 2025, and your shipment's class on the new, old and 18-step scales.
 - [Dimensional weight calculator](https://plainsum.github.io/tools/dimensional-weight-calculator.html): What USPS, UPS and FedEx would bill for your box, and which side to trim to stop paying for air.
 
 ## School

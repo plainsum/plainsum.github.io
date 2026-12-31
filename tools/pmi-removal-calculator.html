@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://plainsum.github.io/tools/pmi-removal-calculator.html">
+<title>PMI Removal Calculator: When Does PMI Go Away?</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://plainsum.github.io/tools/pmi-removal-calculator.html#app", "name": "PMI removal calculator: when does PMI go away?", "url": "https://plainsum.github.io/tools/pmi-removal-calculator.html", "description": "See the month you can ask your lender to cancel PMI, when it ends by itself, and how much extra payments or a higher home value save. Free, no sign-up.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://plainsum.github.io/#org"}, "dateModified": "2026-12-31"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "PMI removal calculator: when does PMI go away?", "item": "https://plainsum.github.io/tools/pmi-removal-calculator.html"}]}, {"@type": "Organization", "@id": "https://plainsum.github.io/#org", "name": "PlainSum", "url": "https://plainsum.github.io/"}]}</script>
+<meta property="og:title" content="PMI Removal Calculator: When Does PMI Go Away?"><meta property="og:description" content="See the month you can ask your lender to cancel PMI, when it ends by itself, and how much extra payments or a higher home value save. Free, no sign-up."><meta property="og:url" content="https://plainsum.github.io/tools/pmi-removal-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="PlainSum">
+<meta name="description" content="See the month you can ask your lender to cancel PMI, when it ends by itself, and how much extra payments or a higher home value save. Free, no sign-up.">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'schibsted-grotesk';src:url(../assets/fonts/schibsted-grotesk.woff2) format('woff2');font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-size:17px;line-height:1.55}
+h1,h2,h3,p{margin:0}a{color:inherit}[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0}
+input,select{font:inherit;color:inherit}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}
+/* The number as people write it ($400,000). It gives way to the plain number while the box is being edited. */
+.f{position:relative;display:block}.f .shown{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;white-space:nowrap;overflow:hidden}
+.f input:not(:focus):not([aria-invalid=true]){color:transparent}.f input:focus~.shown,.f input[aria-invalid=true]~.shown{display:none}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary h3{display:inline}
+.panel .f{width:fit-content;max-width:100%;margin-top:.4rem}.panel .f input{margin:0}
+.hold #results,.hold #life,.hold #next{opacity:.4}.hold #error{display:none}#total{scroll-margin-top:5rem}
+:root{--deep:#0c3529;--deep2:#154838;--ink:#10231c;--soft:#54665e;--rule:#dfe6e2;--wash:#f3f6f4;--lime:#cdf564;--navy:var(--ink);--c1:#cdf564;--c2:#5cc9a0;--c3:#f5b83d;--c4:#ff8d6b;--c5:#b9c7ff}
+body{font-family:'schibsted-grotesk',system-ui,sans-serif;color:var(--ink);background:#fff}
+:focus-visible{outline:3px solid #17795a;outline-offset:3px;border-radius:4px}.result :focus-visible{outline-color:var(--lime)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:0 2.2rem;padding:.6rem clamp(1.1rem,4vw,3.5rem);border-bottom:1px solid var(--rule)}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.95rem;color:var(--soft)}.top .brand{font-weight:800;font-size:1.2rem;letter-spacing:-.03em;color:var(--ink)}
+.top nav{display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none}.top nav a{white-space:nowrap}.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}.top nav a[aria-current]{font-weight:700;box-shadow:inset 0 -3px var(--deep)}
+.calc,.life,.read{grid-template-columns:minmax(0,1fr)}.calc{display:grid}@media(min-width:960px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}}
+.ask{padding:clamp(1.5rem,3.4vw,3rem) clamp(1.1rem,4vw,3.5rem) 2.5rem}
+h1{font-size:clamp(2.1rem,4.2vw,3.2rem);line-height:1.02;letter-spacing:-.045em;font-weight:750}.ask>p{color:var(--soft);margin-top:.7rem;max-width:44ch}
+.rows{margin-top:1.4rem}.row{padding:.95rem 0 .8rem;border-top:1px solid var(--rule)}.row:first-child{border-top:0}
+.line{display:flex;align-items:center;justify-content:space-between;gap:1rem}.line>label,.line>span.name{font-weight:600}
+.f input{width:9.2rem;min-height:46px;padding:0 .8rem;text-align:right;font-size:1.25rem;font-weight:700;border:1px solid transparent;border-radius:10px;background:var(--wash);letter-spacing:-.02em}.f .shown{justify-content:flex-end;padding:0 .8rem;font-size:calc(1.25rem*var(--fit,1));font-weight:700;letter-spacing:-.02em}.f input:hover{border-color:#9db0a7}.f input:focus{background:#fff;border-color:var(--deep)}
+.pair{display:flex;gap:.5rem}.pair .f:last-child input{width:5.4rem}
+input[aria-invalid=true]{border:2px solid #b3261e!important}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:.35rem 0 0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--deep) var(--at,50%),var(--rule) var(--at,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--deep) var(--at,50%),var(--rule) var(--at,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#fff;border:6px solid var(--deep)}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:6px solid var(--deep)}
+.terms{display:flex;gap:.3rem;margin-top:.6rem;background:var(--wash);border-radius:12px;padding:.3rem}.terms label{position:relative;flex:1;display:grid;place-items:center;min-height:44px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--soft)}.terms label:has(:checked){background:var(--deep);color:#fff}.terms label:has(:focus-visible){outline:3px solid #17795a;outline-offset:2px}
+.more{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.more summary{display:flex;justify-content:space-between;align-items:center;min-height:60px;font-weight:600}.more summary::after{content:"+";font-size:1.5rem;font-weight:400}.more[open] summary::after{content:"\2212"}.more .line{padding:.35rem 0}.more .f input{width:7.4rem;font-size:1.05rem}.more .f .shown{font-size:1.05rem}
+.fine{color:var(--soft);font-size:.9rem;margin-top:1rem}
+.result{background:var(--deep);color:#fff;padding:clamp(1.6rem,3.4vw,3rem) clamp(1.1rem,4vw,3.5rem) 2.5rem}
+.head{color:#bfd3ca;font-weight:500}.head b{display:block;color:#fff;font-size:calc(clamp(4rem,9.4vw,7.4rem)*var(--fit,1));line-height:1;letter-spacing:-.045em;font-weight:750;margin:.1rem 0 0 -.04em}
+#bar{display:flex;gap:4px;height:56px;margin-top:1.5rem}#bar i{display:block;border-radius:6px;min-width:5px;transition:flex-grow .25s}@media(prefers-reduced-motion:reduce){#bar i{transition:none}}
+.result table{margin-top:.8rem;font-variant-numeric:normal}@media(min-width:960px){#results{position:sticky;top:2.5rem}}.result #parts th{text-align:left;font-weight:500}.result #parts td{text-align:right;font-weight:700}.result #parts th,.result #parts td{padding:.55rem 0;border-bottom:1px solid #2a5a49}.sw{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.7rem}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem;margin:1.5rem 0 0}.facts dt{font-size:.88rem;color:#bfd3ca}.facts dd{margin:0;font-weight:700;font-size:1.2rem;letter-spacing:-.02em}.facts small{font-weight:400;font-size:.85rem;color:#bfd3ca;letter-spacing:0}
+.note{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #2a5a49;color:#e3ede8}
+#error{color:#b3261e;font-weight:700;padding:.5rem 0}#error:empty{display:none}
+.wide{padding:clamp(2.5rem,6vw,5rem) clamp(1.1rem,4vw,3.5rem);max-width:1400px;margin:0 auto}
+.wide h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;line-height:1.1;font-weight:750}
+.life{display:grid;gap:2rem}@media(min-width:960px){.life{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}}.life p{color:var(--soft);margin-top:.8rem;max-width:40ch}
+.key{font-size:.95rem;margin-top:1rem!important}.key span{display:block}
+.plot{position:relative;touch-action:pan-y}.plot svg{display:block;width:100%}.tip{position:absolute;top:0;background:var(--ink);color:#fff;font-size:.88rem;padding:.4rem .7rem;border-radius:8px;pointer-events:none;white-space:nowrap}
+.years{margin-top:1rem;border-top:1px solid var(--rule)}.years table{font-variant-numeric:normal}.years summary{min-height:56px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}.years th,.years td{padding:.5rem .4rem;text-align:right;border-bottom:1px solid var(--rule);font-size:.93rem}.years th:first-child{text-align:left}
+.next{background:var(--wash)}.who{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-bottom:1.6rem}.who legend{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;font-weight:750;margin-bottom:.8rem}.who label{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}.who label:has(:checked){border-color:var(--deep)}.who input{width:1.2rem;height:1.2rem;accent-color:var(--deep)}
+.panel{display:grid;gap:1rem;max-width:860px}.panel h2{font-size:1.35rem}.panel input,.panel select{min-height:50px;border:1px solid #8a9c93;border-radius:10px;background:#fff;padding:0 .8rem;font-size:1.15rem;font-weight:700;width:min(100%,16rem);margin-top:.4rem;display:block}.panel label span{font-weight:600}.panel label small{display:block;color:var(--soft)}.panel .shown{justify-content:flex-start;font-size:1.15rem}.panel .f input{text-align:left}.panel p[role=status]{font-size:1.35rem;line-height:1.35;letter-spacing:-.02em;font-weight:600}.panel .fine{margin:0;max-width:70ch}
+.links{display:flex;flex-wrap:wrap;gap:.8rem}.links a{flex:1 1 230px;background:#fff;border-radius:14px;padding:1.1rem 1.2rem;text-decoration:none}.links a:hover{background:var(--lime)}.links b{display:block;font-size:1.1rem;letter-spacing:-.02em}.links b::after{content:" \2192"}.links span{color:var(--soft);font-size:.95rem}.links a:hover span{color:var(--ink)}
+.read{display:grid;gap:3rem}@media(min-width:960px){.read{grid-template-columns:1fr 1fr;gap:5rem}}.about h2+p,.about h2+p+ul{margin-top:1rem}.about h2:not(:first-child){margin-top:2.5rem}.about ul{padding-left:1.1rem;display:grid;gap:.5rem}
+.qa details{border-top:1px solid var(--rule);padding:0}.qa h2{margin-bottom:1rem}.qa summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:60px;font-weight:650}.qa summary h3{font-size:1.05rem;font-weight:650}.qa summary::after{content:"+";font-size:1.5rem;font-weight:400}.qa details[open] summary::after{content:"\2212"}.qa details p{padding-bottom:1rem;max-width:66ch}
+.foot{padding:1.5rem clamp(1.1rem,4vw,3.5rem);border-top:1px solid var(--rule);font-size:.92rem;color:var(--soft)}
+#peek{display:none}@media(max-width:959px){#peek:not([hidden]){display:flex;position:fixed;inset:auto 0 0;background:var(--deep);color:#fff;text-decoration:none;justify-content:space-between;align-items:center;padding:.5rem 1.1rem;min-height:62px;z-index:2}#peek b{font-size:1.7rem;letter-spacing:-.04em;color:var(--lime)}}
+@media(max-width:480px){.f input{width:8.2rem}.pair .f input{width:7rem}.pair .f:last-child input{width:4.5rem}.f .shown{padding:0 .65rem}.facts{display:block}.facts div{display:flex;justify-content:space-between;align-items:baseline;padding:.45rem 0}.facts dd{text-align:right}.facts br{display:none}.facts small{margin-left:.5rem}.years th,.years td{font-size:.84rem;padding:.5rem .2rem}}
+@media(min-width:1400px){.ask,.top,.foot{padding-left:calc(50vw - 700px + 3.5rem)}.result{padding-right:calc(50vw - 700px + 3.5rem)}}
+
+/* Production additions (D34, 2026-12-31): short answer, ownership chart, article, footer */
+.answer{margin-top:1rem;max-width:52ch;font-size:1.02rem;line-height:1.5}.answer strong{font-weight:700}
+.worked{margin-top:.5rem;max-width:60ch}.worked summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#17795a;text-decoration:underline;text-underline-offset:4px}.worked p{color:var(--soft);padding:.2rem 0 .6rem}
+.lede{color:var(--soft);margin-top:.7rem;max-width:44ch}
+.own h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;line-height:1.1;font-weight:750}.own>div>p{color:var(--soft);margin-top:.8rem;max-width:40ch}
+.marks{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem 1.4rem}.marks li{border-top:3px solid var(--deep);padding-top:.6rem}.marks b{display:block;font-size:1.05rem;letter-spacing:-.01em}.marks span{color:var(--soft);font-size:.93rem}
+.plot svg{overflow:visible}
+.about h3{margin-top:1.4rem;font-size:1.1rem}.about p,.about ul,.about ol,.about table,.about .scroll{margin-top:.8rem}.about table th,.about table td{padding:.45rem .4rem;border-bottom:1px solid var(--rule);text-align:right;font-size:.95rem}.about table th:first-child,.about table td:first-child{text-align:left}
+.about a,.qa a,.panel a{color:#0f6b4f;text-underline-offset:3px}
+.updated{color:var(--soft);font-size:.92rem;padding:0 clamp(1.1rem,4vw,3.5rem) 1.5rem;max-width:1400px;margin:0 auto}
+.foot div{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}.foot a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:959px){html{scroll-padding-bottom:76px}main{padding-bottom:62px}}
+@media(max-width:959px){.top{flex-wrap:nowrap;gap:0 1.2rem}.top nav{min-width:0;flex:1;gap:1.1rem;mask-image:linear-gradient(90deg,#000 85%,transparent)}.ask{padding-top:1.2rem}.lede{font-size:.95rem}}
+@media(max-width:600px){.lede .intro{display:none}.lede{margin-top:.2rem}}
+/* Front page (D27 'Calculators', 2026-12-31) */
+.result .go{display:inline-flex;align-items:center;min-height:48px;margin-top:1.2rem;padding:.6rem 1.1rem;border-radius:12px;background:var(--lime);color:var(--ink);font-weight:700;text-decoration:none}.result .go::after{content:" \2192";margin-left:.4rem}.result .go:hover{background:#fff}
+.proof{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem}.proof li{border-top:1px solid #2a5a49;padding-top:.9rem}.proof b{display:block;color:var(--lime)}.proof span{color:#e3ede8}
+.groups{background:var(--wash);max-width:none}.groups>*{max-width:1400px;margin-left:auto;margin-right:auto}.groups h2{margin-bottom:.2rem}.groups h3{font-size:1.15rem;margin:2rem 0 .8rem;letter-spacing:-.01em}
+.how h2{margin-top:2rem}.how h2:first-child{margin-top:0}.how p{margin-top:.8rem;max-width:70ch;color:var(--soft)}.how a{color:#0f6b4f}
+legend.name{font-weight:600}
+fieldset.row>legend.name{float:left;width:100%;padding-bottom:.2rem}fieldset.row>legend.name+*{clear:both}
+.head b.date{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.05}
+.hint{color:var(--soft);font-size:.88rem;margin-top:.2rem}
+.pick{min-height:46px;padding:0 .8rem;border:1px solid transparent;border-radius:10px;background:var(--wash);font:inherit;font-size:1.1rem;font-weight:700;color:var(--ink)}.pick:hover{border-color:#9db0a7}.pick:focus{background:#fff;border-color:var(--deep)}
+</style><meta property="og:image" content="https://plainsum.github.io/assets/og/tools--pmi-removal-calculator.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="PMI removal calculator: when does PMI go away?"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body><header class="top site-back"><a class="brand" href="../index.html">PlainSum</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="rent-or-buy-calculator.html">Rent or buy</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html">HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="pmi-removal-calculator.html" aria-current=page>PMI</a><a href="index.html">All calculators</a></nav></header>
+<main>
+<div class="calc" id="boxes"><div class="ask"><h1>PMI removal calculator: when does PMI go away?</h1>
+<p class="answer"><strong>Short answer:</strong> on a conventional loan for your home, PMI ends by itself when your balance is scheduled to reach 78% of the home's original value, or after the loan's halfway point at the latest, if your payments are up to date. You can ask your lender in writing to cancel it sooner, at 80%.</p><details class="worked"><summary>See it worked through</summary><p>For example, on $360,000 borrowed against a $400,000 home at 6.5% for 30 years, you can ask after 7 years 11 months of payments instead of waiting 9 years 1 month: $2,100 less PMI at $150 a month.</p></details>
+<p class="lede">For conventional loans with borrower-paid PMI. Use the numbers from your closing papers. No sign-up.</p>
+<div class="rows">
+<div class="row"><div class="line"><label for="value"><span>Original home value</span></label><span class="f"><input id="value" type="number" min="10000" max="50000000" step="any" value="400000" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div><p class="hint">The lower of the price you paid and the appraisal. If you refinanced, the appraisal for the refinance.</p></div>
+<div class="row"><div class="line"><label for="loan"><span>Original loan amount</span></label><span class="f"><input id="loan" type="number" min="1000" max="50000000" step="any" value="360000" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div></div>
+<div class="row"><div class="line"><label for="rate"><span>Interest rate</span></label><span class="f"><input id="rate" type="number" min="0" max="20" step="any" value="6.5" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div></div>
+<div class="row"><div class="line"><label for="term"><span>Loan term</span></label><select id="term" class="pick"><option value="30">30 years</option><option value="25">25 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></div></div>
+<div class="row"><div class="line"><label for="first"><span>First payment</span></label><input id="first" class="pick" type="month" min="1999-08" max="2060-12" value="2025-01"></div></div>
+</div>
+<p id="error" role="alert"></p>
+<details class="more"><summary>PMI amount, extra payments and today's value</summary>
+<div class="line"><label for="pmi"><span>PMI, $ a month</span></label><span class="f"><input id="pmi" type="number" min="0" max="5000" step="any" value="150" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div>
+<div class="line"><label for="extra"><span>Extra principal, $ a month</span></label><span class="f"><input id="extra" type="number" min="0" max="1000000" step="any" value="0" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div>
+<div class="line" style="padding-bottom:1rem"><label for="current"><span>Home value today (optional)</span></label><span class="f"><input id="current" data-own type="number" min="10000" max="50000000" step="any" inputmode="decimal" placeholder="e.g. 450000"><span class="shown" aria-hidden="true"></span></span></div></details>
+<p class="fine">Your servicer's records decide. This doesn't apply to FHA or VA loans, or to mortgage insurance built into your rate (lender-paid).</p></div>
+<div class="result"><div id="results"><p class="head" role="status"><span id="headLabel">You can ask to cancel PMI</span> <b id="when" class="date"></b></p>
+<p class="note" id="say"></p>
+<dl class="facts"><div><dt>Ask in writing</dt><dd id="askAt"></dd></div><div><dt>Ends by itself</dt><dd id="autoAt"></dd></div><div><dt>Latest end</dt><dd id="midAt"></dd></div></dl>
+<p class="note" id="saveNote"></p><p class="note" id="lumpNote"></p><p class="note" id="valueNote" hidden></p></div></div></div>
+<div class="wide read"><div class="about">
+<h2>When does PMI go away?</h2>
+<p>On a conventional loan for a home you live in, the Homeowners Protection Act sets three dates. Each counts from the home's original value, which is the lower of the price you paid and the appraisal when you got the loan:</p>
+<ul><li><b>You can ask</b> your servicer in writing to cancel PMI once your balance reaches 80% of the original value, either on the payment schedule or sooner if you paid extra.</li>
+<li><b>It ends by itself</b> when your balance is scheduled to reach 78% of the original value, if your payments are up to date.</li>
+<li><b>At the latest</b>, it ends after the payment at the halfway point of the loan (month 180 of a 30-year loan), if you are up to date, even if you never reached 78%.</li></ul>
+<p>The law covers loans for a primary home closed on or after July 29, 1999. Second homes and rentals aren't covered, and loans the lender classed as high-risk follow different rules. Sources: <a href="https://www.govinfo.gov/link/uscode/12/4902">12 U.S.C. 4902</a> and <a href="https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/">CFPB on removing PMI</a>.</p>
+<h2>How do I ask my lender to remove PMI?</h2>
+<p>Write to the company you send your payments to (your servicer) once you reach the date above. To cancel at 80%, the law asks that:</p>
+<ul><li>you ask in writing;</li><li>you have a good payment history: no payment 30 or more days late in the last 12 months, and none 60 or more days late in the last 24;</li><li>you are up to date when you ask;</li><li>if the servicer asks, you show that the home hasn't lost value, often with an appraisal you pay for, and that there is no second mortgage or home equity loan on it.</li></ul>
+<p>Once PMI ends, the servicer may not charge it for more than 30 days and must refund any unearned premium within 45 days. Source: <a href="https://www.fdic.gov/consumer-compliance-examination-manual/v-5-homeowners-protection-act">FDIC's guide to the Homeowners Protection Act</a>.</p>
+<h2>Do extra payments remove PMI sooner?</h2>
+<p>They move the date you can <b>ask</b>, because the 80% test can use your real balance. They don't move the date it <b>ends by itself</b>: the 78% date is fixed by the original payment schedule. So if you pay extra, write to your servicer when the calculator says you can ask, instead of waiting. To ask right away, the calculator shows the lump sum that would bring the balance to 80% today.</p>
+<h2>Can a higher home value remove PMI?</h2>
+<p>The law itself only counts the original value. Fannie Mae and Freddie Mac, which buy many conventional loans, also let servicers cancel PMI based on a new appraisal after the loan has been paid for some years, with a lower percentage required in the early years. Fannie Mae updated its requirements in September 2026 (<a href="https://singlefamily.fanniemae.com/media/document/pdf/lender-letter-ll-2026-07-updates-mortgage-insurance-termination-requirements">Lender Letter LL-2026-07</a>), so ask your servicer which rule applies to your loan and what it will accept as proof of value. Enter today's value above to see how much of it you still owe, and what it would take to reach 80% or 75% of it.</p>
+<h2>Does this apply to FHA, VA or lender-paid insurance?</h2>
+<p><b>FHA:</b> no. FHA loans have their own mortgage insurance premium, and on most FHA loans since June 2013 it lasts 11 years if you borrowed 90% of the home's value or less, and the whole loan if you borrowed more. Reaching 80% doesn't end it; the usual way out is refinancing into a conventional loan. Source: <a href="https://www.hud.gov/sites/documents/13-04ml.pdf">HUD Mortgagee Letter 2013-04</a>.</p>
+<p><b>VA:</b> VA loans have no monthly mortgage insurance. They charge a one-time funding fee instead. Source: <a href="https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/">VA on the funding fee</a>.</p>
+<p><b>Lender-paid PMI</b> is built into your interest rate, and the law's cancellation rules don't cover it. It ends only when you refinance or pay off the loan.</p>
+<h2>Worked example</h2>
+<p>A $400,000 home bought with $40,000 down: $360,000 at 6.5% for 30 years, payment $2,275 before tax, insurance and $150 a month of PMI. The balance is scheduled to reach $320,000 (80%) after payment 95, so you can ask to cancel then, after 7 years 11 months. It would reach $312,000 (78%) after payment 109, when PMI ends by itself. Asking saves 14 months of PMI, $2,100. Of the $16,200 of PMI you'd pay by waiting, that is about 13%.</p>
+</div>
+<div class="qa"><h2>Common questions</h2>
+<h3>What is PMI?</h3>
+<p>Private mortgage insurance. Lenders usually require it on a conventional loan when you put down less than 20%. You pay for it, but it protects the lender, not you. Source: <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/">CFPB</a>.</p>
+<h3>Is PMI the same as the 20% rule?</h3>
+<p>They're the same idea seen from two sides. Putting 20% down means borrowing 80% of the value, the point at which you can ask to cancel PMI. With less down, you reach 80% over time as you pay the loan down.</p>
+<h3>Why is my servicer's date different?</h3>
+<p>Servicers count from their own records: the exact original value, the payment schedule and any extra payments they applied to principal. Missed or late payments also change the dates. Ask them for the date in writing.</p>
+<h3>Does refinancing remove PMI?</h3>
+<p>A new loan of 80% or less of the home's value today needs no PMI. Compare its closing costs with the PMI you'd still pay: the <a href="refinance-break-even.html">refinance calculator</a> counts both.</p>
+<h3>Is PMI tax deductible?</h3>
+<p>For premiums paid in 2026 and later, it can be, if you itemize and your income is under the limit. The <a href="mortgage-calculator.html">mortgage calculator</a> explains the rules.</p>
+<details><summary>How this is calculated, and what's left out</summary><p>We use the standard payment formula on your original loan, as the law does, to find when the scheduled balance reaches 80% and 78% of the original value, and the payment at the halfway point. With extra payments we follow your real balance month by month for the 80% date. Dates assume each payment is made in its own month, starting with the first payment you enter. We don't know your payment history, liens or the lender's own rules. Nothing you type leaves this page.</p></details>
+</div></div>
+<section class="next wide" aria-label="Next steps"><h2>What do you want to do next?</h2><div class="links"><a class="carry" href="refinance-break-even.html"><b>Lower your rate</b><span>See the rate at which refinancing pays off, and the real break-even date.</span></a><a class="carry" href="heloc-vs-cash-out.html"><b>Borrow against your home</b><span>Compare a HELOC, a home equity loan and a cash-out refinance.</span></a><a class="carry" href="mortgage-recast-calculator.html"><b>Use a lump sum</b><span>Lower your payment with a recast, or finish sooner by paying extra.</span></a><a href="mortgage-calculator.html"><b>See a full payment</b><span>Work out a new home's payment with tax, insurance, PMI and HOA.</span></a></div></section>
+<a id="peek" href="#results"><span>Ask to cancel PMI</span><b id="peekWhen"></b></a>
+<p class="updated">Last updated <time datetime="2026-12-31">December 31, 2026</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="../index.html">PlainSum</a></div></footer>
+<script>// Loan arithmetic shared by the loan pages. Pure functions, no page access. Rates are annual percent, terms are months.
+// "Cost" always means interest + mortgage insurance + fees. Principal is left out: paying it down is money you keep.
+const Refi = (() => {
+  // log1p/expm1 keep near-zero rates accurate; below FLAT the interest share is under a trillionth, so use the 0% limit.
+  const FLAT = 1e-12;
+  const pay = (b, r, n) => { const i = r / 1200; return i * n < FLAT ? b / n : b * i / -Math.expm1(-n * Math.log1p(i)); };
+  const bal = (b, r, n, m) => {
+    if (m >= n) return 0;
+    const i = r / 1200; if (i * n < FLAT) return b * (1 - m / n);
+    const L = Math.log1p(i); return b * Math.expm1(-(n - m) * L) / Math.expm1(-n * L);
+  };
+  // The payment due right after m months have passed: nothing once the loan is paid off.
+  const payAfter = (b, r, n, m) => m < n ? pay(b, r, n) : 0;
+  // Interest paid in the first m months of a fully amortizing loan.
+  const interest = (b, r, n, m) => { const k = Math.min(m, n); return pay(b, r, n) * k - (b - bal(b, r, n, k)); };
+  // Largest x in [0, 30] for which ok(x) holds, when ok is true below some rate and false above it. null if never.
+  const highest = ok => {
+    if (!ok(0)) return null; if (ok(30)) return 30;
+    let lo = 0, hi = 30; for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  // Interest and insurance over m months when `loans` are paid with the monthly amounts budget(k), or with what the loans require if that is more.
+  // Extra money goes to the highest rate first. A loan is { b, r, need(k, balance) -> scheduled payment, mi }.
+  const follow = (loans, budget, m) => {
+    const L = loans.map(x => ({ ...x })).sort((x, y) => y.r - x.r); let sum = 0;
+    for (let k = 1; k <= m && L.some(x => x.b > 1e-6); k++) {
+      const open = L.filter(x => x.b > 1e-6), due = open.map(x => x.b * (1 + x.r / 1200)), mi = open.reduce((t, x) => t + (x.mi || 0), 0);
+      sum += mi + open.reduce((t, x, n) => t + due[n] - x.b, 0);
+      const paid = open.map((x, n) => Math.min(due[n], x.need(k, x.b)));
+      let extra = Math.max(0, budget(k) - mi - paid.reduce((t, x) => t + x, 0));
+      open.forEach((x, n) => { const e = Math.min(extra, due[n] - paid[n]); extra -= e; x.b = due[n] - paid[n] - e; });
+    }
+    return sum;
+  };
+  const fixedLoan = (b, r, n, mi = 0) => { const p = pay(b, r, n); return { b, r, mi, need: () => p, at: k => k <= n ? p + mi : 0 }; };
+  const refi = a => {
+    const nb = a.bal + (a.financed ? a.costs : 0);
+    const keep = m => interest(a.bal, a.rate, a.left, m) + a.miNow * Math.min(m, a.left);
+    const move = (m, r = a.newRate) => interest(nb, r, a.term, m) + a.miNew * Math.min(m, a.term) + a.costs;
+    const saves = m => keep(m) - move(m), end = Math.max(a.left, a.term), EPS = 1e-6;
+    let even = null, lost = null;
+    for (let m = 1; m <= end; m++) {
+      if (even === null) { if (saves(m) >= -EPS) even = m; }
+      else if (saves(m) < -EPS) { lost = m; break; }
+    }
+    const payNow = pay(a.bal, a.rate, a.left) + a.miNow, payNew = pay(nb, a.newRate, a.term) + a.miNew, drop = payNow - payNew;
+    // Fair test: give the loan with the lower payment the other loan's monthly payments. Positive `fair` means refinancing still saves.
+    const old = fixedLoan(a.bal, a.rate, a.left, a.miNow), neu = fixedLoan(nb, a.newRate, a.term, a.miNew);
+    const fair = drop < -.5 ? follow([old], neu.at, a.hold) - move(a.hold) : drop > .5 ? keep(a.hold) - follow([neu], old.at, a.hold) - a.costs : null;
+    return { payNow, payNew, drop, fair, interestSaved: interest(a.bal, a.rate, a.left, a.left) - interest(nb, a.newRate, a.term, a.term), simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
+      savesAtHold: saves(a.hold), savesToEnd: saves(end), balKeep: bal(a.bal, a.rate, a.left, a.hold), balNew: bal(nb, a.newRate, a.term, a.hold),
+      target: highest(r => keep(a.hold) >= move(a.hold, r)) };
+  };
+  // Interest on a credit line drawn in full on day one: interest-only for `draw` months, then repaid over `repay`.
+  const line = (b, r, draw, repay, m) => b * r / 1200 * Math.min(m, draw) + (m > draw ? interest(b, r, repay, m - draw) : 0);
+  const equity = a => {
+    const H = a.hold, first = interest(a.bal, a.rate, a.left, H);
+    const keep = (r = a.lineRate) => first + line(a.cash, r, a.draw, a.repay, H) + a.lineCosts;
+    const swap = (r = a.newRate) => interest(a.bal + a.cash, r, a.term, H) + a.newCosts;
+    const fixed = first + interest(a.cash, a.loanRate, a.loanTerm, H) + a.loanCosts;   // home equity loan: fixed rate, repaid from month one
+    const second = Math.min(keep(), fixed);                                            // the cheaper way to leave the first mortgage alone
+    const payKeep = pay(a.bal, a.rate, a.left) + (a.draw ? a.cash * a.lineRate / 1200 : pay(a.cash, a.lineRate, a.repay));
+    const payFixed = pay(a.bal, a.rate, a.left) + pay(a.cash, a.loanRate, a.loanTerm), paySwap = pay(a.bal + a.cash, a.newRate, a.term);
+    const owedFirst = bal(a.bal, a.rate, a.left, H), owedLine = H <= a.draw ? a.cash : bal(a.cash, a.lineRate, a.repay, H - a.draw);
+    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap, owedLine,
+      owedKeep: owedFirst + owedLine, owedFixed: owedFirst + bal(a.cash, a.loanRate, a.loanTerm, H), owedSwap: bal(a.bal + a.cash, a.newRate, a.term, H),
+      fair: (() => {   // every losing option, given the winner's monthly payments; null when that changes nothing
+        const n = a.draw + a.repay, home = fixedLoan(a.bal, a.rate, a.left), loan = fixedLoan(a.cash, a.loanRate, a.loanTerm), all = fixedLoan(a.bal + a.cash, a.newRate, a.term);
+        const io = a.cash * a.lineRate / 1200, after = pay(a.cash, a.lineRate, a.repay);
+        const heloc = { b: a.cash, r: a.lineRate, need: (k, b) => k <= a.draw ? b * a.lineRate / 1200 : pay(b, a.lineRate, Math.max(1, n - k + 1)) };
+        const at = { keep: k => home.at(k) + (k <= a.draw ? io : k <= n ? after : 0), fixed: k => home.at(k) + loan.at(k), swap: all.at };
+        const cost = { keep: keep(), fixed, swap: swap() };
+        const loans = { keep: [home, heloc], fixed: [home, loan], swap: [all] }, fees = { keep: a.lineCosts, fixed: a.loanCosts, swap: a.newCosts };
+        const win = Object.keys(cost).sort((x, y) => cost[x] - cost[y])[0];
+        const tests = Object.keys(cost).filter(x => x !== win).map(x => ({ who: x, cost: follow(loans[x], at[win], H) + fees[x] })).filter(x => x.cost < cost[x.who] - 1);
+        return tests.sort((x, y) => x.cost - y.cost)[0] || null;
+      })(),
+      payLater: payAfter(a.bal, a.rate, a.left, a.draw) + pay(a.cash, a.lineRate, a.repay),
+      swapLater: payAfter(a.bal + a.cash, a.newRate, a.term, a.draw),
+      fixedLater: payAfter(a.bal, a.rate, a.left, a.draw) + payAfter(a.cash, a.loanRate, a.loanTerm, a.draw),
+      evenNew: highest(r => swap(r) <= second), evenLine: highest(r => keep(r) <= Math.min(swap(), fixed)),
+      stress: [0, 1, 2, 3].map(p => ({ up: p, keep: keep(a.lineRate + p) })) };
+  };
+  // A lump sum used three ways, plus doing nothing. Cost = interest over the months kept, plus fees.
+  // `extra`: pay the lump sum but keep making today's payment. `pay` is today's real payment when earlier extra payments left it above what the balance needs. `recast`: the lender resets the payment on the lower balance, same rate and end date.
+  const recast = a => {
+    const H = a.hold, b = a.bal - a.lump, now = Math.max(a.pay || 0, pay(a.bal, a.rate, a.left)), i = a.rate / 1200;
+    const steps = m => { let x = b, sum = 0, k = 0; while (x > 1e-6 && k < m) { const t = x * i; sum += t; x = Math.max(0, x + t - now); k++; } return { sum, k, x }; };
+    const all = steps(a.left), kept = steps(H), low = pay(b, a.rate, a.left), nothing = interest(a.bal, a.rate, a.left, H);
+    const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
+    return { payNow: now, payRecast: low, payRefi: pay(b, a.newRate, a.term), nothing, recast: recastCost, extra: kept.sum, refi: refiCost(),
+      balNothing: bal(a.bal, a.rate, a.left, H), balRecast: bal(b, a.rate, a.left, H), balExtra: kept.x, balRefi: bal(b, a.newRate, a.term, H),
+      sooner: a.left - all.k, lifeRecast: interest(b, a.rate, a.left, a.left) + a.fee, lifeExtra: all.sum,
+      // The present loan, after the lump sum, paid with the refinance's monthly payment until it is paid off.
+      pace: follow([fixedLoan(b, a.rate, a.left)], () => pay(b, a.newRate, a.term), H), target: highest(r => refiCost(r) <= recastCost) };
+  };
+  // A home purchase month by month. PMI applies while the loan is above 80% of the price; it ends by itself when the original schedule
+  // reaches 78%, or just past the halfway point (Homeowners Protection Act). `ask` is the first month the real balance is at 80%.
+  const monthly = (a, price) => { const loan = price - a.down, pmi = loan > .8 * price + .005 ? loan * a.pmiRate / 1200 : 0;
+    return { loan, pi: pay(loan, a.rate, a.term), tax: price * a.tax / 1200, ins: a.ins / 12, pmi, hoa: a.hoa }; };
+  const sum = p => p.pi + p.tax + p.ins + p.pmi + p.hoa;
+  const buy = a => {
+    const p = monthly(a, a.price), i = a.rate / 1200, years = [];
+    let auto = 0, ask = null, b = p.loan, k = 0, interestPaid = 0, pmiPaid = 0;
+    if (p.pmi) { auto = Math.ceil(a.term / 2); for (let m = 1; m <= auto; m++) if (bal(p.loan, a.rate, a.term, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
+    while (b > .005 && k < a.term) {
+      const t = b * i, cut = Math.min(b, p.pi - t + a.extra), mi = k < auto ? p.pmi : 0; b -= cut; k++;
+      if (k % 12 === 1) years.push({ year: years.length + 1, interest: 0, principal: 0, pmi: 0, bal: 0 });
+      const y = years[years.length - 1]; y.interest += t; y.principal += cut; y.pmi += mi; y.bal = b < .005 ? 0 : b;
+      interestPaid += t; pmiPaid += mi; if (p.pmi && ask === null && b <= .8 * a.price + 1e-6) ask = k;
+    }
+    const plain = interest(p.loan, a.rate, a.term, a.term), last = Math.min(auto, k);
+    return { ...p, total: sum(p), months: k, interest: interestPaid, pmiPaid, years, auto: last, ask, askSaves: p.pmi && ask < last ? p.pmi * (last - ask) : 0,
+      sooner: a.term - k, saved: plain - interestPaid };
+  };
+  // The highest price whose full monthly cost fits the budget, with the same down payment in dollars. null if even the costs alone don't fit.
+  const fits = (a, budget) => {
+    const ok = x => sum(monthly(a, x)) <= budget; let lo = a.down, hi = 1e10;
+    if (!ok(lo)) return null; for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  // Lender's debt-to-income test: the most the full housing payment can be when total monthly debts, the new payment included,
+  // may be at most `limit` percent of gross monthly income and, for FHA, the housing payment alone at most `house` percent.
+  // null when other debts already use the whole limit.
+  const dti = (income, debts, limit, house = 100) => { const room = Math.min(income * limit / 100 - debts, income * house / 100); return room > 0 ? room : null; };
+  // FHA's yearly premium in percent of the loan (HUD Handbook 4000.1 of August 12, 2026, Appendix 1.0). `ltv` is loan / price in percent.
+  const mip = (loan, ltv, term) => { const big = loan > 726200, over = x => ltv > x + 1e-9;
+    return term > 180 ? (big ? .2 : 0) + (over(95) ? .55 : .5) : big ? (over(90) ? .65 : over(78) ? .4 : .15) : over(90) ? .4 : .15; };
+  // The highest FHA price for a housing payment: 1.75% up-front premium added to the loan, yearly premium at any down payment. PMI doesn't apply.
+  const fitsFha = (a, budget) => {
+    const cost = x => { const loan = x - a.down, m = monthly({ ...a, pmiRate: 0 }, x); return m.tax + m.ins + m.hoa + pay(loan * 1.0175, a.rate, a.term) + loan * mip(loan, 100 * loan / x, a.term) / 1200; };
+    let lo = a.down, hi = 1e10; if (!(cost(lo) <= budget)) return null;
+    for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (cost(mid) <= budget) lo = mid; else hi = mid; }
+    return lo;
+  };
+  // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
+  // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
+  const rentbuy = a => {
+    const loan = a.price - a.down, n = a.term, p = pay(loan, a.rate, n), cash = a.down + a.price * a.closeBuy / 100, grow = (1 + a.invest / 100) ** (1 / 12), years = [];
+    const pmi = loan > .8 * a.price + .005 ? loan * a.pmiRate / 1200 : 0; let auto = 0;
+    if (pmi) { auto = Math.ceil(n / 2); for (let m = 1; m <= auto; m++) if (bal(loan, a.rate, n, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
+    let own = 0, rentAcc = cash, first = null;
+    for (let k = 1; k <= a.upto * 12; k++) {
+      const y = Math.ceil(k / 12), up = (1 + a.growth / 100) ** (y - 1);
+      const cost = (k <= n ? p : 0) + (k <= auto ? pmi : 0) + a.price * up * (a.tax + a.upkeep) / 1200 + a.ins / 12 + a.hoa, rent = a.rent * (1 + a.rentUp / 100) ** (y - 1) + a.rentIns / 12;
+      if (!first) first = { own: cost, rent };
+      own = own * grow + Math.max(0, rent - cost); rentAcc = rentAcc * grow + Math.max(0, cost - rent);
+      if (k % 12 === 0) { const v = a.price * (1 + a.growth / 100) ** y; years.push({ buy: v * (1 - a.sell / 100) - bal(loan, a.rate, n, k) + own, rent: rentAcc }); }
+    }
+    return { loan, cash, first, years };
+  };
+  // The answer for a stay of `stay` years, the first year from which buying stays ahead, and the rent at which both come out the same.
+  const rentorbuy = a => {
+    const r = rentbuy({ ...a, upto: 30 }), at = r.years[a.stay - 1], lead = x => { const y = rentbuy({ ...a, rent: x, upto: a.stay }).years[a.stay - 1]; return y.buy - y.rent; };
+    let even = null; for (let y = 30; y >= 1 && r.years[y - 1].buy >= r.years[y - 1].rent; y--) even = y;
+    let same = null, lo = 0, hi = a.price; if (lead(0) < 0 && lead(hi) > 0) { for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (lead(mid) < 0) lo = mid; else hi = mid; } same = hi; }
+    return { ...r, buy: at.buy, rentWealth: at.rent, lead: at.buy - at.rent, even, same };
+  };
+  // Adjustable-rate mortgage against a fixed one. The ARM keeps `start` for `lock` months, then can change every `every` months: by at most
+  // `first` points the first time and `later` points after that, and never above `start` + `life`. Each change re-spreads the balance over the months left.
+  // `guess` is where the rate heads after the fixed period (index + margin). Worst case: it rises as fast as the caps allow. Cost = interest + fees.
+  const arm = a => {
+    const n = a.term, most = a.start + a.life, payFixed = pay(a.loan, a.fixedRate, n), fixed = m => interest(a.loan, a.fixedRate, n, m) + a.fixedCosts;
+    const walk = (target, upto, each = () => {}) => {
+      let b = a.loan, r = a.start, p = pay(b, r, n), sum = a.armCosts, top = p, topAt = 1, high = r;
+      for (let k = 1; k <= upto; k++) {
+        if (k > a.lock && (k - a.lock - 1) % a.every === 0) {
+          const cap = k === a.lock + 1 ? a.first : a.later, to = Math.max(0, Math.min(r + cap, most, Math.max(r - cap, target)));
+          if (to !== r) { r = to; p = pay(b, r, n - k + 1); if (p > top + 1e-6) { top = p; topAt = k; } high = Math.max(high, r); }
+        }
+        const i = b * r / 1200; sum += i; b += i - p; each(k, fixed(k) - sum);
+      }
+      return { saves: fixed(upto) - sum, top, topAt, high, last: r, bal: Math.max(0, b) };
+    };
+    let even = a.armCosts <= a.fixedCosts ? 0 : null, safe = null, ahead = a.fixedCosts - a.armCosts;                        // worst case: ahead from month `even`, up to and including month `safe`
+    const life = walk(Infinity, n, (k, s) => { ahead = Math.max(ahead, s); if (even === null) { if (s >= -1e-6) even = k; } else if (safe === null && s < -1e-6) safe = k - 1; });
+    const worst = walk(Infinity, a.hold), guess = walk(a.guess, a.hold), same = walk(a.start, a.hold);
+    // The highest later rate at which the ARM still costs no more over the stay. null when no change falls inside the stay, or when no rate works.
+    const tip = a.hold <= a.lock || worst.saves >= 0 ? null : highest(r => walk(r, a.hold).saves >= 0);
+    return { payFixed, payStart: pay(a.loan, a.start, n), worst, guess, same, peak: life.top, peakAt: life.topAt, peakRate: life.high, even, safe, ahead, tip, balFixed: bal(a.loan, a.fixedRate, n, a.hold) };
+  };
+  // When PMI ends on a conventional loan (Homeowners Protection Act, 12 U.S.C. 4902; same loops as buy()). Months count payments made.
+  // ask: the borrower may ask in writing once the balance is first scheduled to reach 80% of the original value; askExtra: the month
+  // the real balance gets there with extra payments; auto: it ends by itself when the scheduled balance reaches 78%, or after the
+  // payment at the loan's midpoint if that comes first. Extra payments don't move auto: the law counts the original schedule.
+  // a: { value, loan, rate, term (months), extra ($ a month), pmi ($ a month), paid (payments made so far) }
+  const pmiEnd = a => {
+    const p = pay(a.loan, a.rate, a.term), i = a.rate / 1200, mid = Math.ceil(a.term / 2);
+    if (a.loan <= .8 * a.value + 1e-6) return { pay: p, none: true, ask: 0, askExtra: 0, auto: 0, mid, balNow: bal(a.loan, a.rate, a.term, a.paid), saves: 0, lump: 0, months: a.term };
+    let ask = null, auto = mid, askExtra = null, b = a.loan, k = 0, balNow = a.loan;
+    for (let m = 1; m <= a.term && ask === null; m++) if (bal(a.loan, a.rate, a.term, m) <= .8 * a.value + 1e-6) ask = m;
+    for (let m = 1; m <= mid; m++) if (bal(a.loan, a.rate, a.term, m) <= .78 * a.value + 1e-6) { auto = m; break; }
+    while (b > .005) { const cut = Math.min(b, p - b * i + a.extra); b -= cut; k++; if (askExtra === null && b <= .8 * a.value + 1e-6) askExtra = k; if (k === a.paid) balNow = b; }
+    if (a.paid >= k) balNow = 0;
+    askExtra = Math.min(askExtra, ask); auto = Math.min(auto, k); const first = Math.min(askExtra, auto);   // nothing to charge once it's paid off
+    return { pay: p, none: false, ask, askExtra, auto, mid, balNow, saves: askExtra < auto ? a.pmi * (auto - askExtra) : 0, total: a.pmi * (auto - 1),   // charged with payments 1..auto-1, as in buy()
+      lump: Math.max(0, balNow - .8 * a.value), months: k, first };
+  };
+  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, fitsFha, rentbuy, rentorbuy };
+})();
+const $ = id => document.getElementById(id);
+const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
+const rate = x => x.toFixed(3).replace(/0$/, '') + '%';                        // offers come in eighths, so 6.125 must not become 6.12
+const pct = x => rate(Math.floor(x * 1000 + 1e-6) / 1000);                      // round down: never overstate a rate that works
+const span = m => { const y = Math.floor(m / 12), r = m % 12, p = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  return y ? p(y, 'year') + (r ? ' ' + p(r, 'month') : '') : p(r, 'month'); };
+// Reads every numeric field against its own min/max. Returns null and names the first bad field if any is out of range.
+function read() {
+  const v = {}; let bad = null;
+  document.querySelectorAll('input[type=number]:not([data-own])').forEach(i => {
+    const x = i.valueAsNumber, no = !Number.isFinite(x) || x < +i.min || x > +i.max || (i.step === '1' && !Number.isInteger(x));
+    i.setAttribute('aria-invalid', String(no)); if (no && !bad) bad = i; v[i.id] = x;
+  });
+  $('error').textContent = bad ? 'Check "' + bad.labels[0].querySelector('span').textContent + '": enter ' + (bad.step === '1' ? 'a whole number' : 'a number') + ' from ' +
+    (+bad.min).toLocaleString('en-US') + ' to ' + (+bad.max).toLocaleString('en-US') + '.' : '';
+  $('results').hidden = !!bad;
+  return bad ? null : v;
+}
+// Last guard: if any figure is not a real number, show a message instead of a dollar amount.
+function finite(r) {
+  const ok = x => typeof x === 'string' ? true : typeof x === 'number' ? Number.isFinite(x) : x === null || Object.values(x).every(ok), good = ok(r);
+  if (!good) { $('error').textContent = "We can't calculate these numbers. Check your entries."; $('results').hidden = true; window.result = null; }
+  return good;
+}
+// Links between our own calculators carry the loan after the #, which browsers never send to a server.
+function carry(loan) { const h = ['bal', 'rate', 'left'].filter(k => Number.isFinite(loan[k])).map(k => k + '=' + +loan[k].toFixed(3)).join('&');
+  document.querySelectorAll('a.carry').forEach(x => { x.href = x.getAttribute('href').split('#')[0] + '#' + h; }); }
+// The front page's quick estimate opens the mortgage page with its price, down payment, rate and term (2026-12-31).
+function arrive() { new URLSearchParams(location.hash.slice(1)).forEach((x, k) => { const i = ['bal', 'rate', 'left', 'price', 'downPct', 'term'].includes(k) && $(k), n = Number(x);
+  if (!i || x === '') return;
+  if (i.tagName === 'SELECT' ? [...i.options].some(o => o.value === x) : n >= +i.min && n <= +i.max && (i.step !== '1' || Number.isInteger(n))) {
+    i.value = i.tagName === 'SELECT' ? x : n; i.dispatchEvent(new Event('input', { bubbles: true })); } }); }
+// The browser puts back what was typed after Back or a reload, and only then fires pageshow: work the answer out again.
+function start(render, arrived = () => {}) {
+  const take = () => { arrive(); if (location.hash) arrived(); };
+  take(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
+  addEventListener('hashchange', () => { take(); render(); }); addEventListener('pageshow', render); render();
+}
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// The month a payment is due: payment 1 is due in the first payment's month.
+const due = m => { const [y, mo] = $('first').value.split('-').map(Number), k = y * 12 + mo - 1 + m - 1; return MONTHS[k % 12] + ' ' + Math.floor(k / 12); };
+const paidSoFar = () => { const [y, mo] = $('first').value.split('-').map(Number), d = new Date(); return Math.max(0, (d.getFullYear() * 12 + d.getMonth()) - (y * 12 + mo - 1) + 1); };
+const show = () => document.querySelectorAll('.f').forEach(f => { const i = f.querySelector('input'), x = i.valueAsNumber;
+  f.querySelector('.shown').textContent = !Number.isFinite(x) ? '' : i.id === 'rate' ? +x.toFixed(3) + '%' : '$' + x.toLocaleString('en-US', { maximumFractionDigits: 0 }); });
+start(() => {
+  show(); const v = read(); $('peekWhen').textContent = ''; if (!v) { window.result = null; return; }
+  if (!/^\d{4}-\d{2}$/.test($('first').value)) { $('error').textContent = 'Check "First payment": choose a month and year.'; $('results').hidden = true; window.result = null; return; }
+  if (v.loan >= v.value) { $('error').textContent = 'Check "Original loan amount": it must be less than the original home value.'; $('loan').setAttribute('aria-invalid', 'true'); $('results').hidden = true; window.result = null; return; }
+  const term = +$('term').value * 12, paid = Math.min(term, paidSoFar());
+  const r = Refi.pmiEnd({ value: v.value, loan: v.loan, rate: v.rate, term, extra: v.extra, pmi: v.pmi, paid }); window.result = r; if (!finite(r)) return;
+  const at = m => `${due(m)}<br><small>after ${span(m)} of payments</small>`;
+  if (r.none) { $('headLabel').textContent = 'No PMI to remove'; $('when').textContent = ''; $('say').textContent = 'You borrowed 80% or less of the original value, so lenders don\'t usually charge PMI on this loan.';
+    ['askAt', 'autoAt', 'midAt'].forEach(id => { $(id).textContent = '—'; }); $('saveNote').textContent = $('lumpNote').textContent = ''; $('valueNote').hidden = true; return; }
+  const nowAsk = paid >= r.askExtra, ended = paid >= r.auto, late = r.askExtra >= r.auto;   // late: the midpoint or payoff comes before 80%
+  $('headLabel').textContent = ended ? 'PMI should have ended by itself' : late ? 'PMI ends by itself in' : nowAsk ? 'You can ask to cancel PMI now' : 'You can ask to cancel PMI in';
+  $('when').textContent = ended || late ? due(r.auto) : nowAsk ? '' : due(r.askExtra); $('peekWhen').textContent = ended ? 'Now' : late ? due(r.auto) : nowAsk ? 'Now' : due(r.askExtra);
+  $('say').textContent = ended && r.months <= paid ? 'With these extra payments the loan is already paid off, so there is no PMI left to pay.' : ended ? `If you're up to date and still pay PMI, ask your servicer why: on this schedule it ended after the payment due in ${due(r.auto)}.`
+    : late ? `On this loan it ends at ${r.months <= r.auto ? 'payoff' : 'the halfway point'}, before your balance reaches 80% of the original value, so there's nothing to ask for.`
+    : `Ask in writing once your balance reaches ${usd(.8 * v.value)}, 80% of the original value${v.extra ? ', which your extra payments bring forward' : ''}. If you don't ask, it ends by itself in ${due(r.auto)}.`;
+  $('askAt').innerHTML = at(r.askExtra); $('autoAt').innerHTML = at(r.auto); $('midAt').innerHTML = at(r.mid);
+  $('saveNote').textContent = r.saves >= 1 && !ended ? `Asking at 80% instead of waiting for 78% saves ${span(r.auto - r.askExtra)} of PMI: ${usd(r.saves)} at ${usd(v.pmi)} a month.` : '';
+  $('lumpNote').textContent = nowAsk || ended || late ? '' : paid === 0 ? `Before your first payment, reaching 80% would take about ${usd(r.lump)} of extra principal.`
+    : `To ask today instead, after ${span(paid)} of payments, you'd pay down about ${usd(r.lump)} more principal. Your balance now is about ${usd(r.balNow)}.`;
+  const cur = $('current').valueAsNumber, okCur = Number.isFinite(cur) && cur >= +$('current').min && cur <= +$('current').max; $('current').setAttribute('aria-invalid', String($('current').value !== '' && !okCur));
+  $('valueNote').hidden = !okCur || ended;
+  if (okCur) { const ltv = r.balNow / cur * 100, to = p => Math.max(0, r.balNow - p * cur);
+    $('valueNote').textContent = `On today's value you owe ${ltv.toFixed(1)}% of it. ` + (to(.8) < 1 ? 'That is already 80% or less: ask your servicer whether it will cancel PMI on a new appraisal.' :
+      `Reaching 80% of today's value takes about ${usd(to(.8))} more principal; 75% takes about ${usd(to(.75))}. Rules based on today's value depend on who owns your loan.`); }
+});
+</script></body></html>

@@ -197,6 +197,23 @@ const Refi = (() => {
     const tip = a.hold <= a.lock || worst.saves >= 0 ? null : highest(r => walk(r, a.hold).saves >= 0);
     return { payFixed, payStart: pay(a.loan, a.start, n), worst, guess, same, peak: life.top, peakAt: life.topAt, peakRate: life.high, even, safe, ahead, tip, balFixed: bal(a.loan, a.fixedRate, n, a.hold) };
   };
-  return { arm, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, fitsFha, rentbuy, rentorbuy };
+  // When PMI ends on a conventional loan (Homeowners Protection Act, 12 U.S.C. 4902; same loops as buy()). Months count payments made.
+  // ask: the borrower may ask in writing once the balance is first scheduled to reach 80% of the original value; askExtra: the month
+  // the real balance gets there with extra payments; auto: it ends by itself when the scheduled balance reaches 78%, or after the
+  // payment at the loan's midpoint if that comes first. Extra payments don't move auto: the law counts the original schedule.
+  // a: { value, loan, rate, term (months), extra ($ a month), pmi ($ a month), paid (payments made so far) }
+  const pmiEnd = a => {
+    const p = pay(a.loan, a.rate, a.term), i = a.rate / 1200, mid = Math.ceil(a.term / 2);
+    if (a.loan <= .8 * a.value + 1e-6) return { pay: p, none: true, ask: 0, askExtra: 0, auto: 0, mid, balNow: bal(a.loan, a.rate, a.term, a.paid), saves: 0, lump: 0, months: a.term };
+    let ask = null, auto = mid, askExtra = null, b = a.loan, k = 0, balNow = a.loan;
+    for (let m = 1; m <= a.term && ask === null; m++) if (bal(a.loan, a.rate, a.term, m) <= .8 * a.value + 1e-6) ask = m;
+    for (let m = 1; m <= mid; m++) if (bal(a.loan, a.rate, a.term, m) <= .78 * a.value + 1e-6) { auto = m; break; }
+    while (b > .005) { const cut = Math.min(b, p - b * i + a.extra); b -= cut; k++; if (askExtra === null && b <= .8 * a.value + 1e-6) askExtra = k; if (k === a.paid) balNow = b; }
+    if (a.paid >= k) balNow = 0;
+    askExtra = Math.min(askExtra, ask); auto = Math.min(auto, k); const first = Math.min(askExtra, auto);   // nothing to charge once it's paid off
+    return { pay: p, none: false, ask, askExtra, auto, mid, balNow, saves: askExtra < auto ? a.pmi * (auto - askExtra) : 0, total: a.pmi * (auto - 1),   // charged with payments 1..auto-1, as in buy()
+      lump: Math.max(0, balNow - .8 * a.value), months: k, first };
+  };
+  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, fitsFha, rentbuy, rentorbuy };
 })();
 if (typeof module !== 'undefined') module.exports = Refi;
