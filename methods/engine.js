@@ -120,7 +120,7 @@ const Refi = (() => {
   const buy = a => {
     const p = monthly(a, a.price), i = a.rate / 1200, years = [];
     let auto = 0, ask = null, b = p.loan, k = 0, interestPaid = 0, pmiPaid = 0;
-    if (p.pmi) { auto = Math.ceil(a.term / 2); for (let m = 1; m <= auto; m++) if (bal(p.loan, a.rate, a.term, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
+    if (p.pmi) { auto = Math.ceil(a.term / 2) + 1; for (let m = 1; m <= auto; m++) if (bal(p.loan, a.rate, a.term, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
     while (b > .005 && k < a.term) {
       const t = b * i, cut = Math.min(b, p.pi - t + a.extra), mi = k < auto ? p.pmi : 0; b -= cut; k++;
       if (k % 12 === 1) years.push({ year: years.length + 1, interest: 0, principal: 0, pmi: 0, bal: 0 });
@@ -203,7 +203,7 @@ const Refi = (() => {
   // payment at the loan's midpoint if that comes first. Extra payments don't move auto: the law counts the original schedule.
   // a: { value, loan, rate, term (months), extra ($ a month), pmi ($ a month), paid (payments made so far) }
   const pmiEnd = a => {
-    const p = pay(a.loan, a.rate, a.term), i = a.rate / 1200, mid = Math.ceil(a.term / 2);
+    const p = pay(a.loan, a.rate, a.term), i = a.rate / 1200, mid = Math.ceil(a.term / 2) + 1;   // the law: the first of the month after the midpoint, so payment 180 of 360 is the last charged
     if (a.loan <= .8 * a.value + 1e-6) return { pay: p, none: true, ask: 0, askExtra: 0, auto: 0, mid, balNow: bal(a.loan, a.rate, a.term, a.paid), saves: 0, lump: 0, months: a.term };
     let ask = null, auto = mid, askExtra = null, b = a.loan, k = 0, balNow = a.loan;
     for (let m = 1; m <= a.term && ask === null; m++) if (bal(a.loan, a.rate, a.term, m) <= .8 * a.value + 1e-6) ask = m;

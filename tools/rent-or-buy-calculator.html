@@ -55,11 +55,17 @@ main .cta{background:var(--wash);border-left:4px solid var(--lime);border-radius
 #sumBar{position:fixed;inset:auto 0 0;z-index:6;display:flex;align-items:center;min-height:60px;padding:.6rem 1.1rem;background:var(--deep);color:#fff;font-weight:700;font-size:.98rem;line-height:1.3;text-decoration:none;box-shadow:0 -6px 18px rgba(12,53,41,.18)}#sumBar::after{content:"\2193";margin-left:auto;padding-left:1rem;color:var(--lime)}#sumBar[hidden]{display:none}
 @media(max-width:899px){main{padding-bottom:5.5rem}}
 #sumBar{overflow:hidden}#sumBar:not([hidden]){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding-right:2.6rem}#sumBar::after{position:absolute;right:1.1rem;top:50%;transform:translateY(-50%)}
+.menu{display:none;margin-left:auto;position:relative}.menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;border:1px solid var(--rule);border-radius:999px;font-weight:700;font-size:.95rem;color:var(--ink)}.menu summary::-webkit-details-marker{display:none}.menu summary::after{content:"";width:.5rem;height:.5rem;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}.menu[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.menu nav{position:absolute;right:0;top:calc(100% + .4rem);z-index:20;display:flex!important;flex-direction:column;width:min(84vw,19rem);padding:.4rem;background:#fff;border:1px solid var(--rule);border-radius:14px;box-shadow:0 18px 40px rgba(12,53,41,.16);mask-image:none!important;-webkit-mask-image:none!important;overflow:visible}.menu nav a{display:flex!important;min-height:46px;padding:0 .8rem;border-radius:9px;color:var(--ink)!important;font-size:1rem;white-space:normal}.menu nav a:hover{background:var(--wash)}.menu nav a[aria-current]{background:var(--wash);font-weight:700;box-shadow:none}.menu nav a:last-child{border-top:1px solid var(--rule);margin-top:.3rem;padding-top:.3rem;font-weight:700}
+@media(max-width:700px){.bar>div>nav,.top>nav{display:none}.menu{display:block}.top{justify-content:space-between}}
+.f{position:relative;display:block;margin-top:.25rem}.f input{margin-top:0}.f .shown{position:absolute;inset:0;display:flex;align-items:center;padding:0 calc(.75rem + 1px);font-size:1.12rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);pointer-events:none;white-space:nowrap;overflow:hidden}.f input:not(:focus):not([aria-invalid=true]){color:transparent}.f input:focus~.shown,.f input[aria-invalid=true]~.shown{display:none}
+details.menu{border:0;background:none;padding:0;margin-top:0;margin-bottom:0;box-shadow:none}.menu nav{gap:0!important}
+@media(max-width:380px){select{font-size:1rem}}
 .key{font-size:.9rem;margin:.2rem 0 .4rem}.key span{margin-right:1.1rem}.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.5rem;vertical-align:-1px}
 #plot svg{display:block;width:100%}fieldset details{margin:.9rem 0 0}
 </style><meta property="og:image" content="https://plainsum.github.io/assets/og/tools--rent-or-buy-calculator.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rent or buy calculator"><meta name="twitter:card" content="summary_large_image">
 </head>
-<body><header class="bar site-back"><div><a class="brand" href="../index.html">PlainSum</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="rent-or-buy-calculator.html" aria-current="page">Rent or buy</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html">HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="pmi-removal-calculator.html">PMI</a><a href="index.html">All calculators</a></nav></div></header>
+<body><header class="bar site-back"><div><a class="brand" href="../index.html">PlainSum</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="rent-or-buy-calculator.html" aria-current="page">Rent or buy</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html">HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="pmi-removal-calculator.html">PMI</a><a href="index.html">All calculators</a></nav><details class="menu"><summary>Menu</summary><nav aria-label="All calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="refinance-break-even.html">Refinance break-even</a><a href="pmi-removal-calculator.html">PMI removal</a><a href="heloc-vs-cash-out.html">HELOC or cash-out</a><a href="mortgage-recast-calculator.html">Recast</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="rent-or-buy-calculator.html" aria-current="page">Rent or buy</a><a href="freight-class-calculator.html">Freight class</a><a href="dimensional-weight-calculator.html">Dimensional weight</a><a href="homeschool-gpa-calculator.html">Homeschool GPA</a><a href="cleaning-price-calculator.html">Cleaning price</a><a href="index.html">All calculators</a></nav></details></div></header>
 <main>
 <h1>Rent or buy calculator</h1>
 <p>See who ends up with more money after the years you plan to stay: you as a buyer, or you as a renter who invests the difference. No sign-up.</p>
@@ -237,7 +243,7 @@ const Refi = (() => {
   const buy = a => {
     const p = monthly(a, a.price), i = a.rate / 1200, years = [];
     let auto = 0, ask = null, b = p.loan, k = 0, interestPaid = 0, pmiPaid = 0;
-    if (p.pmi) { auto = Math.ceil(a.term / 2); for (let m = 1; m <= auto; m++) if (bal(p.loan, a.rate, a.term, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
+    if (p.pmi) { auto = Math.ceil(a.term / 2) + 1; for (let m = 1; m <= auto; m++) if (bal(p.loan, a.rate, a.term, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
     while (b > .005 && k < a.term) {
       const t = b * i, cut = Math.min(b, p.pi - t + a.extra), mi = k < auto ? p.pmi : 0; b -= cut; k++;
       if (k % 12 === 1) years.push({ year: years.length + 1, interest: 0, principal: 0, pmi: 0, bal: 0 });
@@ -320,7 +326,7 @@ const Refi = (() => {
   // payment at the loan's midpoint if that comes first. Extra payments don't move auto: the law counts the original schedule.
   // a: { value, loan, rate, term (months), extra ($ a month), pmi ($ a month), paid (payments made so far) }
   const pmiEnd = a => {
-    const p = pay(a.loan, a.rate, a.term), i = a.rate / 1200, mid = Math.ceil(a.term / 2);
+    const p = pay(a.loan, a.rate, a.term), i = a.rate / 1200, mid = Math.ceil(a.term / 2) + 1;   // the law: the first of the month after the midpoint, so payment 180 of 360 is the last charged
     if (a.loan <= .8 * a.value + 1e-6) return { pay: p, none: true, ask: 0, askExtra: 0, auto: 0, mid, balNow: bal(a.loan, a.rate, a.term, a.paid), saves: 0, lump: 0, months: a.term };
     let ask = null, auto = mid, askExtra = null, b = a.loan, k = 0, balNow = a.loan;
     for (let m = 1; m <= a.term && ask === null; m++) if (bal(a.loan, a.rate, a.term, m) <= .8 * a.value + 1e-6) ask = m;
@@ -366,7 +372,16 @@ function arrive() { new URLSearchParams(location.hash.slice(1)).forEach((x, k) =
   if (i.tagName === 'SELECT' ? [...i.options].some(o => o.value === x) : n >= +i.min && n <= +i.max && (i.step !== '1' || Number.isInteger(n))) {
     i.value = i.tagName === 'SELECT' ? x : n; i.dispatchEvent(new Event('input', { bubbles: true })); } }); }
 // The browser puts back what was typed after Back or a reload, and only then fires pageshow: work the answer out again.
+// Dollar and percent fields show "$320,000" and "7.25%" while not being edited; the number field underneath stays the only value.
+function written() {
+  const all = [...document.querySelectorAll('label > input[type=number]')].filter(i => !i.closest('.f') && /\((\$|%)\)/.test(i.labels[0].textContent));
+  all.forEach(i => { const f = document.createElement('span'); f.className = 'f'; i.before(f); f.append(i);
+    const s = document.createElement('span'); s.className = 'shown'; s.setAttribute('aria-hidden', 'true'); f.append(s); });
+  return () => all.forEach(i => { const x = i.valueAsNumber, money = i.labels[0].textContent.includes('($)');
+    i.nextElementSibling.textContent = !Number.isFinite(x) ? '' : money ? '$' + x.toLocaleString('en-US', { maximumFractionDigits: 2 }) : +x.toFixed(3) + '%'; });
+}
 function start(render, arrived = () => {}) {
+  const shown = written(); document.addEventListener('input', shown); addEventListener('pageshow', shown); shown();
   const take = () => { arrive(); if (location.hash) arrived(); }, draw = sumBar();
   take(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
   document.addEventListener('input', draw);   // runs after the page's own handler, so the bar shows the new answer
