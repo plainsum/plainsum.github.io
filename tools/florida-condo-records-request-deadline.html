@@ -60,6 +60,7 @@ main .cta{background:var(--wash);border-left:4px solid var(--lime);border-radius
 .f{position:relative;display:block;margin-top:.25rem}.f input{margin-top:0}.f .shown{position:absolute;inset:0;display:flex;align-items:center;padding:0 calc(.75rem + 1px);font-size:1.12rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);pointer-events:none;white-space:nowrap;overflow:hidden}.f input:not(:focus):not([aria-invalid=true]){color:transparent}.f input:focus~.shown,.f input[aria-invalid=true]~.shown{display:none}
 details.menu{border:0;background:none;padding:0;margin-top:0;margin-bottom:0;box-shadow:none}.menu nav{gap:0!important}
 @media(max-width:380px){select{font-size:1rem}}
+main summary{min-height:44px;padding-block:.55rem}main label small,.panel label small,main dd small{font-size:.9rem;line-height:1.4}#sumBar:not([hidden]){min-height:0;padding-top:.95rem;padding-bottom:.95rem}
 [hidden]{display:none!important}.warn{color:#904510;font-weight:700;margin:.3rem 0}.warn:empty{margin:0}.card label{font-weight:600;margin:.6rem 0}input[type=date],textarea{display:block;width:100%;font:inherit;font-weight:400;font-size:1.05rem;padding:.6rem;min-height:44px;border:1px solid #8390a8;border-radius:8px;margin-top:.2rem;background:#fff;color:var(--ink)}textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem}.out b{display:block;font-size:1.3rem;color:var(--gold)}.out span{font-size:.92rem}
 #records th,#records td{text-align:left;vertical-align:top}
@@ -195,4 +196,20 @@ document.getElementById('reg').addEventListener('change',()=>{document.getElemen
 if(location.hash==='#hoa'&&!history.state)document.getElementById('reg').value='hoa';   // from the website checker; a later choice wins
 document.getElementById('reg').addEventListener('change',()=>history.replaceState({reg:1},''));calc();
 </script>
-</body></html>
+<script>// Phone answer bar for calculators whose answer sits below their inputs (QA F2, 2026-12-31). Shows after the first edit, only while
+// the answer is off-screen and the screen is narrower than 900px, so it never covers an input at load. Tapping it scrolls to the answer.
+(() => {
+  const el = document.querySelector('#head, #oPrice, #uw, #out, #qTotal'); if (!el) return;
+  const a = document.createElement('a'); a.id = 'sumBar'; a.href = '#' + el.id; a.hidden = true; document.body.append(a); let used = false;
+  const text = () => { const row = el.querySelector(':scope > div');                             // a list of results: its first line
+    if (row) return row.querySelector('span').textContent.replace(/\s*\(.*\)/, '') + ': ' + row.querySelector('b').textContent;
+    const own = el.textContent.trim().replace(/\s+/g, ' ');
+    if (own.length > 14) return own.split(/(?<=\.)\s/)[0];                                       // a sentence already says what it is
+    const label = el.parentElement.textContent.replace(/\s+/g, ' ').replace(own, '').trim();   // "Price to quote" + "$320.00"
+    return label && label.length < 60 ? label + ': ' + own : own; };
+  const draw = e => { if (e && e.type === 'input') used = true; const t = text();
+    a.textContent = t; a.hidden = !used || !t || /^—/.test(t) || innerWidth >= 900 || el.getBoundingClientRect().top < innerHeight - 70; };
+  document.addEventListener('input', e => setTimeout(() => draw(e)));   // after the page's own handler has written the answer
+  document.addEventListener('change', e => setTimeout(() => draw({ type: 'input' })));
+  addEventListener('scroll', () => draw(), { passive: true }); addEventListener('resize', () => draw());
+})();</script></body></html>
