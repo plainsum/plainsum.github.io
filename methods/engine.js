@@ -180,6 +180,16 @@ const Refi = (() => {
     return { base, ltv, upfront, loan, pct, months, pi, monthly, years, totalMip: cents(total), tax, ins, hoa: a.hoa, payment: pi + monthly + tax + ins + a.hoa,
              cash: a.price - base + (a.financed ? 0 : upfront), interest: pi * a.term - loan, above: base > FHA_LIMIT, limit: FHA_LIMIT };
   };
+  // VA funding fee, % of the loan (va.gov "VA funding fee and loan closing costs", rates effective April 7, 2023). The down payment tier is
+  // a share of the price, as in VA's own example ($10,000 down on $200,000 is 5%). Exempt borrowers (disability compensation, DIC, Purple
+  // Heart on active duty) pay none. Cash-out refinance: 2.15% / 3.3%; rate-reduction refinance (IRRRL): 0.5%.
+  const vaFee = (downPct, first, exempt) => exempt ? 0 : downPct >= 10 - 1e-9 ? 1.25 : downPct >= 5 - 1e-9 ? 1.5 : first ? 2.15 : 3.3;
+  // A VA purchase: no monthly mortgage insurance; the funding fee is the only cost VA lets you add to the loan.
+  const va = a => {
+    const base = a.price * (1 - a.downPct / 100), pct = vaFee(a.downPct, a.first, a.exempt), fee = cents(base * pct / 100), loan = a.financed ? base + fee : base;
+    const pi = cents(pay(loan, a.rate, a.term)), tax = a.price * a.tax / 1200, ins = a.ins / 12;
+    return { base, pct, fee, loan, pi, tax, ins, hoa: a.hoa, payment: pi + tax + ins + a.hoa, cash: a.price - base + (a.financed ? 0 : fee), interest: pi * a.term - loan };
+  };
   // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
   // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
   const rentbuy = a => {
@@ -243,6 +253,6 @@ const Refi = (() => {
     return { pay: p, none: false, ask, askExtra, auto, mid, balNow, saves: askExtra < auto ? a.pmi * (auto - askExtra) : 0, total: a.pmi * (auto - 1),   // charged with payments 1..auto-1, as in buy()
       lump: Math.max(0, balNow - .8 * a.value), months: k, first };
   };
-  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, mipMonths, fhaMip, fha, fitsFha, rentbuy, rentorbuy };
+  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, mipMonths, fhaMip, fha, vaFee, va, fitsFha, rentbuy, rentorbuy };
 })();
 if (typeof module !== 'undefined') module.exports = Refi;
