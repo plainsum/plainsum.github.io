@@ -518,6 +518,21 @@ function compare(a) {   // a: saved scenarios, newest first. Marks the best valu
       const d = Math.abs(v - best[k]), tie = d < .5; return `<div><dt>${l}</dt><dd>${kFmt(u, Math.round(v * 100) / 100)}${tie ? ' <span class="kbest">Best</span>' : ` <span class="koff">${kGap(u, Math.round(d * 100) / 100)} ${b === 'low' ? 'more' : 'less'}</span>`}</dd></div>`; }).join('') + '</dl>'
       : `<p class="khead">${x.head}</p>`) + '</li>').join('') };
 }
+const kEsc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Names say what differs between the saved scenarios (review 2027-01-02: a changed rate was missing from the name).
+function named(a) {
+  if (a.length < 2) return a;
+  const val = (x, k) => { const h = x.f.find(([j]) => j === k); if (h) return h[1]; const i = $(k); return !i ? '' : i.type === 'checkbox' ? (i.defaultChecked ? '1' : '0')
+      : i.tagName === 'SELECT' ? ([...i.options].find(o => o.defaultSelected) || i.options[0] || {}).value : i.defaultValue; };
+  const keys = [...new Set(a.flatMap(x => x.f.map(([k]) => k)))].filter(k => $(k) && new Set(a.map(x => val(x, k))).size > 1);
+  const seen = new Set(), use = keys.filter(k => { const l = label($(k)).replace(/[,(].*$/, '').trim(); if (seen.has(l)) return false; seen.add(l); return true; }).slice(0, 3);
+  if (!use.length) return a;
+  const show = (k, v) => { const i = $(k), sh = i.parentElement.classList.contains('f') && i.parentElement.querySelector('.shown'), t = sh ? sh.textContent : '';
+    if (i.tagName === 'SELECT') { const o = [...i.options].find(o => o.value === v); return o ? o.textContent : v; }
+    if (i.type === 'checkbox') return v === '1' ? 'yes' : 'no';
+    return t.startsWith('$') ? '$' + (+v).toLocaleString('en-US', { maximumFractionDigits: 2 }) : t.endsWith('%') ? +(+v).toFixed(3) + '%' : v; };
+  return a.map(x => ({ ...x, name: kEsc(use.map(k => label($(k)).replace(/[,(].*$/, '').trim() + ' ' + show(k, val(x, k))).join(' · ')) }));
+}
 function label(i) { const l = i.labels && i.labels[0]; return l ? (l.querySelector('span') || l).textContent.trim() : i.getAttribute('aria-label') || i.id; }
 function share() {
   const res = $('results'); if (!res || $('share')) return;
@@ -527,8 +542,8 @@ function share() {
     '<div id="kept" hidden><p class="kept-h">Saved on this device <span>(nothing is sent)</span></p><div class="ksum"></div><ul class="kcards"></ul></div>';
   res.append(bar);
   const note = bar.querySelector('.share-note'), key = 'saved.' + page(), fav = $('keepFav');
-  const draw = () => { const a = store.get(key, []), box = $('kept'); box.hidden = !a.length;
-    const c = compare(a); box.querySelector('.ksum').innerHTML = a.length > 1 ? c.sum : ''; box.querySelector('.kcards').innerHTML = c.cards;
+  const draw = () => { let a = store.get(key, []); const box = $('kept'); box.hidden = !a.length;
+    a = named(a); const c = compare(a); box.querySelector('.ksum').innerHTML = a.length > 1 ? c.sum : ''; box.querySelector('.kcards').innerHTML = c.cards;
     const on = store.get('favs', []).includes(page()); fav.setAttribute('aria-pressed', on); fav.textContent = (on ? '★' : '☆') + ' Favourite'; };
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   $('keepSave').addEventListener('click', () => { if (res.hidden || !window.result) { note.textContent = 'Fix the highlighted number first.'; return; }
@@ -580,12 +595,12 @@ function start(render, arrived = () => {}) {
 // Pages with their own bar (#peek) keep it. Nothing shows before the first edit, so the bar never covers an input at load.
 function sumBar() {
   const res = $('results'); if (!res || $('peek')) return () => {};
-  const a = document.createElement('a'); a.id = 'sumBar'; a.href = '#results'; a.hidden = true; document.body.append(a);
-  let used = false;
-  const draw = e => { if (e && e.type === 'input') used = true;
+  const a = document.createElement('a'); a.id = 'sumBar'; a.href = '#results'; a.hidden = true; (document.querySelector('main') || document.body).append(a);   // inside the landmark (axe region)
+  // Shown from the first load while the answer is off-screen (review 2027-01-02: the answer sat 1,000 px down on phones).
+  const draw = () => {
     const head = res.querySelector('.big') || res.querySelector('.answer p') || res.querySelector('.answer');
     a.textContent = head ? head.textContent.trim().split(/(?<=\.)\s/)[0] : '';   // the first sentence
-    a.hidden = !used || res.hidden || !a.textContent || innerWidth >= 900 || res.getBoundingClientRect().top < innerHeight - 70; };
+    a.hidden = res.hidden || !a.textContent || innerWidth >= 900 || res.getBoundingClientRect().top < innerHeight - 70; };
   addEventListener('scroll', () => draw(), { passive: true }); addEventListener('resize', () => draw());
   return draw;
 }

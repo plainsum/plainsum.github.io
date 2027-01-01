@@ -89,7 +89,7 @@ fieldset.row>legend.name{float:left;width:100%;padding-bottom:.2rem}fieldset.row
 .hint{color:var(--soft);font-size:.88rem;margin-top:.2rem}
 .pick{min-height:46px;padding:0 .8rem;border:1px solid transparent;border-radius:10px;background:var(--wash);font:inherit;font-size:1.1rem;font-weight:700;color:var(--ink)}.pick:hover{border-color:#9db0a7}.pick:focus{background:#fff;border-color:var(--deep)}
 @media(max-width:600px){.ask>p.answer:has(+details.worked:not([open])){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.lede .intro{display:none}}
-body:not(.used) #peek{display:none!important}
+/* The answer bar shows from the first load on phones (review 2027-01-02: the result sat 1.5 screens down). */
 .result:has(#results[hidden])::before{content:"Check the highlighted number to see your answer.";display:block;color:#d5e3dc;font-size:1.1rem;padding:1rem 0}
 .menu{display:none;margin-left:auto;position:relative}.menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;border:1px solid var(--rule);border-radius:999px;font-weight:700;font-size:.95rem;color:var(--ink)}.menu summary::-webkit-details-marker{display:none}.menu summary::after{content:"";width:.5rem;height:.5rem;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}.menu[open] summary::after{transform:translateY(2px) rotate(-135deg)}
 .menu nav{position:absolute;right:0;top:calc(100% + .4rem);z-index:20;display:flex!important;flex-direction:column;width:min(84vw,19rem);padding:.4rem;background:#fff;border:1px solid var(--rule);border-radius:14px;box-shadow:0 18px 40px rgba(12,53,41,.16);mask-image:none!important;-webkit-mask-image:none!important;overflow:visible}.menu nav a{display:flex!important;min-height:46px;padding:0 .8rem;border-radius:9px;color:var(--ink)!important;font-size:1rem;white-space:normal}.menu nav a:hover{background:var(--wash)}.menu nav a[aria-current]{background:var(--wash);font-weight:700;box-shadow:none}.menu nav a:last-child{border-top:1px solid var(--rule);margin-top:.3rem;padding-top:.3rem;font-weight:700}
@@ -120,6 +120,9 @@ body{background:var(--wash)}.top{background:#fff}
 #sumBar{background:#fff;color:var(--ink);border-top:1px solid var(--rule);box-shadow:0 -10px 30px rgba(29,35,33,.08)}#sumBar::after{color:var(--deep)}
 .links a:hover{background:var(--gaintint)}
 .note{border-top-color:var(--rule);color:var(--ink)}
+.lede .intro{display:none}   /* less first-screen text (2027-01-02); the short answer and the title say it */
+input[type=range]{height:44px;margin:-.2rem 0 -.45rem}   /* 44 px touch height (review 2027-01-02); the track stays thin */
+label.pair{display:flex;align-items:center;gap:.5rem;min-height:44px}label.pair input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--deep)}
 </style><script>if (/[?&]embed=1(&|$)/.test(location.search)) { document.documentElement.classList.add('embed'); addEventListener('DOMContentLoaded', () => { document.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; }); const tell = () => parent.postMessage({ plainsumHeight: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom + scrollY) }, '*'); new ResizeObserver(tell).observe(document.querySelector('main')); tell(); }); }</script><style>.embed-credit{display:none}.embed body>*:not(main),.embed main>*:not(.calc):not(h1):not(.embed-credit){display:none!important}.embed main{padding-bottom:0!important}.embed main>h1{font-size:1.5rem;margin:.8rem 1rem .4rem}.embed .embed-credit{display:block;margin:0;padding:.7rem 1rem;font-size:.95rem;border-top:1px solid #dfe6e2}.embed .embed-credit a{font-weight:700}.embed-offer{max-width:860px;margin:2.5rem auto 0;padding:1.4rem clamp(1.1rem,4vw,1.6rem);border:1px solid #dfe6e2;border-radius:14px}.embed-offer h2{margin:0 0 .5rem}.embed-offer textarea{display:block;width:100%;min-height:7.5rem;margin:.8rem 0;padding:.7rem;font:14px/1.45 ui-monospace,Menlo,monospace;border:1px solid #8a9c93;border-radius:10px;resize:vertical}.embed-offer button{min-height:44px;padding:0 1.1rem;border:0;border-radius:10px;background:#0c3529;color:#fff;font:inherit;font-weight:700;cursor:pointer}</style><meta property="og:image" content="https://plainsum.github.io/assets/og/tools--mortgage-calculator.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mortgage calculator"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 </head><body>
@@ -627,6 +630,21 @@ function compare(a) {   // a: saved scenarios, newest first. Marks the best valu
       const d = Math.abs(v - best[k]), tie = d < .5; return `<div><dt>${l}</dt><dd>${kFmt(u, Math.round(v * 100) / 100)}${tie ? ' <span class="kbest">Best</span>' : ` <span class="koff">${kGap(u, Math.round(d * 100) / 100)} ${b === 'low' ? 'more' : 'less'}</span>`}</dd></div>`; }).join('') + '</dl>'
       : `<p class="khead">${x.head}</p>`) + '</li>').join('') };
 }
+const kEsc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Names say what differs between the saved scenarios (review 2027-01-02: a changed rate was missing from the name).
+function named(a) {
+  if (a.length < 2) return a;
+  const val = (x, k) => { const h = x.f.find(([j]) => j === k); if (h) return h[1]; const i = $(k); return !i ? '' : i.type === 'checkbox' ? (i.defaultChecked ? '1' : '0')
+      : i.tagName === 'SELECT' ? ([...i.options].find(o => o.defaultSelected) || i.options[0] || {}).value : i.defaultValue; };
+  const keys = [...new Set(a.flatMap(x => x.f.map(([k]) => k)))].filter(k => $(k) && new Set(a.map(x => val(x, k))).size > 1);
+  const seen = new Set(), use = keys.filter(k => { const l = label($(k)).replace(/[,(].*$/, '').trim(); if (seen.has(l)) return false; seen.add(l); return true; }).slice(0, 3);
+  if (!use.length) return a;
+  const show = (k, v) => { const i = $(k), sh = i.parentElement.classList.contains('f') && i.parentElement.querySelector('.shown'), t = sh ? sh.textContent : '';
+    if (i.tagName === 'SELECT') { const o = [...i.options].find(o => o.value === v); return o ? o.textContent : v; }
+    if (i.type === 'checkbox') return v === '1' ? 'yes' : 'no';
+    return t.startsWith('$') ? '$' + (+v).toLocaleString('en-US', { maximumFractionDigits: 2 }) : t.endsWith('%') ? +(+v).toFixed(3) + '%' : v; };
+  return a.map(x => ({ ...x, name: kEsc(use.map(k => label($(k)).replace(/[,(].*$/, '').trim() + ' ' + show(k, val(x, k))).join(' · ')) }));
+}
 function label(i) { const l = i.labels && i.labels[0]; return l ? (l.querySelector('span') || l).textContent.trim() : i.getAttribute('aria-label') || i.id; }
 function share() {
   const res = $('results'); if (!res || $('share')) return;
@@ -636,8 +654,8 @@ function share() {
     '<div id="kept" hidden><p class="kept-h">Saved on this device <span>(nothing is sent)</span></p><div class="ksum"></div><ul class="kcards"></ul></div>';
   res.append(bar);
   const note = bar.querySelector('.share-note'), key = 'saved.' + page(), fav = $('keepFav');
-  const draw = () => { const a = store.get(key, []), box = $('kept'); box.hidden = !a.length;
-    const c = compare(a); box.querySelector('.ksum').innerHTML = a.length > 1 ? c.sum : ''; box.querySelector('.kcards').innerHTML = c.cards;
+  const draw = () => { let a = store.get(key, []); const box = $('kept'); box.hidden = !a.length;
+    a = named(a); const c = compare(a); box.querySelector('.ksum').innerHTML = a.length > 1 ? c.sum : ''; box.querySelector('.kcards').innerHTML = c.cards;
     const on = store.get('favs', []).includes(page()); fav.setAttribute('aria-pressed', on); fav.textContent = (on ? '★' : '☆') + ' Favourite'; };
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   $('keepSave').addEventListener('click', () => { if (res.hidden || !window.result) { note.textContent = 'Fix the highlighted number first.'; return; }
@@ -689,12 +707,12 @@ function start(render, arrived = () => {}) {
 // Pages with their own bar (#peek) keep it. Nothing shows before the first edit, so the bar never covers an input at load.
 function sumBar() {
   const res = $('results'); if (!res || $('peek')) return () => {};
-  const a = document.createElement('a'); a.id = 'sumBar'; a.href = '#results'; a.hidden = true; document.body.append(a);
-  let used = false;
-  const draw = e => { if (e && e.type === 'input') used = true;
+  const a = document.createElement('a'); a.id = 'sumBar'; a.href = '#results'; a.hidden = true; (document.querySelector('main') || document.body).append(a);   // inside the landmark (axe region)
+  // Shown from the first load while the answer is off-screen (review 2027-01-02: the answer sat 1,000 px down on phones).
+  const draw = () => {
     const head = res.querySelector('.big') || res.querySelector('.answer p') || res.querySelector('.answer');
     a.textContent = head ? head.textContent.trim().split(/(?<=\.)\s/)[0] : '';   // the first sentence
-    a.hidden = !used || res.hidden || !a.textContent || innerWidth >= 900 || res.getBoundingClientRect().top < innerHeight - 70; };
+    a.hidden = res.hidden || !a.textContent || innerWidth >= 900 || res.getBoundingClientRect().top < innerHeight - 70; };
   addEventListener('scroll', () => draw(), { passive: true }); addEventListener('resize', () => draw());
   return draw;
 }
@@ -800,7 +818,7 @@ function plotOwn() {
   const at = m => { const k = Math.min(n, m / 12), a = Math.floor(k), b = Math.min(n, a + 1); return rows[a] + (rows[b] - rows[a]) * (k - a); };
   const half = rows.findIndex(v => v <= price / 2), marks = [];
   if (r.pmi && r.ask && r.ask < r.auto) marks.push([r.ask, 'Ask to end PMI', `after ${span(r.ask)}`]);
-  if (r.pmi && r.auto < r.months) marks.push([r.auto, 'PMI ends by itself', `after ${span(r.auto - 1)}`]);   // auto is the first payment without PMI
+  if (r.pmi && r.auto < r.months) marks.push([r.auto, 'PMI ends by itself', `after ${span(r.auto)}`]);   // PMI is charged on r.auto payments (engine buy(): pmiPaid = pmi × auto), the same as the sentence above
   if (half > 0) marks.push([half * 12, 'You own half', `by the end of year ${half}`]);
   marks.push([r.months, 'Paid off', `after ${span(r.months)}`]); marks.sort((a, b) => a[0] - b[0]);
   let g = ''; for (let k = 0; k <= n; k += 5) g += `<text x="${x(k)}" y="${H - 8}" text-anchor="${k ? k === n ? 'end' : 'middle' : 'start'}" font-size="13" fill="#54665e">${k ? (W < 600 ? k : 'Year ' + k) : 'Today'}</text>`;
