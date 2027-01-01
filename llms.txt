@@ -25,6 +25,8 @@
 
 ## Small business
 
+- [Self-employment tax calculator](https://plainsum.github.io/tools/self-employment-tax-calculator.html): Social Security and Medicare on your net profit, line by line as Schedule SE does it, and the half you deduct.
+- [Mileage deduction calculator](https://plainsum.github.io/tools/mileage-deduction-calculator.html): Your 2026 business miles at both IRS rates, 72.5 cents and then 76 cents from July 1, plus parking and tolls.
 - [Cleaning price calculator](https://plainsum.github.io/tools/cleaning-price-calculator.html): Price a job from your speed and costs, and see your profit per hour.
 - [Freight class calculator](https://plainsum.github.io/tools/freight-class-calculator.html): Density and class for one or more pallets, and how much height to cut for a lower class.
 - [Freight class density scale 2025](https://plainsum.github.io/tools/freight-class-density-scale-2025.html): What changed on July 19, 2025, and your shipment's class on the new, old and 18-step scales.
