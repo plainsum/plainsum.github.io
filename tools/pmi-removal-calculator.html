@@ -123,6 +123,29 @@ body{background:var(--wash)}.top{background:#fff}
 .lede .intro{display:none}   /* less first-screen text (2027-01-02); the short answer and the title say it */
 input[type=range]{height:44px;margin:-.2rem 0 -.45rem}   /* 44 px touch height (review 2027-01-02); the track stays thin */
 label.pair{display:flex;align-items:center;gap:.5rem;min-height:44px}label.pair input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--deep)}
+/* Phones: answer first (mobile benchmark 2027-01-02: the result sat at y≈1011 with 102 words above it). Title, then the answer card,
+   then the inputs, then everything else. Source order (and so reading order for crawlers and screen readers) is unchanged. */
+@media(max-width:959px){
+  .calc{display:flex;flex-direction:column;background:#fff}
+  .calc>.ask{display:contents}
+  .calc>.ask>*{margin-left:clamp(1.1rem,4vw,3.5rem);margin-right:clamp(1.1rem,4vw,3.5rem);order:2}
+  .calc>.ask>h1{order:0;margin-top:1.1rem;margin-bottom:.6rem}
+  .calc>.result{order:1;padding-top:1.1rem;padding-bottom:1.3rem}
+  .calc>.ask>:last-child{margin-bottom:2rem}
+  .calc>.ask>p.answer{margin-top:1.2rem}
+  .head b{font-size:calc(clamp(3.2rem,15vw,4.6rem)*var(--fit,1))}
+  #bar{height:40px;margin-top:1rem}
+}
+@media(max-width:959px){
+  .calc>.result,.calc>.result>#results{display:contents}
+  #results>*{order:3;margin-left:clamp(1.1rem,4vw,3.5rem);margin-right:clamp(1.1rem,4vw,3.5rem)}
+  #results>.head{order:1;margin-top:.2rem}#results>#bar{order:1;margin-bottom:.4rem}
+  .calc>.ask>.rows,.calc>.ask>#error,.calc>.ask>details.more,.calc>.ask>p.fine{order:2}
+  .calc>.ask>p.answer,.calc>.ask>details.worked,.calc>.ask>p.lede,.calc>.ask>#ownHint{order:4}
+  #results>.keep{margin-bottom:1.6rem}
+  .calc>.ask>p.fine{margin-bottom:1rem}
+}
+@media(max-width:959px){#results>table{width:calc(100% - 2*clamp(1.1rem,4vw,3.5rem))}}
 /* Search-first home and directory (redesign 2027-01-01): one search, tasks as plain lists, "Yours" from this browser only. */
 .seek{background:var(--deep);color:#fff;padding:clamp(2.2rem,6vw,4.5rem) clamp(1.1rem,4vw,3.5rem) clamp(2rem,5vw,3.5rem)}
 .seek-in{max-width:860px;margin:0 auto}.seek h1{font-size:clamp(2.1rem,6.4vw,3.9rem);line-height:1.02;letter-spacing:-.045em;font-weight:800}
