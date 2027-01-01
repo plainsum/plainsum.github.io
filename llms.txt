@@ -15,6 +15,10 @@
 - [HELOC vs. cash-out refinance](https://plainsum.github.io/tools/heloc-vs-cash-out.html): Compare a HELOC, a home equity loan and a cash-out refinance over the years you'll keep them.
 - [Mortgage recast calculator](https://plainsum.github.io/tools/mortgage-recast-calculator.html): See your new payment, and what the same lump sum does if you pay extra or refinance instead.
 
+## Veterans
+
+- [VA disability calculator](https://plainsum.github.io/tools/va-disability-calculator.html): Your combined rating by VA's own rules, with the bilateral factor, and monthly pay at the December 2026 rates.
+
 ## Small business
 
 - [Cleaning price calculator](https://plainsum.github.io/tools/cleaning-price-calculator.html): Price a job from your speed and costs, and see your profit per hour.

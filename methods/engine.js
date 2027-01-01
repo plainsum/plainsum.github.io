@@ -206,6 +206,36 @@ const Refi = (() => {
     return { cost, p0, p1, drop, simple: drop > 0 ? cost / drop : null, even, gain, keep, atKeep: gain[keep], atEnd: gain[n], fair,
       interest0: p0 * n - a.loan, interest1: p1 * n - a.loan };
   };
+  // VA disability. Combined rating by 38 CFR 4.25: ratings in order of severity, each step c + r(100 - c)/100 rounded half up to a whole
+  // percent (the value found in Table I; checked against all 684 cells), then rounded once to the nearest 10, with 5 going up. Bilateral
+  // factor, 38 CFR 4.26: paired-limb ratings are combined, a tenth of that is added (not combined), and the result is one disability; under
+  // 4.26(d) items are left out of the factor when that gives the veteran a higher rating. Pay: VA's table effective December 1, 2026.
+  const VA_PAY = {"low":{"10":186.92,"20":369.5},"basic":{"alone":{"30":572.36,"40":824.49,"50":1173.68,"60":1486.68,"70":1873.55,"80":2177.83,"90":2447.34,"100":4080.37},"spouse":{"30":640.36,"40":915.49,"50":1286.68,"60":1622.68,"70":2032.55,"80":2359.83,"90":2651.34,"100":4307.87},"spouse_1parent":{"30":694.36,"40":988.49,"50":1377.68,"60":1731.68,"70":2159.55,"80":2505.83,"90":2815.34,"100":4490.45},"spouse_2parents":{"30":748.36,"40":1061.49,"50":1468.68,"60":1840.68,"70":2286.55,"80":2651.83,"90":2979.34,"100":4673.03},"1parent":{"30":626.36,"40":897.49,"50":1264.68,"60":1595.68,"70":2000.55,"80":2323.83,"90":2611.34,"100":4262.95},"2parents":{"30":680.36,"40":970.49,"50":1355.68,"60":1704.68,"70":2127.55,"80":2469.83,"90":2775.34,"100":4445.53},"child":{"30":617.36,"40":884.49,"50":1249.68,"60":1577.68,"70":1979.55,"80":2298.83,"90":2583.34,"100":4232.51},"spouse_child":{"30":690.36,"40":981.49,"50":1370.68,"60":1722.68,"70":2148.55,"80":2492.83,"90":2801.34,"100":4474.47},"spouse_child_1parent":{"30":744.36,"40":1054.49,"50":1461.68,"60":1831.68,"70":2275.55,"80":2638.83,"90":2965.34,"100":4657.05},"spouse_child_2parents":{"30":798.36,"40":1127.49,"50":1552.68,"60":1940.68,"70":2402.55,"80":2784.83,"90":3129.34,"100":4839.63},"child_1parent":{"30":671.36,"40":957.49,"50":1340.68,"60":1686.68,"70":2106.55,"80":2444.83,"90":2747.34,"100":4415.09},"child_2parents":{"30":725.36,"40":1030.49,"50":1431.68,"60":1795.68,"70":2233.55,"80":2590.83,"90":2911.34,"100":4597.67}},"added":{"spouse_aid_and_attendance":{"30":62.0,"40":83.0,"50":105.0,"60":125.0,"70":146.0,"80":166.0,"90":188.0,"100":208.66},"each_additional_child_under_18":{"30":33.0,"40":45.0,"50":56.0,"60":67.0,"70":79.0,"80":90.0,"90":101.0,"100":113.04},"each_additional_child_18plus_in_school":{"30":109.0,"40":146.0,"50":182.0,"60":219.0,"70":255.0,"80":292.0,"90":328.0,"100":365.14}},"effective":"2026-12-01"};
+  const half = x => Math.floor(x + 0.5 + 1e-9);
+  const vaChain = list => list.slice().sort((a, b) => b - a).reduce((c, r, k) => k ? half(c + r * (100 - c) / 100) : r, 0);
+  const vaCombine = (ratings, paired = []) => {
+    const items = ratings.map((r, k) => ({ r, pair: !!paired[k] })).filter(x => x.r > 0), pairs = items.filter(x => x.pair), rest = items.filter(x => !x.pair);
+    const run = group => { let list = rest.map(x => x.r).concat(pairs.filter(x => !group.includes(x)).map(x => x.r)), bil = null;
+      if (group.length >= 2) { const c = vaChain(group.map(x => x.r)); bil = { combined: c, value: half(c * 1.1) }; list = list.concat([bil.value]); }
+      const exact = list.length ? vaChain(list) : 0;
+      return { exact, rating: Math.min(100, Math.floor((exact + 5) / 10) * 10), bilateral: bil, order: list.slice().sort((a, b) => b - a), leftOut: group.length >= 2 ? pairs.length - group.length : 0 }; };
+    let best = run(pairs);
+    for (let mask = 0; mask < (1 << pairs.length); mask++) {          // 4.26(d): the grouping most favorable to the veteran
+      const g = pairs.filter((_, k) => mask & (1 << k)); if (g.length === 1) continue;
+      const t = run(g); if (t.rating > best.rating || (t.rating === best.rating && t.exact > best.exact)) best = t; }
+    return best;
+  };
+  // a = {spouse, aa (spouse receives Aid and Attendance), parents 0-2, under18, school (18-23 in school)}. VA's basic rate with a child
+  // already pays for one child; each further child adds its own amount. VA's page prices that first child only as a child under 18, so a
+  // first child who is in school is flagged as an approximation.
+  const vaPay = (rating, a) => {
+    if (rating < 10) return { pay: 0 };
+    if (rating < 30) return { pay: VA_PAY.low[rating], flat: true };
+    const kids = a.under18 + a.school, row = [a.spouse ? 'spouse' : '', kids ? 'child' : '', a.parents ? a.parents + (a.parents > 1 ? 'parents' : 'parent') : ''].filter(Boolean).join('_') || 'alone';
+    const base = VA_PAY.basic[row][rating], moreUnder = Math.max(0, a.under18 - 1), moreSchool = a.under18 ? a.school : Math.max(0, a.school - 1), add = VA_PAY.added;
+    const pay = base + moreUnder * add.each_additional_child_under_18[rating] + moreSchool * add.each_additional_child_18plus_in_school[rating] + (a.spouse && a.aa ? add.spouse_aid_and_attendance[rating] : 0);
+    return { pay: Math.round(pay * 100) / 100, base, row, moreUnder, moreSchool, schoolFirst: !a.under18 && a.school > 0 };
+  };
   // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
   // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
   const rentbuy = a => {
@@ -269,6 +299,6 @@ const Refi = (() => {
     return { pay: p, none: false, ask, askExtra, auto, mid, balNow, saves: askExtra < auto ? a.pmi * (auto - askExtra) : 0, total: a.pmi * (auto - 1),   // charged with payments 1..auto-1, as in buy()
       lump: Math.max(0, balNow - .8 * a.value), months: k, first };
   };
-  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, mipMonths, fhaMip, fha, vaFee, va, points, fitsFha, rentbuy, rentorbuy };
+  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, mipMonths, fhaMip, fha, vaFee, va, points, vaCombine, vaPay, VA_PAY, fitsFha, rentbuy, rentorbuy };
 })();
 if (typeof module !== 'undefined') module.exports = Refi;
