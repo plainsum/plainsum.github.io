@@ -549,31 +549,65 @@ function carry(loan) { const h = ['bal', 'rate', 'left'].filter(k => Number.isFi
 // The front page's quick estimate opens the mortgage page with its price, down payment, rate and term (2026-12-31).
 // A shared link (see share()) fills any of this calculator's own fields the same way; each value is checked against the field first.
 const FIELDS = 'main input[type=number][id], main select[id], main input[type=checkbox][id]';
-function arrive() { new URLSearchParams(location.hash.slice(1)).forEach((x, k) => { const i = /^[A-Za-z][\w-]*$/.test(k) && document.getElementById(k), n = Number(x);
+function arrive(given) { new URLSearchParams(given || location.hash.slice(1)).forEach((x, k) => { const i = /^[A-Za-z][\w-]*$/.test(k) && document.getElementById(k), n = Number(x);
   if (!i || x === '' || !i.matches(FIELDS)) return;
   const ok = i.type === 'checkbox' ? x === '0' || x === '1' : i.tagName === 'SELECT' ? [...i.options].some(o => o.value === x) : n >= +i.min && n <= +i.max && (i.step !== '1' || Number.isInteger(n));
   if (!ok) return;
   if (i.type === 'checkbox') i.checked = x === '1'; else i.value = i.tagName === 'SELECT' ? x : n;
   const row = i.closest('[hidden]'); if (row && row.matches('.rate-row')) row.hidden = false;      // a shared VA rating beyond the first two
   i.dispatchEvent(new Event('input', { bubbles: true })); }); }
-// "Copy link": only when the visitor clicks, the link gets the fields they changed after the #, which browsers never send to a server.
-// Nothing is written to the address bar or history on its own.
+// Keep a result: "Save" stores it in this browser (local storage) to compare later, "Copy link" puts the changed fields after the #
+// (browsers never send that part to a server), "Favourite" pins the calculator for the home page. Nothing is sent anywhere,
+// and nothing is written to the address bar or history on its own.
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('plainsum.' + k)) ?? d; } catch (e) { return d; } },
+  put: (k, v) => { try { localStorage.setItem('plainsum.' + k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+const page = () => location.pathname.split('/').pop() || 'index.html';
+function changed() {
+  return [...document.querySelectorAll(FIELDS)].filter(i => !i.closest('[hidden]:not(.rate-row)'))
+    .map(i => [i.id, i.type === 'checkbox' ? (i.checked ? '1' : '0') : i.value, i.type === 'checkbox' ? i.checked !== i.defaultChecked
+      : i.tagName === 'SELECT' ? i.value !== ([...i.options].find(o => o.defaultSelected) || i.options[0] || {}).value : i.value !== i.defaultValue])
+    .filter(([, v, c]) => c && v !== '').map(([k, v]) => [k, v]);
+}
+function headline() {   // the answer's first figure, as the reader sees it
+  const t = $('total'), h = t && t.textContent.trim() ? t : $('results').querySelector('.big,.head,.answer');
+  const t2 = h ? h.textContent.trim().replace(/\s+/g, ' ') : '', first = t2.split(/(?<=\.)\s?(?=[A-Z])/)[0];
+  return first.length > 90 ? first.slice(0, 88) + '…' : first;
+}
+function label(i) { const l = i.labels && i.labels[0]; return l ? (l.querySelector('span') || l).textContent.trim() : i.getAttribute('aria-label') || i.id; }
 function share() {
   const res = $('results'); if (!res || $('share')) return;
-  const b = document.createElement('button'); b.type = 'button'; b.id = 'share'; b.className = 'share'; b.textContent = 'Copy link to this result';
-  const note = document.createElement('p'); note.className = 'share-note'; note.setAttribute('role', 'status');
-  b.addEventListener('click', async () => {
-    const h = [...document.querySelectorAll(FIELDS)].filter(i => !i.closest('[hidden]:not(.rate-row)'))
-      .map(i => [i.id, i.type === 'checkbox' ? (i.checked ? '1' : '0') : i.value, i.type === 'checkbox' ? i.checked !== i.defaultChecked
-        : i.tagName === 'SELECT' ? i.value !== ([...i.options].find(o => o.defaultSelected) || i.options[0] || {}).value : i.value !== i.defaultValue])
-      .filter(([, v, changed]) => changed && v !== '').map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
-    const url = location.href.split('#')[0] + (h ? '#' + h : '');
+  const bar = document.createElement('div'); bar.className = 'keep';
+  bar.innerHTML = '<button type="button" id="keepSave" class="share primary">Save to compare</button><button type="button" id="share" class="share">Copy link</button>' +
+    '<button type="button" id="keepFav" class="share" aria-pressed="false">☆ Favourite</button><p class="share-note" role="status"></p>' +
+    '<div id="kept" hidden><p class="kept-h">Saved on this device <span>(nothing is sent)</span></p><table><tbody></tbody></table></div>';
+  res.append(bar);
+  const note = bar.querySelector('.share-note'), key = 'saved.' + page(), fav = $('keepFav');
+  const draw = () => { const a = store.get(key, []), box = $('kept'); box.hidden = !a.length;
+    box.querySelector('tbody').innerHTML = a.map(x => `<tr><th scope="row"><button type="button" class="kload" data-at="${x.at}">${x.name}</button></th><td>${x.head}</td>` +
+      `<td><button type="button" class="kdel" data-at="${x.at}" aria-label="Remove ${x.name.replace(/"/g, '')}">×</button></td></tr>`).join('');
+    const on = store.get('favs', []).includes(page()); fav.setAttribute('aria-pressed', on); fav.textContent = (on ? '★' : '☆') + ' Favourite'; };
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  $('keepSave').addEventListener('click', () => { if (res.hidden || !window.result) { note.textContent = 'Fix the highlighted number first.'; return; }
+    const f = changed(), name = esc(f.slice(0, 3).map(([k, v]) => { const i = $(k); return label(i).replace(/[,(].*$/, '').trim() + ' ' + (i.tagName === 'SELECT' ? i.selectedOptions[0].textContent : v); }).join(' · ') || 'Example numbers');
+    const a = store.get(key, []); a.unshift({ at: Date.now(), name, head: esc(headline()), f }); 
+    note.textContent = store.put(key, a.slice(0, 8)) ? 'Saved on this device. Change a number and save again to compare.' : "This browser won't let us save (private mode?)."; draw(); });
+  $('kept').addEventListener('click', e => { const at = +e.target.dataset.at; if (!at) return; const a = store.get(key, []);
+    if (e.target.classList.contains('kdel')) { store.put(key, a.filter(x => x.at !== at)); draw(); return; }
+    const x = a.find(y => y.at === at); if (!x) return;
+    document.querySelectorAll(FIELDS).forEach(i => { if (i.type === 'checkbox') i.checked = i.defaultChecked; else if (i.tagName === 'SELECT') i.value = ([...i.options].find(o => o.defaultSelected) || i.options[0]).value; else i.value = i.defaultValue; });
+    arrive(x.f); document.querySelector(FIELDS).dispatchEvent(new Event('input', { bubbles: true })); note.textContent = 'Loaded: ' + x.name.replace(/&amp;/g, '&'); });   // arrive() checks each value; nothing goes in the address bar
+  fav.addEventListener('click', () => { const a = store.get('favs', []), k = a.indexOf(page()); k < 0 ? a.push(page()) : a.splice(k, 1); store.put('favs', a); draw(); });
+  $('share').addEventListener('click', async () => {
+    const h = changed().map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&'), url = location.href.split('#')[0] + (h ? '#' + h : '');
     try { await navigator.clipboard.writeText(url); note.textContent = 'Link copied. It holds the numbers you entered, so share it only with people you choose.'; }
     catch (e) { note.textContent = url; }
   });
-  res.append(b, note);
+  draw();
   if (!document.getElementById('share-css')) { const st = document.createElement('style'); st.id = 'share-css';
-    st.textContent = '.share{margin:1rem 0 0;min-height:44px;padding:.55rem 1.1rem;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}.share:hover{background:rgba(127,127,127,.12)}.share-note{font-size:.9rem;margin:.4rem 0 0;word-break:break-all}';
+    st.textContent = '.keep{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0 0}.share{min-height:44px;padding:.55rem 1.1rem;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}' +
+      '.share:hover{background:rgba(127,127,127,.12)}.share.primary{background:var(--lime,#cdf564);color:#10231c;border-color:var(--lime,#cdf564)}.share-note{flex-basis:100%;font-size:.9rem;margin:.2rem 0 0;overflow-wrap:anywhere}' +
+      '#kept{flex-basis:100%}.kept-h{font-weight:700;margin:.6rem 0 .2rem}.kept-h span{font-weight:400;opacity:.75}#kept table{width:100%;border-collapse:collapse}#kept th,#kept td{text-align:left;padding:.2rem .3rem;border-top:1px solid rgba(127,127,127,.3);font-weight:400;vertical-align:middle}' +
+      '#kept td:nth-child(2){text-align:right;font-weight:700;white-space:nowrap}.kload{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-align:left;min-height:44px;cursor:pointer}.kdel{background:none;border:0;color:inherit;font-size:1.2rem;min-width:44px;min-height:44px;cursor:pointer}';
     document.head.append(st); }
 }
 // The browser puts back what was typed after Back or a reload, and only then fires pageshow: work the answer out again.
