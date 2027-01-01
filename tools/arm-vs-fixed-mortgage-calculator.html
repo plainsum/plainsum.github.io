@@ -464,10 +464,35 @@ function finite(r) {
 function carry(loan) { const h = ['bal', 'rate', 'left'].filter(k => Number.isFinite(loan[k])).map(k => k + '=' + +loan[k].toFixed(3)).join('&');
   document.querySelectorAll('a.carry').forEach(x => { x.href = x.getAttribute('href').split('#')[0] + '#' + h; }); }
 // The front page's quick estimate opens the mortgage page with its price, down payment, rate and term (2026-12-31).
-function arrive() { new URLSearchParams(location.hash.slice(1)).forEach((x, k) => { const i = ['bal', 'rate', 'left', 'price', 'downPct', 'term'].includes(k) && $(k), n = Number(x);
-  if (!i || x === '') return;
-  if (i.tagName === 'SELECT' ? [...i.options].some(o => o.value === x) : n >= +i.min && n <= +i.max && (i.step !== '1' || Number.isInteger(n))) {
-    i.value = i.tagName === 'SELECT' ? x : n; i.dispatchEvent(new Event('input', { bubbles: true })); } }); }
+// A shared link (see share()) fills any of this calculator's own fields the same way; each value is checked against the field first.
+const FIELDS = 'main input[type=number][id], main select[id], main input[type=checkbox][id]';
+function arrive() { new URLSearchParams(location.hash.slice(1)).forEach((x, k) => { const i = /^[A-Za-z][\w-]*$/.test(k) && document.getElementById(k), n = Number(x);
+  if (!i || x === '' || !i.matches(FIELDS)) return;
+  const ok = i.type === 'checkbox' ? x === '0' || x === '1' : i.tagName === 'SELECT' ? [...i.options].some(o => o.value === x) : n >= +i.min && n <= +i.max && (i.step !== '1' || Number.isInteger(n));
+  if (!ok) return;
+  if (i.type === 'checkbox') i.checked = x === '1'; else i.value = i.tagName === 'SELECT' ? x : n;
+  const row = i.closest('[hidden]'); if (row && row.matches('.rate-row')) row.hidden = false;      // a shared VA rating beyond the first two
+  i.dispatchEvent(new Event('input', { bubbles: true })); }); }
+// "Copy link": only when the visitor clicks, the link gets the fields they changed after the #, which browsers never send to a server.
+// Nothing is written to the address bar or history on its own.
+function share() {
+  const res = $('results'); if (!res || $('share')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'share'; b.className = 'share'; b.textContent = 'Copy link to this result';
+  const note = document.createElement('p'); note.className = 'share-note'; note.setAttribute('role', 'status');
+  b.addEventListener('click', async () => {
+    const h = [...document.querySelectorAll(FIELDS)].filter(i => !i.closest('[hidden]:not(.rate-row)'))
+      .map(i => [i.id, i.type === 'checkbox' ? (i.checked ? '1' : '0') : i.value, i.type === 'checkbox' ? i.checked !== i.defaultChecked
+        : i.tagName === 'SELECT' ? i.value !== ([...i.options].find(o => o.defaultSelected) || i.options[0] || {}).value : i.value !== i.defaultValue])
+      .filter(([, v, changed]) => changed && v !== '').map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+    const url = location.href.split('#')[0] + (h ? '#' + h : '');
+    try { await navigator.clipboard.writeText(url); note.textContent = 'Link copied. It holds the numbers you entered, so share it only with people you choose.'; }
+    catch (e) { note.textContent = url; }
+  });
+  res.append(b, note);
+  if (!document.getElementById('share-css')) { const st = document.createElement('style'); st.id = 'share-css';
+    st.textContent = '.share{margin:1rem 0 0;min-height:44px;padding:.55rem 1.1rem;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}.share:hover{background:rgba(127,127,127,.12)}.share-note{font-size:.9rem;margin:.4rem 0 0;word-break:break-all}';
+    document.head.append(st); }
+}
 // The browser puts back what was typed after Back or a reload, and only then fires pageshow: work the answer out again.
 // Dollar and percent fields show "$320,000" and "7.25%" while not being edited; the number field underneath stays the only value.
 function written() {
@@ -480,7 +505,7 @@ function written() {
 function start(render, arrived = () => {}) {
   const shown = written(); document.addEventListener('input', shown); addEventListener('pageshow', shown); shown();
   const take = () => { arrive(); if (location.hash) arrived(); }, draw = sumBar();
-  take(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
+  take(); share(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
   document.addEventListener('input', draw);   // runs after the page's own handler, so the bar shows the new answer
   addEventListener('hashchange', () => { take(); render(); draw(); }); addEventListener('pageshow', () => { render(); draw(); }); render();
   // A wheel over a focused number field scrolls the page instead of changing the number.
