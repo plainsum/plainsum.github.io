@@ -521,23 +521,58 @@ function headline() {   // the answer's first figure, as the reader sees it
   const t2 = h ? h.textContent.trim().replace(/\s+/g, ' ') : '', first = t2.split(/(?<=\.)\s?(?=[A-Z])/)[0];
   return first.length > 90 ? first.slice(0, 88) + '…' : first;
 }
+// The figures a comparison is about, per calculator: [label, key in window.result, better ('low'|'high'), unit ('mo' a month, '$', 'months', 'years', '%')].
+const METRICS = { 'mortgage-calculator': [['Monthly', 'total', 'low', 'mo'], ['Interest, whole loan', 'interest', 'low', '$'], ['PMI paid', 'pmiPaid', 'low', '$']],
+  'fha-loan-calculator': [['Monthly', 'payment', 'low', 'mo'], ['Interest, whole loan', 'interest', 'low', '$'], ['Mortgage insurance', 'totalMip', 'low', '$'], ['Cash to close', 'cash', 'low', '$']],
+  'va-loan-calculator': [['Monthly', 'payment', 'low', 'mo'], ['Interest, whole loan', 'interest', 'low', '$'], ['Funding fee', 'fee', 'low', '$']],
+  'refinance-break-even': [['Monthly saving', 'drop', 'high', 'mo'], ['Break-even', 'even', 'low', 'months'], ['Saved while you stay', 'savesAtHold', 'high', '$']],
+  'pmi-removal-calculator': [['Ask to cancel after', 'ask', 'low', 'months'], ['Ends by itself after', 'auto', 'low', 'months'], ['Saved by asking', 'saves', 'high', '$']],
+  'mortgage-points-calculator': [['Monthly saving', 'drop', 'high', 'mo'], ['Break-even', 'even', 'low', 'months'], ['Net gain if you stay', 'atKeep', 'high', '$']],
+  'mortgage-recast-calculator': [['Payment after recast', 'payRecast', 'low', 'mo'], ['Interest after recast', 'recast', 'low', '$'], ['Interest if you pay extra', 'extra', 'low', '$']],
+  'rent-or-buy-calculator': [['Buying ahead by', 'lead', 'high', '$'], ['Buying wins after', 'even', 'low', 'years']],
+  'arm-vs-fixed-mortgage-calculator': [['ARM start payment', 'payStart', 'low', 'mo'], ['Worst-case payment', 'peak', 'low', 'mo'], ['Fixed payment', 'payFixed', 'low', 'mo']],
+  'heloc-vs-cash-out': [['HELOC, total cost', 'keep', 'low', '$'], ['Cash-out, total cost', 'swap', 'low', '$'], ['Monthly with HELOC', 'payKeep', 'low', 'mo']],
+  'va-disability-calculator': [['Monthly pay', 'pay', 'high', 'mo'], ['Combined rating', 'rating', 'high', '%']] };
+const kMoney = x => (x < 0 ? '−$' : '$') + Math.abs(Math.round(x)).toLocaleString('en-US');
+const kSpan = m => { m = Math.round(m); const y = Math.floor(m / 12), r = m % 12; return [y && y + ' yr', r && r + ' mo'].filter(Boolean).join(' ') || '0 mo'; };
+const kFmt = (u, x) => u === 'mo' ? kMoney(x) + '/mo' : u === '$' ? kMoney(x) : u === 'months' ? kSpan(x) : u === 'years' ? x + ' yr' : x + '%';
+const kGap = (u, d) => u === 'mo' ? kMoney(d) + '/mo' : u === '$' ? kMoney(d) : u === 'months' ? kSpan(d) : u === 'years' ? d + ' yr' : d + ' pts';
+function compare(a) {   // a: saved scenarios, newest first. Marks the best value of each figure and how far each other one is from it.
+  const ms = (METRICS[page().replace('.html', '')] || []).filter(([, k]) => a.filter(x => x.m && Number.isFinite(x.m[k])).length >= 2);
+  const best = Object.fromEntries(ms.map(([, k, b]) => { const v = a.map(x => x.m && x.m[k]).filter(Number.isFinite); return [k, b === 'low' ? Math.min(...v) : Math.max(...v)]; }));
+  let sum = '';
+  if (ms.length) { const [, k, b] = ms[0], w = a.filter(x => x.m && Number.isFinite(x.m[k])), win = w.find(x => x.m[k] === best[k]),
+      lose = w.reduce((p, x) => (b === 'low' ? x.m[k] > p.m[k] : x.m[k] < p.m[k]) ? x : p, w[0]);
+    const word = (u, d) => u === 'months' || u === 'years' ? (d < 0 ? 'sooner' : 'later') : d < 0 ? 'lower' : 'higher';
+    const parts = ms.slice(0, 2).filter(([, k2]) => Number.isFinite(win.m[k2]) && Number.isFinite(lose.m[k2]) && Math.abs(win.m[k2] - lose.m[k2]) >= .5)
+      .map(([l2, k2, , u2]) => { const d = win.m[k2] - lose.m[k2]; return `${l2.toLowerCase()} <b>${kGap(u2, Math.round(Math.abs(d) * 100) / 100)} ${word(u2, d)}</b>`; });
+    sum = win === lose || !parts.length ? '<p class="kwin">Your saved scenarios give the same answer.</p>'
+      : `<p class="kwin"><b>${win.name}</b> beats <b>${lose.name}</b>: ${parts.join(', ')}.</p>`; }
+  return { sum, cards: a.map(x => `<li class="kcard${ms.length && x.m && x.m[ms[0][1]] === best[ms[0][1]] ? ' kwinner' : ''}"><div class="kname"><button type="button" class="kload" data-at="${x.at}">${x.name}</button>` +
+    `<button type="button" class="kdel" data-at="${x.at}" aria-label="Remove ${x.name.replace(/"/g, '')}">×</button></div>` +
+    (ms.length ? '<dl>' + ms.map(([l, k, b, u]) => { const v = x.m && x.m[k]; if (!Number.isFinite(v)) return '';
+      const d = Math.abs(v - best[k]), tie = d < .5; return `<div><dt>${l}</dt><dd>${kFmt(u, Math.round(v * 100) / 100)}${tie ? ' <span class="kbest">Best</span>' : ` <span class="koff">${kGap(u, Math.round(d * 100) / 100)} ${b === 'low' ? 'more' : 'less'}</span>`}</dd></div>`; }).join('') + '</dl>'
+      : `<p class="khead">${x.head}</p>`) + '</li>').join('') };
+}
 function label(i) { const l = i.labels && i.labels[0]; return l ? (l.querySelector('span') || l).textContent.trim() : i.getAttribute('aria-label') || i.id; }
 function share() {
   const res = $('results'); if (!res || $('share')) return;
   const bar = document.createElement('div'); bar.className = 'keep';
   bar.innerHTML = '<button type="button" id="keepSave" class="share primary">Save to compare</button><button type="button" id="share" class="share">Copy link</button>' +
     '<button type="button" id="keepFav" class="share" aria-pressed="false">☆ Favourite</button><p class="share-note" role="status"></p>' +
-    '<div id="kept" hidden><p class="kept-h">Saved on this device <span>(nothing is sent)</span></p><table><tbody></tbody></table></div>';
+    '<div id="kept" hidden><p class="kept-h">Saved on this device <span>(nothing is sent)</span></p><div class="ksum"></div><ul class="kcards"></ul></div>';
   res.append(bar);
   const note = bar.querySelector('.share-note'), key = 'saved.' + page(), fav = $('keepFav');
   const draw = () => { const a = store.get(key, []), box = $('kept'); box.hidden = !a.length;
-    box.querySelector('tbody').innerHTML = a.map(x => `<tr><th scope="row"><button type="button" class="kload" data-at="${x.at}">${x.name}</button></th><td>${x.head}</td>` +
-      `<td><button type="button" class="kdel" data-at="${x.at}" aria-label="Remove ${x.name.replace(/"/g, '')}">×</button></td></tr>`).join('');
+    const c = compare(a); box.querySelector('.ksum').innerHTML = a.length > 1 ? c.sum : ''; box.querySelector('.kcards').innerHTML = c.cards;
     const on = store.get('favs', []).includes(page()); fav.setAttribute('aria-pressed', on); fav.textContent = (on ? '★' : '☆') + ' Favourite'; };
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   $('keepSave').addEventListener('click', () => { if (res.hidden || !window.result) { note.textContent = 'Fix the highlighted number first.'; return; }
-    const f = changed(), name = esc(f.slice(0, 3).map(([k, v]) => { const i = $(k); return label(i).replace(/[,(].*$/, '').trim() + ' ' + (i.tagName === 'SELECT' ? i.selectedOptions[0].textContent : v); }).join(' · ') || 'Example numbers');
-    const a = store.get(key, []); a.unshift({ at: Date.now(), name, head: esc(headline()), f }); 
+    const f = changed(), seen = new Set(), name = esc(f.map(([k, v]) => { const i = $(k), l = label(i).replace(/[,(].*$/, '').trim(); if (seen.has(l)) return ''; seen.add(l);
+      const sh = i.parentElement.classList.contains('f') && i.parentElement.querySelector('.shown');   // "$440,000" as shown, not 440000
+      return l + ' ' + (i.tagName === 'SELECT' ? i.selectedOptions[0].textContent : i.type === 'checkbox' ? (i.checked ? 'on' : 'off') : sh && sh.textContent || v); }).filter(Boolean).slice(0, 2).join(' · ') || 'Example numbers');
+    const a = store.get(key, []); const m = Object.fromEntries((METRICS[page().replace('.html', '')] || []).map(([, k]) => [k, window.result[k]]).filter(([, v]) => Number.isFinite(v)));
+    a.unshift({ at: Date.now(), name, head: esc(headline()), f, m }); 
     note.textContent = store.put(key, a.slice(0, 8)) ? 'Saved on this device. Change a number and save again to compare.' : "This browser won't let us save (private mode?)."; draw(); });
   $('kept').addEventListener('click', e => { const at = +e.target.dataset.at; if (!at) return; const a = store.get(key, []);
     if (e.target.classList.contains('kdel')) { store.put(key, a.filter(x => x.at !== at)); draw(); return; }
@@ -554,8 +589,9 @@ function share() {
   if (!document.getElementById('share-css')) { const st = document.createElement('style'); st.id = 'share-css';
     st.textContent = '.keep{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0 0}.share{min-height:44px;padding:.55rem 1.1rem;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}' +
       '.share:hover{background:rgba(127,127,127,.12)}.share.primary{background:var(--lime,#cdf564);color:#10231c;border-color:var(--lime,#cdf564)}.share-note{flex-basis:100%;font-size:.9rem;margin:.2rem 0 0;overflow-wrap:anywhere}' +
-      '#kept{flex-basis:100%}.kept-h{font-weight:700;margin:.6rem 0 .2rem}.kept-h span{font-weight:400;opacity:.75}#kept table{width:100%;border-collapse:collapse}#kept th,#kept td{text-align:left;padding:.2rem .3rem;border-top:1px solid rgba(127,127,127,.3);font-weight:400;vertical-align:middle}' +
-      '#kept td:nth-child(2){text-align:right;font-weight:700;white-space:nowrap}.kload{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-align:left;min-height:44px;cursor:pointer}.kdel{background:none;border:0;color:inherit;font-size:1.2rem;min-width:44px;min-height:44px;cursor:pointer}';
+      '#kept{flex-basis:100%}.kept-h{font-weight:700;margin:.6rem 0 .2rem}.kept-h span{font-weight:400;opacity:.75}.kwin{margin:.3rem 0 .7rem;line-height:1.45;padding:.7rem .9rem;border-radius:14px;background:rgba(205,245,100,.14);border-left:4px solid var(--lime,#cdf564)}.kcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem}' +
+      '.kcard{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:.2rem .9rem .7rem}.kcard.kwinner{border:2px solid var(--lime,#cdf564)}.kname{display:flex;justify-content:space-between;align-items:center;gap:.4rem}.kcard dl{margin:0}.kcard dl div{display:flex;justify-content:space-between;gap:.6rem;padding:.2rem 0;border-top:1px solid rgba(127,127,127,.2);flex-wrap:wrap}' +
+      '.kcard dt{font-size:.88rem;opacity:.8}.kcard dd{margin:0;font-weight:700;text-align:right}.kbest{display:inline-block;font-size:.75rem;padding:0 .45rem;border-radius:99px;background:var(--lime,#cdf564);color:#10231c}.koff{display:block;font-size:.8rem;font-weight:400;opacity:.8}.khead{margin:.2rem 0 0}.kload{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-align:left;min-height:44px;cursor:pointer}.kdel{background:none;border:0;color:inherit;font-size:1.2rem;min-width:44px;min-height:44px;cursor:pointer}';
     document.head.append(st); }
 }
 // The browser puts back what was typed after Back or a reload, and only then fires pageshow: work the answer out again.
