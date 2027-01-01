@@ -41,4 +41,8 @@ a{color:#0b6b4f}a:focus-visible,button:focus-visible{outline-color:#0b6b4f}
 header.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
 header.top .brand{color:var(--ink);letter-spacing:-.03em}header.top .brand img{width:28px;height:28px}
 header.top nav a{color:var(--ink)}header.top nav a:hover{color:#0b6b4f}
-.hero h1{color:#fff}   /* the hero band stays dark (deep green), so its white text keeps contrast */
+/* Light palette (owner, 2027-01-02): warm neutral hero, charcoal type, forest only as the accent; footer charcoal, not green. */
+:root{--navy:#1d2321;--navy2:#1d2321;--ink:#1d2321;--muted:#5b6460;--line:#e5e1d8}
+body{background:#fff}
+.hero{background:linear-gradient(180deg,#fff 0,#f6f4ef 100%);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero h1{color:var(--ink)}.hero p{color:var(--muted)}.kicker{color:#1f5c45}.crumbs{color:var(--muted)}.crumbs a{color:#1f5c45}
