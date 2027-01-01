@@ -32,3 +32,13 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 .note{background:#fff7e3;border-left:4px solid var(--gold);padding:.9rem 1.1rem;border-radius:6px}
 footer{background:var(--navy);color:#c9d3e6;padding:2.5rem 0;font-size:.92rem}footer a{color:#fff;margin-right:1rem;display:inline-block;padding:.65rem 0;min-height:44px;box-sizing:border-box}footer .cols{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 .crumbs{font-size:.9rem;color:#c9d3e6}.crumbs a{display:inline-block;padding:.3rem 0}.crumbs a{color:#fff}
+
+@font-face{font-family:'schibsted-grotesk';src:url(fonts/schibsted-grotesk.woff2) format('woff2');font-weight:200 900;font-display:swap}
+:root{--navy:#0c3529;--navy2:#0c3529;--ink:#10231c;--muted:#54665e;--gold:#cdf564;--paper:#fff;--line:#dfe6e2}
+body{font-family:'schibsted-grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,h3,.hero h1{font-family:inherit;letter-spacing:-.025em;line-height:1.15}
+a{color:#0b6b4f}a:focus-visible,button:focus-visible{outline-color:#0b6b4f}
+header.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+header.top .brand{color:var(--ink);letter-spacing:-.03em}header.top .brand img{width:28px;height:28px}
+header.top nav a{color:var(--ink)}header.top nav a:hover{color:#0b6b4f}
+.hero h1{color:#fff}   /* the hero band stays dark (deep green), so its white text keeps contrast */
