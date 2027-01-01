@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://plainsum.github.io/tools/social-security-break-even-calculator.html">
+<title>Social Security Break-Even Calculator: 62, 67 or 70?</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://plainsum.github.io/tools/social-security-break-even-calculator.html#app", "name": "Social Security break-even calculator", "url": "https://plainsum.github.io/tools/social-security-break-even-calculator.html", "description": "The age at which claiming Social Security later has paid you more, your odds of living that long, and the claiming age that pays most for the years you expect.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://plainsum.github.io/#org"}, "dateModified": "2027-01-01"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "Social Security break-even calculator", "item": "https://plainsum.github.io/tools/social-security-break-even-calculator.html"}]}, {"@type": "Organization", "@id": "https://plainsum.github.io/#org", "name": "PlainSum", "url": "https://plainsum.github.io/"}]}</script>
+<meta property="og:title" content="Social Security Break-Even Calculator: 62, 67 or 70?"><meta property="og:description" content="The age at which claiming Social Security later has paid you more, your odds of living that long, and the claiming age that pays most for the years you expect."><meta property="og:url" content="https://plainsum.github.io/tools/social-security-break-even-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="PlainSum">
+<meta name="description" content="The age at which claiming Social Security later has paid you more, your odds of living that long, and the claiming age that pays most for the years you expect.">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'schibsted-grotesk';src:url(../assets/fonts/schibsted-grotesk.woff2) format('woff2');font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-size:17px;line-height:1.55}
+h1,h2,h3,p{margin:0}a{color:inherit}[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0}
+input,select{font:inherit;color:inherit}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}
+.f{position:relative;display:block}.f .shown{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;white-space:nowrap;overflow:hidden}
+.f input:not(:focus):not([aria-invalid=true]){color:transparent}.f input:focus~.shown,.f input[aria-invalid=true]~.shown{display:none}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary h3{display:inline}
+.panel .f{width:fit-content;max-width:100%;margin-top:.4rem}.panel .f input{margin:0}
+.hold #results,.hold #life,.hold #next{opacity:.4}.hold #error{display:none}#total{scroll-margin-top:5rem}
+:root{--deep:#0c3529;--deep2:#154838;--ink:#10231c;--soft:#54665e;--rule:#dfe6e2;--wash:#f3f6f4;--lime:#cdf564;--navy:var(--ink);--c1:#cdf564;--c2:#5cc9a0;--c3:#f5b83d;--c4:#ff8d6b;--c5:#b9c7ff}
+body{font-family:'schibsted-grotesk',system-ui,sans-serif;color:var(--ink);background:#fff}
+:focus-visible{outline:3px solid #17795a;outline-offset:3px;border-radius:4px}.result :focus-visible{outline-color:var(--lime)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:0 2.2rem;padding:.6rem clamp(1.1rem,4vw,3.5rem);border-bottom:1px solid var(--rule)}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.95rem;color:var(--soft)}.top .brand{font-weight:800;font-size:1.2rem;letter-spacing:-.03em;color:var(--ink)}
+.top nav{display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none}.top nav a{white-space:nowrap}.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}.top nav a[aria-current]{font-weight:700;box-shadow:inset 0 -3px var(--deep)}
+.calc,.life,.read{grid-template-columns:minmax(0,1fr)}.calc{display:grid}@media(min-width:960px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}}
+.ask{padding:clamp(1.5rem,3.4vw,3rem) clamp(1.1rem,4vw,3.5rem) 2.5rem}
+h1{font-size:clamp(2.1rem,4.2vw,3.2rem);line-height:1.02;letter-spacing:-.045em;font-weight:750}.ask>p{color:var(--soft);margin-top:.7rem;max-width:44ch}
+.rows{margin-top:1.4rem}.row{padding:.95rem 0 .8rem;border-top:1px solid var(--rule)}.row:first-child{border-top:0}
+.line{display:flex;align-items:center;justify-content:space-between;gap:1rem}.line>label,.line>span.name{font-weight:600}
+.f input{width:9.2rem;min-height:46px;padding:0 .8rem;text-align:right;font-size:1.25rem;font-weight:700;border:1px solid transparent;border-radius:10px;background:var(--wash);letter-spacing:-.02em}.f .shown{justify-content:flex-end;padding:0 .8rem;font-size:calc(1.25rem*var(--fit,1));font-weight:700;letter-spacing:-.02em}.f input:hover{border-color:#9db0a7}.f input:focus{background:#fff;border-color:var(--deep)}
+.pair{display:flex;gap:.5rem}.pair .f:last-child input{width:5.4rem}
+input[aria-invalid=true]{border:2px solid #b3261e!important}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:.35rem 0 0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--deep) var(--at,50%),var(--rule) var(--at,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--deep) var(--at,50%),var(--rule) var(--at,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#fff;border:6px solid var(--deep)}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:6px solid var(--deep)}
+.terms{display:flex;gap:.3rem;margin-top:.6rem;background:var(--wash);border-radius:12px;padding:.3rem}.terms label{position:relative;flex:1;display:grid;place-items:center;min-height:44px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--soft)}.terms label:has(:checked){background:var(--deep);color:#fff}.terms label:has(:focus-visible){outline:3px solid #17795a;outline-offset:2px}
+.more{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.more summary{display:flex;justify-content:space-between;align-items:center;min-height:60px;font-weight:600}.more summary::after{content:"+";font-size:1.5rem;font-weight:400}.more[open] summary::after{content:"\2212"}.more .line{padding:.35rem 0}.more .f input{width:7.4rem;font-size:1.05rem}.more .f .shown{font-size:1.05rem}
+.fine{color:var(--soft);font-size:.9rem;margin-top:1rem}
+.result{background:var(--deep);color:#fff;padding:clamp(1.6rem,3.4vw,3rem) clamp(1.1rem,4vw,3.5rem) 2.5rem}
+.head{color:#bfd3ca;font-weight:500}.head b{display:block;color:#fff;font-size:calc(clamp(4rem,9.4vw,7.4rem)*var(--fit,1));line-height:1;letter-spacing:-.045em;font-weight:750;margin:.1rem 0 0 -.04em}
+#bar{display:flex;gap:4px;height:56px;margin-top:1.5rem}#bar i{display:block;border-radius:6px;min-width:5px;transition:flex-grow .25s}@media(prefers-reduced-motion:reduce){#bar i{transition:none}}
+.result table{margin-top:.8rem;font-variant-numeric:normal}@media(min-width:960px){#results{position:sticky;top:2.5rem}}.result #parts th{text-align:left;font-weight:500}.result #parts td{text-align:right;font-weight:700}.result #parts th,.result #parts td{padding:.55rem 0;border-bottom:1px solid #2a5a49}.sw{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.7rem}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem;margin:1.5rem 0 0}.facts dt{font-size:.88rem;color:#bfd3ca}.facts dd{margin:0;font-weight:700;font-size:1.2rem;letter-spacing:-.02em}.facts small{font-weight:400;font-size:.85rem;color:#bfd3ca;letter-spacing:0}
+.note{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #2a5a49;color:#e3ede8}
+#error{color:#b3261e;font-weight:700;padding:.5rem 0}#error:empty{display:none}
+.wide{padding:clamp(2.5rem,6vw,5rem) clamp(1.1rem,4vw,3.5rem);max-width:1400px;margin:0 auto}
+.wide h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;line-height:1.1;font-weight:750}
+.life{display:grid;gap:2rem}@media(min-width:960px){.life{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}}.life p{color:var(--soft);margin-top:.8rem;max-width:40ch}
+.key{font-size:.95rem;margin-top:1rem!important}.key span{display:block}
+.plot{position:relative;touch-action:pan-y}.plot svg{display:block;width:100%}.tip{position:absolute;top:0;background:var(--ink);color:#fff;font-size:.88rem;padding:.4rem .7rem;border-radius:8px;pointer-events:none;white-space:nowrap}
+.years{margin-top:1rem;border-top:1px solid var(--rule)}.years table{font-variant-numeric:normal}.years summary{min-height:56px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}.years th,.years td{padding:.5rem .4rem;text-align:right;border-bottom:1px solid var(--rule);font-size:.93rem}.years th:first-child{text-align:left}
+.next{background:var(--wash)}.who{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-bottom:1.6rem}.who legend{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;font-weight:750;margin-bottom:.8rem}.who label{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}.who label:has(:checked){border-color:var(--deep)}.who input{width:1.2rem;height:1.2rem;accent-color:var(--deep)}
+.panel{display:grid;gap:1rem;max-width:860px}.panel h2{font-size:1.35rem}.panel input,.panel select{min-height:50px;border:1px solid #8a9c93;border-radius:10px;background:#fff;padding:0 .8rem;font-size:1.15rem;font-weight:700;width:min(100%,16rem);margin-top:.4rem;display:block}.panel label span{font-weight:600}.panel label small{display:block;color:var(--soft)}.panel .shown{justify-content:flex-start;font-size:1.15rem}.panel .f input{text-align:left}.panel p[role=status]{font-size:1.35rem;line-height:1.35;letter-spacing:-.02em;font-weight:600}.panel .fine{margin:0;max-width:70ch}
+.links{display:flex;flex-wrap:wrap;gap:.8rem}.links a{flex:1 1 230px;background:#fff;border-radius:14px;padding:1.1rem 1.2rem;text-decoration:none}.links a:hover{background:var(--lime)}.links b{display:block;font-size:1.1rem;letter-spacing:-.02em}.links b::after{content:" \2192"}.links span{color:var(--soft);font-size:.95rem}.links a:hover span{color:var(--ink)}
+.read{display:grid;gap:3rem}@media(min-width:960px){.read{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5rem}}.about h2+p,.about h2+p+ul{margin-top:1rem}.about h2:not(:first-child){margin-top:2.5rem}.about ul{padding-left:1.1rem;display:grid;gap:.5rem}
+.qa details{border-top:1px solid var(--rule);padding:0}.qa h2{margin-bottom:1rem}.qa summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:60px;font-weight:650}.qa summary h3{font-size:1.05rem;font-weight:650}.qa summary::after{content:"+";font-size:1.5rem;font-weight:400}.qa details[open] summary::after{content:"\2212"}.qa details p{padding-bottom:1rem;max-width:66ch}
+.foot{padding:1.5rem clamp(1.1rem,4vw,3.5rem);border-top:1px solid var(--rule);font-size:.92rem;color:var(--soft)}
+#peek{display:none}@media(max-width:959px){#peek:not([hidden]){display:flex;position:fixed;inset:auto 0 0;background:var(--deep);color:#fff;text-decoration:none;justify-content:space-between;align-items:center;padding:.5rem 1.1rem;min-height:62px;z-index:2}#peek b{font-size:1.7rem;letter-spacing:-.04em;color:var(--lime)}}
+@media(max-width:480px){.f input{width:8.2rem}.pair .f input{width:7rem}.pair .f:last-child input{width:4.5rem}.f .shown{padding:0 .65rem}.facts{display:block}.facts div{display:flex;justify-content:space-between;align-items:baseline;padding:.45rem 0}.facts dd{text-align:right}.facts br{display:none}.facts small{margin-left:.5rem}.years th,.years td{font-size:.84rem;padding:.5rem .2rem}}
+@media(min-width:1400px){.ask,.top,.foot{padding-left:calc(50vw - 700px + 3.5rem)}.result{padding-right:calc(50vw - 700px + 3.5rem)}}
+.answer{margin-top:1rem;max-width:52ch;font-size:1.02rem;line-height:1.5}.answer strong{font-weight:700}
+.worked{margin-top:.5rem;max-width:60ch}.worked summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#17795a;text-decoration:underline;text-underline-offset:4px}.worked p{color:var(--soft);padding:.2rem 0 .6rem}
+.lede{color:var(--soft);margin-top:.7rem;max-width:44ch}
+.own h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;line-height:1.1;font-weight:750}.own>div>p{color:var(--soft);margin-top:.8rem;max-width:40ch}
+.marks{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem 1.4rem}.marks li{border-top:3px solid var(--deep);padding-top:.6rem}.marks b{display:block;font-size:1.05rem;letter-spacing:-.01em}.marks span{color:var(--soft);font-size:.93rem}
+.plot svg{overflow:visible}
+.about h3{margin-top:1.4rem;font-size:1.1rem}.about p,.about ul,.about ol,.about table,.about .scroll{margin-top:.8rem}.about table th,.about table td{padding:.45rem .4rem;border-bottom:1px solid var(--rule);text-align:right;font-size:.95rem}.about table th:first-child,.about table td:first-child{text-align:left}
+.about a,.qa a,.panel a{color:#0f6b4f;text-underline-offset:3px}
+.updated{color:var(--soft);font-size:.92rem;padding:0 clamp(1.1rem,4vw,3.5rem) 1.5rem;max-width:1400px;margin:0 auto}
+.foot div{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}.foot a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:959px){html{scroll-padding-bottom:76px}main{padding-bottom:62px}}
+@media(max-width:959px){.top{flex-wrap:nowrap;gap:0 1.2rem}.top nav{min-width:0;flex:1;gap:1.1rem;mask-image:linear-gradient(90deg,#000 85%,transparent)}.ask{padding-top:1.2rem}.lede{font-size:.95rem}}
+@media(max-width:600px){.lede .intro{display:none}.lede{margin-top:.2rem}}
+.result .go{display:inline-flex;align-items:center;min-height:48px;margin-top:1.2rem;padding:.6rem 1.1rem;border-radius:12px;background:var(--lime);color:var(--ink);font-weight:700;text-decoration:none}.result .go::after{content:" \2192";margin-left:.4rem}.result .go:hover{background:#fff}
+.proof{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem}.proof li{border-top:1px solid #2a5a49;padding-top:.9rem}.proof b{display:block;color:var(--lime)}.proof span{color:#e3ede8}
+.groups{background:var(--wash);max-width:none}.groups>*{max-width:1400px;margin-left:auto;margin-right:auto}.groups h2{margin-bottom:.2rem}.groups h3{font-size:1.15rem;margin:2rem 0 .8rem;letter-spacing:-.01em}
+.how h2{margin-top:2rem}.how h2:first-child{margin-top:0}.how p{margin-top:.8rem;max-width:70ch;color:var(--soft)}.how a{color:#0f6b4f}
+legend.name{font-weight:600}
+fieldset.row>legend.name{float:left;width:100%;padding-bottom:.2rem}fieldset.row>legend.name+*{clear:both}
+.head b.date{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.05}
+.hint{color:var(--soft);font-size:.88rem;margin-top:.2rem}
+.pick{min-height:46px;padding:0 .8rem;border:1px solid transparent;border-radius:10px;background:var(--wash);font:inherit;font-size:1.1rem;font-weight:700;color:var(--ink)}.pick:hover{border-color:#9db0a7}.pick:focus{background:#fff;border-color:var(--deep)}
+@media(max-width:600px){.ask>p.answer:has(+details.worked:not([open])){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.lede .intro{display:none}}
+.result:has(#results[hidden])::before{content:"Check the highlighted number to see your answer.";display:block;color:#d5e3dc;font-size:1.1rem;padding:1rem 0}
+.menu{display:none;margin-left:auto;position:relative}.menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;border:1px solid var(--rule);border-radius:999px;font-weight:700;font-size:.95rem;color:var(--ink)}.menu summary::-webkit-details-marker{display:none}.menu summary::after{content:"";width:.5rem;height:.5rem;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}.menu[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.menu nav{position:absolute;right:0;top:calc(100% + .4rem);z-index:20;display:flex!important;flex-direction:column;width:min(84vw,19rem);padding:.4rem;background:#fff;border:1px solid var(--rule);border-radius:14px;box-shadow:0 18px 40px rgba(12,53,41,.16);mask-image:none!important;-webkit-mask-image:none!important;overflow:visible}.menu nav a{display:flex!important;min-height:46px;padding:0 .8rem;border-radius:9px;color:var(--ink)!important;font-size:1rem;white-space:normal}.menu nav a:hover{background:var(--wash)}.menu nav a[aria-current]{background:var(--wash);font-weight:700;box-shadow:none}.menu nav a:last-child{border-top:1px solid var(--rule);margin-top:.3rem;padding-top:.3rem;font-weight:700}
+@media(max-width:700px){.bar>div>nav,.top>nav{display:none}.menu{display:block}.top{justify-content:space-between}}
+details.menu{border:0;background:none;padding:0;margin-top:0;margin-bottom:0;box-shadow:none}.menu nav{gap:0!important}
+#sumBar{position:fixed;inset:auto 0 0;z-index:6;display:flex;align-items:center;min-height:60px;padding:.6rem 1.1rem;background:var(--deep);color:#fff;font-weight:700;font-size:.98rem;line-height:1.3;text-decoration:none;box-shadow:0 -6px 18px rgba(12,53,41,.18)}#sumBar::after{content:"\2193";margin-left:auto;padding-left:1rem;color:var(--lime)}#sumBar[hidden]{display:none}#sumBar{overflow:hidden}#sumBar:not([hidden]){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding-right:2.6rem}#sumBar::after{position:absolute;right:1.1rem;top:50%;transform:translateY(-50%)}
+main summary{min-height:44px;padding-block:.55rem}main label small,.panel label small,main dd small{font-size:.9rem;line-height:1.4}#sumBar:not([hidden]){min-height:0;padding-top:.95rem;padding-bottom:.95rem}
+.about table.rules{margin:.4rem 0 1rem}.about table.rules th,.about table.rules td{text-align:left;font-weight:400;vertical-align:top}.about table.rules th{font-weight:700;border-bottom:2px solid var(--rule)}
+@media(max-width:700px){.bar>div,.top{flex-wrap:wrap!important}.menu nav{max-width:calc(100vw - 2.4rem)}}@media(max-width:600px){.line{flex-wrap:wrap}.line>label,.line>span.name{flex:1 1 5.5em;min-width:0}.pick,.f input{max-width:100%}.facts div,.pair{flex-wrap:wrap}h1,h2,h3,.head b,.links b,.proof b,.next legend{overflow-wrap:anywhere}.result #parts th,.result #parts td{font-size:.94rem}.result #parts td{padding-left:.5rem}}
+.chart{margin:1.2rem 0 .4rem}.chart svg{display:block;width:100%;height:auto}.chart text{font-size:12px;fill:currentColor;opacity:.85}.chart+.note{margin-top:0}
+.brand{gap:.55rem}.mark{width:30px;height:30px;flex:none}
+:root{--ink:#1d2321;--soft:#5b6460;--rule:#e5e1d8;--wash:#f6f4ef;--paper:#fff;--deep:#1f5c45;--deep2:#174a37;--gain:#17754f;--gaintint:#e6f2ec;
+  --c1:#1f5c45;--c2:#6aae90;--c3:#e3a83f;--c4:#e0795b;--c5:#9eabd6}
+body{background:var(--wash)}.top{background:#fff}
+:focus-visible{outline-color:var(--deep)}.result :focus-visible{outline-color:var(--deep)}
+.ask{background:#fff}
+.result{background:var(--wash);color:var(--ink)}
+.head{color:var(--soft)}.head b{color:var(--ink)}
+.result #parts th,.result #parts td{border-bottom-color:var(--rule)}
+.facts dt,.facts small{color:var(--soft)}
+.terms label:has(:checked){background:var(--ink);color:#fff}
+.result .go{background:var(--deep);color:#fff}.result .go:hover{background:var(--deep2)}
+.proof li{border-top-color:var(--rule)}.proof b{color:var(--deep)}.proof span{color:var(--soft)}
+.result:has(#results[hidden])::before{color:var(--soft)}
+@media(max-width:959px){#peek:not([hidden]){background:#fff;color:var(--ink);border-top:1px solid var(--rule);box-shadow:0 -10px 30px rgba(29,35,33,.08)}}
+#peek b{color:var(--deep)}
+#sumBar{background:#fff;color:var(--ink);border-top:1px solid var(--rule);box-shadow:0 -10px 30px rgba(29,35,33,.08)}#sumBar::after{color:var(--deep)}
+.links a:hover{background:var(--gaintint)}
+.note{border-top-color:var(--rule);color:var(--ink)}
+.lede .intro{display:none}   
+input[type=range]{height:44px;margin:-.2rem 0 -.45rem}   
+label.pair{display:flex;align-items:center;gap:.5rem;min-height:44px}label.pair input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--deep)}
+@media(max-width:959px){
+  .calc{display:flex;flex-direction:column;background:#fff}
+  .calc>.ask{display:contents}
+  .calc>.ask>*{margin-left:clamp(1.1rem,4vw,3.5rem);margin-right:clamp(1.1rem,4vw,3.5rem);order:2}
+  .calc>.ask>h1{order:0;margin-top:1.1rem;margin-bottom:.6rem}
+  .calc>.result{order:1;padding-top:1.1rem;padding-bottom:1.3rem}
+  .calc>.ask>:last-child{margin-bottom:2rem}
+  .calc>.ask>p.answer{margin-top:1.2rem}
+  .head b{font-size:calc(clamp(3.2rem,15vw,4.6rem)*var(--fit,1))}
+  #bar{height:40px;margin-top:1rem}
+}
+@media(max-width:959px){
+  .calc>.result,.calc>.result>#results{display:contents}
+  #results>*{order:3;margin-left:clamp(1.1rem,4vw,3.5rem);margin-right:clamp(1.1rem,4vw,3.5rem)}
+  #results>.head{order:1;margin-top:.2rem}#results>#bar{order:1;margin-bottom:.4rem}
+  .calc>.ask>.rows,.calc>.ask>#error,.calc>.ask>details.more,.calc>.ask>p.fine{order:2}
+  .calc>.ask>p.answer,.calc>.ask>details.worked,.calc>.ask>p.lede,.calc>.ask>#ownHint{order:4}
+  #results>.keep{margin-bottom:1.6rem}
+  .calc>.ask>p.fine{margin-bottom:1rem}
+}
+@media(max-width:959px){#results>table{width:calc(100% - 2*clamp(1.1rem,4vw,3.5rem))}}
+.menu nav{max-height:calc(100vh - 5.5rem);max-height:calc(100dvh - 5.5rem);overflow-y:auto!important;overscroll-behavior:contain}.menu nav a{flex:none}
+.menu:not([open]) nav{display:none!important}   
+.note:empty{display:none}
+.qa h3:not(summary h3){margin-top:1.5rem}.qa h2+h3{margin-top:0!important}.next h2+.links{margin-top:1.1rem}
+@media(max-width:360px){#peek{gap:.6rem}#peek:not([hidden]) b{font-size:1.25rem;white-space:nowrap}}   
+.seek{background:var(--deep);color:#fff;padding:clamp(2.2rem,6vw,4.5rem) clamp(1.1rem,4vw,3.5rem) clamp(2rem,5vw,3.5rem)}
+.seek-in{max-width:860px;margin:0 auto}.seek h1{font-size:clamp(2.1rem,6.4vw,3.9rem);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+.seek .lede{color:#d5e3dc;margin:.8rem 0 1.4rem;font-size:1.05rem;max-width:40rem}
+.qbox input{width:100%;font:inherit;font-size:1.15rem;min-height:60px;padding:.9rem 1.3rem;border-radius:999px;border:2px solid transparent;background:#fff;color:var(--ink);box-shadow:0 10px 30px #0004}
+.qbox input:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 5px #cdf56455}.qbox input::-webkit-search-cancel-button{filter:grayscale(1)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}.chips button{font:inherit;font-size:.95rem;min-height:44px;padding:.5rem 1rem;border-radius:999px;border:1px solid #ffffff4d;background:transparent;color:#fff;cursor:pointer}
+.chips button:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.found{list-style:none;padding:0;margin:1rem 0 0;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #0005}
+.found li+li{border-top:1px solid var(--rule)}.found a{display:block;padding:.85rem 1.2rem;text-decoration:none;min-height:56px}.found a:hover,.found a:focus{background:var(--lime);outline:0}
+.found b{display:block;letter-spacing:-.01em}.found span{color:var(--soft);font-size:.93rem}.found .none{padding:1rem 1.2rem;color:var(--soft)}
+.seek .proof{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:2rem}.seek .proof span{font-size:.93rem}
+.finding .seek .proof{display:none}
+.list{list-style:none;margin:0;padding:0}.list li+li{border-top:1px solid var(--rule)}
+.list a{display:flex;flex-direction:column;padding:.8rem 0;text-decoration:none;min-height:56px}.list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.list b{letter-spacing:-.01em}.list span{color:var(--soft);font-size:.93rem}
+.tasks h2,.mine h2{font-size:clamp(1.5rem,3.5vw,2rem);letter-spacing:-.03em}.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem 2.5rem;margin-top:1.4rem}
+.task{border-top:3px solid var(--deep);padding-top:.9rem}.task h3{font-size:1.15rem;letter-spacing:-.02em}.task>p{color:var(--soft);font-size:.95rem;margin:.15rem 0 .3rem}
+.mine{padding-bottom:0}.mine-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.mine .fine{color:var(--soft);margin:.2rem 0 .6rem}
+.mine .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 2.5rem}.mine .list li+li{border-top:0}.mine .list li{border-bottom:1px solid var(--rule)}
+.forget{font:inherit;font-size:.9rem;min-height:44px;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--rule);background:#fff;color:var(--soft);cursor:pointer}
+.quickbox{background:var(--wash);max-width:none}.quickbox>.calc{max-width:1400px;margin:0 auto;border-radius:24px;overflow:hidden;background:#fff}
+.az{columns:2 320px;column-gap:2.5rem}.az li{break-inside:avoid}.az li+li{border-top:0}.az li{border-bottom:1px solid var(--rule)}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 85% 10%,#1d5a45 0,#0c3529 55%,#08271e 100%);padding:clamp(1.8rem,5vw,4.5rem) clamp(1.1rem,4vw,3.5rem) clamp(2.2rem,5vw,4.5rem)}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hero-art path{fill:none;stroke:#cdf564;stroke-width:1.5;opacity:.18;vector-effect:non-scaling-stroke}.hero-art path+path{opacity:.09}
+.hero-in{position:relative;max-width:1240px;margin:0 auto;display:grid;gap:clamp(1.8rem,4vw,4rem);align-items:center}@media(min-width:960px){.hero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);border:1px solid #cdf56466;border-radius:99px;padding:.3rem .8rem;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:.98;letter-spacing:-.05em;font-weight:800;max-width:11ch;margin-bottom:1.6rem}
+.qbox{position:relative}.qicon{position:absolute;left:1.15rem;top:50%;width:22px;height:22px;transform:translateY(-50%);fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.hero .qbox input{width:100%;font:inherit;font-size:1.1rem;min-height:62px;padding:.9rem 1.2rem .9rem 3.1rem;border-radius:18px;border:2px solid transparent;background:#fff;color:var(--ink);box-shadow:0 18px 40px #0006}
+.hero .qbox input:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 5px #cdf56455,0 18px 40px #0006}
+.hero .chips{margin-top:.9rem}
+.badges{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.92rem;color:#d5e3dc}.badges li{display:flex;align-items:center;gap:.45rem}
+.badges svg{width:18px;height:18px;fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.finding .badges,.finding .chips{display:none}
+.gauge{background:#fff;color:var(--ink);border-radius:28px;padding:1.4rem 1.4rem 1.2rem;box-shadow:0 30px 70px #0007,0 0 0 1px #ffffff14}
+.gauge-h{font-size:1rem;font-weight:700;display:flex;justify-content:space-between;gap:.5rem}.gauge-h span{font-weight:400;color:var(--soft);font-size:.9rem}
+.gauge-top{position:relative;width:min(230px,62vw);margin:.6rem auto .4rem}.ring{width:100%;display:block;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:13;stroke-linecap:butt;transition:stroke-dasharray .35s ease,stroke-dashoffset .35s ease}.ring .track{stroke:var(--wash)}
+.gauge-total{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge-total b{font-size:clamp(2rem,6vw,2.6rem);letter-spacing:-.04em;line-height:1}.gauge-total span{color:var(--soft);font-size:.9rem}
+.legend{list-style:none;margin:0 0 .8rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.25rem 1rem;font-size:.86rem;color:var(--soft)}
+.legend li{display:flex;align-items:center;gap:.4rem;min-width:0}.legend i{width:10px;height:10px;border-radius:3px;flex:none}.legend b{margin-left:auto;color:var(--ink)}
+.sliders{display:grid;gap:.55rem;margin:.4rem 0 .9rem}.sl{display:block}.sl>span{display:flex;justify-content:space-between;font-size:.9rem;color:var(--soft)}.sl output{font-weight:800;color:var(--ink)}
+.sl input{--p:50%;appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:-.35rem 0!important;background:transparent;margin:0;cursor:pointer}
+.sl input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--deep) var(--p),#c4d0ca var(--p))}
+.sl input::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--deep) var(--p),#c4d0ca var(--p))}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--lime);border:3px solid var(--deep);margin-top:-9px;box-shadow:0 2px 6px #0003}
+.sl input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--lime);border:3px solid var(--deep)}
+.tl-bar{height:8px;border-radius:9px;background:var(--deep);overflow:hidden}.tl-pmi{display:block;height:100%;background:var(--c4);transition:width .35s ease}
+.tl-lab{display:flex;justify-content:space-between;font-size:.82rem;color:var(--soft);margin-top:.3rem}
+.gauge .go{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;min-height:52px;border-radius:16px;background:var(--deep);color:#fff;font-weight:700;text-decoration:none}
+.gauge .go svg{width:20px;height:20px;fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.gauge .go:hover{background:var(--deep2)}
+.gauge .fine{font-size:.76rem;color:var(--soft);margin-top:.6rem;line-height:1.4}
+.tasks{background:var(--wash);max-width:none}.tasks>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.tasks .task-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.tasks .task{background:#fff;border:0;border-radius:22px;padding:1.2rem 1.3rem .6rem;box-shadow:0 1px 0 #0000000d,0 8px 24px #0c35290d}
+.ticon{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--lime);fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.7rem}
+.tasks .task h3{margin-bottom:.2rem}.tasks .list a{min-height:44px;padding:.55rem 0;flex-direction:row;justify-content:space-between;align-items:center}.tasks .list a::after{content:"\2192";color:var(--soft)}
+.tasks .list a span{display:none}.tasks .list a:hover{color:var(--deep)}
+.how{max-width:1240px}.how p{color:var(--soft);font-size:.95rem}.how b{color:var(--ink)}
+.mine .list{margin-top:.6rem}
+.tasks .task{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.8rem;align-items:center}.tasks .task .ticon{margin:0}.tasks .task h3{margin:0}.tasks .task .list{grid-column:1/-1;margin-top:.5rem}
+.hero,.seek{color:var(--ink);background:linear-gradient(180deg,#fff 0,var(--wash) 100%)}
+.hero-art path{stroke:var(--deep);opacity:.12}.hero-art path+path{opacity:.06}
+.eyebrow{color:var(--deep);border-color:var(--rule);background:#fff}
+.seek .lede{color:var(--soft)}
+.hero .qbox input,.qbox input{border:1px solid var(--rule);box-shadow:0 12px 32px rgba(29,35,33,.08)}
+.hero .qbox input:focus,.qbox input:focus{border-color:var(--deep);box-shadow:0 0 0 4px rgba(31,92,69,.15),0 12px 32px rgba(29,35,33,.08)}
+.chips button{background:#fff;color:var(--ink);border-color:var(--rule)}.chips button:hover{background:var(--gaintint);color:var(--deep);border-color:#bcd7ca}
+.badges{color:var(--soft)}.badges svg{stroke:var(--deep)}
+.found{border:1px solid var(--rule);box-shadow:0 18px 40px rgba(29,35,33,.12)}.found a:hover,.found a:focus{background:var(--gaintint)}
+.gauge{border:1px solid var(--rule);box-shadow:0 24px 60px rgba(29,35,33,.10)}
+.sl input::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--deep) var(--p),#ddd8ce var(--p))}
+.sl input::-moz-range-track{background:linear-gradient(90deg,var(--deep) var(--p),#ddd8ce var(--p))}
+.sl input::-webkit-slider-thumb{background:#fff;border:2px solid var(--deep);box-shadow:0 2px 8px rgba(29,35,33,.2)}
+.sl input::-moz-range-thumb{background:#fff;border:2px solid var(--deep)}
+.tl-bar{background:#dfe9e4}.tl-pmi{background:var(--c4)}
+.gauge .go{background:var(--ink)}.gauge .go:hover{background:#000}.gauge .go svg{stroke:#fff}
+.tasks{background:transparent}.tasks .task{border:1px solid var(--rule);box-shadow:none}
+.ticon{background:var(--gaintint);stroke:var(--deep)}
+.mine .list li{border-bottom-color:var(--rule)}
+.seek .qbox input{border-radius:18px;padding-left:3.1rem;min-height:62px}
+.tasks .task{align-content:start}   
+</style><script>if (/[?&]embed=1(&|$)/.test(location.search)) { document.documentElement.classList.add('embed'); addEventListener('DOMContentLoaded', () => { document.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; }); const tell = () => parent.postMessage({ plainsumHeight: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom + scrollY) }, '*'); new ResizeObserver(tell).observe(document.querySelector('main')); tell(); }); }</script><style>.embed-credit{display:none}.embed body>*:not(main),.embed main>*:not(.calc):not(h1):not(.embed-credit){display:none!important}.embed .keep{display:none}.embed main{padding-bottom:0!important}.embed main>h1{font-size:1.5rem;margin:.8rem 1rem .4rem}.embed .embed-credit{display:block;margin:0;padding:.7rem 1rem;font-size:.95rem;border-top:1px solid #dfe6e2}.embed .embed-credit a{font-weight:700}.embed-offer{max-width:860px;margin:2.5rem auto 0;padding:1.4rem clamp(1.1rem,4vw,1.6rem);border:1px solid #dfe6e2;border-radius:14px}.embed-offer h2{margin:0 0 .5rem}.embed-offer textarea{display:block;width:100%;min-height:7.5rem;margin:.8rem 0;padding:.7rem;font:14px/1.45 ui-monospace,Menlo,monospace;border:1px solid #8a9c93;border-radius:10px;resize:vertical}.embed-offer button{min-height:44px;padding:0 1.1rem;border:0;border-radius:10px;background:#1f5c45;color:#fff;font:inherit;font-weight:700;cursor:pointer}</style><meta property="og:image" content="https://plainsum.github.io/assets/og/tools--social-security-break-even-calculator.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Social Security break-even calculator"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body><header class="top site-back"><a class="brand" href="../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1f5c45"/><rect x="8" y="11" width="16" height="3.6" rx="1.8" fill="#fff"/><rect x="8" y="17.4" width="10.5" height="3.6" rx="1.8" fill="#cdf564"/></svg>PlainSum</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="rent-or-buy-calculator.html">Rent or buy</a><a href="mortgage-recast-calculator.html">Recast</a><a href="sell-or-rent-out-calculator.html">Sell or rent</a><a href="social-security-break-even-calculator.html" aria-current=page>Social Security</a><a href="index.html">All calculators</a></nav><details class="menu"><summary>Menu</summary><nav aria-label="All calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="refinance-break-even.html">Refinance break-even</a><a href="pmi-removal-calculator.html">PMI removal</a><a href="fha-loan-calculator.html">FHA loan</a><a href="fha-vs-conventional-calculator.html">FHA or conventional</a><a href="va-loan-calculator.html">VA loan</a><a href="usda-loan-calculator.html">USDA loan</a><a href="mortgage-points-calculator.html">Mortgage points</a><a href="heloc-vs-cash-out.html">HELOC or cash-out</a><a href="mortgage-recast-calculator.html">Recast</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="rent-or-buy-calculator.html">Rent or buy</a><a href="sell-or-rent-out-calculator.html">Sell or rent out</a><a href="social-security-break-even-calculator.html" aria-current="page">Social Security</a><a href="va-disability-calculator.html">VA disability</a><a href="rap-student-loan-calculator.html">RAP student loan</a><a href="freight-class-calculator.html">Freight class</a><a href="dimensional-weight-calculator.html">Dimensional weight</a><a href="homeschool-gpa-calculator.html">Homeschool GPA</a><a href="cleaning-price-calculator.html">Cleaning price</a><a href="index.html">All calculators</a></nav></details></header>
+<main>
+<div class="calc" id="boxes"><div class="ask"><h1>Social Security break-even calculator</h1>
+<p class="answer"><strong>Short answer:</strong> if your full retirement age is 67, claiming at 70 has paid more in total than claiming at 62 once you pass age 80 and 5 months. Waiting from 62 to 67 pays off after 78 and 8 months. The size of your benefit doesn't change those ages. About 67 in 100 people alive at 62 live past 80 and 5 months.</p><details class="worked"><summary>See it worked through</summary><p>For example, a $2,000 benefit at 67 is $1,400 a month from 62 or $2,480 from 70. Live to 85 and waiting pays $60,000 more; die at 75 and it pays $69,600 less. If you're married, waiting can also raise what your spouse gets after you die.</p></details>
+<p class="lede"><span class="intro">Uses the federal rules for early and late claiming, and the CDC's life tables for your odds. No sign-up.</span></p>
+<div class="rows">
+<div class="row"><div class="line"><label for="full"><span>Benefit at full retirement age</span></label><span class="f"><input id="full" type="number" min="1" max="10000" step="any" value="2000" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div><p class="hint">A month, in today's dollars, from your Social Security statement.</p></div>
+<div class="row"><div class="line"><label for="born"><span>Year you were born</span></label><span class="f"><input id="born" type="number" min="1957" max="2009" step="1" value="1964" inputmode="numeric"><span class="shown" aria-hidden="true"></span></span></div><p class="hint" id="bornHint"></p></div>
+<div class="row"><div class="line"><label for="first"><span>Claim early at</span></label><select id="first" class="pick"></select></div><p class="hint" id="firstHint"></p></div>
+<div class="row"><div class="line"><label for="later"><span>Or wait until</span></label><select id="later" class="pick"></select></div></div>
+<div class="row"><div class="line"><label for="live"><span>Age you expect to live to</span></label><span class="f"><input id="live" type="number" min="63" max="110" step="1" value="85" inputmode="numeric"><span class="shown" aria-hidden="true"></span></span></div></div>
+</div>
+<p id="error" role="alert"></p>
+<details class="more"><summary>Extra months, your odds and what money could earn</summary>
+<div class="line"><label for="firstMonths"><span>Early claim: plus months</span></label><select id="firstMonths" class="pick"></select></div>
+<div class="line"><label for="laterMonths"><span>Later claim: plus months</span></label><select id="laterMonths" class="pick"></select></div>
+<div class="line"><label for="who"><span>Odds of living, for</span></label><select id="who" class="pick"><option value="all">Everyone</option><option value="women">Women</option><option value="men">Men</option></select></div>
+<div class="line" style="padding-bottom:1rem"><label for="earn"><span>Money earns above inflation, % a year</span></label><span class="f"><input id="earn" type="number" min="0" max="10" step="any" value="0" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div>
+</details>
+<p class="fine">Your own retirement benefit only. Being married, widowed or still working can change the choice: see below.</p></div>
+<div class="result"><div id="results"><p class="head" role="status"><span id="headLabel">Waiting pays more from age</span> <b id="total" class="date"></b></p>
+<dl class="facts" id="parts"><div><dt id="firstLabel"></dt><dd id="firstAt"></dd></div><div><dt id="laterLabel"></dt><dd id="laterAt"></dd></div><div><dt id="liveLabel"></dt><dd id="gapAt"></dd></div></dl>
+<p class="note" id="say"></p>
+<p class="note" id="legend"></p>
+<div class="chart" id="chart" aria-hidden="true"></div>
+<p class="note" id="bestNote"></p>
+<p class="note" id="pastNote"></p></div></div></div>
+<div class="wide read"><div class="about">
+<h2>What is the break-even age for Social Security?</h2>
+<p>It is the age at which the larger checks from claiming later have made up for the checks you skipped. Die before it and claiming early paid more in total; live past it and waiting did. The table is for anyone born in 1960 or later. It doesn't depend on the size of your benefit. The first row leaves out what early checks could earn if you saved them.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Saved checks earn, above inflation"><table class="tight"><thead><tr><th scope="col">Saved checks earn, above inflation</th><th scope="col">67 instead of 62</th><th scope="col">70 instead of 62</th><th scope="col">70 instead of 67</th></tr></thead><tbody>
+<tr><th scope="row">Nothing</th><td>78 yr 8 mo</td><td>80 yr 5 mo</td><td>82 yr 6 mo</td></tr>
+<tr><th scope="row">1% a year</th><td>79 yr 9 mo</td><td>81 yr 6 mo</td><td>83 yr 7 mo</td></tr>
+<tr><th scope="row">2% a year</th><td>81 yr 1 mo</td><td>82 yr 9 mo</td><td>84 yr 11 mo</td></tr>
+<tr><th scope="row">3% a year</th><td>82 yr 10 mo</td><td>84 yr 6 mo</td><td>86 yr 8 mo</td></tr>
+<tr><th scope="row">4% a year</th><td>85 yr 2 mo</td><td>86 yr 10 mo</td><td>89</td></tr></tbody></table></div>
+<p>The return you could earn matters a lot. If saved checks earn 3% a year above inflation, 70 catches up with 62 at 84 yr 6 mo instead of 80 yr 5 mo. If you'd spend the checks as they come, use the first row.</p>
+<h2>How much do you get at 62, 65, 67 and 70?</h2>
+<p>Claiming before full retirement age takes off 5/9 of 1% for each of the first 36 months and 5/12 of 1% for each month beyond that. Waiting past it adds 2/3 of 1% a month, 8% a year, until 70. After 70 there is nothing more to gain. These shares are for people born in 1960 or later, whose full retirement age is 67.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Claim at"><table class="tight"><thead><tr><th scope="col">Claim at</th><th scope="col">Share of full benefit</th><th scope="col">On $2,000 a month</th></tr></thead><tbody>
+<tr><th scope="row">62</th><td>70%</td><td>$1,400</td></tr>
+<tr><th scope="row">63</th><td>75%</td><td>$1,500</td></tr>
+<tr><th scope="row">64</th><td>80%</td><td>$1,600</td></tr>
+<tr><th scope="row">65</th><td>86.7%</td><td>$1,733</td></tr>
+<tr><th scope="row">66</th><td>93.3%</td><td>$1,867</td></tr>
+<tr><th scope="row">67</th><td>100%</td><td>$2,000</td></tr>
+<tr><th scope="row">68</th><td>108%</td><td>$2,160</td></tr>
+<tr><th scope="row">69</th><td>116%</td><td>$2,320</td></tr>
+<tr><th scope="row">70</th><td>124%</td><td>$2,480</td></tr></tbody></table></div>
+<p>Sources: <a href="https://www.law.cornell.edu/cfr/text/20/404.409">20 CFR 404.409</a> (full retirement age), <a href="https://www.law.cornell.edu/cfr/text/20/404.410">404.410</a> (early claims) and <a href="https://www.law.cornell.edu/cfr/text/20/404.313">404.313</a> (delayed retirement credits).</p>
+<h2>What is the best age to claim for how long you'll live?</h2>
+<p>If you knew the age you'd reach, this is the claiming age that would pay the most in total, for people who are 62 now and with no return on saved checks. Older than 62? Set the early claim to your age, and the calculator looks only at the ages you have left.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="You live to"><table class="tight"><thead><tr><th scope="col">You live to</th><th scope="col">Best age to claim</th><th scope="col">Total then</th><th scope="col">Total from 62</th><th scope="col">Total from 70</th></tr></thead><tbody>
+<tr><th scope="row">75</th><td>62</td><td>$218,400</td><td>$218,400</td><td>$148,800</td></tr>
+<tr><th scope="row">78</th><td>65</td><td>$270,400</td><td>$268,800</td><td>$238,080</td></tr>
+<tr><th scope="row">80</th><td>66</td><td>$313,600</td><td>$302,400</td><td>$297,600</td></tr>
+<tr><th scope="row">82</th><td>68 yr 3 mo</td><td>$363,000</td><td>$336,000</td><td>$357,120</td></tr>
+<tr><th scope="row">85</th><td>69 yr 9 mo</td><td>$446,520</td><td>$386,400</td><td>$446,400</td></tr>
+<tr><th scope="row">88</th><td>70</td><td>$535,680</td><td>$436,800</td><td>$535,680</td></tr>
+<tr><th scope="row">90</th><td>70</td><td>$595,200</td><td>$470,400</td><td>$595,200</td></tr></tbody></table></div>
+<p>Nobody knows that age, so look at the odds. Of 100 men alive at 62, about 63 reach 80 and 44 reach 85. Of 100 women, about 73 and 56. Your own health and family history matter more than an average.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Alive at 62, chance of reaching"><table class="tight"><thead><tr><th scope="col">Alive at 62, chance of reaching</th><th scope="col">70</th><th scope="col">75</th><th scope="col">80</th><th scope="col">85</th><th scope="col">90</th><th scope="col">95</th></tr></thead><tbody>
+<tr><th scope="row">Men</th><td>88%</td><td>77%</td><td>63%</td><td>44%</td><td>24%</td><td>8%</td></tr>
+<tr><th scope="row">Women</th><td>92%</td><td>84%</td><td>73%</td><td>56%</td><td>35%</td><td>15%</td></tr></tbody></table></div>
+<h2>Which age pays most on average?</h2>
+<p>Weighted by the odds of living to each age, and with no return on saved checks, claiming at 70 pays the most for both men and women. Compared with 62, that is 12% more for the average man and 18% more for the average woman. If money earns 3% a year above inflation, the best age falls to 62 for men and 68 for women, and the ages from 62 to 67 come out within a few percent of each other. If your savings earn that much, the choice matters less than it seems, and what waiting buys is a bigger check if you live long. The table is for someone who is 62 now, on one retirement benefit, valued at age 62.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Average total paid, $2,000 benefit"><table class="tight"><thead><tr><th scope="col">Average total paid, $2,000 benefit</th><th scope="col">Best age</th><th scope="col">From 62</th><th scope="col">From 65</th><th scope="col">From 67</th><th scope="col">From 70</th></tr></thead><tbody>
+<tr><th scope="row">Men, no return</th><td>70</td><td>$345k</td><td>$366k</td><td>$377k</td><td>$386k</td></tr>
+<tr><th scope="row">Men, 2% a year</th><td>68</td><td>$273k</td><td>$278k</td><td>$279k</td><td>$276k</td></tr>
+<tr><th scope="row">Men, 3% a year</th><td>62</td><td>$245k</td><td>$245k</td><td>$242k</td><td>$234k</td></tr>
+<tr><th scope="row">Women, no return</th><td>70</td><td>$390k</td><td>$421k</td><td>$440k</td><td>$462k</td></tr>
+<tr><th scope="row">Women, 2% a year</th><td>69</td><td>$303k</td><td>$315k</td><td>$321k</td><td>$324k</td></tr>
+<tr><th scope="row">Women, 3% a year</th><td>68</td><td>$270k</td><td>$275k</td><td>$276k</td><td>$273k</td></tr></tbody></table></div>
+<h2>When the break-even age is the wrong test</h2>
+<ul>
+<li><b>You're married and earned more.</b> When you die, your spouse can move up to your benefit, with the credits you earned by waiting. If you claimed early, the survivor gets the larger of your reduced benefit and 82.5% of your full one (<a href="https://www.law.cornell.edu/cfr/text/20/404.338">20 CFR 404.338</a>). If your full retirement age is 67, waiting raises the survivor's check only once you pass about 64 and 5 months. After that it can keep paying for as long as either of you lives. On a $2,000 benefit, a survivor at full retirement age gets $2,480 if you waited until 70 and $1,650 if you claimed at 62. But your spouse can't collect on your record until you claim (<a href="https://www.law.cornell.edu/cfr/text/20/404.330">404.330</a>), so waiting can also cost those checks.</li>
+<li><b>You're married and earned less.</b> The household keeps only the larger of the two checks after the first death, so a bigger check of your own may not last as long as you do. Waiting is usually worth less to you.</li>
+<li><b>You're widowed, or a surviving divorced spouse.</b> Survivor benefits can start at 60 and are separate from your own (<a href="https://www.law.cornell.edu/cfr/text/20/404.335">404.335</a>, <a href="https://www.law.cornell.edu/cfr/text/20/404.336">404.336</a>). Taking one first and switching to the other later can beat every choice on this page. Ask Social Security about both before you claim either.</li>
+<li><b>You're still working.</b> Before full retirement age, benefits are held back by $1 for every $2 you earn over a yearly limit: $25,560 in 2027. In the year you reach full retirement age it is $1 for every $3 over $67,920, counting only the months before (<a href="https://www.federalregister.gov/documents/2026/10/26/2026-21796/cost-of-living-increase-and-other-determinations-for-2027">SSA's 2027 notice</a>). Held-back months raise your check later (<a href="https://www.law.cornell.edu/cfr/text/20/404.412">20 CFR 404.412</a>).</li>
+<li><b>You need the money now.</b> A bigger check later doesn't help with today's bills.</li>
+<li><b>Your health is poor.</b> If you don't expect to reach the break-even age, claiming early pays more in total. Two exceptions: if you earned more than your spouse, waiting can still raise what they get after you die, and if you can no longer work, ask about disability benefits before full retirement age. They aren't cut for starting early the way retirement benefits are (<a href="https://www.law.cornell.edu/cfr/text/20/404.317">404.317</a>).</li>
+<li><b>You worry about running out late in life.</b> A larger check that rises with prices and lasts as long as you do is insurance, even if you end up behind in total.</li>
+</ul>
+<h2>Worked example</h2>
+<p>You were born in 1964, so your full retirement age is 67, and your benefit then would be $2,000 a month. Claiming at 62 is 60 months early: 36 months at 5/9 of 1% (20%) plus 24 months at 5/12 of 1% (10%) takes off 30%, leaving $1,400. Waiting to 70 is 36 months late at 2/3 of 1%, 24% more: $2,480. By 70 the early claim has paid 96 checks, $134,400. Waiting then gains $1,080 a month, so it catches up with its 125th check, at age 80 and 5 months. By 85 the totals are $386,400 and $446,400: waiting is $60,000 ahead.</p>
+</div>
+<div class="qa"><h2>Common questions</h2>
+<h3>Do cost-of-living raises change the break-even age?</h3>
+<p>No, if you count in today's dollars. From 62 on, your benefit gets the same yearly raises whether you have claimed or not, so both choices rise together. The 3.6% raise for 2027 is in checks paid from January 2027.</p>
+<h3>Will my spouse's benefit grow if I wait?</h3>
+<p>Not while you're alive, and your spouse can't collect on your record at all until you claim (<a href="https://www.law.cornell.edu/cfr/text/20/404.330">20 CFR 404.330</a>). A spouse's benefit is up to half of your full benefit, and your credits for waiting past full retirement age aren't added to it. They are added to a surviving spouse's benefit (<a href="https://www.law.cornell.edu/cfr/text/20/404.313">20 CFR 404.313(e)</a>).</p>
+<h3>Could benefits be cut before I break even?</h3>
+<p>Possibly. The 2026 Trustees Report projects that the retirement trust fund's reserves run out in late 2032 and that income would then cover 78% of benefits, unless Congress acts (<a href="https://www.ssa.gov/oact/TR/2026/II_A_highlights.html">Trustees Report highlights</a>). If you'd collect some early checks before a cut, the break-even age moves later. If you turn 62 after it, every check is cut alike and the break-even age stays the same. This calculator assumes benefits are paid in full.</p>
+<h3>Can I change my mind after claiming?</h3>
+<p>Once. You can withdraw your application within 12 months of your first month of benefits if you pay back what you and your family received (<a href="https://www.law.cornell.edu/cfr/text/20/404.640">20 CFR 404.640</a>). From full retirement age you can also suspend your benefit and earn credits until 70.</p>
+<h3>Can I really claim the month I turn 62?</h3>
+<p>Usually the month after. You must be 62 for the whole month, and the law counts you as reaching an age the day before your birthday, so only people born on the 1st or 2nd qualify in their birthday month (<a href="https://www.law.cornell.edu/cfr/text/20/404.311">20 CFR 404.311</a>). For everyone else the earliest is 62 and 1 month: set it under extra months.</p>
+<h3>Should I count Medicare too?</h3>
+<p>Medicare starts at 65 whether or not you've claimed Social Security. If you wait past 65 you may need to sign up for Medicare yourself.</p>
+<details><summary>How this is calculated, and what's left out</summary><p>Your benefit at full retirement age is reduced or raised for each month you claim early or late. The calculator adds one payment for each month from the claiming age and finds the first month at which the later claim's total has caught up. With a return, payments grow at that rate, compounded monthly. Amounts are in today's dollars. Odds come from the CDC's <a href="https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-05.pdf">United States Life Tables, 2024</a>, for people alive at the earlier claiming age. They describe the whole population in one year; they aren't a forecast for you. The average totals weight each payment by the odds of being alive to receive it. If you were born on January 1, enter the year before. If you were born on the 1st of any month, you count as a month older: add 1 month to each claiming age below 70, and leave 70 as it is. Not included: income tax on benefits, spouse, child and survivor benefits, the work limit, Medicare premiums, rounding of checks down to the dollar, and any change in the law. Your statement's figure assumes you keep working until you claim.</p><p>Method card, checked example and the open engine: <a href="../methods/index.html#social-security-break-even">how PlainSum calculates this</a>.</p></details>
+</div></div>
+<section class="next wide" aria-label="Next steps"><h2>What do you want to do next?</h2><div class="links"><a class="carry" href="mortgage-recast-calculator.html"><b>Use a lump sum</b><span>Lower your payment with a recast, or finish sooner by paying extra.</span></a><a href="sell-or-rent-out-calculator.html"><b>Sell it or rent it out?</b><span>See which leaves you with more after tax, and the rent where they tie.</span></a></div></section>
+<a id="peek" href="#results"><span id="peekLabel">Waiting pays more from</span><b id="peekWhen"></b></a>
+<section class="embed-offer" aria-labelledby="embedTitle"><h2 id="embedTitle">Add this calculator to your website</h2><p>Free for any website, blog or intranet, with no sign-up, no ads and no tracking. Paste this code where the calculator should appear, and please keep the credit line. <a href='../embed/index.html'>All calculators you can embed</a></p><textarea id="embedCode" readonly aria-label="Embed code for the social Security break-even calculator">&lt;iframe class=&quot;plainsum&quot; src=&quot;https://plainsum.github.io/tools/social-security-break-even-calculator.html?embed=1&quot; title=&quot;Social Security break-even calculator by PlainSum&quot; width=&quot;100%&quot; height=&quot;1250&quot; style=&quot;border:0;max-width:100%&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:14px&quot;&gt;Social Security break-even calculator by &lt;a href=&quot;https://plainsum.github.io/tools/social-security-break-even-calculator.html&quot;&gt;PlainSum&lt;/a&gt;&lt;/p&gt;
+&lt;script&gt;addEventListener(&#x27;message&#x27;, e =&gt; { if (e.origin !== &#x27;https://plainsum.github.io&#x27; || !e.data || !e.data.plainsumHeight) return; document.querySelectorAll(&#x27;iframe.plainsum&#x27;).forEach(f =&gt; { if (f.contentWindow === e.source) f.style.height = Math.min(e.data.plainsumHeight, 4000) + &#x27;px&#x27;; }); });&lt;/script&gt;</textarea><button type="button" id="embedCopy">Copy the code</button> <span id="embedDone" role="status"></span></section><script>document.getElementById('embedCopy').addEventListener('click', async () => { const t = document.getElementById('embedCode'); t.select(); try { await navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } document.getElementById('embedDone').textContent = 'Copied.'; });</script><p class="embed-credit"><a href="https://plainsum.github.io/tools/social-security-break-even-calculator.html" target="_blank" rel="noopener">Social Security break-even calculator by PlainSum</a>: free, no sign-up, nothing you type is sent anywhere.</p><p class="updated">Last updated <time datetime="2027-01-01">January 1, 2027</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="index.html">All calculators</a><a href="../embed/index.html">Embed</a></div></footer>
+<script>// Loan arithmetic shared by the loan pages. Pure functions, no page access. Rates are annual percent, terms are months.
+const Refi = (() => {
+  const FLAT = 1e-12;
+  const pay = (b, r, n) => { const i = r / 1200; return i * n < FLAT ? b / n : b * i / -Math.expm1(-n * Math.log1p(i)); };
+  const bal = (b, r, n, m) => {
+    if (m >= n) return 0;
+    const i = r / 1200; if (i * n < FLAT) return b * (1 - m / n);
+    const L = Math.log1p(i); return b * Math.expm1(-(n - m) * L) / Math.expm1(-n * L);
+  };
+  const payAfter = (b, r, n, m) => m < n ? pay(b, r, n) : 0;
+  const interest = (b, r, n, m) => { const k = Math.min(m, n); return pay(b, r, n) * k - (b - bal(b, r, n, k)); };
+  const highest = ok => {
+    if (!ok(0)) return null; if (ok(30)) return 30;
+    let lo = 0, hi = 30; for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  const follow = (loans, budget, m) => {
+    const L = loans.map(x => ({ ...x })).sort((x, y) => y.r - x.r); let sum = 0;
+    for (let k = 1; k <= m && L.some(x => x.b > 1e-6); k++) {
+      const open = L.filter(x => x.b > 1e-6), due = open.map(x => x.b * (1 + x.r / 1200)), mi = open.reduce((t, x) => t + (x.mi || 0), 0);
+      sum += mi + open.reduce((t, x, n) => t + due[n] - x.b, 0);
+      const paid = open.map((x, n) => Math.min(due[n], x.need(k, x.b)));
+      let extra = Math.max(0, budget(k) - mi - paid.reduce((t, x) => t + x, 0));
+      open.forEach((x, n) => { const e = Math.min(extra, due[n] - paid[n]); extra -= e; x.b = due[n] - paid[n] - e; });
+    }
+    return sum;
+  };
+  const fixedLoan = (b, r, n, mi = 0) => { const p = pay(b, r, n); return { b, r, mi, need: () => p, at: k => k <= n ? p + mi : 0 }; };
+  const refi = a => {
+    const nb = a.bal + (a.financed ? a.costs : 0);
+    const keep = m => interest(a.bal, a.rate, a.left, m) + a.miNow * Math.min(m, a.left);
+    const move = (m, r = a.newRate) => interest(nb, r, a.term, m) + a.miNew * Math.min(m, a.term) + a.costs;
+    const saves = m => keep(m) - move(m), end = Math.max(a.left, a.term), EPS = 1e-6;
+    let even = null, lost = null;
+    for (let m = 1; m <= end; m++) {
+      if (even === null) { if (saves(m) >= -EPS) even = m; }
+      else if (saves(m) < -EPS) { lost = m; break; }
+    }
+    const payNow = pay(a.bal, a.rate, a.left) + a.miNow, payNew = pay(nb, a.newRate, a.term) + a.miNew, drop = payNow - payNew;
+    const old = fixedLoan(a.bal, a.rate, a.left, a.miNow), neu = fixedLoan(nb, a.newRate, a.term, a.miNew);
+    const fair = drop < -.5 ? follow([old], neu.at, a.hold) - move(a.hold) : drop > .5 ? keep(a.hold) - follow([neu], old.at, a.hold) - a.costs : null;
+    return { payNow, payNew, drop, fair, interestSaved: interest(a.bal, a.rate, a.left, a.left) - interest(nb, a.newRate, a.term, a.term), simple: drop > 0 ? Math.ceil(a.costs / drop - 1e-9) : null, even, lost,
+      savesAtHold: saves(a.hold), savesToEnd: saves(end), balKeep: bal(a.bal, a.rate, a.left, a.hold), balNew: bal(nb, a.newRate, a.term, a.hold),
+      target: highest(r => keep(a.hold) >= move(a.hold, r)) };
+  };
+  const line = (b, r, draw, repay, m) => b * r / 1200 * Math.min(m, draw) + (m > draw ? interest(b, r, repay, m - draw) : 0);
+  const equity = a => {
+    const H = a.hold, first = interest(a.bal, a.rate, a.left, H);
+    const keep = (r = a.lineRate) => first + line(a.cash, r, a.draw, a.repay, H) + a.lineCosts;
+    const swap = (r = a.newRate) => interest(a.bal + a.cash, r, a.term, H) + a.newCosts;
+    const fixed = first + interest(a.cash, a.loanRate, a.loanTerm, H) + a.loanCosts;   // home equity loan: fixed rate, repaid from month one
+    const second = Math.min(keep(), fixed);                                            // the cheaper way to leave the first mortgage alone
+    const payKeep = pay(a.bal, a.rate, a.left) + (a.draw ? a.cash * a.lineRate / 1200 : pay(a.cash, a.lineRate, a.repay));
+    const payFixed = pay(a.bal, a.rate, a.left) + pay(a.cash, a.loanRate, a.loanTerm), paySwap = pay(a.bal + a.cash, a.newRate, a.term);
+    const owedFirst = bal(a.bal, a.rate, a.left, H), owedLine = H <= a.draw ? a.cash : bal(a.cash, a.lineRate, a.repay, H - a.draw);
+    return { keep: keep(), swap: swap(), fixed, payKeep, payFixed, paySwap, owedLine,
+      owedKeep: owedFirst + owedLine, owedFixed: owedFirst + bal(a.cash, a.loanRate, a.loanTerm, H), owedSwap: bal(a.bal + a.cash, a.newRate, a.term, H),
+      fair: (() => {   // every losing option, given the winner's monthly payments; null when that changes nothing
+        const n = a.draw + a.repay, home = fixedLoan(a.bal, a.rate, a.left), loan = fixedLoan(a.cash, a.loanRate, a.loanTerm), all = fixedLoan(a.bal + a.cash, a.newRate, a.term);
+        const io = a.cash * a.lineRate / 1200, after = pay(a.cash, a.lineRate, a.repay);
+        const heloc = { b: a.cash, r: a.lineRate, need: (k, b) => k <= a.draw ? b * a.lineRate / 1200 : pay(b, a.lineRate, Math.max(1, n - k + 1)) };
+        const at = { keep: k => home.at(k) + (k <= a.draw ? io : k <= n ? after : 0), fixed: k => home.at(k) + loan.at(k), swap: all.at };
+        const cost = { keep: keep(), fixed, swap: swap() };
+        const loans = { keep: [home, heloc], fixed: [home, loan], swap: [all] }, fees = { keep: a.lineCosts, fixed: a.loanCosts, swap: a.newCosts };
+        const win = Object.keys(cost).sort((x, y) => cost[x] - cost[y])[0];
+        const tests = Object.keys(cost).filter(x => x !== win).map(x => ({ who: x, cost: follow(loans[x], at[win], H) + fees[x] })).filter(x => x.cost < cost[x.who] - 1);
+        return tests.sort((x, y) => x.cost - y.cost)[0] || null;
+      })(),
+      payLater: payAfter(a.bal, a.rate, a.left, a.draw) + pay(a.cash, a.lineRate, a.repay),
+      swapLater: payAfter(a.bal + a.cash, a.newRate, a.term, a.draw),
+      fixedLater: payAfter(a.bal, a.rate, a.left, a.draw) + payAfter(a.cash, a.loanRate, a.loanTerm, a.draw),
+      evenNew: highest(r => swap(r) <= second), evenLine: highest(r => keep(r) <= Math.min(swap(), fixed)),
+      stress: [0, 1, 2, 3].map(p => ({ up: p, keep: keep(a.lineRate + p) })) };
+  };
+  const recast = a => {
+    const H = a.hold, b = a.bal - a.lump, now = Math.max(a.pay || 0, pay(a.bal, a.rate, a.left)), i = a.rate / 1200;
+    const steps = m => { let x = b, sum = 0, k = 0; while (x > 1e-6 && k < m) { const t = x * i; sum += t; x = Math.max(0, x + t - now); k++; } return { sum, k, x }; };
+    const all = steps(a.left), kept = steps(H), low = pay(b, a.rate, a.left), nothing = interest(a.bal, a.rate, a.left, H);
+    const refiCost = (r = a.newRate) => interest(b, r, a.term, H) + a.costs, recastCost = interest(b, a.rate, a.left, H) + a.fee;
+    return { payNow: now, payRecast: low, payRefi: pay(b, a.newRate, a.term), nothing, recast: recastCost, extra: kept.sum, refi: refiCost(),
+      balNothing: bal(a.bal, a.rate, a.left, H), balRecast: bal(b, a.rate, a.left, H), balExtra: kept.x, balRefi: bal(b, a.newRate, a.term, H),
+      sooner: a.left - all.k, lifeRecast: interest(b, a.rate, a.left, a.left) + a.fee, lifeExtra: all.sum,
+      pace: follow([fixedLoan(b, a.rate, a.left)], () => pay(b, a.newRate, a.term), H), target: highest(r => refiCost(r) <= recastCost) };
+  };
+  const monthly = (a, price) => { const loan = price - a.down, pmi = loan > .8 * price + .005 ? loan * a.pmiRate / 1200 : 0;
+    return { loan, pi: pay(loan, a.rate, a.term), tax: price * a.tax / 1200, ins: a.ins / 12, pmi, hoa: a.hoa }; };
+  const sum = p => p.pi + p.tax + p.ins + p.pmi + p.hoa;
+  const buy = a => {
+    const p = monthly(a, a.price), i = a.rate / 1200, years = [];
+    let auto = 0, ask = null, b = p.loan, k = 0, interestPaid = 0, pmiPaid = 0;
+    if (p.pmi) { auto = Math.ceil(a.term / 2) + 1; for (let m = 1; m <= auto; m++) if (bal(p.loan, a.rate, a.term, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
+    while (b > .005 && k < a.term) {
+      const t = b * i, cut = Math.min(b, p.pi - t + a.extra), mi = k < auto ? p.pmi : 0; b -= cut; k++;
+      if (k % 12 === 1) years.push({ year: years.length + 1, interest: 0, principal: 0, pmi: 0, bal: 0 });
+      const y = years[years.length - 1]; y.interest += t; y.principal += cut; y.pmi += mi; y.bal = b < .005 ? 0 : b;
+      interestPaid += t; pmiPaid += mi; if (p.pmi && ask === null && b <= .8 * a.price + 1e-6) ask = k;
+    }
+    const plain = interest(p.loan, a.rate, a.term, a.term), last = Math.min(auto, k);
+    return { ...p, total: sum(p), months: k, interest: interestPaid, pmiPaid, years, auto: last, ask, askSaves: p.pmi && ask < last ? p.pmi * (last - ask) : 0,
+      sooner: a.term - k, saved: plain - interestPaid };
+  };
+  const fits = (a, budget) => {
+    const ok = x => sum(monthly(a, x)) <= budget; let lo = a.down, hi = 1e10;
+    if (!ok(lo)) return null; for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+    return lo;
+  };
+  const dti = (income, debts, limit, house = 100) => { const room = Math.min(income * limit / 100 - debts, income * house / 100); return room > 0 ? room : null; };
+  const FHA_LIMIT = 855400;
+  const mip = (loan, ltv, term) => { const big = loan > FHA_LIMIT, over = x => ltv > x + 1e-9;
+    return term > 180 ? (big ? .2 : 0) + (over(95) ? .55 : .5) : big ? (over(90) ? .65 : over(78) ? .4 : .15) : over(90) ? .4 : .15; };
+  const fitsFha = (a, budget) => {
+    const cost = x => { const loan = x - a.down, m = monthly({ ...a, pmiRate: 0 }, x); return m.tax + m.ins + m.hoa + pay(loan * 1.0175, a.rate, a.term) + loan * mip(loan, 100 * loan / x, a.term) / 1200; };
+    let lo = a.down, hi = 1e10; if (!(cost(lo) <= budget)) return null;
+    for (let n = 0; n < 80; n++) { const mid = (lo + hi) / 2; if (cost(mid) <= budget) lo = mid; else hi = mid; }
+    return lo;
+  };
+  const mipMonths = (loan, ltv, term) => (ltv <= 90 + 1e-9 ? Math.min(132, term) : term);
+  const cents = x => Math.round((x + Math.sign(x) * 1e-9) * 100) / 100;
+  const fhaMip = (loan, rate, term, pct, factor = 0, pi = cents(pay(loan, rate, term))) => {
+    const out = []; let b = loan, k = 0;
+    for (let y = 0; y < Math.ceil(term / 12); y++) {
+      let sum = 0;
+      for (let m = 0; m < 12; m++, k++) { sum += Math.max(0, b); if (k < term) b = b + cents(cents(b * rate) / 1200) - pi; }
+      out.push(cents(cents(cents(sum / 12 * pct / 100) / (1 + factor)) / 12));
+    }
+    return out;
+  };
+  const fha = a => {
+    const base = a.price * (1 - a.downPct / 100), ltv = 100 * base / a.price, upfront = cents(base * .0175), loan = a.financed ? base + upfront : base;
+    const pct = mip(base, ltv, a.term), months = mipMonths(base, ltv, a.term), pi = cents(pay(loan, a.rate, a.term));
+    const years = fhaMip(loan, a.rate, a.term, pct, a.financed ? .0175 : 0, pi), monthly = years[0];
+    let total = 0; for (let k = 0; k < months; k++) total += years[Math.floor(k / 12)];
+    const tax = a.price * a.tax / 1200, ins = a.ins / 12;
+    return { base, ltv, upfront, loan, pct, months, pi, monthly, years, totalMip: cents(total), tax, ins, hoa: a.hoa, payment: pi + monthly + tax + ins + a.hoa,
+             cash: a.price - base + (a.financed ? 0 : upfront), interest: pi * a.term - loan, above: base > FHA_LIMIT, limit: FHA_LIMIT };
+  };
+  const vaFee = (downPct, first, exempt) => exempt ? 0 : downPct >= 10 - 1e-9 ? 1.25 : downPct >= 5 - 1e-9 ? 1.5 : first ? 2.15 : 3.3;
+  const va = a => {
+    const base = a.price * (1 - a.downPct / 100), pct = vaFee(a.downPct, a.first, a.exempt), fee = cents(base * pct / 100), loan = a.financed ? base + fee : base;
+    const pi = cents(pay(loan, a.rate, a.term)), tax = a.price * a.tax / 1200, ins = a.ins / 12;
+    return { base, pct, fee, loan, pi, tax, ins, hoa: a.hoa, payment: pi + tax + ins + a.hoa, cash: a.price - base + (a.financed ? 0 : fee), interest: pi * a.term - loan };
+  };
+  const points = a => {
+    const n = a.term, cost = a.loan * a.points / 100, p0 = pay(a.loan, a.rate, n), p1 = pay(a.loan, a.with, n), drop = p0 - p1, g = 1 + (a.earn || 0) / 1200;
+    const walk = (r1, upto, each = () => {}) => { const q1 = pay(a.loan, r1, n), i0 = a.rate / 1200, i1 = r1 / 1200; let b0 = a.loan, b1 = a.loan, saved = 0, grown = cost, out = 0;
+      for (let k = 1; k <= upto; k++) { b0 = Math.max(0, b0 * (1 + i0) - p0); b1 = Math.max(0, b1 * (1 + i1) - q1); saved = saved * g + (p0 - q1); grown *= g; out = saved + b0 - b1 - grown; each(k, out); }
+      return out; };
+    const gain = [-cost]; let even = null; walk(a.with, n, (k, x) => { gain.push(x); if (even === null && x >= -1e-9) even = k; });
+    const keep = Math.min(n, Math.round(a.keep * 12));
+    let lo = 0, hi = a.rate, fair = null;
+    if (cost > 0 && walk(0, keep) > 0) { for (let t = 0; t < 60; t++) { const mid = (lo + hi) / 2; if (walk(mid, keep) >= 0) lo = mid; else hi = mid; } fair = lo; }
+    return { cost, p0, p1, drop, simple: drop > 0 ? cost / drop : null, even, gain, keep, atKeep: gain[keep], atEnd: gain[n], fair,
+      interest0: p0 * n - a.loan, interest1: p1 * n - a.loan };
+  };
+  const rentbuy = a => {
+    const loan = a.price - a.down, n = a.term, p = pay(loan, a.rate, n), cash = a.down + a.price * a.closeBuy / 100, grow = (1 + a.invest / 100) ** (1 / 12), years = [];
+    const pmi = loan > .8 * a.price + .005 ? loan * a.pmiRate / 1200 : 0; let auto = 0;
+    if (pmi) { auto = Math.ceil(n / 2); for (let m = 1; m <= auto; m++) if (bal(loan, a.rate, n, m) <= .78 * a.price + 1e-6) { auto = m; break; } }
+    let own = 0, rentAcc = cash, first = null;
+    for (let k = 1; k <= a.upto * 12; k++) {
+      const y = Math.ceil(k / 12), up = (1 + a.growth / 100) ** (y - 1);
+      const cost = (k <= n ? p : 0) + (k <= auto ? pmi : 0) + a.price * up * (a.tax + a.upkeep) / 1200 + a.ins / 12 + a.hoa, rent = a.rent * (1 + a.rentUp / 100) ** (y - 1) + a.rentIns / 12;
+      if (!first) first = { own: cost, rent };
+      own = own * grow + Math.max(0, rent - cost); rentAcc = rentAcc * grow + Math.max(0, cost - rent);
+      if (k % 12 === 0) { const v = a.price * (1 + a.growth / 100) ** y; years.push({ buy: v * (1 - a.sell / 100) - bal(loan, a.rate, n, k) + own, rent: rentAcc }); }
+    }
+    return { loan, cash, first, years };
+  };
+  const rentorbuy = a => {
+    const r = rentbuy({ ...a, upto: 30 }), at = r.years[a.stay - 1], lead = x => { const y = rentbuy({ ...a, rent: x, upto: a.stay }).years[a.stay - 1]; return y.buy - y.rent; };
+    let even = null; for (let y = 30; y >= 1 && r.years[y - 1].buy >= r.years[y - 1].rent; y--) even = y;
+    let same = null, lo = 0, hi = a.price; if (lead(0) < 0 && lead(hi) > 0) { for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (lead(mid) < 0) lo = mid; else hi = mid; } same = hi; }
+    return { ...r, buy: at.buy, rentWealth: at.rent, lead: at.buy - at.rent, even, same };
+  };
+  const sellrent = a => {
+    const n = a.left, p = pay(a.bal, a.rate, n), grow = (1 + a.invest / 100) ** (1 / 12), keepPct = 1 - a.sell / 100, dep1 = Math.min(a.basis, a.value) * a.building / 2750;
+    const holds = y => y + (a.out || 0) <= 3 + 1e-9, taxNow = Math.max(0, a.value * keepPct - a.basis - (holds(0) ? a.excl : 0)) * a.gains / 100, net = a.value * keepPct - a.bal - taxNow;
+    const walk = (rent0, upto) => {
+      let pot = 0, b = a.bal, carry = 0, dep = 0, profit = 0, first = null; const years = [];
+      for (let k = 1; k <= upto * 12; k++) {
+        const y = Math.ceil(k / 12), i = b * a.rate / 1200, loan = k <= n ? p : 0;
+        const got = rent0 * (1 + a.rentUp / 100) ** (y - 1) * (1 - a.vacant / 100) * (1 - a.manage / 100);
+        const costs = a.value * (1 + a.growth / 100) ** (y - 1) * (a.tax + a.upkeep) / 1200 + (a.ins / 12 + a.hoa) * (1 + a.rentUp / 100) ** (y - 1), flow = got - costs - loan;
+        if (!first) first = { got, costs, loan, flow };
+        b = Math.max(0, b + i - loan); pot = pot * grow + flow; profit += got - costs - i;
+        if (k % 12) continue;
+        const d = Math.min(dep1, 27.5 * dep1 - dep), due = profit - d - carry; dep += d; profit = 0; carry = Math.max(0, -due);
+        const rentTax = Math.max(0, due) * a.income / 100; pot -= rentTax;
+        const got2 = a.value * (1 + a.growth / 100) ** y * keepPct, gain = got2 - a.basis + dep, back = Math.min(dep, Math.max(0, gain)), rest = Math.max(0, gain - back);
+        const kept = Math.max(0, rest - a.excl) * a.gains / 100, lost = holds(y) ? 0 : rest * a.gains / 100 - kept, saleTax = back * Math.min(25, a.income) / 100 + kept + lost, used = carry * a.income / 100;
+        years.push({ sell: net * grow ** k, rent: got2 - b - saleTax + used + pot, saleTax, lost, used, rentTax, owed: b, price: got2, pot });
+      }
+      return { first, years };
+    };
+    const r = walk(a.rent, Math.max(15, a.years)), at = r.years[a.years - 1], lead = x => { const y = walk(x, a.years).years[a.years - 1]; return y.rent - y.sell; };
+    let same = null, lo = 0, hi = a.value; if (lead(0) < 0 && lead(hi) > 0) { for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (lead(mid) < 0) lo = mid; else hi = mid; } same = hi; }
+    return { net, taxNow, first: r.first, years: r.years, at, lead: at.rent - at.sell, same };
+  };
+  const arm = a => {
+    const n = a.term, most = a.start + a.life, payFixed = pay(a.loan, a.fixedRate, n), fixed = m => interest(a.loan, a.fixedRate, n, m) + a.fixedCosts;
+    const walk = (target, upto, each = () => {}) => {
+      let b = a.loan, r = a.start, p = pay(b, r, n), sum = a.armCosts, top = p, topAt = 1, high = r;
+      for (let k = 1; k <= upto; k++) {
+        if (k > a.lock && (k - a.lock - 1) % a.every === 0) {
+          const cap = k === a.lock + 1 ? a.first : a.later, to = Math.max(0, Math.min(r + cap, most, Math.max(r - cap, target)));
+          if (to !== r) { r = to; p = pay(b, r, n - k + 1); if (p > top + 1e-6) { top = p; topAt = k; } high = Math.max(high, r); }
+        }
+        const i = b * r / 1200; sum += i; b += i - p; each(k, fixed(k) - sum);
+      }
+      return { saves: fixed(upto) - sum, top, topAt, high, last: r, bal: Math.max(0, b) };
+    };
+    let even = a.armCosts <= a.fixedCosts ? 0 : null, safe = null, ahead = a.fixedCosts - a.armCosts;                        // worst case: ahead from month `even`, up to and including month `safe`
+    const life = walk(Infinity, n, (k, s) => { ahead = Math.max(ahead, s); if (even === null) { if (s >= -1e-6) even = k; } else if (safe === null && s < -1e-6) safe = k - 1; });
+    const worst = walk(Infinity, a.hold), guess = walk(a.guess, a.hold), same = walk(a.start, a.hold);
+    const tip = a.hold <= a.lock || worst.saves >= 0 ? null : highest(r => walk(r, a.hold).saves >= 0);
+    return { payFixed, payStart: pay(a.loan, a.start, n), worst, guess, same, peak: life.top, peakAt: life.topAt, peakRate: life.high, even, safe, ahead, tip, balFixed: bal(a.loan, a.fixedRate, n, a.hold) };
+  };
+  const pmiEnd = a => {
+    const p = pay(a.loan, a.rate, a.term), i = a.rate / 1200, mid = Math.ceil(a.term / 2) + 1;   // the law: the first of the month after the midpoint, so payment 180 of 360 is the last charged
+    if (a.loan <= .8 * a.value + 1e-6) return { pay: p, none: true, ask: 0, askExtra: 0, auto: 0, mid, balNow: bal(a.loan, a.rate, a.term, a.paid), saves: 0, lump: 0, months: a.term };
+    let ask = null, auto = mid, askExtra = null, b = a.loan, k = 0, balNow = a.loan;
+    for (let m = 1; m <= a.term && ask === null; m++) if (bal(a.loan, a.rate, a.term, m) <= .8 * a.value + 1e-6) ask = m;
+    for (let m = 1; m <= mid; m++) if (bal(a.loan, a.rate, a.term, m) <= .78 * a.value + 1e-6) { auto = m; break; }
+    while (b > .005) { const cut = Math.min(b, p - b * i + a.extra); b -= cut; k++; if (askExtra === null && b <= .8 * a.value + 1e-6) askExtra = k; if (k === a.paid) balNow = b; }
+    if (a.paid >= k) balNow = 0;
+    askExtra = Math.min(askExtra, ask); auto = Math.min(auto, k); const first = Math.min(askExtra, auto);   // nothing to charge once it's paid off
+    return { pay: p, none: false, ask, askExtra, auto, mid, balNow, saves: askExtra < auto ? a.pmi * (auto - askExtra) : 0, total: a.pmi * (auto - 1),   // charged with payments 1..auto-1, as in buy()
+      lump: Math.max(0, balNow - .8 * a.value), months: k, first };
+  };
+  const fhaConv = a => {
+    const f = fha({ price: a.price, downPct: a.downPct, rate: a.fhaRate, term: a.term, tax: 0, ins: 0, hoa: 0, financed: true }), base = f.base, n = a.term, H = Math.min(a.hold, n);
+    const mipBy = [0]; for (let k = 0; k < n; k++) mipBy.push(mipBy[k] + (k < f.months ? f.years[Math.floor(k / 12)] : 0));
+    const last = r => { const e = pmiEnd({ value: a.price, loan: base, rate: r, term: n, extra: 0, pmi: 0, paid: 0 }); return e.none ? 0 : (a.ask ? Math.min(e.ask, e.auto) : e.auto); };   // payments with PMI, counted as on the mortgage page (buy())
+    const charged = last(a.convRate), pmi = charged ? base * a.pmiRate / 1200 : 0;
+    const fhaCost = m => f.upfront + interest(f.loan, a.fhaRate, n, m) + mipBy[m], convCost = (m, r = a.convRate) => interest(base, r, n, m) + base * a.pmiRate / 1200 * Math.min(m, r === a.convRate ? charged : last(r));
+    const spans = []; let from = null;
+    for (let m = 1; m <= n; m++) { const cheaper = fhaCost(m) < convCost(m) - 1e-6; if (cheaper && from === null) from = m; if (!cheaper && from !== null) { spans.push([from, m - 1]); from = null; } }
+    if (from !== null) spans.push([from, n]);
+    const pi = pay(base, a.convRate, n), k = Math.min(H, charged);
+    return { base, ltv: f.ltv, fhaLoan: f.loan, upfront: f.upfront, mipPct: f.pct, mipMonths: f.months, above: f.above, limit: FHA_LIMIT, fhaPi: f.pi, mip: f.monthly, fhaPay: f.pi + f.monthly,
+      convPi: pi, pmi, pmiMonths: charged, convPay: pi + pmi, fhaCost: fhaCost(H), convCost: convCost(H), fhaMi: f.upfront + mipBy[H], convMi: pmi * k, fhaOwed: bal(f.loan, a.fhaRate, n, H), convOwed: bal(base, a.convRate, n, H),
+      saves: convCost(H) - fhaCost(H), spans, pmiTie: k ? (fhaCost(H) - interest(base, a.convRate, n, H)) / (base * k / 1200) : null, convTie: highest(r => convCost(H, r) <= fhaCost(H)) };
+  };
+  const ALIVE = {
+    all: [86982, 86090, 85141, 84133, 83063, 81918, 80708, 79429, 78082, 76668, 75173, 73584, 71897, 70090, 68157, 66086, 63917, 61524, 58997, 56274, 53397, 50322, 47121, 43776, 40341, 36781, 33138, 29462, 25811, 22248, 18837, 15640, 12710, 10093, 7817, 5895, 4320, 3072, 2116],
+    men: [83788, 82723, 81595, 80401, 79140, 77796, 76382, 74893, 73331, 71702, 69991, 68187, 66290, 64291, 62175, 59946, 57635, 55115, 52469, 49640, 46696, 43569, 40370, 37049, 33693, 30314, 26902, 23510, 20201, 17036, 14076, 11373, 8968, 6890, 5146, 3731, 2621, 1782, 1170],
+    women: [90289, 89574, 88809, 87990, 87113, 86169, 85163, 84094, 82959, 81759, 80480, 79102, 77620, 76003, 74249, 72336, 70308, 68039, 65626, 63001, 60181, 57143, 53924, 50535, 46986, 43254, 39375, 35397, 31379, 27387, 23494, 19775, 16302, 13135, 10326, 7904, 5880, 4243, 2966] };
+  const LEFT100 = { all: 2.225, men: 2.025, women: 2.279 };
+  const ssFull = born => born >= 1960 ? 804 : born >= 1955 ? 792 + 2 * (born - 1954) : 792;
+  const ssShare = (m, full) => m >= full ? 1 + (Math.min(m, 840) - full) / 150 : 1 - Math.min(full - m, 36) / 180 - Math.max(full - m - 36, 0) / 240;
+  const ssAlive = (m, who) => { const t = ALIVE[who], y = (m - 744) / 12, k = Math.floor(y); return y > 38 ? null : (k === 38 ? t[38] : t[k] + (t[k + 1] - t[k]) * (y - k)) / t[0]; };
+  const claim = a => {
+    const fra = ssFull(a.born), g = 1 + a.earn / 1200, pays = m => a.full * ssShare(m, fra);
+    const total = (m, end) => { const n = Math.max(0, end - m); return pays(m) * (a.earn ? (Math.pow(g, n) - 1) / (g - 1) : n); };       // payments grown to `end`
+    let even = null; for (let t = a.later + 1; t <= 1320 && even === null; t++) if (total(a.later, t) >= total(a.first, t) - 1e-6) even = t;
+    const end = Math.round(a.live * 12), months = []; for (let m = a.first; m <= 840; m++) months.push(m);
+    const best = months.reduce((b, m) => total(m, end) > total(b, end) + 1e-6 ? m : b, a.first);
+    const worth = m => { let s = 0; for (let k = m; k < 1200; k++) s += ssAlive(k + 1, a.who) * Math.pow(g, 744 - k);   // nothing is paid for the month of death
+       return pays(m) * (s + ssAlive(1200, a.who) * (LEFT100[a.who] * 12 - .5) * Math.pow(g, -456)); };
+    const reach = even !== null && even <= 1200 ? ssAlive(even, a.who) / ssAlive(a.first, a.who) : null;
+    const line = m => { const o = []; for (let t = 744; t <= 1200; t += 12) o.push(total(m, t)); return o; };
+    return { fra, payFirst: pays(a.first), payLater: pays(a.later), even, chance: reach, gap: total(a.later, end) - total(a.first, end), totalFirst: total(a.first, end), totalLater: total(a.later, end),
+      best, bestTotal: total(best, end), average: [62, 63, 64, 65, 66, 67, 68, 69, 70].map(y => worth(y * 12)), lineFirst: line(a.first), lineLater: line(a.later) };
+  };
+  return { claim, ssFull, ssShare, ssAlive, fhaConv, arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, mipMonths, fhaMip, fha, vaFee, va, points, fitsFha, rentbuy, rentorbuy, sellrent };
+})();
+const $ = id => document.getElementById(id);
+const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
+const rate = x => x.toFixed(3).replace(/0$/, '') + '%';                        // offers come in eighths, so 6.125 must not become 6.12
+const pct = x => rate(Math.floor(x * 1000 + 1e-6) / 1000);                      // round down: never overstate a rate that works
+const span = m => { const y = Math.floor(m / 12), r = m % 12, p = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  return y ? p(y, 'year') + (r ? ' ' + p(r, 'month') : '') : p(r, 'month'); };
+function read() {
+  const v = {}; let bad = null;
+  document.querySelectorAll('input[type=number]:not([data-own])').forEach(i => {
+    const x = i.valueAsNumber, no = !Number.isFinite(x) || x < +i.min || x > +i.max || (i.step === '1' && !Number.isInteger(x));
+    i.setAttribute('aria-invalid', String(no)); if (no && !bad) bad = i; v[i.id] = x;
+  });
+  $('error').textContent = bad ? 'Check "' + bad.labels[0].querySelector('span').textContent + '": enter ' + (bad.step === '1' ? 'a whole number' : 'a number') + ' from ' +
+    (+bad.min).toLocaleString('en-US') + ' to ' + (+bad.max).toLocaleString('en-US') + '.' : '';
+  $('results').hidden = !!bad;
+  return bad ? null : v;
+}
+function finite(r) {
+  const ok = x => typeof x === 'string' ? true : typeof x === 'number' ? Number.isFinite(x) : x === null || Object.values(x).every(ok), good = ok(r);
+  if (!good) { $('error').textContent = "We can't calculate these numbers. Check your entries."; $('results').hidden = true; window.result = null; }
+  return good;
+}
+function carry(loan) { const h = ['bal', 'rate', 'left'].filter(k => Number.isFinite(loan[k])).map(k => k + '=' + +loan[k].toFixed(3)).join('&');
+  document.querySelectorAll('a.carry').forEach(x => { x.href = x.getAttribute('href').split('#')[0] + '#' + h; }); }
+const FIELDS = 'main input[type=number][id], main select[id], main input[type=checkbox][id]';
+function arrive(given) { new URLSearchParams(given || location.hash.slice(1)).forEach((x, k) => { if (window.needRow) window.needRow(k); const i = /^[A-Za-z][\w-]*$/.test(k) && document.getElementById(k), n = Number(x);
+  if (!i || x === '' || !i.matches(FIELDS)) return;
+  const ok = i.type === 'checkbox' ? x === '0' || x === '1' : i.tagName === 'SELECT' ? [...i.options].some(o => o.value === x) : n >= +i.min && n <= +i.max && (i.step !== '1' || Number.isInteger(n));
+  if (!ok) return;
+  if (i.type === 'checkbox') i.checked = x === '1'; else i.value = i.tagName === 'SELECT' ? x : n;
+  i.dispatchEvent(new Event('input', { bubbles: true })); }); }
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('plainsum.' + k)) ?? d; } catch (e) { return d; } },
+  put: (k, v) => { try { localStorage.setItem('plainsum.' + k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+const page = () => location.pathname.split('/').pop() || 'index.html';
+function changed() {
+  return [...document.querySelectorAll(FIELDS)].filter(i => !i.parentElement.closest('[hidden]'))      // a field that is itself hidden behind buttons (the mortgage term) counts
+    .map(i => [i.id, i.type === 'checkbox' ? (i.checked ? '1' : '0') : i.value, i.type === 'checkbox' ? i.checked !== i.defaultChecked
+      : i.tagName === 'SELECT' ? i.value !== ([...i.options].find(o => o.defaultSelected) || i.options[0] || {}).value : i.value !== i.defaultValue])
+    .filter(([, v, c]) => c && v !== '').map(([k, v]) => [k, v]);
+}
+function headline() {   // the page's answer as the reader sees it, with its label: "Monthly payment $2,942"
+  const t = $('total'), h = t && t.textContent.trim() ? t.closest('.head') || t : $('results').querySelector('.big,.head,.answer');
+  const all = h ? h.textContent.trim().replace(/\s+/g, ' ') : '', first = all.split(/(?<=\.)\s?(?=[A-Z])/)[0].replace(/\.$/, '');
+  return first.length > 170 ? first.slice(0, 168) + '…' : first;
+}
+const METRICS = {'social-security-break-even-calculator': [['Waiting pays more from age', 'even', 'low', 'months'], ['Early claim pays', 'payFirst', 'high', 'mo'], ['Later claim pays', 'payLater', 'high', 'mo'], ['At that age, waiting is ahead by', 'gap', 'high', '$', 'At that age, claiming early is ahead by']]};
+const NEUTRAL = ['fha-vs-conventional-calculator', 'sell-or-rent-out-calculator', 'social-security-break-even-calculator', 'rap-student-loan-calculator', 'rent-or-buy-calculator', 'va-disability-calculator',
+  'heloc-vs-cash-out', 'mortgage-recast-calculator', 'arm-vs-fixed-mortgage-calculator'], STAY = ['hold', 'keep', 'stay', 'years'];   // nor is a shorter stay a cheaper loan
+const kMoney = x => (x < 0 ? '−$' : '$') + Math.abs(Math.round(x)).toLocaleString('en-US');
+const kSpan = m => { m = Math.round(m); const y = Math.floor(m / 12), r = m % 12; return [y && y + ' yr', r && r + ' mo'].filter(Boolean).join(' ') || '0 mo'; };
+const kFmt = (u, x) => u === 'mo' ? kMoney(x) + '/mo' : u === '$' ? kMoney(x) : u === 'months' ? kSpan(x) : u === 'years' ? x + ' yr' : x + '%';
+const kGap = (u, d) => u === 'mo' ? kMoney(d) + '/mo' : u === '$' ? kMoney(d) : u === 'months' ? kSpan(d) : u === 'years' ? d + ' yr' : d + ' pts';
+const kLow = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;                   // "FHA monthly" keeps its capitals
+const kNone = k => k === 'even' ? (page().startsWith('social') ? 'Not by 110' : 'Never') : k === 'same' ? 'None' : '—';
+function compare(a) {   // a: saved scenarios, newest first. Ranked pages mark the best value of each figure; every page says plainly what differs.
+  const id = page().replace('.html', ''), shape = x => JSON.stringify(x.f.filter(([k]) => STAY.includes(k))), neutral = NEUTRAL.includes(id) || new Set(a.map(shape)).size > 1, num = (x, k) => x.m && Number.isFinite(x.m[k]) ? x.m[k] : null;
+  const ms = a.length < 2 ? [] : (METRICS[id] || []).filter(([, k]) => a.some(x => num(x, k) !== null));
+  const worth = (x, [, k, b]) => num(x, k) ?? (b === 'low' ? Infinity : -Infinity), near = (p, q) => p === q || Math.abs(p - q) < .5;
+  const best = Object.fromEntries(ms.map(m => [m[1], Math[m[2] === 'low' ? 'min' : 'max'](...a.map(x => worth(x, m)))]));
+  const diff = ms.filter(m => a.some(x => !near(worth(x, m), best[m[1]]))), key = diff[0];       // the first figure that isn't the same in every scenario
+  const win = key && a.find(x => worth(x, key) === best[key[1]]), lose = key && a.reduce((p, x) => Math.abs(worth(x, key) - best[key[1]]) > Math.abs(worth(p, key) - best[key[1]]) ? x : p, win);
+  let sum = '';
+  if (a.length > 1 && !diff.length) sum = !a[0].s || new Set(a.map(x => x.s)).size > 1 ? '' : '<p class="kwin">Your saved scenarios give the same answer.</p>';
+  else if (neutral && a.length > 1 && (a.length > 2 || a[0].head !== a[1].head)) sum = a.length > 2 ? '' : `<p class="kwin"><b>${a[1].name}</b>: ${a[1].head}.<br><b>${a[0].name}</b>: ${a[0].head}.</p>`;
+  else if (key && key[4] && a.length === 2) {      // a figure that can point either way is said for each, never as "higher"
+    const say = x => { const v = num(x, key[1]); return v === null ? kNone(key[1]) : `${kLow(v < 0 ? key[4] : key[0])} ${kFmt(key[3], Math.abs(v))}`; };
+    sum = `<p class="kwin"><b>${a[1].name}</b>: ${say(a[1])}.<br><b>${a[0].name}</b>: ${say(a[0])}.</p>`; }
+  else if (key) {
+    const word = (u, d) => u === 'months' || u === 'years' ? (d < 0 ? 'sooner' : 'later') : d < 0 ? 'lower' : 'higher';
+    const parts = diff.filter(([, k]) => num(win, k) !== null && num(lose, k) !== null && !near(num(win, k), num(lose, k))).slice(0, 2)
+      .map(([l, k, , u]) => { const d = num(win, k) - num(lose, k); return `${kLow(l)} <b>${kGap(u, Math.round(Math.abs(d) * 100) / 100)} ${word(u, d)}</b>`; });
+    sum = parts.length ? `<p class="kwin"><b>${win.name}</b> compared with <b>${lose.name}</b>: ${parts.join(', ')}.</p>` : ''; }
+  return { sum, cards: a.map(x => `<li class="kcard${!neutral && key && worth(x, key) === best[key[1]] ? ' kwinner' : ''}"><div class="kname"><button type="button" class="kload" data-at="${x.at}">${x.name}</button>` +
+    `<button type="button" class="kdel" data-at="${x.at}" aria-label="Remove ${x.name.replace(/"/g, '')}">×</button></div>` +
+    (neutral || !ms.length ? `<p class="khead">${x.head}</p>` : '') +
+    (ms.length ? '<dl>' + ms.map(m => { const [l, k, b, u, minus] = m, v = num(x, k), turn = minus && v < 0;
+      const tag = neutral || v === null || !diff.includes(m) ? '' : near(v, best[k]) ? ' <span class="kbest">Best</span>' : ` <span class="koff">${kGap(u, Math.round(Math.abs(v - best[k]) * 100) / 100)} ${b === 'low' ? 'more' : 'less'}</span>`;
+      return `<div><dt>${turn ? minus : l}</dt><dd>${v === null ? kNone(k) : kFmt(u, Math.round((turn ? -v : v) * 100) / 100)}${tag}</dd></div>`; }).join('') + '</dl>' : '') + '</li>').join('') };
+}
+const kEsc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function named(a) {
+  if (a.length < 2) return a;
+  const field = k => $(k) || $(k.replace(/\d+$/, '1')), drawn = k => !!$(k), name = k => { const l = label(field(k)).replace(/[,(].*$/, '').trim(); return drawn(k) ? l : l.replace(/1$/, k.match(/\d+$/)[0]); };
+  const val = (x, k) => { const h = x.f.find(([j]) => j === k); if (h) return h[1]; const i = field(k); return i.type === 'checkbox' ? (i.defaultChecked ? '1' : '0')
+      : i.tagName === 'SELECT' ? (drawn(k) && [...i.options].find(o => o.defaultSelected) || i.options[0] || {}).value : i.defaultValue; };
+  const keys = [...new Set(a.flatMap(x => x.f.map(([k]) => k)))].filter(k => field(k) && new Set(a.map(x => val(x, k))).size > 1);
+  const seen = new Set(), use = keys.filter(k => { const l = name(k); if (seen.has(l)) return false; seen.add(l); return true; }).slice(0, 3);
+  if (!use.length) return a;
+  const show = (k, v) => { const i = field(k), sh = i.parentElement.classList.contains('f') && i.parentElement.querySelector('.shown'), t = sh ? sh.textContent : '';
+    if (i.tagName === 'SELECT') { const o = [...i.options].find(o => o.value === v); return o ? o.textContent : v; }
+    if (i.type === 'checkbox') return v === '1' ? 'yes' : 'no';
+    return t.startsWith('$') ? '$' + (+v).toLocaleString('en-US', { maximumFractionDigits: 2 }) : t.endsWith('%') ? +(+v).toFixed(3) + '%' : v; };
+  return a.map(x => ({ ...x, name: kEsc(use.map(k => name(k) + ' ' + show(k, val(x, k))).join(' · ')) }));
+}
+function label(i) { const l = i.labels && i.labels[0]; return l ? (l.querySelector('span') || l).textContent.trim() : i.getAttribute('aria-label') || i.id; }
+let later = () => {};   // draws the saved scenarios once the page has written its figures, so names keep their $ and %
+function share() {
+  const res = $('results'); if (!res || $('share')) return;
+  const bar = document.createElement('div'); bar.className = 'keep';
+  bar.innerHTML = '<button type="button" id="keepSave" class="share primary">Save to compare</button><button type="button" id="share" class="share">Copy link</button>' +
+    '<button type="button" id="keepFav" class="share" aria-pressed="false">☆ Favourite</button><p class="share-note" role="status"></p>' +
+    '<div id="kept" hidden><p class="kept-h">Saved on this device <span>(nothing is sent)</span></p><div class="ksum"></div><ul class="kcards"></ul></div>';
+  res.append(bar);
+  const note = bar.querySelector('.share-note'), key = 'saved.' + page(), fav = $('keepFav');
+  const draw = () => { let a = store.get(key, []); const box = $('kept'); box.hidden = !a.length;
+    a = named(a); const c = compare(a); box.querySelector('.ksum').innerHTML = a.length > 1 ? c.sum : ''; box.querySelector('.kcards').innerHTML = c.cards;
+    const on = store.get('favs', []).includes(page()); fav.setAttribute('aria-pressed', on); fav.textContent = (on ? '★' : '☆') + ' Favourite'; };
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  $('keepSave').addEventListener('click', () => { if (res.hidden || !window.result) { note.textContent = 'Fix the highlighted number first.'; return; }
+    const f = changed(), seen = new Set(), name = esc(f.map(([k, v]) => { const i = $(k), l = label(i).replace(/[,(].*$/, '').trim(); if (seen.has(l)) return ''; seen.add(l);
+      const sh = i.parentElement.classList.contains('f') && i.parentElement.querySelector('.shown');   // "$440,000" as shown, not 440000
+      return l + ' ' + (i.tagName === 'SELECT' ? i.selectedOptions[0].textContent : i.type === 'checkbox' ? (i.checked ? 'on' : 'off') : sh && sh.textContent || v); }).filter(Boolean).slice(0, 2).join(' · ') || 'Example numbers');
+    const a = store.get(key, []); const m = Object.fromEntries((METRICS[page().replace('.html', '')] || []).map(([, k]) => [k, window.result[k]]).filter(([, v]) => Number.isFinite(v)));
+    const all = res.cloneNode(true); all.querySelectorAll('.keep').forEach(k => k.remove());
+    a.unshift({ at: Date.now(), name, head: esc(headline()), f, m, s: [...all.textContent].reduce((h, c) => (h * 31 + c.codePointAt(0)) | 0, 7) || 1 });   // s: a fingerprint of the whole answer 
+    note.textContent = store.put(key, a.slice(0, 8)) ? (a.length > 8 ? 'Saved. Eight fit here, so the oldest was removed.' : 'Saved on this device. Change a number and save again to compare.') : "This browser won't let us save (private mode?)."; draw(); });
+  $('kept').addEventListener('click', e => { const at = +e.target.dataset.at; if (!at) return; const a = store.get(key, []);
+    if (e.target.classList.contains('kdel')) { store.put(key, a.filter(x => x.at !== at)); draw(); ($('kept').querySelector('.kdel') || $('keepSave')).focus(); return; }
+    const x = a.find(y => y.at === at); if (!x) return;
+    document.querySelectorAll(FIELDS).forEach(i => { if (i.type === 'checkbox') i.checked = i.defaultChecked; else if (i.tagName === 'SELECT') i.value = ([...i.options].find(o => o.defaultSelected) || i.options[0]).value; else i.value = i.defaultValue; });
+    arrive(x.f); document.querySelector(FIELDS).dispatchEvent(new Event('input', { bubbles: true })); note.textContent = 'Loaded: ' + x.name.replace(/&amp;/g, '&'); });   // arrive() checks each value; nothing goes in the address bar
+  fav.addEventListener('click', () => { const a = store.get('favs', []), k = a.indexOf(page()); k < 0 ? a.push(page()) : a.splice(k, 1); store.put('favs', a); draw(); });
+  $('share').addEventListener('click', async () => {
+    const h = changed().map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&'), url = location.href.split('#')[0] + (h ? '#' + h : '');
+    try { await navigator.clipboard.writeText(url); note.textContent = 'Link copied. It holds the numbers you entered, so share it only with people you choose.'; }
+    catch (e) { note.textContent = url; }
+  });
+  later = draw;
+  if (!document.getElementById('share-css')) { const st = document.createElement('style'); st.id = 'share-css';
+    st.textContent = '.keep{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0 0}.share{min-height:44px;padding:.55rem 1.1rem;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}' +
+      '.share:hover{background:rgba(127,127,127,.12)}.share.primary{background:var(--deep,#1f5c45);color:#fff;border-color:var(--deep,#1f5c45)}.share-note{flex-basis:100%;font-size:.9rem;margin:.2rem 0 0;overflow-wrap:anywhere}' +
+      '#kept{flex-basis:100%}.kept-h{font-weight:700;margin:.6rem 0 .2rem}.kept-h span{font-weight:400;opacity:.75}.kwin{margin:.3rem 0 .7rem;line-height:1.45;padding:.7rem .9rem;border-radius:14px;background:var(--gaintint,#e6f2ec);border-left:4px solid var(--deep,#1f5c45)}.kcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem}' +
+      '.kcard{background:#fff;color:var(--ink,#1d2321);border:1px solid var(--rule,#e5e1d8);border-radius:14px;padding:.2rem .9rem .7rem}.kcard.kwinner{border:2px solid var(--deep,#1f5c45)}.kname{display:flex;justify-content:space-between;align-items:center;gap:.4rem}.kcard dl{margin:0}.kcard dl div{display:flex;justify-content:space-between;gap:.6rem;padding:.2rem 0;border-top:1px solid rgba(127,127,127,.2);flex-wrap:wrap}' +
+      '.kcard dt{font-size:.88rem;opacity:.8}.kcard dd{margin:0;font-weight:700;text-align:right}.kbest{display:inline-block;font-size:.75rem;padding:0 .45rem;border-radius:99px;background:var(--gaintint,#e6f2ec);color:var(--gain,#17754f)}.kbest{white-space:nowrap}.kcard dl div{align-items:baseline;gap:.8rem}.kcard dd{flex:none;max-width:60%}.koff{display:block;font-size:.8rem;font-weight:400;opacity:.8}.khead{margin:.2rem 0 0}.kload{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-align:left;min-height:44px;cursor:pointer}.kdel{background:none;border:0;color:inherit;font-size:1.2rem;min-width:44px;min-height:44px;cursor:pointer}';
+    document.head.append(st); }
+}
+function written() {
+  const all = [...document.querySelectorAll('label > input[type=number]')].filter(i => !i.closest('.f') && /\((\$|%)( [a-z' ]+)?\)/.test(i.labels[0].textContent));
+  all.forEach(i => { const f = document.createElement('span'); f.className = 'f'; i.before(f); f.append(i);
+    const s = document.createElement('span'); s.className = 'shown'; s.setAttribute('aria-hidden', 'true'); f.append(s); });
+  return () => all.forEach(i => { const x = i.valueAsNumber, money = i.labels[0].textContent.includes('($');
+    i.nextElementSibling.textContent = !Number.isFinite(x) ? '' : money ? '$' + x.toLocaleString('en-US', { maximumFractionDigits: 2 }) : +x.toFixed(3) + '%'; });
+}
+function start(render, arrived = () => {}) {
+  const shown = written(); document.addEventListener('input', shown); addEventListener('pageshow', shown); shown();
+  const take = () => { arrive(); if (location.hash) arrived(); }, draw = sumBar();
+  take(); share(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
+  document.addEventListener('input', draw);   // runs after the page's own handler, so the bar shows the new answer
+  addEventListener('hashchange', () => { take(); render(); draw(); }); addEventListener('pageshow', () => { render(); draw(); }); render(); queueMicrotask(() => later());
+  addEventListener('wheel', () => { const i = document.activeElement; if (i && i.type === 'number' && i.matches(':hover')) i.blur(); }, { passive: true });
+}
+function sumBar() {
+  const res = $('results'); if (!res || $('peek')) return () => {};
+  const a = document.createElement('a'); a.id = 'sumBar'; a.href = '#results'; a.hidden = true; (document.querySelector('main') || document.body).append(a);   // inside the landmark (axe region)
+  const draw = () => {
+    const head = res.querySelector('.big') || res.querySelector('.answer p') || res.querySelector('.answer');
+    a.textContent = head ? head.textContent.trim().split(/(?<=\.)\s/)[0] : '';   // the first sentence
+    a.hidden = res.hidden || !a.textContent || innerWidth >= 900 || res.getBoundingClientRect().top < innerHeight - 70; };
+  addEventListener('scroll', () => draw(), { passive: true }); addEventListener('resize', () => draw());
+  return draw;
+}
+const opts = (id, list, pick) => { $(id).innerHTML = list.map(([v, t]) => `<option value="${v}"${v === pick ? ' selected' : ''}>${t}</option>`).join(''); };
+const ages = [62, 63, 64, 65, 66, 67, 68, 69, 70], extra = Array.from({ length: 12 }, (_, k) => [k, k ? k + (k === 1 ? ' month' : ' months') : 'None']);
+opts('first', ages.slice(0, 8).map(y => [y, 'Age ' + y]), 62); opts('later', ages.slice(1).map(y => [y, 'Age ' + y]), 70); opts('firstMonths', extra, 0); opts('laterMonths', extra, 0);
+const show = () => document.querySelectorAll('.f').forEach(f => { const i = f.querySelector('input'), x = i.valueAsNumber;
+  f.querySelector('.shown').textContent = !Number.isFinite(x) ? '' : i.id === 'earn' ? +x.toFixed(3) + '%' : i.id === 'full' ? '$' + x.toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(x); });
+document.addEventListener('input', () => document.body.classList.add('used'));
+const age = m => Math.floor(m / 12) + (m % 12 ? ' and ' + m % 12 + (m % 12 === 1 ? ' month' : ' months') : ''), short = m => Math.floor(m / 12) + (m % 12 ? ' yr ' + m % 12 + ' mo' : '');
+const draw = (r, a) => {
+  const W = Math.max(280, $('chart').clientWidth || 560), H = 220, L = 58, R = 14, T = 12, B = 24, N = r.lineFirst.length - 1, hi = Math.max(...r.lineFirst, ...r.lineLater), x = k => L + (W - L - R) * k / N, y = v => T + (H - T - B) * (1 - v / hi);
+  const path = l => l.map((v, k) => (k ? 'L' : 'M') + x(k).toFixed(1) + ' ' + y(v).toFixed(1)).join(''), money = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'm' : '$' + Math.round(v / 1000) + 'k', at = r.even && r.even <= 1200 ? (r.even - 744) / 12 : null;
+  $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}"><line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".35"/>` +
+    `<path d="${path(r.lineFirst)}" fill="none" stroke="var(--c2,#f08a4b)" stroke-width="2.5" stroke-dasharray="6 4"/><path d="${path(r.lineLater)}" fill="none" stroke="currentColor" stroke-width="2.5"/>` +
+    (at === null ? '' : `<line x1="${x(at)}" x2="${x(at)}" y1="${T}" y2="${H - B}" stroke="currentColor" stroke-dasharray="3 3" opacity=".7"/>`) +
+    [62, 70, 80, 90, 100].map(t => `<text x="${x(t - 62)}" y="${H - 6}" text-anchor="${t === 100 ? 'end' : 'middle'}">${t}</text>`).join('') +
+    `<text x="${L - 6}" y="${y(hi) + 4}" text-anchor="end">${money(hi)}</text><text x="${L - 6}" y="${y(0) + 4}" text-anchor="end">$0</text></svg>`;
+};
+start(() => {
+  show(); const v = read(); if (!v) $('error').textContent = $('error').textContent.replace('from 1,957 to 2,009.', 'from 1957 to 2009. ' + ($('born').valueAsNumber < 1957 ? 'If you were born before 1957, you are already 70 or about to be: waiting longer adds nothing.' : '')); $('peekWhen').textContent = 'Check inputs'; $('peekLabel').textContent = ''; $('bornHint').textContent = ''; if (!v) { window.result = null; return; }
+  const a = { born: v.born, full: v.full, first: +$('first').value * 12 + +$('firstMonths').value, later: +$('later').value * 12 + +$('laterMonths').value, live: v.live, earn: v.earn, who: $('who').value };
+  $('bornHint').textContent = `Full retirement age: ${age(Refi.ssFull(a.born))}.`;
+  $('firstHint').textContent = a.first === 744 ? 'Most people can start only the month after they turn 62: add 1 month below.' : '';
+  const stop = t => { $('error').textContent = t; $('results').hidden = true; window.result = null; };
+  if (a.later > 840) return stop('Waiting past 70 adds nothing. Set the later claim to 70 or earlier.');
+  if (a.later <= a.first) return stop('The later claiming age must be after the early one.');
+  const r = Refi.claim(a); window.result = r; if (!finite(r)) return;
+  $('headLabel').textContent = r.even ? 'Waiting pays more from age' : "Waiting doesn't pay more by age"; $('total').textContent = r.even ? age(r.even) : '110';
+  $('peekLabel').textContent = r.even ? 'Waiting pays more from' : "Waiting doesn't pay more by"; $('peekWhen').textContent = r.even ? short(r.even) : '110';
+  $('firstLabel').textContent = 'From ' + short(a.first); $('firstAt').innerHTML = `${usd(r.payFirst)}<br> <small>a month</small>`;
+  $('laterLabel').textContent = 'From ' + short(a.later); $('laterAt').innerHTML = `${usd(r.payLater)}<br> <small>a month</small>`;
+  const same = Math.abs(r.gap) < .5; $('liveLabel').textContent = 'If you live to ' + a.live; $('gapAt').innerHTML = same ? 'Same<br> <small>either way</small>' : `${usd(Math.abs(r.gap))}<br> <small>${r.gap > 0 ? 'more by waiting' : 'more by claiming early'}</small>`;
+  const who = { all: 'people', men: 'men', women: 'women' }[a.who];
+  $('say').textContent = (r.even ? `Claiming at ${age(a.first)} pays ${usd(r.payFirst)} a month from the start. Waiting until ${age(a.later)} pays ${usd(r.payLater)}, and its total catches up at age ${age(r.even)}. ` : `Waiting until ${age(a.later)} doesn't catch up by age 110. `) +
+    (r.chance === null ? (r.even ? 'Very few people live that long.' : '') : `About ${Math.round(r.chance * 100)} in 100 ${who} alive at ${age(a.first)} live that long.`);
+  $('legend').textContent = `Total paid by each age, with claims at ${age(a.first)} (dashed) and ${age(a.later)} (solid):`;
+  draw(r, a); window.onresize = () => window.result && draw(r, a);
+  $('bestNote').textContent = `If you live to ${a.live}, claiming at ${age(r.best)} pays the most in total${a.first < 840 ? ` of any month from ${age(a.first)} to 70` : ''}: ${usd(r.bestTotal)}${a.earn ? ' by then, with what it earned' : ''}.`;
+  const youngest = new Date().getFullYear() - a.born - 1; $('pastNote').textContent = a.first < youngest * 12 ? `Someone born in ${a.born} is already past ${age(a.first)}. Pick your present age as the early claim.` : '';
+});
+</script></body></html>

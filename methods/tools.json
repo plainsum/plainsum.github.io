@@ -4,7 +4,7 @@
  "tools": [
   {
    "name": "plainsum_mortgage_payment",
-   "description": "What is my monthly mortgage payment with tax, insurance, PMI and HOA? Standard amortization: payment = L\u00b7i / (1 \u2212 (1+i)^\u2212n), i = rate/1200. PMI follows the Homeowners Protection Act dates. Returns: pi: principal and interest a month (USD); total: full monthly payment (USD); pmi: PMI a month (USD); auto: month PMI ends by itself (balance scheduled to reach 78% of original value, or the loan's midpoint); ask: month the owner can ask to cancel PMI (balance reaches 80% of original value); interest: total interest paid (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.buy); method card https://plainsum.github.io/methods/mortgage-payment.json.",
+   "description": "What is my monthly mortgage payment with tax, insurance, PMI and HOA? Standard amortization: payment = L\u00b7i / (1 \u2212 (1+i)^\u2212n), i = rate/1200. PMI follows the Homeowners Protection Act dates. Returns: pi: principal and interest a month (USD); total: full monthly payment (USD); pmi: PMI a month (USD); auto: month PMI ends by itself (balance scheduled to reach 78% of original value, or the loan's midpoint); ask: month the owner can ask to cancel PMI (balance reaches 80% of original value); interest: total interest paid (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.buy(inputs)); method card https://plainsum.github.io/methods/mortgage-payment.json.",
    "input_schema": {
     "type": "object",
     "properties": {
@@ -93,7 +93,7 @@
   },
   {
    "name": "plainsum_refinance_break_even",
-   "description": "Should I refinance? Both loans amortized month by month; costs compared as interest and fees paid over the holding period, plus the simple costs/saving rule. Returns: payNow: payment now (USD a month); payNew: new payment (USD a month); drop: monthly saving (USD); simple: simple break-even: months for the saving to repay the costs; even: month when the refinance's total cost (interest, insurance, costs) first falls below keeping the loan; lost: month when the longer new term makes it cost more again (null if never); target: highest new rate that still pays off over the holding period (percent; searched 0-30%, null if none). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.refi); method card https://plainsum.github.io/methods/refinance-break-even.json.",
+   "description": "Should I refinance? Both loans amortized month by month; costs compared as interest and fees paid over the holding period, plus the simple costs/saving rule. Returns: payNow: payment now (USD a month); payNew: new payment (USD a month); drop: monthly saving (USD); simple: simple break-even: months for the saving to repay the costs; even: month when the refinance's total cost (interest, insurance, costs) first falls below keeping the loan; lost: month when the longer new term makes it cost more again (null if never); target: highest new rate that still pays off over the holding period (percent; searched 0-30%, null if none). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.refi(inputs)); method card https://plainsum.github.io/methods/refinance-break-even.json.",
    "input_schema": {
     "type": "object",
     "properties": {
@@ -183,7 +183,7 @@
   },
   {
    "name": "plainsum_mortgage_recast",
-   "description": "Should I recast or pay extra with a lump sum? A recast re-amortizes the lower balance at the same rate and end date: the payment falls by the payment on the lump sum. Returns: payNow: payment now (USD a month); payRecast: payment after the recast (USD a month); payRefi: payment after refinancing (USD a month); recast: interest and fee over the holding period with a recast (USD); extra: interest with the lump sum paid and the old payment kept (USD); refi: interest and costs over the holding period if the lump sum is paid first and the rest refinanced (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.recast); method card https://plainsum.github.io/methods/mortgage-recast.json.",
+   "description": "Should I recast or pay extra with a lump sum? A recast re-amortizes the lower balance at the same rate and end date: the payment falls by the payment on the lump sum. Returns: payNow: payment now (USD a month); payRecast: payment after the recast (USD a month); payRefi: payment after refinancing (USD a month); recast: interest and fee over the holding period with a recast (USD); extra: interest with the lump sum paid and the old payment kept (USD); refi: interest and costs over the holding period if the lump sum is paid first and the rest refinanced (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.recast(inputs)); method card https://plainsum.github.io/methods/mortgage-recast.json.",
    "input_schema": {
     "type": "object",
     "properties": {
@@ -267,7 +267,7 @@
   },
   {
    "name": "plainsum_heloc_vs_cash_out",
-   "description": "HELOC or cash-out refinance: which costs less? Each option amortized month by month over the holding period. The HELOC is drawn in full on day one, is interest-only during the draw period, then amortizes; its rate is held constant (the page shows what a rise does). Returns: keep: HELOC path: interest on the first mortgage and the HELOC, plus fees, over the holding period (USD); fixed: home equity loan path: interest on the first mortgage and the loan, plus fees (USD); swap: cash-out refinance: interest on the one new loan, plus costs (USD); payKeep: monthly payments with the HELOC, first mortgage included (USD); payFixed: same with the home equity loan; paySwap: cash-out refinance payment; evenNew: cash-out rate at or below which the refinance would cost least (percent; searched 0-30%, null if none). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.equity); method card https://plainsum.github.io/methods/heloc-vs-cash-out.json.",
+   "description": "HELOC or cash-out refinance: which costs less? Each option amortized month by month over the holding period. The HELOC is drawn in full on day one, is interest-only during the draw period, then amortizes; its rate is held constant (the page shows what a rise does). Returns: keep: HELOC path: interest on the first mortgage and the HELOC, plus fees, over the holding period (USD); fixed: home equity loan path: interest on the first mortgage and the loan, plus fees (USD); swap: cash-out refinance: interest on the one new loan, plus costs (USD); payKeep: monthly payments with the HELOC, first mortgage included (USD); payFixed: same with the home equity loan; paySwap: cash-out refinance payment; evenNew: cash-out rate at or below which the refinance would cost least (percent; searched 0-30%, null if none). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.equity(inputs)); method card https://plainsum.github.io/methods/heloc-vs-cash-out.json.",
    "input_schema": {
     "type": "object",
     "properties": {
@@ -399,7 +399,7 @@
   },
   {
    "name": "plainsum_rent_or_buy",
-   "description": "Is buying better than renting? Month by month, both start with the same cash; whoever pays less invests the difference. The buyer sells at the end and pays off the loan. Returns: lead: buyer's wealth minus renter's after `stay` years (USD; positive favours buying); even: first year from which buying stays ahead through year 30 (or null); same: rent at which both come out equal (USD a month); cash: cash needed to buy (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.rentorbuy); method card https://plainsum.github.io/methods/rent-or-buy.json.",
+   "description": "Is buying better than renting? Month by month, both start with the same cash; whoever pays less invests the difference. The buyer sells at the end and pays off the loan. Returns: lead: buyer's wealth minus renter's after `stay` years (USD; positive favours buying); even: first year from which buying stays ahead through year 30 (or null); same: rent at which both come out equal (USD a month); cash: cash needed to buy (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.rentorbuy(inputs)); method card https://plainsum.github.io/methods/rent-or-buy.json.",
    "input_schema": {
     "type": "object",
     "properties": {
@@ -549,8 +549,270 @@
    }
   },
   {
+   "name": "plainsum_social_security_break_even",
+   "description": "What is the break-even age for Social Security? The full benefit loses 5/9 of 1% for each of the first 36 months before full retirement age and 5/12 of 1% for each month beyond, and gains 2/3 of 1% for each month after it up to 70. One payment a month is added from each claiming age; `even` is the first month the later total catches up. Odds come from CDC period life tables for 2024. Taxes, spouse and survivor benefits and the earnings test are not modeled. Returns: even: age in months by which the later claim has paid as much in total (null if not by 110); chance: share of people alive at the earlier claiming age who reach `even`; payFirst: monthly benefit from the earlier age (USD); payLater: monthly benefit from the later age (USD); gap: later claim's total minus the earlier claim's at age `live` (USD); best: claiming age in months, from `first` to 840, with the highest total at age `live`. Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.claim(inputs)); method card https://plainsum.github.io/methods/social-security-break-even.json.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "born": {
+      "type": "integer",
+      "description": "year of birth, 1957 or later (January 1: the year before) (year)",
+      "default": 1964,
+      "minimum": 1957,
+      "maximum": 2009
+     },
+     "full": {
+      "type": "number",
+      "description": "benefit at full retirement age, today's dollars (USD a month)",
+      "default": 2000,
+      "minimum": 1.0,
+      "maximum": 10000.0
+     },
+     "first": {
+      "type": "integer",
+      "description": "earlier claiming age (whole months of age)",
+      "default": 744,
+      "minimum": 744,
+      "maximum": 839
+     },
+     "later": {
+      "type": "integer",
+      "description": "later claiming age, after the earlier one (whole months of age)",
+      "default": 840,
+      "minimum": 745,
+      "maximum": 840
+     },
+     "live": {
+      "type": "integer",
+      "description": "age to compare totals at (years)",
+      "default": 85,
+      "minimum": 63,
+      "maximum": 110
+     },
+     "earn": {
+      "type": "number",
+      "description": "return on saved checks (percent a year above inflation)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 10.0
+     },
+     "who": {
+      "type": "string",
+      "description": "whose odds of living to use (text)",
+      "default": "all",
+      "enum": [
+       "all",
+       "men",
+       "women"
+      ]
+     }
+    },
+    "required": [
+     "born",
+     "full",
+     "first",
+     "later",
+     "live",
+     "earn",
+     "who"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "plainsum_sell_or_rent_out",
+   "description": "Should I sell my house or rent it out? Month by month. Sell now: the net proceeds are invested. Rent out: rent less costs and the loan payment goes into savings at the same return. Rental profit after interest and 27.5-year depreciation is taxed yearly; losses carry forward to the sale. At the sale, depreciation is taxed at the income rate up to 25% and the rest at the gains rate; the exclusion applies only to sales within 3 years of moving out. The $25,000 rental loss allowance, the 3.8% net investment income tax and losses on the sale are not modeled. Returns: lead: money from renting out and selling later minus money from selling now, after `years` (USD; positive favours renting out); same: rent now at which both come out equal (USD a month; null if none); net: cash left from selling today, after costs, loan and tax (USD); taxNow: tax on selling today (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.sellrent(inputs)); method card https://plainsum.github.io/methods/sell-or-rent-out.json.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": "number",
+      "description": "price it would sell for today (USD)",
+      "default": 400000,
+      "minimum": 10000.0,
+      "maximum": 50000000.0
+     },
+     "basis": {
+      "type": "number",
+      "description": "tax basis: price paid plus improvements (USD)",
+      "default": 300000,
+      "minimum": 0.0,
+      "maximum": 50000000.0
+     },
+     "bal": {
+      "type": "number",
+      "description": "mortgage balance (USD)",
+      "default": 240000,
+      "minimum": 0.0,
+      "maximum": 50000000.0
+     },
+     "rate": {
+      "type": "number",
+      "description": "mortgage rate (percent a year)",
+      "default": 3.5,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "left": {
+      "type": "number",
+      "description": "time left on the mortgage (months)",
+      "default": 300,
+      "minimum": 12.0,
+      "maximum": 480.0
+     },
+     "rent": {
+      "type": "number",
+      "description": "rent it could earn now (USD a month)",
+      "default": 2600,
+      "minimum": 0.0,
+      "maximum": 1000000.0
+     },
+     "years": {
+      "type": "integer",
+      "description": "years rented before selling (whole years, 1-30)",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 30
+     },
+     "vacant": {
+      "type": "number",
+      "description": "time it stands empty (percent of the time)",
+      "default": 5,
+      "minimum": 0.0,
+      "maximum": 100.0
+     },
+     "manage": {
+      "type": "number",
+      "description": "property manager (percent of rent collected)",
+      "default": 8,
+      "minimum": 0.0,
+      "maximum": 50.0
+     },
+     "tax": {
+      "type": "number",
+      "description": "property tax (percent of value a year)",
+      "default": 1.1,
+      "minimum": 0.0,
+      "maximum": 10.0
+     },
+     "ins": {
+      "type": "number",
+      "description": "landlord insurance now, rising with rents (USD a year)",
+      "default": 2000,
+      "minimum": 0.0,
+      "maximum": 200000.0
+     },
+     "upkeep": {
+      "type": "number",
+      "description": "repairs and upkeep (percent of value a year)",
+      "default": 1,
+      "minimum": 0.0,
+      "maximum": 10.0
+     },
+     "hoa": {
+      "type": "number",
+      "description": "HOA dues now, rising with rents (USD a month)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 20000.0
+     },
+     "growth": {
+      "type": "number",
+      "description": "home price growth (percent a year)",
+      "default": 3,
+      "minimum": -10.0,
+      "maximum": 15.0
+     },
+     "rentUp": {
+      "type": "number",
+      "description": "rent increase (percent a year)",
+      "default": 3,
+      "minimum": -10.0,
+      "maximum": 15.0
+     },
+     "invest": {
+      "type": "number",
+      "description": "return on savings (percent a year after tax)",
+      "default": 5,
+      "minimum": 0.0,
+      "maximum": 15.0
+     },
+     "sell": {
+      "type": "number",
+      "description": "cost to sell (percent of price)",
+      "default": 6,
+      "minimum": 0.0,
+      "maximum": 15.0
+     },
+     "income": {
+      "type": "number",
+      "description": "marginal income tax rate (percent)",
+      "default": 22,
+      "minimum": 0.0,
+      "maximum": 60.0
+     },
+     "gains": {
+      "type": "number",
+      "description": "long-term capital gains rate (percent)",
+      "default": 15,
+      "minimum": 0.0,
+      "maximum": 40.0
+     },
+     "building": {
+      "type": "number",
+      "description": "building's share, the part that depreciates (percent of value)",
+      "default": 80,
+      "minimum": 0.0,
+      "maximum": 100.0
+     },
+     "excl": {
+      "type": "number",
+      "description": "home-sale exclusion: 250000, 500000 or 0 (USD)",
+      "default": 250000,
+      "enum": [
+       0,
+       250000,
+       500000
+      ]
+     },
+     "out": {
+      "type": "number",
+      "description": "time since the owner moved out (0: still lives there) (years)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 60.0
+     }
+    },
+    "required": [
+     "value",
+     "basis",
+     "bal",
+     "rate",
+     "left",
+     "rent",
+     "years",
+     "vacant",
+     "manage",
+     "tax",
+     "ins",
+     "upkeep",
+     "hoa",
+     "growth",
+     "rentUp",
+     "invest",
+     "sell",
+     "income",
+     "gains",
+     "building",
+     "excl",
+     "out"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
    "name": "plainsum_arm_vs_fixed",
-   "description": "Is an adjustable-rate mortgage worth the risk? Month by month. At each change the ARM's rate moves toward the target, limited by the caps, and the payment is reset to repay the balance over the months left. Compared on interest, points and fees paid; principal is left out. The worst case raises the rate by the full cap at every change. The lender's floor and rounding to an eighth are not modeled. Returns: payFixed: fixed-rate payment (USD a month); payStart: ARM's first payment (USD a month); peak: highest ARM payment the caps allow over the whole term (USD a month); peakAt: month from which that payment can be due; peakRate: highest rate the ARM can reach (percent); safe: last month through which the ARM has cost less even if its rate rises as fast as the caps allow (null if it never costs more, or never costs less); tip: highest later rate at which the ARM costs no more over the holding period (percent; null if the stay ends before a change matters, or no rate works). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.arm); method card https://plainsum.github.io/methods/arm-vs-fixed.json.",
+   "description": "Is an adjustable-rate mortgage worth the risk? Month by month. At each change the ARM's rate moves toward the target, limited by the caps, and the payment is reset to repay the balance over the months left. Compared on interest, points and fees paid; principal is left out. The worst case raises the rate by the full cap at every change. The lender's floor and rounding to an eighth are not modeled. Returns: payFixed: fixed-rate payment (USD a month); payStart: ARM's first payment (USD a month); peak: highest ARM payment the caps allow over the whole term (USD a month); peakAt: month from which that payment can be due; peakRate: highest rate the ARM can reach (percent); safe: last month through which the ARM has cost less even if its rate rises as fast as the caps allow (null if it never costs more, or never costs less); tip: highest later rate at which the ARM costs no more over the holding period (percent; null if the stay ends before a change matters, or no rate works). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.arm(inputs)); method card https://plainsum.github.io/methods/arm-vs-fixed.json.",
    "input_schema": {
     "type": "object",
     "properties": {
@@ -666,6 +928,370 @@
      "guess",
      "armCosts",
      "hold"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "plainsum_fha_vs_conventional",
+   "description": "Should I get an FHA loan or a conventional loan? FHA: 1.75% up-front premium added to the loan, yearly premium from HUD's table by HUD's average-balance method. Conventional: PMI as a fixed percentage of the original loan until it ends. Compared on interest and insurance paid; principal is left out. Closing costs are not included. Returns: fhaPay: FHA first-year payment, principal, interest and insurance (USD a month); convPay: conventional payment with PMI (USD a month); fhaCost: FHA interest and insurance over the holding period, up-front premium included (USD); convCost: conventional interest and PMI over the holding period (USD); saves: what FHA saves over the holding period (USD; negative when conventional costs less); fhaOwed: FHA balance at the end of the holding period (USD); convOwed: conventional balance at the end (USD); pmiTie: PMI rate at which both cost the same (percent a year; above it FHA costs less; null when no PMI is charged; negative when FHA wins even without PMI); convTie: highest conventional rate at which conventional costs no more than FHA (percent, searched 0-30; null if none). Run with PlainSum's engine (https://plainsum.github.io/methods/engine.js, Refi.fhaConv(inputs)); method card https://plainsum.github.io/methods/fha-vs-conventional.json.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "price": {
+      "type": "number",
+      "description": "home price (USD)",
+      "default": 350000,
+      "minimum": 10000.0,
+      "maximum": 5000000.0
+     },
+     "downPct": {
+      "type": "number",
+      "description": "down payment on both loans, at least 3.5 (percent of the price)",
+      "default": 5,
+      "minimum": 3.5,
+      "maximum": 95.0
+     },
+     "fhaRate": {
+      "type": "number",
+      "description": "FHA interest rate (percent a year)",
+      "default": 6.25,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "convRate": {
+      "type": "number",
+      "description": "conventional interest rate (percent a year)",
+      "default": 6.5,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "pmiRate": {
+      "type": "number",
+      "description": "PMI rate from the lender's quote (percent of the original loan a year)",
+      "default": 0.5,
+      "minimum": 0.0,
+      "maximum": 5.0
+     },
+     "term": {
+      "type": "number",
+      "description": "term of both loans (months)",
+      "default": 360,
+      "enum": [
+       120,
+       180,
+       240,
+       300,
+       360
+      ]
+     },
+     "hold": {
+      "type": "integer",
+      "description": "how long you will keep the loan, at most the term (months)",
+      "default": 84,
+      "minimum": 12,
+      "maximum": 360
+     },
+     "ask": {
+      "type": "boolean",
+      "description": "true: PMI ends when the balance is scheduled to reach 80% of the price, at your request; false: by itself at 78% or after the midpoint (boolean)",
+      "default": true
+     }
+    },
+    "required": [
+     "price",
+     "downPct",
+     "fhaRate",
+     "convRate",
+     "pmiRate",
+     "term",
+     "hold",
+     "ask"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "plainsum_rap_student_loan",
+   "description": "How much will I pay on the RAP plan? Rules in force since July 1, 2026. The yearly payment is $120 up to $10,000 of income, then 1% of all income above $10,000 and one point more for each further $10,000, at most 10%; a twelfth of it, less $50 a month for each dependent, at least $10. Interest above the payment is not charged, and if the payment takes less than $50 off the principal the government makes up the rest (up to the payment). The payment is recomputed each year as income grows. Every payment is assumed on time. Returns: pay: first monthly payment (USD); months: payments until the loan is paid off or forgiven; paid: total you pay (USD); forgiven: balance left at forgiveness (USD); waived: interest never charged because the payment didn't cover it (USD); match: principal the government pays (USD); top: highest monthly payment (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/rap.js, Rap.plan(inputs)); method card https://plainsum.github.io/methods/rap-student-loan.json.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "agi": {
+      "type": "number",
+      "description": "adjusted gross income (the joint amount if filing jointly) (USD a year)",
+      "default": 55000,
+      "minimum": 0.0,
+      "maximum": 1000000.0
+     },
+     "kids": {
+      "type": "integer",
+      "description": "dependents claimed (whole number)",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 15
+     },
+     "bal": {
+      "type": "number",
+      "description": "federal Direct loans owed (USD)",
+      "default": 35000,
+      "minimum": 100.0,
+      "maximum": 1000000.0
+     },
+     "rate": {
+      "type": "number",
+      "description": "average interest rate (percent a year)",
+      "default": 6,
+      "minimum": 0.0,
+      "maximum": 15.0
+     },
+     "grow": {
+      "type": "number",
+      "description": "income growth (percent a year)",
+      "default": 3,
+      "minimum": 0.0,
+      "maximum": 15.0
+     },
+     "need": {
+      "type": "number",
+      "description": "payments until forgiveness: 360, or 120 for public service (payments)",
+      "default": 360,
+      "enum": [
+       120,
+       360
+      ]
+     },
+     "done": {
+      "type": "integer",
+      "description": "payments already counted (whole number of payments)",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 359
+     },
+     "spouse": {
+      "type": "number",
+      "description": "a joint filer's spouse's eligible loans, 0 if none (USD)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 1000000.0
+     },
+     "joint": {
+      "type": "boolean",
+      "description": "filing a joint return (boolean)",
+      "default": false
+     },
+     "when": {
+      "type": "string",
+      "description": "new: any loan since July 1, 2026; mid: first borrowed since July 1, 2014; old: earlier (text)",
+      "default": "new",
+      "enum": [
+       "new",
+       "mid",
+       "old"
+      ]
+     },
+     "where": {
+      "type": "string",
+      "description": "poverty guideline used for IBR (text)",
+      "default": "states",
+      "enum": [
+       "states",
+       "alaska",
+       "hawaii"
+      ]
+     }
+    },
+    "required": [
+     "agi",
+     "kids",
+     "bal",
+     "rate",
+     "grow",
+     "need",
+     "done",
+     "spouse",
+     "joint",
+     "when",
+     "where"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "plainsum_va_disability_rating",
+   "description": "How does VA combine disability ratings? Ratings are combined from the highest down: each takes its percentage of what the earlier ones left, rounded to a whole percent at each step (38 CFR 4.25). Ratings on both arms or both legs are combined first and raised by a tenth, unless leaving one out gives more (38 CFR 4.26). The result is rounded to the nearest 10 once, at the end; 5 rounds up. Pay comes from VA's rate tables; dependents count from 30%. Returns: exact: combined value before the final rounding (percent); degree: combined rating (percent, to the nearest 10); pay: monthly pay at the rates from December 1, 2026 (USD); alone: monthly pay for a veteran with no dependents (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/va-rating.js, VaRating.claim(inputs.ratings, inputs)); method card https://plainsum.github.io/methods/va-disability-rating.json.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "ratings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 15,
+      "items": {
+       "type": "object",
+       "required": [
+        "pct",
+        "part"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "pct": {
+         "type": "integer",
+         "enum": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100
+         ]
+        },
+        "part": {
+         "type": "string",
+         "enum": [
+          "",
+          "la",
+          "ra",
+          "ll",
+          "rl"
+         ]
+        }
+       }
+      },
+      "description": "each rating: pct, and part (la, ra, ll, rl for left or right arm or leg, or empty) (list)",
+      "default": [
+       {
+        "pct": 60,
+        "part": ""
+       },
+       {
+        "pct": 20,
+        "part": "ll"
+       },
+       {
+        "pct": 20,
+        "part": "rl"
+       }
+      ]
+     },
+     "spouse": {
+      "type": "boolean",
+      "description": "has a spouse (boolean)",
+      "default": true
+     },
+     "aid": {
+      "type": "boolean",
+      "description": "the spouse needs Aid and Attendance (boolean)",
+      "default": false
+     },
+     "kids": {
+      "type": "integer",
+      "description": "children under 18 (whole number)",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 20
+     },
+     "school": {
+      "type": "integer",
+      "description": "children 18 to 23 in school (whole number)",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 20
+     },
+     "parents": {
+      "type": "integer",
+      "description": "dependent parents (whole number)",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 2
+     }
+    },
+    "required": [
+     "ratings",
+     "spouse",
+     "aid",
+     "kids",
+     "school",
+     "parents"
+    ],
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "plainsum_usda_loan",
+   "description": "How much is a USDA loan payment? Fiscal year 2027 fees. The 1% guarantee fee is charged on the whole loan, so a fee added to the loan makes it price less down payment, divided by 0.99 (our reading of 7 CFR 3555.107). The annual fee is 0.35% of each year's average scheduled balance, for the life of the loan. Income is the larger of payment / 29% and (payment + debts) / 41%. County income limits and property eligibility are not checked. Returns: loan: amount borrowed (USD); fee: up-front guarantee fee (USD); pi: monthly principal and interest (USD); monthly: annual fee, a month, in year 1 (USD); payment: full monthly payment in year 1 (USD); totalFee: annual fee over 30 years (USD); income: yearly income at which USDA's 29% and 41% ratios are met (USD); cash: cash at closing before closing costs (USD). Run with PlainSum's engine (https://plainsum.github.io/methods/usda.js, Usda.loan(inputs)); method card https://plainsum.github.io/methods/usda-loan.json.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "price": {
+      "type": "number",
+      "description": "home price (USD)",
+      "default": 250000,
+      "minimum": 10000.0,
+      "maximum": 2000000.0
+     },
+     "downPct": {
+      "type": "number",
+      "description": "down payment (percent of price)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 95.0
+     },
+     "rate": {
+      "type": "number",
+      "description": "interest rate, 30-year fixed (percent a year)",
+      "default": 6.5,
+      "minimum": 0.0,
+      "maximum": 20.0
+     },
+     "tax": {
+      "type": "number",
+      "description": "property tax (percent of price a year)",
+      "default": 1.1,
+      "minimum": 0.0,
+      "maximum": 10.0
+     },
+     "ins": {
+      "type": "number",
+      "description": "home insurance (USD a year)",
+      "default": 1800,
+      "minimum": 0.0,
+      "maximum": 200000.0
+     },
+     "hoa": {
+      "type": "number",
+      "description": "HOA dues (USD a month)",
+      "default": 0,
+      "minimum": 0.0,
+      "maximum": 20000.0
+     },
+     "debts": {
+      "type": "number",
+      "description": "other monthly debt payments (USD a month)",
+      "default": 400,
+      "minimum": 0.0,
+      "maximum": 100000.0
+     },
+     "financed": {
+      "type": "boolean",
+      "description": "add the up-front fee to the loan (boolean)",
+      "default": true
+     }
+    },
+    "required": [
+     "price",
+     "downPct",
+     "rate",
+     "tax",
+     "ins",
+     "hoa",
+     "debts",
+     "financed"
     ],
     "additionalProperties": false
    }

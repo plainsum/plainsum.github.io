@@ -1,0 +1,260 @@
+{
+ "id": "rap-student-loan",
+ "page": "https://plainsum.github.io/tools/rap-student-loan-calculator.html",
+ "engine": "https://plainsum.github.io/methods/rap.js",
+ "function": "Rap.plan(inputs)",
+ "answers": [
+  "How much will I pay on the RAP plan?",
+  "When does a student loan end on the Repayment Assistance Plan?",
+  "Is RAP or the standard plan cheaper in total?"
+ ],
+ "inputs": [
+  {
+   "name": "agi",
+   "unit": "USD a year",
+   "description": "adjusted gross income (the joint amount if filing jointly)",
+   "example": 55000,
+   "minimum": 0.0,
+   "maximum": 1000000.0
+  },
+  {
+   "name": "kids",
+   "unit": "whole number",
+   "description": "dependents claimed",
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 15.0
+  },
+  {
+   "name": "bal",
+   "unit": "USD",
+   "description": "federal Direct loans owed",
+   "example": 35000,
+   "minimum": 100.0,
+   "maximum": 1000000.0
+  },
+  {
+   "name": "rate",
+   "unit": "percent a year",
+   "description": "average interest rate",
+   "example": 6,
+   "minimum": 0.0,
+   "maximum": 15.0
+  },
+  {
+   "name": "grow",
+   "unit": "percent a year",
+   "description": "income growth",
+   "example": 3,
+   "minimum": 0.0,
+   "maximum": 15.0
+  },
+  {
+   "name": "need",
+   "unit": "payments",
+   "description": "payments until forgiveness: 360, or 120 for public service",
+   "example": 360,
+   "enum": [
+    120.0,
+    360.0
+   ]
+  },
+  {
+   "name": "done",
+   "unit": "whole number of payments",
+   "description": "payments already counted",
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 359.0
+  },
+  {
+   "name": "spouse",
+   "unit": "USD",
+   "description": "a joint filer's spouse's eligible loans, 0 if none",
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 1000000.0
+  },
+  {
+   "name": "joint",
+   "unit": "boolean",
+   "description": "filing a joint return",
+   "example": false
+  },
+  {
+   "name": "when",
+   "unit": "text",
+   "description": "new: any loan since July 1, 2026; mid: first borrowed since July 1, 2014; old: earlier",
+   "example": "new",
+   "choices": [
+    "new",
+    "mid",
+    "old"
+   ],
+   "enum": [
+    "new",
+    "mid",
+    "old"
+   ]
+  },
+  {
+   "name": "where",
+   "unit": "text",
+   "description": "poverty guideline used for IBR",
+   "example": "states",
+   "choices": [
+    "states",
+    "alaska",
+    "hawaii"
+   ],
+   "enum": [
+    "states",
+    "alaska",
+    "hawaii"
+   ]
+  }
+ ],
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "agi": {
+    "type": "number",
+    "description": "adjusted gross income (the joint amount if filing jointly) (USD a year)",
+    "default": 55000,
+    "minimum": 0.0,
+    "maximum": 1000000.0
+   },
+   "kids": {
+    "type": "integer",
+    "description": "dependents claimed (whole number)",
+    "default": 0,
+    "minimum": 0,
+    "maximum": 15
+   },
+   "bal": {
+    "type": "number",
+    "description": "federal Direct loans owed (USD)",
+    "default": 35000,
+    "minimum": 100.0,
+    "maximum": 1000000.0
+   },
+   "rate": {
+    "type": "number",
+    "description": "average interest rate (percent a year)",
+    "default": 6,
+    "minimum": 0.0,
+    "maximum": 15.0
+   },
+   "grow": {
+    "type": "number",
+    "description": "income growth (percent a year)",
+    "default": 3,
+    "minimum": 0.0,
+    "maximum": 15.0
+   },
+   "need": {
+    "type": "number",
+    "description": "payments until forgiveness: 360, or 120 for public service (payments)",
+    "default": 360,
+    "enum": [
+     120,
+     360
+    ]
+   },
+   "done": {
+    "type": "integer",
+    "description": "payments already counted (whole number of payments)",
+    "default": 0,
+    "minimum": 0,
+    "maximum": 359
+   },
+   "spouse": {
+    "type": "number",
+    "description": "a joint filer's spouse's eligible loans, 0 if none (USD)",
+    "default": 0,
+    "minimum": 0.0,
+    "maximum": 1000000.0
+   },
+   "joint": {
+    "type": "boolean",
+    "description": "filing a joint return (boolean)",
+    "default": false
+   },
+   "when": {
+    "type": "string",
+    "description": "new: any loan since July 1, 2026; mid: first borrowed since July 1, 2014; old: earlier (text)",
+    "default": "new",
+    "enum": [
+     "new",
+     "mid",
+     "old"
+    ]
+   },
+   "where": {
+    "type": "string",
+    "description": "poverty guideline used for IBR (text)",
+    "default": "states",
+    "enum": [
+     "states",
+     "alaska",
+     "hawaii"
+    ]
+   }
+  },
+  "required": [
+   "agi",
+   "kids",
+   "bal",
+   "rate",
+   "grow",
+   "need",
+   "done",
+   "spouse",
+   "joint",
+   "when",
+   "where"
+  ],
+  "additionalProperties": false
+ },
+ "outputs": {
+  "pay": "first monthly payment (USD)",
+  "months": "payments until the loan is paid off or forgiven",
+  "paid": "total you pay (USD)",
+  "forgiven": "balance left at forgiveness (USD)",
+  "waived": "interest never charged because the payment didn't cover it (USD)",
+  "match": "principal the government pays (USD)",
+  "top": "highest monthly payment (USD)"
+ },
+ "method": "Rules in force since July 1, 2026. The yearly payment is $120 up to $10,000 of income, then 1% of all income above $10,000 and one point more for each further $10,000, at most 10%; a twelfth of it, less $50 a month for each dependent, at least $10. Interest above the payment is not charged, and if the payment takes less than $50 off the principal the government makes up the rest (up to the payment). The payment is recomputed each year as income grows. Every payment is assumed on time.",
+ "sources": [
+  "https://www.law.cornell.edu/cfr/text/34/685.209",
+  "https://www.law.cornell.edu/cfr/text/34/685.208",
+  "https://www.law.cornell.edu/uscode/text/20/1087e"
+ ],
+ "example": {
+  "inputs": {
+   "agi": 55000,
+   "kids": 0,
+   "bal": 35000,
+   "rate": 6,
+   "grow": 3,
+   "need": 360,
+   "done": 0,
+   "spouse": 0,
+   "joint": false,
+   "when": "new",
+   "where": "states"
+  },
+  "expected": {
+   "pay": 229.17,
+   "months": 157,
+   "paid": 53152.47,
+   "forgiven": 0,
+   "waived": 0,
+   "match": 0,
+   "top": 457.43
+  }
+ },
+ "limits": "Educational estimate, not financial advice. Program rates and fees are built in, as dated in `method`; a later year needs a later file. Inputs outside the stated ranges are not supported.",
+ "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). Code files: MIT License, see its header."
+}

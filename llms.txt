@@ -1,23 +1,27 @@
 # PlainSum
 
-> Free calculators for mortgages, home equity, small-business shipping and pricing, homeschool GPA and Florida condo rules. No sign-up; the math runs in the visitor's browser. The loan pages explain their formula and what they leave out; the shipping and Florida pages link the carrier rules and statutes they apply.
+> Free calculators for mortgages, home equity, Social Security, student loans, VA disability, small-business shipping and pricing, homeschool GPA and Florida condo rules. No sign-up; the math runs in the visitor's browser. The loan pages explain their formula and what they leave out; the benefit, shipping and Florida pages link the federal rules, carrier rules and statutes they apply.
 
 ## Mortgage and home equity
 
 - [Mortgage calculator](https://plainsum.github.io/tools/mortgage-calculator.html): Your full payment with tax, insurance, PMI and HOA, when PMI ends, and what extra payments save.
 - [Rent or buy calculator](https://plainsum.github.io/tools/rent-or-buy-calculator.html): Who ends up with more money after the years you'll stay, and the rent at which both are equal.
+- [Sell or rent out calculator](https://plainsum.github.io/tools/sell-or-rent-out-calculator.html): Whether selling now or renting it out leaves you with more after tax, and the rent where they tie.
 - [PMI removal calculator](https://plainsum.github.io/tools/pmi-removal-calculator.html): The month you can ask to cancel PMI, when it ends by itself, and what extra payments save.
 - [Mortgage points calculator](https://plainsum.github.io/tools/mortgage-points-calculator.html): When paying points for a lower rate pays back, counting the lower balance, and what you lose leaving early.
 - [VA loan calculator](https://plainsum.github.io/tools/va-loan-calculator.html): Your VA payment with the funding fee from VA's chart, who is exempt, and the FHA comparison.
+- [USDA loan calculator](https://plainsum.github.io/tools/usda-loan-calculator.html): Your USDA payment with the guarantee fee and annual fee, and the income USDA's ratios ask for.
 - [FHA loan calculator](https://plainsum.github.io/tools/fha-loan-calculator.html): Your FHA payment with the up-front and monthly mortgage insurance, and how long it lasts.
+- [FHA vs. conventional calculator](https://plainsum.github.io/tools/fha-vs-conventional-calculator.html): Which loan costs less for the years you'll keep it, and the PMI rate where they tie.
 - [ARM vs. fixed mortgage calculator](https://plainsum.github.io/tools/arm-vs-fixed-mortgage-calculator.html): The highest payment an adjustable rate allows, and how long it stays cheaper even in the worst case.
 - [Refinance break-even calculator](https://plainsum.github.io/tools/refinance-break-even.html): Find the rate at which refinancing pays off, and a break-even date that counts interest.
 - [HELOC vs. cash-out refinance](https://plainsum.github.io/tools/heloc-vs-cash-out.html): Compare a HELOC, a home equity loan and a cash-out refinance over the years you'll keep them.
 - [Mortgage recast calculator](https://plainsum.github.io/tools/mortgage-recast-calculator.html): See your new payment, and what the same lump sum does if you pay extra or refinance instead.
 
-## Veterans
+## Retirement and benefits
 
-- [VA disability calculator](https://plainsum.github.io/tools/va-disability-calculator.html): Your combined rating by VA's own rules, with the bilateral factor, and monthly pay at the December 2026 rates.
+- [Social Security break-even calculator](https://plainsum.github.io/tools/social-security-break-even-calculator.html): The age at which claiming later has paid more, your odds of living that long, and the best age to claim.
+- [VA disability rating calculator](https://plainsum.github.io/tools/va-disability-calculator.html): Your combined rating with the bilateral factor, your monthly pay at the 2027 rates, and what the next level takes.
 
 ## Small business
 
@@ -26,9 +30,10 @@
 - [Freight class density scale 2025](https://plainsum.github.io/tools/freight-class-density-scale-2025.html): What changed on July 19, 2025, and your shipment's class on the new, old and 18-step scales.
 - [Dimensional weight calculator](https://plainsum.github.io/tools/dimensional-weight-calculator.html): What USPS, UPS and FedEx would bill for your box, and which side to trim to stop paying for air.
 
-## School
+## School and student loans
 
 - [Homeschool GPA calculator](https://plainsum.github.io/tools/homeschool-gpa-calculator.html): Weighted and unweighted GPA on a 4.0 scale.
+- [RAP student loan calculator](https://plainsum.github.io/tools/rap-student-loan-calculator.html): Your payment on the Repayment Assistance Plan, when the loan ends, and how it compares with the standard plan.
 
 ## Florida condos and HOAs
 
@@ -41,7 +46,7 @@
 
 ## For developers and AI agents
 
-- [Calculation methods](https://plainsum.github.io/methods/index.json): inputs with units, outputs, sources and a checked worked example for each loan calculator
-- [Engine](https://plainsum.github.io/methods/engine.js): the exact JavaScript the loan pages run (MIT License)
+- [Calculation methods](https://plainsum.github.io/methods/index.json): inputs with units, outputs, sources and a checked worked example for each loan and benefit calculator
+- [Engine](https://plainsum.github.io/methods/engine.js): the exact JavaScript the loan pages run (MIT License); each card names its own file
 - [Tool definitions](https://plainsum.github.io/methods/tools.json): JSON Schema for each method, usable as agent tool or function definitions (no hosted endpoint; run the engine)
 - [Methods page](https://plainsum.github.io/methods/index.html): the same, readable

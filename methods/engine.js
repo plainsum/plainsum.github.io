@@ -206,36 +206,6 @@ const Refi = (() => {
     return { cost, p0, p1, drop, simple: drop > 0 ? cost / drop : null, even, gain, keep, atKeep: gain[keep], atEnd: gain[n], fair,
       interest0: p0 * n - a.loan, interest1: p1 * n - a.loan };
   };
-  // VA disability. Combined rating by 38 CFR 4.25: ratings in order of severity, each step c + r(100 - c)/100 rounded half up to a whole
-  // percent (the value found in Table I; checked against all 684 cells), then rounded once to the nearest 10, with 5 going up. Bilateral
-  // factor, 38 CFR 4.26: paired-limb ratings are combined, a tenth of that is added (not combined), and the result is one disability; under
-  // 4.26(d) items are left out of the factor when that gives the veteran a higher rating. Pay: VA's table effective December 1, 2026.
-  const VA_PAY = {"low":{"10":186.92,"20":369.5},"basic":{"alone":{"30":572.36,"40":824.49,"50":1173.68,"60":1486.68,"70":1873.55,"80":2177.83,"90":2447.34,"100":4080.37},"spouse":{"30":640.36,"40":915.49,"50":1286.68,"60":1622.68,"70":2032.55,"80":2359.83,"90":2651.34,"100":4307.87},"spouse_1parent":{"30":694.36,"40":988.49,"50":1377.68,"60":1731.68,"70":2159.55,"80":2505.83,"90":2815.34,"100":4490.45},"spouse_2parents":{"30":748.36,"40":1061.49,"50":1468.68,"60":1840.68,"70":2286.55,"80":2651.83,"90":2979.34,"100":4673.03},"1parent":{"30":626.36,"40":897.49,"50":1264.68,"60":1595.68,"70":2000.55,"80":2323.83,"90":2611.34,"100":4262.95},"2parents":{"30":680.36,"40":970.49,"50":1355.68,"60":1704.68,"70":2127.55,"80":2469.83,"90":2775.34,"100":4445.53},"child":{"30":617.36,"40":884.49,"50":1249.68,"60":1577.68,"70":1979.55,"80":2298.83,"90":2583.34,"100":4232.51},"spouse_child":{"30":690.36,"40":981.49,"50":1370.68,"60":1722.68,"70":2148.55,"80":2492.83,"90":2801.34,"100":4474.47},"spouse_child_1parent":{"30":744.36,"40":1054.49,"50":1461.68,"60":1831.68,"70":2275.55,"80":2638.83,"90":2965.34,"100":4657.05},"spouse_child_2parents":{"30":798.36,"40":1127.49,"50":1552.68,"60":1940.68,"70":2402.55,"80":2784.83,"90":3129.34,"100":4839.63},"child_1parent":{"30":671.36,"40":957.49,"50":1340.68,"60":1686.68,"70":2106.55,"80":2444.83,"90":2747.34,"100":4415.09},"child_2parents":{"30":725.36,"40":1030.49,"50":1431.68,"60":1795.68,"70":2233.55,"80":2590.83,"90":2911.34,"100":4597.67}},"added":{"spouse_aid_and_attendance":{"30":62.0,"40":83.0,"50":105.0,"60":125.0,"70":146.0,"80":166.0,"90":188.0,"100":208.66},"each_additional_child_under_18":{"30":33.0,"40":45.0,"50":56.0,"60":67.0,"70":79.0,"80":90.0,"90":101.0,"100":113.04},"each_additional_child_18plus_in_school":{"30":109.0,"40":146.0,"50":182.0,"60":219.0,"70":255.0,"80":292.0,"90":328.0,"100":365.14}},"effective":"2026-12-01"};
-  const half = x => Math.floor(x + 0.5 + 1e-9);
-  const vaChain = list => list.slice().sort((a, b) => b - a).reduce((c, r, k) => k ? half(c + r * (100 - c) / 100) : r, 0);
-  const vaCombine = (ratings, paired = []) => {
-    const items = ratings.map((r, k) => ({ r, pair: !!paired[k] })).filter(x => x.r > 0), pairs = items.filter(x => x.pair), rest = items.filter(x => !x.pair);
-    const run = group => { let list = rest.map(x => x.r).concat(pairs.filter(x => !group.includes(x)).map(x => x.r)), bil = null;
-      if (group.length >= 2) { const c = vaChain(group.map(x => x.r)); bil = { combined: c, value: half(c * 1.1) }; list = list.concat([bil.value]); }
-      const exact = list.length ? vaChain(list) : 0;
-      return { exact, rating: Math.min(100, Math.floor((exact + 5) / 10) * 10), bilateral: bil, order: list.slice().sort((a, b) => b - a), leftOut: group.length >= 2 ? pairs.length - group.length : 0 }; };
-    let best = run(pairs);
-    for (let mask = 0; mask < (1 << pairs.length); mask++) {          // 4.26(d): the grouping most favorable to the veteran
-      const g = pairs.filter((_, k) => mask & (1 << k)); if (g.length === 1) continue;
-      const t = run(g); if (t.rating > best.rating || (t.rating === best.rating && t.exact > best.exact)) best = t; }
-    return best;
-  };
-  // a = {spouse, aa (spouse receives Aid and Attendance), parents 0-2, under18, school (18-23 in school)}. VA's basic rate with a child
-  // already pays for one child; each further child adds its own amount. VA's page prices that first child only as a child under 18, so a
-  // first child who is in school is flagged as an approximation.
-  const vaPay = (rating, a) => {
-    if (rating < 10) return { pay: 0 };
-    if (rating < 30) return { pay: VA_PAY.low[rating], flat: true };
-    const kids = a.under18 + a.school, row = [a.spouse ? 'spouse' : '', kids ? 'child' : '', a.parents ? a.parents + (a.parents > 1 ? 'parents' : 'parent') : ''].filter(Boolean).join('_') || 'alone';
-    const base = VA_PAY.basic[row][rating], moreUnder = Math.max(0, a.under18 - 1), moreSchool = a.under18 ? a.school : Math.max(0, a.school - 1), add = VA_PAY.added;
-    const pay = base + moreUnder * add.each_additional_child_under_18[rating] + moreSchool * add.each_additional_child_18plus_in_school[rating] + (a.spouse && a.aa ? add.spouse_aid_and_attendance[rating] : 0);
-    return { pay: Math.round(pay * 100) / 100, base, row, moreUnder, moreSchool, schoolFirst: !a.under18 && a.school > 0 };
-  };
   // Rent or buy, month by month. Both start with the same cash; whoever pays less in a month invests the difference in an own account.
   // years[y-1] holds both people's wealth if they stop after y years: the buyer sells, pays off the loan and keeps the rest.
   const rentbuy = a => {
@@ -258,6 +228,35 @@ const Refi = (() => {
     let even = null; for (let y = 30; y >= 1 && r.years[y - 1].buy >= r.years[y - 1].rent; y--) even = y;
     let same = null, lo = 0, hi = a.price; if (lead(0) < 0 && lead(hi) > 0) { for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (lead(mid) < 0) lo = mid; else hi = mid; } same = hi; }
     return { ...r, buy: at.buy, rentWealth: at.rent, lead: at.buy - at.rent, even, same };
+  };
+  // Sell a home now and invest the money, or rent it out and sell after 1, 2, 3... years. The owner moved out `out` years ago (0: lives there until today).
+  // Renting out: each month's rent less costs and the loan payment goes into (or comes out of) savings that earn `invest` a year after tax.
+  // Tax on rent once a year at `income`%: profit less depreciation (building share of the lower of basis and value, over 27.5 years); losses carry forward and
+  // are used at the sale. Later sale: depreciation taxed at up to 25%, the rest at `gains`%, less `excl` only while 2 of the last 5 years were lived in (up to 3 years
+  // after moving out). `lost` is the part of the sale tax that is due only because that break has ended. Insurance and the HOA fee rise with rents.
+  const sellrent = a => {
+    const n = a.left, p = pay(a.bal, a.rate, n), grow = (1 + a.invest / 100) ** (1 / 12), keepPct = 1 - a.sell / 100, dep1 = Math.min(a.basis, a.value) * a.building / 2750;
+    const holds = y => y + (a.out || 0) <= 3 + 1e-9, taxNow = Math.max(0, a.value * keepPct - a.basis - (holds(0) ? a.excl : 0)) * a.gains / 100, net = a.value * keepPct - a.bal - taxNow;
+    const walk = (rent0, upto) => {
+      let pot = 0, b = a.bal, carry = 0, dep = 0, profit = 0, first = null; const years = [];
+      for (let k = 1; k <= upto * 12; k++) {
+        const y = Math.ceil(k / 12), i = b * a.rate / 1200, loan = k <= n ? p : 0;
+        const got = rent0 * (1 + a.rentUp / 100) ** (y - 1) * (1 - a.vacant / 100) * (1 - a.manage / 100);
+        const costs = a.value * (1 + a.growth / 100) ** (y - 1) * (a.tax + a.upkeep) / 1200 + (a.ins / 12 + a.hoa) * (1 + a.rentUp / 100) ** (y - 1), flow = got - costs - loan;
+        if (!first) first = { got, costs, loan, flow };
+        b = Math.max(0, b + i - loan); pot = pot * grow + flow; profit += got - costs - i;
+        if (k % 12) continue;
+        const d = Math.min(dep1, 27.5 * dep1 - dep), due = profit - d - carry; dep += d; profit = 0; carry = Math.max(0, -due);
+        const rentTax = Math.max(0, due) * a.income / 100; pot -= rentTax;
+        const got2 = a.value * (1 + a.growth / 100) ** y * keepPct, gain = got2 - a.basis + dep, back = Math.min(dep, Math.max(0, gain)), rest = Math.max(0, gain - back);
+        const kept = Math.max(0, rest - a.excl) * a.gains / 100, lost = holds(y) ? 0 : rest * a.gains / 100 - kept, saleTax = back * Math.min(25, a.income) / 100 + kept + lost, used = carry * a.income / 100;
+        years.push({ sell: net * grow ** k, rent: got2 - b - saleTax + used + pot, saleTax, lost, used, rentTax, owed: b, price: got2, pot });
+      }
+      return { first, years };
+    };
+    const r = walk(a.rent, Math.max(15, a.years)), at = r.years[a.years - 1], lead = x => { const y = walk(x, a.years).years[a.years - 1]; return y.rent - y.sell; };
+    let same = null, lo = 0, hi = a.value; if (lead(0) < 0 && lead(hi) > 0) { for (let k = 0; k < 50; k++) { const mid = (lo + hi) / 2; if (lead(mid) < 0) lo = mid; else hi = mid; } same = hi; }
+    return { net, taxNow, first: r.first, years: r.years, at, lead: at.rent - at.sell, same };
   };
   // Adjustable-rate mortgage against a fixed one. The ARM keeps `start` for `lock` months, then can change every `every` months: by at most
   // `first` points the first time and `later` points after that, and never above `start` + `life`. Each change re-spreads the balance over the months left.
@@ -299,6 +298,57 @@ const Refi = (() => {
     return { pay: p, none: false, ask, askExtra, auto, mid, balNow, saves: askExtra < auto ? a.pmi * (auto - askExtra) : 0, total: a.pmi * (auto - 1),   // charged with payments 1..auto-1, as in buy()
       lump: Math.max(0, balNow - .8 * a.value), months: k, first };
   };
-  return { arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, mipMonths, fhaMip, fha, vaFee, va, points, vaCombine, vaPay, VA_PAY, fitsFha, rentbuy, rentorbuy };
+  // FHA against conventional on the same home with the same money down. Cost after m months = interest + mortgage insurance, FHA's up-front
+  // premium (added to the loan) included; principal is left out, so a loan that pays down faster gets credit for it. FHA's premium follows
+  // HUD's table and method (fha()). PMI is charged until it ends: at 78% or the midpoint by itself, or at 80% when `ask` is true.
+  // a: { price, downPct, fhaRate, convRate, pmiRate (% of the loan a year), term (months), hold (months kept, at most the term), ask }
+  // spans: the stretches [from, to] of months kept during which FHA is the cheaper loan. pmiTie: the PMI rate at which both cost the same
+  // over the stay (null when no PMI is charged); below 0 FHA costs less even without PMI. convTie: the same for the conventional rate.
+  const fhaConv = a => {
+    const f = fha({ price: a.price, downPct: a.downPct, rate: a.fhaRate, term: a.term, tax: 0, ins: 0, hoa: 0, financed: true }), base = f.base, n = a.term, H = Math.min(a.hold, n);
+    const mipBy = [0]; for (let k = 0; k < n; k++) mipBy.push(mipBy[k] + (k < f.months ? f.years[Math.floor(k / 12)] : 0));
+    const last = r => { const e = pmiEnd({ value: a.price, loan: base, rate: r, term: n, extra: 0, pmi: 0, paid: 0 }); return e.none ? 0 : (a.ask ? Math.min(e.ask, e.auto) : e.auto); };   // payments with PMI, counted as on the mortgage page (buy())
+    const charged = last(a.convRate), pmi = charged ? base * a.pmiRate / 1200 : 0;
+    const fhaCost = m => f.upfront + interest(f.loan, a.fhaRate, n, m) + mipBy[m], convCost = (m, r = a.convRate) => interest(base, r, n, m) + base * a.pmiRate / 1200 * Math.min(m, r === a.convRate ? charged : last(r));
+    const spans = []; let from = null;
+    for (let m = 1; m <= n; m++) { const cheaper = fhaCost(m) < convCost(m) - 1e-6; if (cheaper && from === null) from = m; if (!cheaper && from !== null) { spans.push([from, m - 1]); from = null; } }
+    if (from !== null) spans.push([from, n]);
+    const pi = pay(base, a.convRate, n), k = Math.min(H, charged);
+    return { base, ltv: f.ltv, fhaLoan: f.loan, upfront: f.upfront, mipPct: f.pct, mipMonths: f.months, above: f.above, limit: FHA_LIMIT, fhaPi: f.pi, mip: f.monthly, fhaPay: f.pi + f.monthly,
+      convPi: pi, pmi, pmiMonths: charged, convPay: pi + pmi, fhaCost: fhaCost(H), convCost: convCost(H), fhaMi: f.upfront + mipBy[H], convMi: pmi * k, fhaOwed: bal(f.loan, a.fhaRate, n, H), convOwed: bal(base, a.convRate, n, H),
+      saves: convCost(H) - fhaCost(H), spans, pmiTie: k ? (fhaCost(H) - interest(base, a.convRate, n, H)) / (base * k / 1200) : null, convTie: highest(r => convCost(H, r) <= fhaCost(H)) };
+  };
+  // Social Security retirement: when claiming later overtakes claiming earlier. Rules: 20 CFR 404.409 (full retirement age), 404.410 (5/9 of 1% off for each
+  // of the first 36 months early, 5/12 of 1% beyond), 404.313 (2/3 of 1% more for each month after full retirement age, up to 70; born after 1/1/1943).
+  // Odds of living: CDC period life tables, United States, 2024 (NVSR 75-05, tables 1-3): people alive at 62, 63 ... 100 out of 100,000 born, and years left at 100.
+  const ALIVE = {
+    all: [86982, 86090, 85141, 84133, 83063, 81918, 80708, 79429, 78082, 76668, 75173, 73584, 71897, 70090, 68157, 66086, 63917, 61524, 58997, 56274, 53397, 50322, 47121, 43776, 40341, 36781, 33138, 29462, 25811, 22248, 18837, 15640, 12710, 10093, 7817, 5895, 4320, 3072, 2116],
+    men: [83788, 82723, 81595, 80401, 79140, 77796, 76382, 74893, 73331, 71702, 69991, 68187, 66290, 64291, 62175, 59946, 57635, 55115, 52469, 49640, 46696, 43569, 40370, 37049, 33693, 30314, 26902, 23510, 20201, 17036, 14076, 11373, 8968, 6890, 5146, 3731, 2621, 1782, 1170],
+    women: [90289, 89574, 88809, 87990, 87113, 86169, 85163, 84094, 82959, 81759, 80480, 79102, 77620, 76003, 74249, 72336, 70308, 68039, 65626, 63001, 60181, 57143, 53924, 50535, 46986, 43254, 39375, 35397, 31379, 27387, 23494, 19775, 16302, 13135, 10326, 7904, 5880, 4243, 2966] };
+  const LEFT100 = { all: 2.225, men: 2.025, women: 2.279 };
+  // Full retirement age in months, by year of birth (someone born on January 1 counts as born the year before).
+  const ssFull = born => born >= 1960 ? 804 : born >= 1955 ? 792 + 2 * (born - 1954) : 792;
+  // Share of the full benefit when claimed at `m` months of age.
+  const ssShare = (m, full) => m >= full ? 1 + (Math.min(m, 840) - full) / 150 : 1 - Math.min(full - m, 36) / 180 - Math.max(full - m - 36, 0) / 240;
+  // Share of people alive at 62 who reach `m` months of age (straight line within a year); null past 100, where the tables stop.
+  const ssAlive = (m, who) => { const t = ALIVE[who], y = (m - 744) / 12, k = Math.floor(y); return y > 38 ? null : (k === 38 ? t[38] : t[k] + (t[k + 1] - t[k]) * (y - k)) / t[0]; };
+  // a: { born, full (monthly benefit at full retirement age), first, later (claiming ages in months, 744-840), live (age in years to compare at), earn (% a year above inflation), who }
+  // One payment for each month from the claiming age on. All in today's dollars: both choices get the same cost-of-living raises. even: the age (months) by which
+  // the later claim has paid as much in total, null if not by 110. chance: of someone alive at the first claiming age, the share who reach that age.
+  // best: the claiming month, from the earlier claiming age to 70, that pays most in total by age `live` (earlier months may have passed). average: total by claiming age 62-70, weighted by the odds of being alive for each payment.
+  const claim = a => {
+    const fra = ssFull(a.born), g = 1 + a.earn / 1200, pays = m => a.full * ssShare(m, fra);
+    const total = (m, end) => { const n = Math.max(0, end - m); return pays(m) * (a.earn ? (Math.pow(g, n) - 1) / (g - 1) : n); };       // payments grown to `end`
+    let even = null; for (let t = a.later + 1; t <= 1320 && even === null; t++) if (total(a.later, t) >= total(a.first, t) - 1e-6) even = t;
+    const end = Math.round(a.live * 12), months = []; for (let m = a.first; m <= 840; m++) months.push(m);
+    const best = months.reduce((b, m) => total(m, end) > total(b, end) + 1e-6 ? m : b, a.first);
+    const worth = m => { let s = 0; for (let k = m; k < 1200; k++) s += ssAlive(k + 1, a.who) * Math.pow(g, 744 - k);   // nothing is paid for the month of death
+       return pays(m) * (s + ssAlive(1200, a.who) * (LEFT100[a.who] * 12 - .5) * Math.pow(g, -456)); };
+    const reach = even !== null && even <= 1200 ? ssAlive(even, a.who) / ssAlive(a.first, a.who) : null;
+    const line = m => { const o = []; for (let t = 744; t <= 1200; t += 12) o.push(total(m, t)); return o; };
+    return { fra, payFirst: pays(a.first), payLater: pays(a.later), even, chance: reach, gap: total(a.later, end) - total(a.first, end), totalFirst: total(a.first, end), totalLater: total(a.later, end),
+      best, bestTotal: total(best, end), average: [62, 63, 64, 65, 66, 67, 68, 69, 70].map(y => worth(y * 12)), lineFirst: line(a.first), lineLater: line(a.later) };
+  };
+  return { claim, ssFull, ssShare, ssAlive, fhaConv, arm, pmiEnd, pay, bal, interest, line, refi, equity, recast, buy, fits, dti, mip, mipMonths, fhaMip, fha, vaFee, va, points, fitsFha, rentbuy, rentorbuy, sellrent };
 })();
 if (typeof module !== 'undefined') module.exports = Refi;

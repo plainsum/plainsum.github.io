@@ -1,0 +1,197 @@
+{
+ "id": "fha-vs-conventional",
+ "page": "https://plainsum.github.io/tools/fha-vs-conventional-calculator.html",
+ "engine": "https://plainsum.github.io/methods/engine.js",
+ "function": "Refi.fhaConv(inputs)",
+ "answers": [
+  "Should I get an FHA loan or a conventional loan?",
+  "At what PMI rate is FHA cheaper?",
+  "Is FHA or conventional cheaper if I sell in a few years?"
+ ],
+ "inputs": [
+  {
+   "name": "price",
+   "unit": "USD",
+   "description": "home price",
+   "example": 350000,
+   "minimum": 10000.0,
+   "maximum": 5000000.0
+  },
+  {
+   "name": "downPct",
+   "unit": "percent of the price",
+   "description": "down payment on both loans, at least 3.5",
+   "example": 5,
+   "minimum": 3.5,
+   "maximum": 95.0
+  },
+  {
+   "name": "fhaRate",
+   "unit": "percent a year",
+   "description": "FHA interest rate",
+   "example": 6.25,
+   "minimum": 0.0,
+   "maximum": 20.0
+  },
+  {
+   "name": "convRate",
+   "unit": "percent a year",
+   "description": "conventional interest rate",
+   "example": 6.5,
+   "minimum": 0.0,
+   "maximum": 20.0
+  },
+  {
+   "name": "pmiRate",
+   "unit": "percent of the original loan a year",
+   "description": "PMI rate from the lender's quote",
+   "example": 0.5,
+   "minimum": 0.0,
+   "maximum": 5.0
+  },
+  {
+   "name": "term",
+   "unit": "months",
+   "description": "term of both loans",
+   "example": 360,
+   "enum": [
+    120.0,
+    180.0,
+    240.0,
+    300.0,
+    360.0
+   ]
+  },
+  {
+   "name": "hold",
+   "unit": "months",
+   "description": "how long you will keep the loan, at most the term",
+   "example": 84,
+   "minimum": 12.0,
+   "maximum": 360.0
+  },
+  {
+   "name": "ask",
+   "unit": "boolean",
+   "description": "true: PMI ends when the balance is scheduled to reach 80% of the price, at your request; false: by itself at 78% or after the midpoint",
+   "example": true
+  }
+ ],
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "price": {
+    "type": "number",
+    "description": "home price (USD)",
+    "default": 350000,
+    "minimum": 10000.0,
+    "maximum": 5000000.0
+   },
+   "downPct": {
+    "type": "number",
+    "description": "down payment on both loans, at least 3.5 (percent of the price)",
+    "default": 5,
+    "minimum": 3.5,
+    "maximum": 95.0
+   },
+   "fhaRate": {
+    "type": "number",
+    "description": "FHA interest rate (percent a year)",
+    "default": 6.25,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "convRate": {
+    "type": "number",
+    "description": "conventional interest rate (percent a year)",
+    "default": 6.5,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "pmiRate": {
+    "type": "number",
+    "description": "PMI rate from the lender's quote (percent of the original loan a year)",
+    "default": 0.5,
+    "minimum": 0.0,
+    "maximum": 5.0
+   },
+   "term": {
+    "type": "number",
+    "description": "term of both loans (months)",
+    "default": 360,
+    "enum": [
+     120,
+     180,
+     240,
+     300,
+     360
+    ]
+   },
+   "hold": {
+    "type": "integer",
+    "description": "how long you will keep the loan, at most the term (months)",
+    "default": 84,
+    "minimum": 12,
+    "maximum": 360
+   },
+   "ask": {
+    "type": "boolean",
+    "description": "true: PMI ends when the balance is scheduled to reach 80% of the price, at your request; false: by itself at 78% or after the midpoint (boolean)",
+    "default": true
+   }
+  },
+  "required": [
+   "price",
+   "downPct",
+   "fhaRate",
+   "convRate",
+   "pmiRate",
+   "term",
+   "hold",
+   "ask"
+  ],
+  "additionalProperties": false
+ },
+ "outputs": {
+  "fhaPay": "FHA first-year payment, principal, interest and insurance (USD a month)",
+  "convPay": "conventional payment with PMI (USD a month)",
+  "fhaCost": "FHA interest and insurance over the holding period, up-front premium included (USD)",
+  "convCost": "conventional interest and PMI over the holding period (USD)",
+  "saves": "what FHA saves over the holding period (USD; negative when conventional costs less)",
+  "fhaOwed": "FHA balance at the end of the holding period (USD)",
+  "convOwed": "conventional balance at the end (USD)",
+  "pmiTie": "PMI rate at which both cost the same (percent a year; above it FHA costs less; null when no PMI is charged; negative when FHA wins even without PMI)",
+  "convTie": "highest conventional rate at which conventional costs no more than FHA (percent, searched 0-30; null if none)"
+ },
+ "method": "FHA: 1.75% up-front premium added to the loan, yearly premium from HUD's table by HUD's average-balance method. Conventional: PMI as a fixed percentage of the original loan until it ends. Compared on interest and insurance paid; principal is left out. Closing costs are not included.",
+ "sources": [
+  "https://archives.hud.gov/news/2024/2023-05hsgml.pdf",
+  "https://www.hud.gov/hud-partners/housing-premium-calculation",
+  "https://www.law.cornell.edu/uscode/text/12/4902"
+ ],
+ "example": {
+  "inputs": {
+   "price": 350000,
+   "downPct": 5,
+   "fhaRate": 6.25,
+   "convRate": 6.5,
+   "pmiRate": 0.5,
+   "term": 360,
+   "hold": 84,
+   "ask": true
+  },
+  "expected": {
+   "fhaPay": 2220.9,
+   "convPay": 2240.17,
+   "fhaCost": 158186.4,
+   "convCost": 156308.11,
+   "saves": -1878.29,
+   "fhaOwed": 304600.52,
+   "convOwed": 300634.01,
+   "pmiTie": 0.58,
+   "convTie": 6.58
+  }
+ },
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the stated ranges are not supported.",
+ "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). Code files: MIT License, see its header."
+}

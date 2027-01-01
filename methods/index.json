@@ -4,7 +4,7 @@
  "engine": "https://plainsum.github.io/methods/engine.js",
  "tools": "https://plainsum.github.io/methods/tools.json",
  "page": "https://plainsum.github.io/methods/index.html",
- "how": "Each card lists inputs with units and ranges, a JSON Schema for them, outputs, sources and a worked example with the engine's expected output. In Node: const Refi = require('./engine.js'); Refi.<function>(inputs).",
+ "how": "Each card lists inputs with units and ranges, a JSON Schema for them, outputs, sources and a worked example with the engine's expected output. In Node: load the card's engine file, for example const Refi = require('./engine.js'), then call the card's function with its inputs. If a card lists `requires`, save those files in the same folder first.",
  "methods": [
   {
    "id": "mortgage-payment",
@@ -55,6 +55,26 @@
    "page": "https://plainsum.github.io/tools/rent-or-buy-calculator.html"
   },
   {
+   "id": "social-security-break-even",
+   "answers": [
+    "What is the break-even age for Social Security?",
+    "Should I claim Social Security at 62, 67 or 70?",
+    "How much does Social Security go up if I wait until 70?"
+   ],
+   "card": "https://plainsum.github.io/methods/social-security-break-even.json",
+   "page": "https://plainsum.github.io/tools/social-security-break-even-calculator.html"
+  },
+  {
+   "id": "sell-or-rent-out",
+   "answers": [
+    "Should I sell my house or rent it out?",
+    "What rent makes renting out my house worth it?",
+    "What happens to the home-sale tax exclusion if I rent my house out?"
+   ],
+   "card": "https://plainsum.github.io/methods/sell-or-rent-out.json",
+   "page": "https://plainsum.github.io/tools/sell-or-rent-out-calculator.html"
+  },
+  {
    "id": "arm-vs-fixed",
    "answers": [
     "Is an adjustable-rate mortgage worth the risk?",
@@ -63,6 +83,46 @@
    ],
    "card": "https://plainsum.github.io/methods/arm-vs-fixed.json",
    "page": "https://plainsum.github.io/tools/arm-vs-fixed-mortgage-calculator.html"
+  },
+  {
+   "id": "fha-vs-conventional",
+   "answers": [
+    "Should I get an FHA loan or a conventional loan?",
+    "At what PMI rate is FHA cheaper?",
+    "Is FHA or conventional cheaper if I sell in a few years?"
+   ],
+   "card": "https://plainsum.github.io/methods/fha-vs-conventional.json",
+   "page": "https://plainsum.github.io/tools/fha-vs-conventional-calculator.html"
+  },
+  {
+   "id": "rap-student-loan",
+   "answers": [
+    "How much will I pay on the RAP plan?",
+    "When does a student loan end on the Repayment Assistance Plan?",
+    "Is RAP or the standard plan cheaper in total?"
+   ],
+   "card": "https://plainsum.github.io/methods/rap-student-loan.json",
+   "page": "https://plainsum.github.io/tools/rap-student-loan-calculator.html"
+  },
+  {
+   "id": "va-disability-rating",
+   "answers": [
+    "How does VA combine disability ratings?",
+    "How much does VA disability pay each month in 2027?",
+    "What is the bilateral factor?"
+   ],
+   "card": "https://plainsum.github.io/methods/va-disability-rating.json",
+   "page": "https://plainsum.github.io/tools/va-disability-calculator.html"
+  },
+  {
+   "id": "usda-loan",
+   "answers": [
+    "How much is a USDA loan payment?",
+    "How are the USDA guarantee fee and annual fee worked out?",
+    "What income do I need for a USDA loan?"
+   ],
+   "card": "https://plainsum.github.io/methods/usda-loan.json",
+   "page": "https://plainsum.github.io/tools/usda-loan-calculator.html"
   }
  ]
 }

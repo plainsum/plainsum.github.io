@@ -1,0 +1,257 @@
+{
+ "id": "va-disability-rating",
+ "page": "https://plainsum.github.io/tools/va-disability-calculator.html",
+ "engine": "https://plainsum.github.io/methods/va-rating.js",
+ "function": "VaRating.claim(inputs.ratings, inputs)",
+ "answers": [
+  "How does VA combine disability ratings?",
+  "How much does VA disability pay each month in 2027?",
+  "What is the bilateral factor?"
+ ],
+ "inputs": [
+  {
+   "name": "ratings",
+   "unit": "list",
+   "description": "each rating: pct, and part (la, ra, ll, rl for left or right arm or leg, or empty)",
+   "example": [
+    {
+     "pct": 60,
+     "part": ""
+    },
+    {
+     "pct": 20,
+     "part": "ll"
+    },
+    {
+     "pct": 20,
+     "part": "rl"
+    }
+   ],
+   "schema": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 15,
+    "items": {
+     "type": "object",
+     "required": [
+      "pct",
+      "part"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pct": {
+       "type": "integer",
+       "enum": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+       ]
+      },
+      "part": {
+       "type": "string",
+       "enum": [
+        "",
+        "la",
+        "ra",
+        "ll",
+        "rl"
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "spouse",
+   "unit": "boolean",
+   "description": "has a spouse",
+   "example": true
+  },
+  {
+   "name": "aid",
+   "unit": "boolean",
+   "description": "the spouse needs Aid and Attendance",
+   "example": false
+  },
+  {
+   "name": "kids",
+   "unit": "whole number",
+   "description": "children under 18",
+   "example": 2,
+   "minimum": 0.0,
+   "maximum": 20.0
+  },
+  {
+   "name": "school",
+   "unit": "whole number",
+   "description": "children 18 to 23 in school",
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 20.0
+  },
+  {
+   "name": "parents",
+   "unit": "whole number",
+   "description": "dependent parents",
+   "example": 0,
+   "range": [
+    0,
+    2
+   ],
+   "minimum": 0,
+   "maximum": 2
+  }
+ ],
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "ratings": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 15,
+    "items": {
+     "type": "object",
+     "required": [
+      "pct",
+      "part"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "pct": {
+       "type": "integer",
+       "enum": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+       ]
+      },
+      "part": {
+       "type": "string",
+       "enum": [
+        "",
+        "la",
+        "ra",
+        "ll",
+        "rl"
+       ]
+      }
+     }
+    },
+    "description": "each rating: pct, and part (la, ra, ll, rl for left or right arm or leg, or empty) (list)",
+    "default": [
+     {
+      "pct": 60,
+      "part": ""
+     },
+     {
+      "pct": 20,
+      "part": "ll"
+     },
+     {
+      "pct": 20,
+      "part": "rl"
+     }
+    ]
+   },
+   "spouse": {
+    "type": "boolean",
+    "description": "has a spouse (boolean)",
+    "default": true
+   },
+   "aid": {
+    "type": "boolean",
+    "description": "the spouse needs Aid and Attendance (boolean)",
+    "default": false
+   },
+   "kids": {
+    "type": "integer",
+    "description": "children under 18 (whole number)",
+    "default": 2,
+    "minimum": 0,
+    "maximum": 20
+   },
+   "school": {
+    "type": "integer",
+    "description": "children 18 to 23 in school (whole number)",
+    "default": 0,
+    "minimum": 0,
+    "maximum": 20
+   },
+   "parents": {
+    "type": "integer",
+    "description": "dependent parents (whole number)",
+    "default": 0,
+    "minimum": 0,
+    "maximum": 2
+   }
+  },
+  "required": [
+   "ratings",
+   "spouse",
+   "aid",
+   "kids",
+   "school",
+   "parents"
+  ],
+  "additionalProperties": false
+ },
+ "outputs": {
+  "exact": "combined value before the final rounding (percent)",
+  "degree": "combined rating (percent, to the nearest 10)",
+  "pay": "monthly pay at the rates from December 1, 2026 (USD)",
+  "alone": "monthly pay for a veteran with no dependents (USD)"
+ },
+ "method": "Ratings are combined from the highest down: each takes its percentage of what the earlier ones left, rounded to a whole percent at each step (38 CFR 4.25). Ratings on both arms or both legs are combined first and raised by a tenth, unless leaving one out gives more (38 CFR 4.26). The result is rounded to the nearest 10 once, at the end; 5 rounds up. Pay comes from VA's rate tables; dependents count from 30%.",
+ "sources": [
+  "https://www.law.cornell.edu/cfr/text/38/4.25",
+  "https://www.law.cornell.edu/cfr/text/38/4.26",
+  "https://www.va.gov/disability/compensation-rates/veteran-rates/"
+ ],
+ "example": {
+  "inputs": {
+   "ratings": [
+    {
+     "pct": 60,
+     "part": ""
+    },
+    {
+     "pct": 20,
+     "part": "ll"
+    },
+    {
+     "pct": 20,
+     "part": "rl"
+    }
+   ],
+   "spouse": true,
+   "aid": false,
+   "kids": 2,
+   "school": 0,
+   "parents": 0
+  },
+  "expected": {
+   "exact": 76,
+   "degree": 80,
+   "pay": 2582.83,
+   "alone": 2177.83
+  }
+ },
+ "limits": "Educational estimate, not financial advice. Program rates and fees are built in, as dated in `method`; a later year needs a later file. Inputs outside the stated ranges are not supported.",
+ "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). Code files: MIT License, see its header."
+}

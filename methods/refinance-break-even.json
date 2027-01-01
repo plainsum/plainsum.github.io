@@ -211,5 +211,5 @@
   }
  },
  "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the stated ranges are not supported.",
- "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). engine.js: MIT License, see its header."
+ "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). Code files: MIT License, see its header."
 }

@@ -1,0 +1,187 @@
+{
+ "id": "usda-loan",
+ "page": "https://plainsum.github.io/tools/usda-loan-calculator.html",
+ "engine": "https://plainsum.github.io/methods/usda.js",
+ "function": "Usda.loan(inputs)",
+ "answers": [
+  "How much is a USDA loan payment?",
+  "How are the USDA guarantee fee and annual fee worked out?",
+  "What income do I need for a USDA loan?"
+ ],
+ "inputs": [
+  {
+   "name": "price",
+   "unit": "USD",
+   "description": "home price",
+   "example": 250000,
+   "minimum": 10000.0,
+   "maximum": 2000000.0
+  },
+  {
+   "name": "downPct",
+   "unit": "percent of price",
+   "description": "down payment",
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 95.0
+  },
+  {
+   "name": "rate",
+   "unit": "percent a year",
+   "description": "interest rate, 30-year fixed",
+   "example": 6.5,
+   "minimum": 0.0,
+   "maximum": 20.0
+  },
+  {
+   "name": "tax",
+   "unit": "percent of price a year",
+   "description": "property tax",
+   "example": 1.1,
+   "minimum": 0.0,
+   "maximum": 10.0
+  },
+  {
+   "name": "ins",
+   "unit": "USD a year",
+   "description": "home insurance",
+   "example": 1800,
+   "minimum": 0.0,
+   "maximum": 200000.0
+  },
+  {
+   "name": "hoa",
+   "unit": "USD a month",
+   "description": "HOA dues",
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 20000.0
+  },
+  {
+   "name": "debts",
+   "unit": "USD a month",
+   "description": "other monthly debt payments",
+   "example": 400,
+   "minimum": 0.0,
+   "maximum": 100000.0
+  },
+  {
+   "name": "financed",
+   "unit": "boolean",
+   "description": "add the up-front fee to the loan",
+   "example": true
+  }
+ ],
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "price": {
+    "type": "number",
+    "description": "home price (USD)",
+    "default": 250000,
+    "minimum": 10000.0,
+    "maximum": 2000000.0
+   },
+   "downPct": {
+    "type": "number",
+    "description": "down payment (percent of price)",
+    "default": 0,
+    "minimum": 0.0,
+    "maximum": 95.0
+   },
+   "rate": {
+    "type": "number",
+    "description": "interest rate, 30-year fixed (percent a year)",
+    "default": 6.5,
+    "minimum": 0.0,
+    "maximum": 20.0
+   },
+   "tax": {
+    "type": "number",
+    "description": "property tax (percent of price a year)",
+    "default": 1.1,
+    "minimum": 0.0,
+    "maximum": 10.0
+   },
+   "ins": {
+    "type": "number",
+    "description": "home insurance (USD a year)",
+    "default": 1800,
+    "minimum": 0.0,
+    "maximum": 200000.0
+   },
+   "hoa": {
+    "type": "number",
+    "description": "HOA dues (USD a month)",
+    "default": 0,
+    "minimum": 0.0,
+    "maximum": 20000.0
+   },
+   "debts": {
+    "type": "number",
+    "description": "other monthly debt payments (USD a month)",
+    "default": 400,
+    "minimum": 0.0,
+    "maximum": 100000.0
+   },
+   "financed": {
+    "type": "boolean",
+    "description": "add the up-front fee to the loan (boolean)",
+    "default": true
+   }
+  },
+  "required": [
+   "price",
+   "downPct",
+   "rate",
+   "tax",
+   "ins",
+   "hoa",
+   "debts",
+   "financed"
+  ],
+  "additionalProperties": false
+ },
+ "outputs": {
+  "loan": "amount borrowed (USD)",
+  "fee": "up-front guarantee fee (USD)",
+  "pi": "monthly principal and interest (USD)",
+  "monthly": "annual fee, a month, in year 1 (USD)",
+  "payment": "full monthly payment in year 1 (USD)",
+  "totalFee": "annual fee over 30 years (USD)",
+  "income": "yearly income at which USDA's 29% and 41% ratios are met (USD)",
+  "cash": "cash at closing before closing costs (USD)"
+ },
+ "method": "Fiscal year 2027 fees. The 1% guarantee fee is charged on the whole loan, so a fee added to the loan makes it price less down payment, divided by 0.99 (our reading of 7 CFR 3555.107). The annual fee is 0.35% of each year's average scheduled balance, for the life of the loan. Income is the larger of payment / 29% and (payment + debts) / 41%. County income limits and property eligibility are not checked.",
+ "sources": [
+  "https://www.law.cornell.edu/cfr/text/7/3555.107",
+  "https://www.law.cornell.edu/cfr/text/7/3555.151"
+ ],
+ "example": {
+  "inputs": {
+   "price": 250000,
+   "downPct": 0,
+   "rate": 6.5,
+   "tax": 1.1,
+   "ins": 1800,
+   "hoa": 0,
+   "debts": 400,
+   "financed": true
+  },
+  "expected": {
+   "loan": 252525.25,
+   "fee": 2525.25,
+   "pi": 1596.13,
+   "monthly": 73.28,
+   "payment": 2048.58,
+   "totalFee": 17342.88,
+   "income": 84768.76,
+   "cash": 0
+  }
+ },
+ "limits": "Educational estimate, not financial advice. Program rates and fees are built in, as dated in `method`; a later year needs a later file. Inputs outside the stated ranges are not supported.",
+ "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). Code files: MIT License, see its header.",
+ "requires": [
+  "https://plainsum.github.io/methods/engine.js"
+ ]
+}

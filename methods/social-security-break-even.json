@@ -1,0 +1,188 @@
+{
+ "id": "social-security-break-even",
+ "page": "https://plainsum.github.io/tools/social-security-break-even-calculator.html",
+ "engine": "https://plainsum.github.io/methods/engine.js",
+ "function": "Refi.claim(inputs)",
+ "answers": [
+  "What is the break-even age for Social Security?",
+  "Should I claim Social Security at 62, 67 or 70?",
+  "How much does Social Security go up if I wait until 70?"
+ ],
+ "inputs": [
+  {
+   "name": "born",
+   "unit": "year",
+   "description": "year of birth, 1957 or later (January 1: the year before)",
+   "example": 1964,
+   "minimum": 1957.0,
+   "maximum": 2009.0
+  },
+  {
+   "name": "full",
+   "unit": "USD a month",
+   "description": "benefit at full retirement age, today's dollars",
+   "example": 2000,
+   "minimum": 1.0,
+   "maximum": 10000.0
+  },
+  {
+   "name": "first",
+   "unit": "whole months of age",
+   "description": "earlier claiming age",
+   "example": 744,
+   "range": [
+    744,
+    839
+   ],
+   "minimum": 744,
+   "maximum": 839
+  },
+  {
+   "name": "later",
+   "unit": "whole months of age",
+   "description": "later claiming age, after the earlier one",
+   "example": 840,
+   "range": [
+    745,
+    840
+   ],
+   "minimum": 745,
+   "maximum": 840
+  },
+  {
+   "name": "live",
+   "unit": "years",
+   "description": "age to compare totals at",
+   "example": 85,
+   "minimum": 63.0,
+   "maximum": 110.0
+  },
+  {
+   "name": "earn",
+   "unit": "percent a year above inflation",
+   "description": "return on saved checks",
+   "example": 0,
+   "minimum": 0.0,
+   "maximum": 10.0
+  },
+  {
+   "name": "who",
+   "unit": "text",
+   "description": "whose odds of living to use",
+   "example": "all",
+   "choices": [
+    "all",
+    "men",
+    "women"
+   ],
+   "enum": [
+    "all",
+    "men",
+    "women"
+   ]
+  }
+ ],
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "born": {
+    "type": "integer",
+    "description": "year of birth, 1957 or later (January 1: the year before) (year)",
+    "default": 1964,
+    "minimum": 1957,
+    "maximum": 2009
+   },
+   "full": {
+    "type": "number",
+    "description": "benefit at full retirement age, today's dollars (USD a month)",
+    "default": 2000,
+    "minimum": 1.0,
+    "maximum": 10000.0
+   },
+   "first": {
+    "type": "integer",
+    "description": "earlier claiming age (whole months of age)",
+    "default": 744,
+    "minimum": 744,
+    "maximum": 839
+   },
+   "later": {
+    "type": "integer",
+    "description": "later claiming age, after the earlier one (whole months of age)",
+    "default": 840,
+    "minimum": 745,
+    "maximum": 840
+   },
+   "live": {
+    "type": "integer",
+    "description": "age to compare totals at (years)",
+    "default": 85,
+    "minimum": 63,
+    "maximum": 110
+   },
+   "earn": {
+    "type": "number",
+    "description": "return on saved checks (percent a year above inflation)",
+    "default": 0,
+    "minimum": 0.0,
+    "maximum": 10.0
+   },
+   "who": {
+    "type": "string",
+    "description": "whose odds of living to use (text)",
+    "default": "all",
+    "enum": [
+     "all",
+     "men",
+     "women"
+    ]
+   }
+  },
+  "required": [
+   "born",
+   "full",
+   "first",
+   "later",
+   "live",
+   "earn",
+   "who"
+  ],
+  "additionalProperties": false
+ },
+ "outputs": {
+  "even": "age in months by which the later claim has paid as much in total (null if not by 110)",
+  "chance": "share of people alive at the earlier claiming age who reach `even`",
+  "payFirst": "monthly benefit from the earlier age (USD)",
+  "payLater": "monthly benefit from the later age (USD)",
+  "gap": "later claim's total minus the earlier claim's at age `live` (USD)",
+  "best": "claiming age in months, from `first` to 840, with the highest total at age `live`"
+ },
+ "method": "The full benefit loses 5/9 of 1% for each of the first 36 months before full retirement age and 5/12 of 1% for each month beyond, and gains 2/3 of 1% for each month after it up to 70. One payment a month is added from each claiming age; `even` is the first month the later total catches up. Odds come from CDC period life tables for 2024. Taxes, spouse and survivor benefits and the earnings test are not modeled.",
+ "sources": [
+  "https://www.law.cornell.edu/cfr/text/20/404.409",
+  "https://www.law.cornell.edu/cfr/text/20/404.410",
+  "https://www.law.cornell.edu/cfr/text/20/404.313",
+  "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-05.pdf"
+ ],
+ "example": {
+  "inputs": {
+   "born": 1964,
+   "full": 2000,
+   "first": 744,
+   "later": 840,
+   "live": 85,
+   "earn": 0,
+   "who": "all"
+  },
+  "expected": {
+   "even": 965,
+   "chance": 0.67,
+   "payFirst": 1400.0,
+   "payLater": 2480,
+   "gap": 60000.0,
+   "best": 837
+  }
+ },
+ "limits": "Educational estimate, not financial advice. Rates, fees and taxes are the user's own inputs; PlainSum quotes no rates. Inputs outside the stated ranges are not supported.",
+ "license": "Cards: CC BY 4.0 (credit PlainSum and link the page). Code files: MIT License, see its header."
+}

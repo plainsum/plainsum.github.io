@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://plainsum.github.io/tools/rap-student-loan-calculator.html">
+<title>RAP Student Loan Calculator: Payment, Payoff, Forgiveness</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://plainsum.github.io/tools/rap-student-loan-calculator.html#app", "name": "RAP student loan calculator", "url": "https://plainsum.github.io/tools/rap-student-loan-calculator.html", "description": "Your monthly payment on the Repayment Assistance Plan, the interest it cancels, when the loan ends, and what the standard plan or IBR would cost instead.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://plainsum.github.io/#org"}, "dateModified": "2027-01-01"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "RAP student loan calculator", "item": "https://plainsum.github.io/tools/rap-student-loan-calculator.html"}]}, {"@type": "Organization", "@id": "https://plainsum.github.io/#org", "name": "PlainSum", "url": "https://plainsum.github.io/"}]}</script>
+<meta property="og:title" content="RAP Student Loan Calculator: Payment, Payoff, Forgiveness"><meta property="og:description" content="Your monthly payment on the Repayment Assistance Plan, the interest it cancels, when the loan ends, and what the standard plan or IBR would cost instead."><meta property="og:url" content="https://plainsum.github.io/tools/rap-student-loan-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="PlainSum">
+<meta name="description" content="Your monthly payment on the Repayment Assistance Plan, the interest it cancels, when the loan ends, and what the standard plan or IBR would cost instead.">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'schibsted-grotesk';src:url(../assets/fonts/schibsted-grotesk.woff2) format('woff2');font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-size:17px;line-height:1.55}
+h1,h2,h3,p{margin:0}a{color:inherit}[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0}
+input,select{font:inherit;color:inherit}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}
+.f{position:relative;display:block}.f .shown{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;white-space:nowrap;overflow:hidden}
+.f input:not(:focus):not([aria-invalid=true]){color:transparent}.f input:focus~.shown,.f input[aria-invalid=true]~.shown{display:none}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary h3{display:inline}
+.panel .f{width:fit-content;max-width:100%;margin-top:.4rem}.panel .f input{margin:0}
+.hold #results,.hold #life,.hold #next{opacity:.4}.hold #error{display:none}#total{scroll-margin-top:5rem}
+:root{--deep:#0c3529;--deep2:#154838;--ink:#10231c;--soft:#54665e;--rule:#dfe6e2;--wash:#f3f6f4;--lime:#cdf564;--navy:var(--ink);--c1:#cdf564;--c2:#5cc9a0;--c3:#f5b83d;--c4:#ff8d6b;--c5:#b9c7ff}
+body{font-family:'schibsted-grotesk',system-ui,sans-serif;color:var(--ink);background:#fff}
+:focus-visible{outline:3px solid #17795a;outline-offset:3px;border-radius:4px}.result :focus-visible{outline-color:var(--lime)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:0 2.2rem;padding:.6rem clamp(1.1rem,4vw,3.5rem);border-bottom:1px solid var(--rule)}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.95rem;color:var(--soft)}.top .brand{font-weight:800;font-size:1.2rem;letter-spacing:-.03em;color:var(--ink)}
+.top nav{display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none}.top nav a{white-space:nowrap}.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}.top nav a[aria-current]{font-weight:700;box-shadow:inset 0 -3px var(--deep)}
+.calc,.life,.read{grid-template-columns:minmax(0,1fr)}.calc{display:grid}@media(min-width:960px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}}
+.ask{padding:clamp(1.5rem,3.4vw,3rem) clamp(1.1rem,4vw,3.5rem) 2.5rem}
+h1{font-size:clamp(2.1rem,4.2vw,3.2rem);line-height:1.02;letter-spacing:-.045em;font-weight:750}.ask>p{color:var(--soft);margin-top:.7rem;max-width:44ch}
+.rows{margin-top:1.4rem}.row{padding:.95rem 0 .8rem;border-top:1px solid var(--rule)}.row:first-child{border-top:0}
+.line{display:flex;align-items:center;justify-content:space-between;gap:1rem}.line>label,.line>span.name{font-weight:600}
+.f input{width:9.2rem;min-height:46px;padding:0 .8rem;text-align:right;font-size:1.25rem;font-weight:700;border:1px solid transparent;border-radius:10px;background:var(--wash);letter-spacing:-.02em}.f .shown{justify-content:flex-end;padding:0 .8rem;font-size:calc(1.25rem*var(--fit,1));font-weight:700;letter-spacing:-.02em}.f input:hover{border-color:#9db0a7}.f input:focus{background:#fff;border-color:var(--deep)}
+.pair{display:flex;gap:.5rem}.pair .f:last-child input{width:5.4rem}
+input[aria-invalid=true]{border:2px solid #b3261e!important}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:.35rem 0 0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--deep) var(--at,50%),var(--rule) var(--at,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--deep) var(--at,50%),var(--rule) var(--at,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#fff;border:6px solid var(--deep)}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:6px solid var(--deep)}
+.terms{display:flex;gap:.3rem;margin-top:.6rem;background:var(--wash);border-radius:12px;padding:.3rem}.terms label{position:relative;flex:1;display:grid;place-items:center;min-height:44px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--soft)}.terms label:has(:checked){background:var(--deep);color:#fff}.terms label:has(:focus-visible){outline:3px solid #17795a;outline-offset:2px}
+.more{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.more summary{display:flex;justify-content:space-between;align-items:center;min-height:60px;font-weight:600}.more summary::after{content:"+";font-size:1.5rem;font-weight:400}.more[open] summary::after{content:"\2212"}.more .line{padding:.35rem 0}.more .f input{width:7.4rem;font-size:1.05rem}.more .f .shown{font-size:1.05rem}
+.fine{color:var(--soft);font-size:.9rem;margin-top:1rem}
+.result{background:var(--deep);color:#fff;padding:clamp(1.6rem,3.4vw,3rem) clamp(1.1rem,4vw,3.5rem) 2.5rem}
+.head{color:#bfd3ca;font-weight:500}.head b{display:block;color:#fff;font-size:calc(clamp(4rem,9.4vw,7.4rem)*var(--fit,1));line-height:1;letter-spacing:-.045em;font-weight:750;margin:.1rem 0 0 -.04em}
+#bar{display:flex;gap:4px;height:56px;margin-top:1.5rem}#bar i{display:block;border-radius:6px;min-width:5px;transition:flex-grow .25s}@media(prefers-reduced-motion:reduce){#bar i{transition:none}}
+.result table{margin-top:.8rem;font-variant-numeric:normal}@media(min-width:960px){#results{position:sticky;top:2.5rem}}.result #parts th{text-align:left;font-weight:500}.result #parts td{text-align:right;font-weight:700}.result #parts th,.result #parts td{padding:.55rem 0;border-bottom:1px solid #2a5a49}.sw{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.7rem}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem;margin:1.5rem 0 0}.facts dt{font-size:.88rem;color:#bfd3ca}.facts dd{margin:0;font-weight:700;font-size:1.2rem;letter-spacing:-.02em}.facts small{font-weight:400;font-size:.85rem;color:#bfd3ca;letter-spacing:0}
+.note{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #2a5a49;color:#e3ede8}
+#error{color:#b3261e;font-weight:700;padding:.5rem 0}#error:empty{display:none}
+.wide{padding:clamp(2.5rem,6vw,5rem) clamp(1.1rem,4vw,3.5rem);max-width:1400px;margin:0 auto}
+.wide h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;line-height:1.1;font-weight:750}
+.life{display:grid;gap:2rem}@media(min-width:960px){.life{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}}.life p{color:var(--soft);margin-top:.8rem;max-width:40ch}
+.key{font-size:.95rem;margin-top:1rem!important}.key span{display:block}
+.plot{position:relative;touch-action:pan-y}.plot svg{display:block;width:100%}.tip{position:absolute;top:0;background:var(--ink);color:#fff;font-size:.88rem;padding:.4rem .7rem;border-radius:8px;pointer-events:none;white-space:nowrap}
+.years{margin-top:1rem;border-top:1px solid var(--rule)}.years table{font-variant-numeric:normal}.years summary{min-height:56px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}.years th,.years td{padding:.5rem .4rem;text-align:right;border-bottom:1px solid var(--rule);font-size:.93rem}.years th:first-child{text-align:left}
+.next{background:var(--wash)}.who{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-bottom:1.6rem}.who legend{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;font-weight:750;margin-bottom:.8rem}.who label{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}.who label:has(:checked){border-color:var(--deep)}.who input{width:1.2rem;height:1.2rem;accent-color:var(--deep)}
+.panel{display:grid;gap:1rem;max-width:860px}.panel h2{font-size:1.35rem}.panel input,.panel select{min-height:50px;border:1px solid #8a9c93;border-radius:10px;background:#fff;padding:0 .8rem;font-size:1.15rem;font-weight:700;width:min(100%,16rem);margin-top:.4rem;display:block}.panel label span{font-weight:600}.panel label small{display:block;color:var(--soft)}.panel .shown{justify-content:flex-start;font-size:1.15rem}.panel .f input{text-align:left}.panel p[role=status]{font-size:1.35rem;line-height:1.35;letter-spacing:-.02em;font-weight:600}.panel .fine{margin:0;max-width:70ch}
+.links{display:flex;flex-wrap:wrap;gap:.8rem}.links a{flex:1 1 230px;background:#fff;border-radius:14px;padding:1.1rem 1.2rem;text-decoration:none}.links a:hover{background:var(--lime)}.links b{display:block;font-size:1.1rem;letter-spacing:-.02em}.links b::after{content:" \2192"}.links span{color:var(--soft);font-size:.95rem}.links a:hover span{color:var(--ink)}
+.read{display:grid;gap:3rem}@media(min-width:960px){.read{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5rem}}.about h2+p,.about h2+p+ul{margin-top:1rem}.about h2:not(:first-child){margin-top:2.5rem}.about ul{padding-left:1.1rem;display:grid;gap:.5rem}
+.qa details{border-top:1px solid var(--rule);padding:0}.qa h2{margin-bottom:1rem}.qa summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:60px;font-weight:650}.qa summary h3{font-size:1.05rem;font-weight:650}.qa summary::after{content:"+";font-size:1.5rem;font-weight:400}.qa details[open] summary::after{content:"\2212"}.qa details p{padding-bottom:1rem;max-width:66ch}
+.foot{padding:1.5rem clamp(1.1rem,4vw,3.5rem);border-top:1px solid var(--rule);font-size:.92rem;color:var(--soft)}
+#peek{display:none}@media(max-width:959px){#peek:not([hidden]){display:flex;position:fixed;inset:auto 0 0;background:var(--deep);color:#fff;text-decoration:none;justify-content:space-between;align-items:center;padding:.5rem 1.1rem;min-height:62px;z-index:2}#peek b{font-size:1.7rem;letter-spacing:-.04em;color:var(--lime)}}
+@media(max-width:480px){.f input{width:8.2rem}.pair .f input{width:7rem}.pair .f:last-child input{width:4.5rem}.f .shown{padding:0 .65rem}.facts{display:block}.facts div{display:flex;justify-content:space-between;align-items:baseline;padding:.45rem 0}.facts dd{text-align:right}.facts br{display:none}.facts small{margin-left:.5rem}.years th,.years td{font-size:.84rem;padding:.5rem .2rem}}
+@media(min-width:1400px){.ask,.top,.foot{padding-left:calc(50vw - 700px + 3.5rem)}.result{padding-right:calc(50vw - 700px + 3.5rem)}}
+.answer{margin-top:1rem;max-width:52ch;font-size:1.02rem;line-height:1.5}.answer strong{font-weight:700}
+.worked{margin-top:.5rem;max-width:60ch}.worked summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#17795a;text-decoration:underline;text-underline-offset:4px}.worked p{color:var(--soft);padding:.2rem 0 .6rem}
+.lede{color:var(--soft);margin-top:.7rem;max-width:44ch}
+.own h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;line-height:1.1;font-weight:750}.own>div>p{color:var(--soft);margin-top:.8rem;max-width:40ch}
+.marks{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem 1.4rem}.marks li{border-top:3px solid var(--deep);padding-top:.6rem}.marks b{display:block;font-size:1.05rem;letter-spacing:-.01em}.marks span{color:var(--soft);font-size:.93rem}
+.plot svg{overflow:visible}
+.about h3{margin-top:1.4rem;font-size:1.1rem}.about p,.about ul,.about ol,.about table,.about .scroll{margin-top:.8rem}.about table th,.about table td{padding:.45rem .4rem;border-bottom:1px solid var(--rule);text-align:right;font-size:.95rem}.about table th:first-child,.about table td:first-child{text-align:left}
+.about a,.qa a,.panel a{color:#0f6b4f;text-underline-offset:3px}
+.updated{color:var(--soft);font-size:.92rem;padding:0 clamp(1.1rem,4vw,3.5rem) 1.5rem;max-width:1400px;margin:0 auto}
+.foot div{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}.foot a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:959px){html{scroll-padding-bottom:76px}main{padding-bottom:62px}}
+@media(max-width:959px){.top{flex-wrap:nowrap;gap:0 1.2rem}.top nav{min-width:0;flex:1;gap:1.1rem;mask-image:linear-gradient(90deg,#000 85%,transparent)}.ask{padding-top:1.2rem}.lede{font-size:.95rem}}
+@media(max-width:600px){.lede .intro{display:none}.lede{margin-top:.2rem}}
+.result .go{display:inline-flex;align-items:center;min-height:48px;margin-top:1.2rem;padding:.6rem 1.1rem;border-radius:12px;background:var(--lime);color:var(--ink);font-weight:700;text-decoration:none}.result .go::after{content:" \2192";margin-left:.4rem}.result .go:hover{background:#fff}
+.proof{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem}.proof li{border-top:1px solid #2a5a49;padding-top:.9rem}.proof b{display:block;color:var(--lime)}.proof span{color:#e3ede8}
+.groups{background:var(--wash);max-width:none}.groups>*{max-width:1400px;margin-left:auto;margin-right:auto}.groups h2{margin-bottom:.2rem}.groups h3{font-size:1.15rem;margin:2rem 0 .8rem;letter-spacing:-.01em}
+.how h2{margin-top:2rem}.how h2:first-child{margin-top:0}.how p{margin-top:.8rem;max-width:70ch;color:var(--soft)}.how a{color:#0f6b4f}
+legend.name{font-weight:600}
+fieldset.row>legend.name{float:left;width:100%;padding-bottom:.2rem}fieldset.row>legend.name+*{clear:both}
+.head b.date{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.05}
+.hint{color:var(--soft);font-size:.88rem;margin-top:.2rem}
+.pick{min-height:46px;padding:0 .8rem;border:1px solid transparent;border-radius:10px;background:var(--wash);font:inherit;font-size:1.1rem;font-weight:700;color:var(--ink)}.pick:hover{border-color:#9db0a7}.pick:focus{background:#fff;border-color:var(--deep)}
+@media(max-width:600px){.ask>p.answer:has(+details.worked:not([open])){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.lede .intro{display:none}}
+.result:has(#results[hidden])::before{content:"Check the highlighted number to see your answer.";display:block;color:#d5e3dc;font-size:1.1rem;padding:1rem 0}
+.menu{display:none;margin-left:auto;position:relative}.menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;border:1px solid var(--rule);border-radius:999px;font-weight:700;font-size:.95rem;color:var(--ink)}.menu summary::-webkit-details-marker{display:none}.menu summary::after{content:"";width:.5rem;height:.5rem;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}.menu[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.menu nav{position:absolute;right:0;top:calc(100% + .4rem);z-index:20;display:flex!important;flex-direction:column;width:min(84vw,19rem);padding:.4rem;background:#fff;border:1px solid var(--rule);border-radius:14px;box-shadow:0 18px 40px rgba(12,53,41,.16);mask-image:none!important;-webkit-mask-image:none!important;overflow:visible}.menu nav a{display:flex!important;min-height:46px;padding:0 .8rem;border-radius:9px;color:var(--ink)!important;font-size:1rem;white-space:normal}.menu nav a:hover{background:var(--wash)}.menu nav a[aria-current]{background:var(--wash);font-weight:700;box-shadow:none}.menu nav a:last-child{border-top:1px solid var(--rule);margin-top:.3rem;padding-top:.3rem;font-weight:700}
+@media(max-width:700px){.bar>div>nav,.top>nav{display:none}.menu{display:block}.top{justify-content:space-between}}
+details.menu{border:0;background:none;padding:0;margin-top:0;margin-bottom:0;box-shadow:none}.menu nav{gap:0!important}
+#sumBar{position:fixed;inset:auto 0 0;z-index:6;display:flex;align-items:center;min-height:60px;padding:.6rem 1.1rem;background:var(--deep);color:#fff;font-weight:700;font-size:.98rem;line-height:1.3;text-decoration:none;box-shadow:0 -6px 18px rgba(12,53,41,.18)}#sumBar::after{content:"\2193";margin-left:auto;padding-left:1rem;color:var(--lime)}#sumBar[hidden]{display:none}#sumBar{overflow:hidden}#sumBar:not([hidden]){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding-right:2.6rem}#sumBar::after{position:absolute;right:1.1rem;top:50%;transform:translateY(-50%)}
+main summary{min-height:44px;padding-block:.55rem}main label small,.panel label small,main dd small{font-size:.9rem;line-height:1.4}#sumBar:not([hidden]){min-height:0;padding-top:.95rem;padding-bottom:.95rem}
+.about table.rules{margin:.4rem 0 1rem}.about table.rules th,.about table.rules td{text-align:left;font-weight:400;vertical-align:top}.about table.rules th{font-weight:700;border-bottom:2px solid var(--rule)}
+@media(max-width:700px){.bar>div,.top{flex-wrap:wrap!important}.menu nav{max-width:calc(100vw - 2.4rem)}}@media(max-width:600px){.line{flex-wrap:wrap}.line>label,.line>span.name{flex:1 1 5.5em;min-width:0}.pick,.f input{max-width:100%}.facts div,.pair{flex-wrap:wrap}h1,h2,h3,.head b,.links b,.proof b,.next legend{overflow-wrap:anywhere}.result #parts th,.result #parts td{font-size:.94rem}.result #parts td{padding-left:.5rem}}
+.chart{margin:1.2rem 0 .4rem}.chart svg{display:block;width:100%;height:auto}.chart text{font-size:12px;fill:currentColor;opacity:.85}.chart+.note{margin-top:0}
+.brand{gap:.55rem}.mark{width:30px;height:30px;flex:none}
+:root{--ink:#1d2321;--soft:#5b6460;--rule:#e5e1d8;--wash:#f6f4ef;--paper:#fff;--deep:#1f5c45;--deep2:#174a37;--gain:#17754f;--gaintint:#e6f2ec;
+  --c1:#1f5c45;--c2:#6aae90;--c3:#e3a83f;--c4:#e0795b;--c5:#9eabd6}
+body{background:var(--wash)}.top{background:#fff}
+:focus-visible{outline-color:var(--deep)}.result :focus-visible{outline-color:var(--deep)}
+.ask{background:#fff}
+.result{background:var(--wash);color:var(--ink)}
+.head{color:var(--soft)}.head b{color:var(--ink)}
+.result #parts th,.result #parts td{border-bottom-color:var(--rule)}
+.facts dt,.facts small{color:var(--soft)}
+.terms label:has(:checked){background:var(--ink);color:#fff}
+.result .go{background:var(--deep);color:#fff}.result .go:hover{background:var(--deep2)}
+.proof li{border-top-color:var(--rule)}.proof b{color:var(--deep)}.proof span{color:var(--soft)}
+.result:has(#results[hidden])::before{color:var(--soft)}
+@media(max-width:959px){#peek:not([hidden]){background:#fff;color:var(--ink);border-top:1px solid var(--rule);box-shadow:0 -10px 30px rgba(29,35,33,.08)}}
+#peek b{color:var(--deep)}
+#sumBar{background:#fff;color:var(--ink);border-top:1px solid var(--rule);box-shadow:0 -10px 30px rgba(29,35,33,.08)}#sumBar::after{color:var(--deep)}
+.links a:hover{background:var(--gaintint)}
+.note{border-top-color:var(--rule);color:var(--ink)}
+.lede .intro{display:none}   
+input[type=range]{height:44px;margin:-.2rem 0 -.45rem}   
+label.pair{display:flex;align-items:center;gap:.5rem;min-height:44px}label.pair input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--deep)}
+@media(max-width:959px){
+  .calc{display:flex;flex-direction:column;background:#fff}
+  .calc>.ask{display:contents}
+  .calc>.ask>*{margin-left:clamp(1.1rem,4vw,3.5rem);margin-right:clamp(1.1rem,4vw,3.5rem);order:2}
+  .calc>.ask>h1{order:0;margin-top:1.1rem;margin-bottom:.6rem}
+  .calc>.result{order:1;padding-top:1.1rem;padding-bottom:1.3rem}
+  .calc>.ask>:last-child{margin-bottom:2rem}
+  .calc>.ask>p.answer{margin-top:1.2rem}
+  .head b{font-size:calc(clamp(3.2rem,15vw,4.6rem)*var(--fit,1))}
+  #bar{height:40px;margin-top:1rem}
+}
+@media(max-width:959px){
+  .calc>.result,.calc>.result>#results{display:contents}
+  #results>*{order:3;margin-left:clamp(1.1rem,4vw,3.5rem);margin-right:clamp(1.1rem,4vw,3.5rem)}
+  #results>.head{order:1;margin-top:.2rem}#results>#bar{order:1;margin-bottom:.4rem}
+  .calc>.ask>.rows,.calc>.ask>#error,.calc>.ask>details.more,.calc>.ask>p.fine{order:2}
+  .calc>.ask>p.answer,.calc>.ask>details.worked,.calc>.ask>p.lede,.calc>.ask>#ownHint{order:4}
+  #results>.keep{margin-bottom:1.6rem}
+  .calc>.ask>p.fine{margin-bottom:1rem}
+}
+@media(max-width:959px){#results>table{width:calc(100% - 2*clamp(1.1rem,4vw,3.5rem))}}
+.menu nav{max-height:calc(100vh - 5.5rem);max-height:calc(100dvh - 5.5rem);overflow-y:auto!important;overscroll-behavior:contain}.menu nav a{flex:none}
+.menu:not([open]) nav{display:none!important}   
+.note:empty{display:none}
+.qa h3:not(summary h3){margin-top:1.5rem}.qa h2+h3{margin-top:0!important}.next h2+.links{margin-top:1.1rem}
+@media(max-width:360px){#peek{gap:.6rem}#peek:not([hidden]) b{font-size:1.25rem;white-space:nowrap}}   
+.seek{background:var(--deep);color:#fff;padding:clamp(2.2rem,6vw,4.5rem) clamp(1.1rem,4vw,3.5rem) clamp(2rem,5vw,3.5rem)}
+.seek-in{max-width:860px;margin:0 auto}.seek h1{font-size:clamp(2.1rem,6.4vw,3.9rem);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+.seek .lede{color:#d5e3dc;margin:.8rem 0 1.4rem;font-size:1.05rem;max-width:40rem}
+.qbox input{width:100%;font:inherit;font-size:1.15rem;min-height:60px;padding:.9rem 1.3rem;border-radius:999px;border:2px solid transparent;background:#fff;color:var(--ink);box-shadow:0 10px 30px #0004}
+.qbox input:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 5px #cdf56455}.qbox input::-webkit-search-cancel-button{filter:grayscale(1)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}.chips button{font:inherit;font-size:.95rem;min-height:44px;padding:.5rem 1rem;border-radius:999px;border:1px solid #ffffff4d;background:transparent;color:#fff;cursor:pointer}
+.chips button:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.found{list-style:none;padding:0;margin:1rem 0 0;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #0005}
+.found li+li{border-top:1px solid var(--rule)}.found a{display:block;padding:.85rem 1.2rem;text-decoration:none;min-height:56px}.found a:hover,.found a:focus{background:var(--lime);outline:0}
+.found b{display:block;letter-spacing:-.01em}.found span{color:var(--soft);font-size:.93rem}.found .none{padding:1rem 1.2rem;color:var(--soft)}
+.seek .proof{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:2rem}.seek .proof span{font-size:.93rem}
+.finding .seek .proof{display:none}
+.list{list-style:none;margin:0;padding:0}.list li+li{border-top:1px solid var(--rule)}
+.list a{display:flex;flex-direction:column;padding:.8rem 0;text-decoration:none;min-height:56px}.list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.list b{letter-spacing:-.01em}.list span{color:var(--soft);font-size:.93rem}
+.tasks h2,.mine h2{font-size:clamp(1.5rem,3.5vw,2rem);letter-spacing:-.03em}.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem 2.5rem;margin-top:1.4rem}
+.task{border-top:3px solid var(--deep);padding-top:.9rem}.task h3{font-size:1.15rem;letter-spacing:-.02em}.task>p{color:var(--soft);font-size:.95rem;margin:.15rem 0 .3rem}
+.mine{padding-bottom:0}.mine-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.mine .fine{color:var(--soft);margin:.2rem 0 .6rem}
+.mine .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 2.5rem}.mine .list li+li{border-top:0}.mine .list li{border-bottom:1px solid var(--rule)}
+.forget{font:inherit;font-size:.9rem;min-height:44px;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--rule);background:#fff;color:var(--soft);cursor:pointer}
+.quickbox{background:var(--wash);max-width:none}.quickbox>.calc{max-width:1400px;margin:0 auto;border-radius:24px;overflow:hidden;background:#fff}
+.az{columns:2 320px;column-gap:2.5rem}.az li{break-inside:avoid}.az li+li{border-top:0}.az li{border-bottom:1px solid var(--rule)}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 85% 10%,#1d5a45 0,#0c3529 55%,#08271e 100%);padding:clamp(1.8rem,5vw,4.5rem) clamp(1.1rem,4vw,3.5rem) clamp(2.2rem,5vw,4.5rem)}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hero-art path{fill:none;stroke:#cdf564;stroke-width:1.5;opacity:.18;vector-effect:non-scaling-stroke}.hero-art path+path{opacity:.09}
+.hero-in{position:relative;max-width:1240px;margin:0 auto;display:grid;gap:clamp(1.8rem,4vw,4rem);align-items:center}@media(min-width:960px){.hero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);border:1px solid #cdf56466;border-radius:99px;padding:.3rem .8rem;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:.98;letter-spacing:-.05em;font-weight:800;max-width:11ch;margin-bottom:1.6rem}
+.qbox{position:relative}.qicon{position:absolute;left:1.15rem;top:50%;width:22px;height:22px;transform:translateY(-50%);fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.hero .qbox input{width:100%;font:inherit;font-size:1.1rem;min-height:62px;padding:.9rem 1.2rem .9rem 3.1rem;border-radius:18px;border:2px solid transparent;background:#fff;color:var(--ink);box-shadow:0 18px 40px #0006}
+.hero .qbox input:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 5px #cdf56455,0 18px 40px #0006}
+.hero .chips{margin-top:.9rem}
+.badges{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.92rem;color:#d5e3dc}.badges li{display:flex;align-items:center;gap:.45rem}
+.badges svg{width:18px;height:18px;fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.finding .badges,.finding .chips{display:none}
+.gauge{background:#fff;color:var(--ink);border-radius:28px;padding:1.4rem 1.4rem 1.2rem;box-shadow:0 30px 70px #0007,0 0 0 1px #ffffff14}
+.gauge-h{font-size:1rem;font-weight:700;display:flex;justify-content:space-between;gap:.5rem}.gauge-h span{font-weight:400;color:var(--soft);font-size:.9rem}
+.gauge-top{position:relative;width:min(230px,62vw);margin:.6rem auto .4rem}.ring{width:100%;display:block;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:13;stroke-linecap:butt;transition:stroke-dasharray .35s ease,stroke-dashoffset .35s ease}.ring .track{stroke:var(--wash)}
+.gauge-total{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge-total b{font-size:clamp(2rem,6vw,2.6rem);letter-spacing:-.04em;line-height:1}.gauge-total span{color:var(--soft);font-size:.9rem}
+.legend{list-style:none;margin:0 0 .8rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.25rem 1rem;font-size:.86rem;color:var(--soft)}
+.legend li{display:flex;align-items:center;gap:.4rem;min-width:0}.legend i{width:10px;height:10px;border-radius:3px;flex:none}.legend b{margin-left:auto;color:var(--ink)}
+.sliders{display:grid;gap:.55rem;margin:.4rem 0 .9rem}.sl{display:block}.sl>span{display:flex;justify-content:space-between;font-size:.9rem;color:var(--soft)}.sl output{font-weight:800;color:var(--ink)}
+.sl input{--p:50%;appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:-.35rem 0!important;background:transparent;margin:0;cursor:pointer}
+.sl input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--deep) var(--p),#c4d0ca var(--p))}
+.sl input::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--deep) var(--p),#c4d0ca var(--p))}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--lime);border:3px solid var(--deep);margin-top:-9px;box-shadow:0 2px 6px #0003}
+.sl input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--lime);border:3px solid var(--deep)}
+.tl-bar{height:8px;border-radius:9px;background:var(--deep);overflow:hidden}.tl-pmi{display:block;height:100%;background:var(--c4);transition:width .35s ease}
+.tl-lab{display:flex;justify-content:space-between;font-size:.82rem;color:var(--soft);margin-top:.3rem}
+.gauge .go{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;min-height:52px;border-radius:16px;background:var(--deep);color:#fff;font-weight:700;text-decoration:none}
+.gauge .go svg{width:20px;height:20px;fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.gauge .go:hover{background:var(--deep2)}
+.gauge .fine{font-size:.76rem;color:var(--soft);margin-top:.6rem;line-height:1.4}
+.tasks{background:var(--wash);max-width:none}.tasks>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.tasks .task-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.tasks .task{background:#fff;border:0;border-radius:22px;padding:1.2rem 1.3rem .6rem;box-shadow:0 1px 0 #0000000d,0 8px 24px #0c35290d}
+.ticon{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--lime);fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.7rem}
+.tasks .task h3{margin-bottom:.2rem}.tasks .list a{min-height:44px;padding:.55rem 0;flex-direction:row;justify-content:space-between;align-items:center}.tasks .list a::after{content:"\2192";color:var(--soft)}
+.tasks .list a span{display:none}.tasks .list a:hover{color:var(--deep)}
+.how{max-width:1240px}.how p{color:var(--soft);font-size:.95rem}.how b{color:var(--ink)}
+.mine .list{margin-top:.6rem}
+.tasks .task{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.8rem;align-items:center}.tasks .task .ticon{margin:0}.tasks .task h3{margin:0}.tasks .task .list{grid-column:1/-1;margin-top:.5rem}
+.hero,.seek{color:var(--ink);background:linear-gradient(180deg,#fff 0,var(--wash) 100%)}
+.hero-art path{stroke:var(--deep);opacity:.12}.hero-art path+path{opacity:.06}
+.eyebrow{color:var(--deep);border-color:var(--rule);background:#fff}
+.seek .lede{color:var(--soft)}
+.hero .qbox input,.qbox input{border:1px solid var(--rule);box-shadow:0 12px 32px rgba(29,35,33,.08)}
+.hero .qbox input:focus,.qbox input:focus{border-color:var(--deep);box-shadow:0 0 0 4px rgba(31,92,69,.15),0 12px 32px rgba(29,35,33,.08)}
+.chips button{background:#fff;color:var(--ink);border-color:var(--rule)}.chips button:hover{background:var(--gaintint);color:var(--deep);border-color:#bcd7ca}
+.badges{color:var(--soft)}.badges svg{stroke:var(--deep)}
+.found{border:1px solid var(--rule);box-shadow:0 18px 40px rgba(29,35,33,.12)}.found a:hover,.found a:focus{background:var(--gaintint)}
+.gauge{border:1px solid var(--rule);box-shadow:0 24px 60px rgba(29,35,33,.10)}
+.sl input::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--deep) var(--p),#ddd8ce var(--p))}
+.sl input::-moz-range-track{background:linear-gradient(90deg,var(--deep) var(--p),#ddd8ce var(--p))}
+.sl input::-webkit-slider-thumb{background:#fff;border:2px solid var(--deep);box-shadow:0 2px 8px rgba(29,35,33,.2)}
+.sl input::-moz-range-thumb{background:#fff;border:2px solid var(--deep)}
+.tl-bar{background:#dfe9e4}.tl-pmi{background:var(--c4)}
+.gauge .go{background:var(--ink)}.gauge .go:hover{background:#000}.gauge .go svg{stroke:#fff}
+.tasks{background:transparent}.tasks .task{border:1px solid var(--rule);box-shadow:none}
+.ticon{background:var(--gaintint);stroke:var(--deep)}
+.mine .list li{border-bottom-color:var(--rule)}
+.seek .qbox input{border-radius:18px;padding-left:3.1rem;min-height:62px}
+.tasks .task{align-content:start}   
+</style>
+<style>.note:empty{display:none}</style><script>if (/[?&]embed=1(&|$)/.test(location.search)) { document.documentElement.classList.add('embed'); addEventListener('DOMContentLoaded', () => { document.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; }); const tell = () => parent.postMessage({ plainsumHeight: Math.ceil(document.querySelector('main').getBoundingClientRect().bottom + scrollY) }, '*'); new ResizeObserver(tell).observe(document.querySelector('main')); tell(); }); }</script><style>.embed-credit{display:none}.embed body>*:not(main),.embed main>*:not(.calc):not(h1):not(.embed-credit){display:none!important}.embed .keep{display:none}.embed main{padding-bottom:0!important}.embed main>h1{font-size:1.5rem;margin:.8rem 1rem .4rem}.embed .embed-credit{display:block;margin:0;padding:.7rem 1rem;font-size:.95rem;border-top:1px solid #dfe6e2}.embed .embed-credit a{font-weight:700}.embed-offer{max-width:860px;margin:2.5rem auto 0;padding:1.4rem clamp(1.1rem,4vw,1.6rem);border:1px solid #dfe6e2;border-radius:14px}.embed-offer h2{margin:0 0 .5rem}.embed-offer textarea{display:block;width:100%;min-height:7.5rem;margin:.8rem 0;padding:.7rem;font:14px/1.45 ui-monospace,Menlo,monospace;border:1px solid #8a9c93;border-radius:10px;resize:vertical}.embed-offer button{min-height:44px;padding:0 1.1rem;border:0;border-radius:10px;background:#1f5c45;color:#fff;font:inherit;font-weight:700;cursor:pointer}</style><meta property="og:image" content="https://plainsum.github.io/assets/og/tools--rap-student-loan-calculator.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="RAP student loan calculator"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body><header class="top site-back"><a class="brand" href="../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1f5c45"/><rect x="8" y="11" width="16" height="3.6" rx="1.8" fill="#fff"/><rect x="8" y="17.4" width="10.5" height="3.6" rx="1.8" fill="#cdf564"/></svg>PlainSum</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="rent-or-buy-calculator.html">Rent or buy</a><a href="rap-student-loan-calculator.html" aria-current=page>RAP student loan</a><a href="index.html">All calculators</a></nav><details class="menu"><summary>Menu</summary><nav aria-label="All calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="refinance-break-even.html">Refinance break-even</a><a href="pmi-removal-calculator.html">PMI removal</a><a href="fha-loan-calculator.html">FHA loan</a><a href="fha-vs-conventional-calculator.html">FHA or conventional</a><a href="va-loan-calculator.html">VA loan</a><a href="usda-loan-calculator.html">USDA loan</a><a href="mortgage-points-calculator.html">Mortgage points</a><a href="heloc-vs-cash-out.html">HELOC or cash-out</a><a href="mortgage-recast-calculator.html">Recast</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="rent-or-buy-calculator.html">Rent or buy</a><a href="sell-or-rent-out-calculator.html">Sell or rent out</a><a href="social-security-break-even-calculator.html">Social Security</a><a href="va-disability-calculator.html">VA disability</a><a href="rap-student-loan-calculator.html" aria-current="page">RAP student loan</a><a href="freight-class-calculator.html">Freight class</a><a href="dimensional-weight-calculator.html">Dimensional weight</a><a href="homeschool-gpa-calculator.html">Homeschool GPA</a><a href="cleaning-price-calculator.html">Cleaning price</a><a href="index.html">All calculators</a></nav></details></header>
+<main>
+<div class="calc" id="boxes"><div class="ask"><h1>RAP student loan calculator</h1>
+<p class="answer"><strong>Short answer:</strong> RAP takes 1% to 10% of your adjusted gross income, less $50 a month for each dependent, and at least $10 a month. Pay on time and interest the payment doesn't cover is never charged; whatever is left after 360 payments is forgiven.</p><details class="worked"><summary>See it worked through</summary><p>For example, on $55,000 with no dependents the rate is 5%, or $229.17 a month. With $35,000 at 6% and raises of 3% a year, the loan is paid off in 13 years and 1 month for $53,152 in all. The Tiered Standard plan costs $295.35 a month for 15 years, $53,163 in all.</p></details>
+<p class="lede"><span class="intro">Uses the Department of Education's rules for the Repayment Assistance Plan, open since July 1, 2026. No sign-up.</span></p>
+<div class="rows">
+<div class="row"><div class="line"><label for="agi"><span>Adjusted gross income</span></label><span class="f"><input id="agi" type="number" min="0" max="1000000" step="any" value="55000" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div><p class="hint">A year, from your last tax return. Filing jointly? Use the amount on the joint return.</p></div>
+<div class="row"><div class="line"><label for="kids"><span>Dependents you claim</span></label><span class="f"><input id="kids" type="number" min="0" max="15" step="1" value="0" inputmode="numeric"><span class="shown" aria-hidden="true"></span></span></div></div>
+<div class="row"><div class="line"><label for="bal"><span>Federal Direct loans</span></label><span class="f"><input id="bal" type="number" min="100" max="1000000" step="any" value="35000" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div><p class="hint">Yours only. RAP doesn't take Parent PLUS loans. Older FFEL and Perkins loans must be consolidated first.</p></div>
+<div class="row"><div class="line"><label for="rate"><span>Average interest rate</span></label><span class="f"><input id="rate" type="number" min="0" max="15" step="any" value="6" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div></div>
+<div class="row"><div class="line"><label for="when"><span>Loans taken out</span></label><select id="when" class="pick"><option value="new">Any since July 2026</option><option value="mid">First since July 2014</option><option value="old">Some before July 2014</option></select></div><p class="hint" id="whenHint"></p></div>
+</div>
+<p id="error" role="alert"></p>
+<details class="more"><summary>Raises, spouse, and payments already made</summary>
+<div class="line"><label for="grow"><span>Income goes up, % a year</span></label><span class="f"><input id="grow" type="number" min="0" max="15" step="any" value="3" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div>
+<div class="line"><label for="joint"><span>Tax return</span></label><select id="joint" class="pick"><option value="">Single or separate</option><option value="1">Married, joint</option></select></div>
+<div class="line"><label for="spouse"><span>Spouse's federal loans, if joint</span></label><span class="f"><input id="spouse" type="number" min="0" max="1000000" step="any" value="0" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div>
+<div class="line"><label for="need"><span>Forgiveness</span></label><select id="need" class="pick"><option value="360">RAP, 360 payments</option><option value="120">Public service, 120</option></select></div>
+<div class="line"><label for="done"><span>Payments already counted</span></label><span class="f"><input id="done" type="number" min="0" max="359" step="1" value="0" inputmode="numeric"><span class="shown" aria-hidden="true"></span></span></div>
+<div class="line" style="padding-bottom:1rem"><label for="where"><span>You live in (for IBR)</span></label><select id="where" class="pick"><option value="states">48 states or D.C.</option><option value="alaska">Alaska</option><option value="hawaii">Hawaii</option></select></div>
+</details>
+<p class="fine">An estimate. Your servicer sets the payment, and counts only payments made on time.</p></div>
+<div class="result"><div id="results"><p class="head" role="status"><span id="headLabel">RAP payment</span> <b id="total"></b> <small>a month</small></p>
+<dl class="facts" id="parts"><div><dt id="endLabel"></dt><dd id="endAt"></dd></div><div><dt id="paidLabel"></dt><dd id="paidAt"></dd></div><div><dt id="stdLabel"></dt><dd id="stdAt"></dd></div></dl>
+<p class="note" id="say"></p>
+<p class="note" id="versus"></p>
+<p class="note" id="legend"></p>
+<div class="chart" id="chart" aria-hidden="true"></div>
+<p class="note" id="cliff"></p>
+<p class="note" id="ibrNote"></p></div></div></div>
+<div class="wide read"><div class="about">
+<h2>How much is a RAP payment?</h2>
+<p>RAP takes a percentage of your whole adjusted gross income: 1% once it passes $10,000, and one point more for each further $10,000, up to 10% above $100,000. Divide by 12, then take off $50 for each dependent on your tax return. The least anyone pays is $10 a month.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Income"><table class="tight"><thead><tr><th scope="col">Income</th><th scope="col">Percent</th><th scope="col">No dependents</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody>
+<tr><th scope="row">$15,000</th><td>1%</td><td>$12.50</td><td>$10</td><td>$10</td><td>$10</td></tr>
+<tr><th scope="row">$25,000</th><td>2%</td><td>$41.67</td><td>$10</td><td>$10</td><td>$10</td></tr>
+<tr><th scope="row">$35,000</th><td>3%</td><td>$87.50</td><td>$37.50</td><td>$10</td><td>$10</td></tr>
+<tr><th scope="row">$45,000</th><td>4%</td><td>$150</td><td>$100</td><td>$50</td><td>$10</td></tr>
+<tr><th scope="row">$55,000</th><td>5%</td><td>$229.17</td><td>$179.17</td><td>$129.17</td><td>$79.17</td></tr>
+<tr><th scope="row">$65,000</th><td>6%</td><td>$325</td><td>$275</td><td>$225</td><td>$175</td></tr>
+<tr><th scope="row">$75,000</th><td>7%</td><td>$437.50</td><td>$387.50</td><td>$337.50</td><td>$287.50</td></tr>
+<tr><th scope="row">$85,000</th><td>8%</td><td>$566.67</td><td>$516.67</td><td>$466.67</td><td>$416.67</td></tr>
+<tr><th scope="row">$95,000</th><td>9%</td><td>$712.50</td><td>$662.50</td><td>$612.50</td><td>$562.50</td></tr>
+<tr><th scope="row">$110,000</th><td>10%</td><td>$916.67</td><td>$866.67</td><td>$816.67</td><td>$766.67</td></tr>
+<tr><th scope="row">$150,000</th><td>10%</td><td>$1,250</td><td>$1,200</td><td>$1,150</td><td>$1,100</td></tr></tbody></table></div>
+<p>Source: <a href="https://www.law.cornell.edu/cfr/text/34/685.209">34 CFR 685.209</a>, paragraphs (b)(2), (f)(5) and (g)(3), and <a href="https://www.law.cornell.edu/uscode/text/20/1087e">20 U.S.C. 1087e(q)</a>.</p>
+<h2>Why one more dollar of income can cost $500 a year</h2>
+<p>The percentage applies to all of your income, not only the part above the line. At an income of $50,000 you pay $166.67 a month. At $50,001 you pay $208.34. That dollar costs $500 a year, and the jump at $100,000 is twice as big.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Income of exactly"><table class="tight"><thead><tr><th scope="col">Income of exactly</th><th scope="col">Payment</th><th scope="col">With $1 more</th><th scope="col">Extra a year</th></tr></thead><tbody>
+<tr><th scope="row">$20,000</th><td>$16.67</td><td>$33.34</td><td>$200</td></tr>
+<tr><th scope="row">$30,000</th><td>$50</td><td>$75</td><td>$300</td></tr>
+<tr><th scope="row">$40,000</th><td>$100</td><td>$133.34</td><td>$400</td></tr>
+<tr><th scope="row">$50,000</th><td>$166.67</td><td>$208.34</td><td>$500</td></tr>
+<tr><th scope="row">$60,000</th><td>$250</td><td>$300.01</td><td>$600</td></tr>
+<tr><th scope="row">$70,000</th><td>$350</td><td>$408.34</td><td>$700</td></tr>
+<tr><th scope="row">$80,000</th><td>$466.67</td><td>$533.34</td><td>$800</td></tr>
+<tr><th scope="row">$90,000</th><td>$600</td><td>$675.01</td><td>$900</td></tr>
+<tr><th scope="row">$100,000</th><td>$750</td><td>$833.34</td><td>$1,000</td></tr></tbody></table></div>
+<p>Money you put in a traditional 401(k) or a health savings account generally lowers your adjusted gross income. If you are a little over a line, that can take you back under it. The lines don't rise with prices, so an ordinary raise will carry you over them in time.</p>
+<h2>Is RAP cheaper than the standard plan?</h2>
+<p>It depends on your income and how much you owe. If you borrowed on or after July 1, 2026, the other choice is the Tiered Standard plan: one fixed payment of at least $50 for 10 years if you owe less than $25,000, 15 years below $50,000, 20 years below $100,000, and 25 years from there (<a href="https://www.law.cornell.edu/cfr/text/34/685.208">34 CFR 685.208</a>). The table shows what each costs in all at 6% interest, with no dependents and income rising 3% a year.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="You owe"><table class="tight"><thead><tr><th scope="col">You owe</th><th scope="col">RAP, income $30,000</th><th scope="col">RAP, income $50,000</th><th scope="col">RAP, income $75,000</th><th scope="col">RAP, income $100,000</th><th scope="col">Tiered Standard</th></tr></thead><tbody>
+<tr><th scope="row">$10,000</th><td>$13,232<br> <small>in 12 yr</small></td><td>$11,548<br> <small>in 4 yr 7 mo</small></td><td>$10,641<br> <small>in 2 yr</small></td><td>$10,374<br> <small>in 1 yr 2 mo</small></td><td>$13,322<br> <small>in 10 yr</small></td></tr>
+<tr><th scope="row">$30,000</th><td>$48,592<br> <small>in 26 yr 1 mo</small></td><td>$45,867<br> <small>in 13 yr 7 mo</small></td><td>$36,143<br> <small>in 6 yr</small></td><td>$33,274<br> <small>in 3 yr 4 mo</small></td><td>$45,568<br> <small>in 15 yr</small></td></tr>
+<tr><th scope="row">$60,000</th><td>$65,251<br> <small>then $36,316 forgiven</small></td><td>$112,562<br> <small>in 23 yr 2 mo</small></td><td>$87,637<br> <small>in 11 yr 10 mo</small></td><td>$74,054<br> <small>in 6 yr 11 mo</small></td><td>$103,166<br> <small>in 20 yr</small></td></tr>
+<tr><th scope="row">$120,000</th><td>$65,251<br> <small>then $102,000 forgiven</small></td><td>$185,723<br> <small>then $63,241 forgiven</small></td><td>$235,859<br> <small>in 23 yr 8 mo</small></td><td>$191,147<br> <small>in 15 yr 5 mo</small></td><td>$231,949<br> <small>in 25 yr</small></td></tr></tbody></table></div>
+<p>RAP costs less in total in 12 of these 16 cases. A bigger income makes payments bigger, and the loan ends sooner with less interest. A low income with a big loan can end in forgiveness. In between, small payments can stretch the loan and cost more than the standard plan.</p>
+<h2>RAP or IBR: which payment is lower?</h2>
+<p>Income-Based Repayment is open only if you have taken no federal Direct loan since July 1, 2026. Consolidating old loans counts as taking a new one. IBR takes 10% of your income above 150% of the poverty guideline if you first borrowed on or after July 1, 2014, and 15% if you still owed on an older loan then. It is never more than the 10-year standard payment. This is the payment today for one person in the 48 states, before that limit. If you owe little, IBR can cost less than shown:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="One person earning"><table class="tight"><thead><tr><th scope="col">One person earning</th><th scope="col">RAP</th><th scope="col">IBR, 10%</th><th scope="col">IBR, 15%</th></tr></thead><tbody>
+<tr><th scope="row">$25,000</th><td>$41.67</td><td>$10</td><td>$13.25</td></tr>
+<tr><th scope="row">$35,000</th><td>$87.50</td><td>$92.17</td><td>$138.25</td></tr>
+<tr><th scope="row">$45,000</th><td>$150</td><td>$175.50</td><td>$263.25</td></tr>
+<tr><th scope="row">$55,000</th><td>$229.17</td><td>$258.83</td><td>$388.25</td></tr>
+<tr><th scope="row">$70,000</th><td>$350</td><td>$383.83</td><td>$575.75</td></tr>
+<tr><th scope="row">$85,000</th><td>$566.67</td><td>$508.83</td><td>$763.25</td></tr>
+<tr><th scope="row">$100,000</th><td>$750</td><td>$633.83</td><td>$950.75</td></tr></tbody></table></div>
+<p>The payment is not the whole answer. IBR forgives what is left after 20 years (10%) or 25 years (15%), and RAP after 30. But on IBR you usually still owe the interest a payment doesn't cover. On RAP it is dropped. Poverty guidelines: <a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines">HHS, 2026</a>.</p>
+<h2>Worked example</h2>
+<p>You are single, earn $30,000 and owe $35,000 at 6%. Your income is more than $20,000 and not more than $30,000, so the rate is 2%: $600 a year, $50 a month. A month's interest is $35,000 × 6% ÷ 12 = $175. Your $50 goes to interest, the other $125 is not charged, and the government takes $50 off what you owe. After one month you owe $34,950. If your income rises 3% a year, payments reach $343 a month and the loan is paid off after 28 years and 6 months. You pay $57,970. Canceled interest and the principal match add up to $18,437. The Tiered Standard plan would cost $53,163 in all, $4,807 less, but $295.35 a month from the start.</p>
+</div>
+<div class="qa"><h2>Common questions</h2>
+<h3>Can my balance grow on RAP?</h3>
+<p>Not if you pay on time. Interest that your payment doesn't cover is not charged. If less than $50 of a payment goes to principal, the government takes off enough to make it $50, or the amount you paid if that is less. So a $10 payment lowers the balance by $10, and any payment of $50 or more lowers it by at least $50.</p>
+<h3>Does paying extra on RAP help?</h3>
+<p>Small extras don't, while your payment is below the month's interest. Payments go to interest first, so the extra pays interest that RAP would have dropped. Only what goes beyond that interest lowers what you owe. Once your payment covers the interest, extra goes to principal, but it can replace the government's match for that month. An extra payment also moves your next due date forward unless you opt out, and a month with no payment due gets no help. Tell your servicer not to advance the due date before you pay more.</p>
+<h3>When are loans forgiven on RAP?</h3>
+<p>After 360 qualifying monthly payments, which takes at least 30 years. Earlier payments on other plans can count, such as IBR payments and payments at least as large as a 10-year standard plan's. RAP payments also count toward Public Service Loan Forgiveness, which takes 120 payments while you work for an eligible employer (<a href="https://www.law.cornell.edu/cfr/text/34/685.219">34 CFR 685.219</a>). Set both under "Raises, spouse, and payments already made".</p>
+<h3>Is forgiven debt taxed?</h3>
+<p>Public Service Loan Forgiveness isn't federal income. Debt forgiven after 360 RAP payments can be, under current law (<a href="https://www.law.cornell.edu/uscode/text/26/108">26 U.S.C. 108</a>). This page doesn't subtract any tax.</p>
+<h3>Should we file taxes separately?</h3>
+<p>If you file jointly, RAP uses both incomes, then counts only your share of the couple's loans. If you file separately it uses your income alone, and only the dependents you claim on your own return. Try both here. Filing separately can raise your income tax, so compare that too.</p>
+<h3>I'm on SAVE, PAYE or ICR. Do I have to move?</h3>
+<p>PAYE and ICR end on July 1, 2028. The rule asks you to choose RAP, IBR or a fixed plan before then, and moves you if you don't: to RAP for the loans it accepts, otherwise to IBR. SAVE is different. It has ended, and servicers began sending notices on July 1, 2026 that give 90 days to choose. Borrowers who don't are put on a Standard plan, which often costs much more a month (<a href="https://www.ed.gov/about/news/press-release/us-department-of-education-announces-next-steps-borrowers-enrolled-unlawful-save-plan">Department of Education</a>). If that happened to you, ask your servicer about RAP or IBR.</p>
+<h3>Do Parent PLUS loans qualify?</h3>
+<p>No. Loans made to a parent, and most consolidation loans that paid one off, can't be repaid on RAP. Graduate PLUS loans can.</p>
+<details><summary>How this is calculated, and what's left out</summary><p>The payment follows the rule above and is worked out again each year as your income rises. Each month's interest is a twelfth of the yearly rate on what you owe. Interest above the payment is dropped, and the principal match is added. This repeats until the loan is paid or the payments needed for forgiveness are made. Every payment is assumed to be on time, with no deferment. Dependents stay the same throughout, so the totals are too low if your children will stop being dependents. Loans at different rates are treated as one at the average rate. The standard plan is a fixed payment: the Tiered Standard plan if you've borrowed since July 1, 2026, otherwise 10 years (a consolidation loan can have longer). The IBR figure is this year's payment only, and isn't shown when a spouse's loans are entered. Income brackets are taken as they are now. Congress or the Department of Education could change them.</p></details>
+</div></div>
+<section class="next wide" aria-label="Next steps"><h2>What do you want to do next?</h2><div class="links"><a href="mortgage-calculator.html"><b>See a full payment</b><span>Work out a new home's payment with tax, insurance, PMI and HOA.</span></a><a href="rent-or-buy-calculator.html"><b>Rent or buy?</b><span>See who ends up with more money after the years you'll stay.</span></a></div></section>
+<a id="peek" href="#results"><span>RAP, a month</span><b id="peekWhen"></b></a>
+<section class="embed-offer" aria-labelledby="embedTitle"><h2 id="embedTitle">Add this calculator to your website</h2><p>Free for any website, blog or intranet, with no sign-up, no ads and no tracking. Paste this code where the calculator should appear, and please keep the credit line. <a href='../embed/index.html'>All calculators you can embed</a></p><textarea id="embedCode" readonly aria-label="Embed code for the rAP student loan calculator">&lt;iframe class=&quot;plainsum&quot; src=&quot;https://plainsum.github.io/tools/rap-student-loan-calculator.html?embed=1&quot; title=&quot;RAP student loan calculator by PlainSum&quot; width=&quot;100%&quot; height=&quot;1350&quot; style=&quot;border:0;max-width:100%&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:14px&quot;&gt;RAP student loan calculator by &lt;a href=&quot;https://plainsum.github.io/tools/rap-student-loan-calculator.html&quot;&gt;PlainSum&lt;/a&gt;&lt;/p&gt;
+&lt;script&gt;addEventListener(&#x27;message&#x27;, e =&gt; { if (e.origin !== &#x27;https://plainsum.github.io&#x27; || !e.data || !e.data.plainsumHeight) return; document.querySelectorAll(&#x27;iframe.plainsum&#x27;).forEach(f =&gt; { if (f.contentWindow === e.source) f.style.height = Math.min(e.data.plainsumHeight, 4000) + &#x27;px&#x27;; }); });&lt;/script&gt;</textarea><button type="button" id="embedCopy">Copy the code</button> <span id="embedDone" role="status"></span></section><script>document.getElementById('embedCopy').addEventListener('click', async () => { const t = document.getElementById('embedCode'); t.select(); try { await navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } document.getElementById('embedDone').textContent = 'Copied.'; });</script><p class="embed-credit"><a href="https://plainsum.github.io/tools/rap-student-loan-calculator.html" target="_blank" rel="noopener">RAP student loan calculator by PlainSum</a>: free, no sign-up, nothing you type is sent anywhere.</p><p class="updated">Last updated <time datetime="2027-01-01">January 1, 2027</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="index.html">All calculators</a><a href="../embed/index.html">Embed</a></div></footer>
+<script>// Federal student loans under the Repayment Assistance Plan (RAP), open since July 1, 2026. Rules: 34 CFR 685.209 (b)(2), (f)(5), (g)(3), (h)(4), (k)(7), (o)(2); 20 U.S.C. 1087e(q).
+const Rap = (() => {
+  const cents = x => Math.round(x * 100 + 1e-7) / 100;
+  const POVERTY = { states: [15960, 5680], alaska: [19950, 7100], hawaii: [18360, 6530] };   // one person, each further person
+  const percent = agi => agi <= 1e4 ? 0 : Math.min(10, Math.ceil(agi / 1e4) - 1);
+  const payment = (agi, kids, share = 1) => cents(Math.max(10, Math.max(10, (agi <= 1e4 ? 120 : agi * percent(agi) / 100) / 12 - 50 * kids) * share));
+  const level = (b, rate, n) => { const i = rate / 1200; return i * n < 1e-12 ? b / n : b * i / -Math.expm1(-n * Math.log1p(i)); };
+  const tier = b => b < 25000 ? 10 : b < 50000 ? 15 : b < 1e5 ? 20 : 25;
+  const ibr = (agi, size, where, pct, cap) => { const [one, more] = POVERTY[where], p = Math.min(cap, Math.max(0, agi - 1.5 * (one + more * (size - 1))) * pct / 1200); return p < 5 ? 0 : cents(Math.max(10, p)); };
+  const fixed = (b, rate, years) => {
+    const p = Math.max(Math.min(50, b), level(b, rate, years * 12)), line = [b]; let owed = b, paid = 0, months = 0;
+    while (owed > .005 && months < years * 12) { const due = owed * (1 + rate / 1200), x = Math.min(due, p); owed = due - x; paid += x; if (++months % 12 === 0) line.push(Math.max(0, owed)); }
+    if (months % 12) line.push(0); return { pay: p, years, months, paid, line };
+  };
+  const plan = a => {
+    const share = a.spouse ? a.bal / (a.bal + a.spouse) : 1, left = Math.max(1, a.need - a.done), line = [a.bal];
+    let owed = a.bal, paid = 0, waived = 0, match = 0, months = 0, top = 0, first = null;
+    while (owed > .005 && months < left) {
+      const due = payment(a.agi * Math.pow(1 + a.grow / 100, Math.floor(months / 12)), a.kids, share), int = owed * a.rate / 1200, p = Math.min(due, owed + int), principal = Math.max(0, p - int);
+      const gift = principal < 50 && p < owed + int ? Math.min(owed - principal, Math.max(0, Math.min(50, p) - principal)) : 0;
+      if (!first) first = { pay: p, interest: int, waived: Math.max(0, int - p), principal, gift };
+      paid += p; waived += Math.max(0, int - p); match += gift; owed = Math.max(0, owed - principal - gift); top = Math.max(top, p);
+      if (++months % 12 === 0) line.push(owed);
+    }
+    if (months % 12) line.push(owed);
+    const ten = Math.max(Math.min(50, a.bal), level(a.bal, a.rate, 120)), std = fixed(a.bal, a.rate, a.when === 'new' ? tier(a.bal) : 10), floor = a.agi <= 1e4 ? null : Math.min(1e5, (Math.ceil(a.agi / 1e4) - 1) * 1e4);
+    const due = payment(a.agi, a.kids, share), below = floor ? payment(floor, a.kids, share) : null;
+    return { pay: first.pay, percent: percent(a.agi), first, months, paid, waived, match, forgiven: owed > .005 ? owed : 0, top, line, std, floor, over: floor ? a.agi - floor : 0, below, drop: floor ? due - below : 0,
+      ibr: a.when === 'new' || a.spouse ? null : ibr(a.agi, 1 + a.kids + (a.joint ? 1 : 0), a.where, a.when === 'mid' ? 10 : 15, ten) };
+  };
+  return { plan, payment, percent, tier, ibr, fixed };
+})();
+const $ = id => document.getElementById(id);
+const usd = x => { const r = Math.round(x) || 0; return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US'); };
+const rate = x => x.toFixed(3).replace(/0$/, '') + '%';                        // offers come in eighths, so 6.125 must not become 6.12
+const pct = x => rate(Math.floor(x * 1000 + 1e-6) / 1000);                      // round down: never overstate a rate that works
+const span = m => { const y = Math.floor(m / 12), r = m % 12, p = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  return y ? p(y, 'year') + (r ? ' ' + p(r, 'month') : '') : p(r, 'month'); };
+function read() {
+  const v = {}; let bad = null;
+  document.querySelectorAll('input[type=number]:not([data-own])').forEach(i => {
+    const x = i.valueAsNumber, no = !Number.isFinite(x) || x < +i.min || x > +i.max || (i.step === '1' && !Number.isInteger(x));
+    i.setAttribute('aria-invalid', String(no)); if (no && !bad) bad = i; v[i.id] = x;
+  });
+  $('error').textContent = bad ? 'Check "' + bad.labels[0].querySelector('span').textContent + '": enter ' + (bad.step === '1' ? 'a whole number' : 'a number') + ' from ' +
+    (+bad.min).toLocaleString('en-US') + ' to ' + (+bad.max).toLocaleString('en-US') + '.' : '';
+  $('results').hidden = !!bad;
+  return bad ? null : v;
+}
+function finite(r) {
+  const ok = x => typeof x === 'string' ? true : typeof x === 'number' ? Number.isFinite(x) : x === null || Object.values(x).every(ok), good = ok(r);
+  if (!good) { $('error').textContent = "We can't calculate these numbers. Check your entries."; $('results').hidden = true; window.result = null; }
+  return good;
+}
+function carry(loan) { const h = ['bal', 'rate', 'left'].filter(k => Number.isFinite(loan[k])).map(k => k + '=' + +loan[k].toFixed(3)).join('&');
+  document.querySelectorAll('a.carry').forEach(x => { x.href = x.getAttribute('href').split('#')[0] + '#' + h; }); }
+const FIELDS = 'main input[type=number][id], main select[id], main input[type=checkbox][id]';
+function arrive(given) { new URLSearchParams(given || location.hash.slice(1)).forEach((x, k) => { if (window.needRow) window.needRow(k); const i = /^[A-Za-z][\w-]*$/.test(k) && document.getElementById(k), n = Number(x);
+  if (!i || x === '' || !i.matches(FIELDS)) return;
+  const ok = i.type === 'checkbox' ? x === '0' || x === '1' : i.tagName === 'SELECT' ? [...i.options].some(o => o.value === x) : n >= +i.min && n <= +i.max && (i.step !== '1' || Number.isInteger(n));
+  if (!ok) return;
+  if (i.type === 'checkbox') i.checked = x === '1'; else i.value = i.tagName === 'SELECT' ? x : n;
+  i.dispatchEvent(new Event('input', { bubbles: true })); }); }
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('plainsum.' + k)) ?? d; } catch (e) { return d; } },
+  put: (k, v) => { try { localStorage.setItem('plainsum.' + k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+const page = () => location.pathname.split('/').pop() || 'index.html';
+function changed() {
+  return [...document.querySelectorAll(FIELDS)].filter(i => !i.parentElement.closest('[hidden]'))      // a field that is itself hidden behind buttons (the mortgage term) counts
+    .map(i => [i.id, i.type === 'checkbox' ? (i.checked ? '1' : '0') : i.value, i.type === 'checkbox' ? i.checked !== i.defaultChecked
+      : i.tagName === 'SELECT' ? i.value !== ([...i.options].find(o => o.defaultSelected) || i.options[0] || {}).value : i.value !== i.defaultValue])
+    .filter(([, v, c]) => c && v !== '').map(([k, v]) => [k, v]);
+}
+function headline() {   // the page's answer as the reader sees it, with its label: "Monthly payment $2,942"
+  const t = $('total'), h = t && t.textContent.trim() ? t.closest('.head') || t : $('results').querySelector('.big,.head,.answer');
+  const all = h ? h.textContent.trim().replace(/\s+/g, ' ') : '', first = all.split(/(?<=\.)\s?(?=[A-Z])/)[0].replace(/\.$/, '');
+  return first.length > 170 ? first.slice(0, 168) + '…' : first;
+}
+const METRICS = {'rap-student-loan-calculator': [['First payment', 'pay', 'low', 'mo'], ['You pay in all', 'paid', 'low', '$'], ['Ends after', 'months', 'low', 'months'], ['RAP cheaper in all by', 'ahead', 'high', '$', 'Standard plan cheaper in all by']]};
+const NEUTRAL = ['fha-vs-conventional-calculator', 'sell-or-rent-out-calculator', 'social-security-break-even-calculator', 'rap-student-loan-calculator', 'rent-or-buy-calculator', 'va-disability-calculator',
+  'heloc-vs-cash-out', 'mortgage-recast-calculator', 'arm-vs-fixed-mortgage-calculator'], STAY = ['hold', 'keep', 'stay', 'years'];   // nor is a shorter stay a cheaper loan
+const kMoney = x => (x < 0 ? '−$' : '$') + Math.abs(Math.round(x)).toLocaleString('en-US');
+const kSpan = m => { m = Math.round(m); const y = Math.floor(m / 12), r = m % 12; return [y && y + ' yr', r && r + ' mo'].filter(Boolean).join(' ') || '0 mo'; };
+const kFmt = (u, x) => u === 'mo' ? kMoney(x) + '/mo' : u === '$' ? kMoney(x) : u === 'months' ? kSpan(x) : u === 'years' ? x + ' yr' : x + '%';
+const kGap = (u, d) => u === 'mo' ? kMoney(d) + '/mo' : u === '$' ? kMoney(d) : u === 'months' ? kSpan(d) : u === 'years' ? d + ' yr' : d + ' pts';
+const kLow = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;                   // "FHA monthly" keeps its capitals
+const kNone = k => k === 'even' ? (page().startsWith('social') ? 'Not by 110' : 'Never') : k === 'same' ? 'None' : '—';
+function compare(a) {   // a: saved scenarios, newest first. Ranked pages mark the best value of each figure; every page says plainly what differs.
+  const id = page().replace('.html', ''), shape = x => JSON.stringify(x.f.filter(([k]) => STAY.includes(k))), neutral = NEUTRAL.includes(id) || new Set(a.map(shape)).size > 1, num = (x, k) => x.m && Number.isFinite(x.m[k]) ? x.m[k] : null;
+  const ms = a.length < 2 ? [] : (METRICS[id] || []).filter(([, k]) => a.some(x => num(x, k) !== null));
+  const worth = (x, [, k, b]) => num(x, k) ?? (b === 'low' ? Infinity : -Infinity), near = (p, q) => p === q || Math.abs(p - q) < .5;
+  const best = Object.fromEntries(ms.map(m => [m[1], Math[m[2] === 'low' ? 'min' : 'max'](...a.map(x => worth(x, m)))]));
+  const diff = ms.filter(m => a.some(x => !near(worth(x, m), best[m[1]]))), key = diff[0];       // the first figure that isn't the same in every scenario
+  const win = key && a.find(x => worth(x, key) === best[key[1]]), lose = key && a.reduce((p, x) => Math.abs(worth(x, key) - best[key[1]]) > Math.abs(worth(p, key) - best[key[1]]) ? x : p, win);
+  let sum = '';
+  if (a.length > 1 && !diff.length) sum = !a[0].s || new Set(a.map(x => x.s)).size > 1 ? '' : '<p class="kwin">Your saved scenarios give the same answer.</p>';
+  else if (neutral && a.length > 1 && (a.length > 2 || a[0].head !== a[1].head)) sum = a.length > 2 ? '' : `<p class="kwin"><b>${a[1].name}</b>: ${a[1].head}.<br><b>${a[0].name}</b>: ${a[0].head}.</p>`;
+  else if (key && key[4] && a.length === 2) {      // a figure that can point either way is said for each, never as "higher"
+    const say = x => { const v = num(x, key[1]); return v === null ? kNone(key[1]) : `${kLow(v < 0 ? key[4] : key[0])} ${kFmt(key[3], Math.abs(v))}`; };
+    sum = `<p class="kwin"><b>${a[1].name}</b>: ${say(a[1])}.<br><b>${a[0].name}</b>: ${say(a[0])}.</p>`; }
+  else if (key) {
+    const word = (u, d) => u === 'months' || u === 'years' ? (d < 0 ? 'sooner' : 'later') : d < 0 ? 'lower' : 'higher';
+    const parts = diff.filter(([, k]) => num(win, k) !== null && num(lose, k) !== null && !near(num(win, k), num(lose, k))).slice(0, 2)
+      .map(([l, k, , u]) => { const d = num(win, k) - num(lose, k); return `${kLow(l)} <b>${kGap(u, Math.round(Math.abs(d) * 100) / 100)} ${word(u, d)}</b>`; });
+    sum = parts.length ? `<p class="kwin"><b>${win.name}</b> compared with <b>${lose.name}</b>: ${parts.join(', ')}.</p>` : ''; }
+  return { sum, cards: a.map(x => `<li class="kcard${!neutral && key && worth(x, key) === best[key[1]] ? ' kwinner' : ''}"><div class="kname"><button type="button" class="kload" data-at="${x.at}">${x.name}</button>` +
+    `<button type="button" class="kdel" data-at="${x.at}" aria-label="Remove ${x.name.replace(/"/g, '')}">×</button></div>` +
+    (neutral || !ms.length ? `<p class="khead">${x.head}</p>` : '') +
+    (ms.length ? '<dl>' + ms.map(m => { const [l, k, b, u, minus] = m, v = num(x, k), turn = minus && v < 0;
+      const tag = neutral || v === null || !diff.includes(m) ? '' : near(v, best[k]) ? ' <span class="kbest">Best</span>' : ` <span class="koff">${kGap(u, Math.round(Math.abs(v - best[k]) * 100) / 100)} ${b === 'low' ? 'more' : 'less'}</span>`;
+      return `<div><dt>${turn ? minus : l}</dt><dd>${v === null ? kNone(k) : kFmt(u, Math.round((turn ? -v : v) * 100) / 100)}${tag}</dd></div>`; }).join('') + '</dl>' : '') + '</li>').join('') };
+}
+const kEsc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function named(a) {
+  if (a.length < 2) return a;
+  const field = k => $(k) || $(k.replace(/\d+$/, '1')), drawn = k => !!$(k), name = k => { const l = label(field(k)).replace(/[,(].*$/, '').trim(); return drawn(k) ? l : l.replace(/1$/, k.match(/\d+$/)[0]); };
+  const val = (x, k) => { const h = x.f.find(([j]) => j === k); if (h) return h[1]; const i = field(k); return i.type === 'checkbox' ? (i.defaultChecked ? '1' : '0')
+      : i.tagName === 'SELECT' ? (drawn(k) && [...i.options].find(o => o.defaultSelected) || i.options[0] || {}).value : i.defaultValue; };
+  const keys = [...new Set(a.flatMap(x => x.f.map(([k]) => k)))].filter(k => field(k) && new Set(a.map(x => val(x, k))).size > 1);
+  const seen = new Set(), use = keys.filter(k => { const l = name(k); if (seen.has(l)) return false; seen.add(l); return true; }).slice(0, 3);
+  if (!use.length) return a;
+  const show = (k, v) => { const i = field(k), sh = i.parentElement.classList.contains('f') && i.parentElement.querySelector('.shown'), t = sh ? sh.textContent : '';
+    if (i.tagName === 'SELECT') { const o = [...i.options].find(o => o.value === v); return o ? o.textContent : v; }
+    if (i.type === 'checkbox') return v === '1' ? 'yes' : 'no';
+    return t.startsWith('$') ? '$' + (+v).toLocaleString('en-US', { maximumFractionDigits: 2 }) : t.endsWith('%') ? +(+v).toFixed(3) + '%' : v; };
+  return a.map(x => ({ ...x, name: kEsc(use.map(k => name(k) + ' ' + show(k, val(x, k))).join(' · ')) }));
+}
+function label(i) { const l = i.labels && i.labels[0]; return l ? (l.querySelector('span') || l).textContent.trim() : i.getAttribute('aria-label') || i.id; }
+let later = () => {};   // draws the saved scenarios once the page has written its figures, so names keep their $ and %
+function share() {
+  const res = $('results'); if (!res || $('share')) return;
+  const bar = document.createElement('div'); bar.className = 'keep';
+  bar.innerHTML = '<button type="button" id="keepSave" class="share primary">Save to compare</button><button type="button" id="share" class="share">Copy link</button>' +
+    '<button type="button" id="keepFav" class="share" aria-pressed="false">☆ Favourite</button><p class="share-note" role="status"></p>' +
+    '<div id="kept" hidden><p class="kept-h">Saved on this device <span>(nothing is sent)</span></p><div class="ksum"></div><ul class="kcards"></ul></div>';
+  res.append(bar);
+  const note = bar.querySelector('.share-note'), key = 'saved.' + page(), fav = $('keepFav');
+  const draw = () => { let a = store.get(key, []); const box = $('kept'); box.hidden = !a.length;
+    a = named(a); const c = compare(a); box.querySelector('.ksum').innerHTML = a.length > 1 ? c.sum : ''; box.querySelector('.kcards').innerHTML = c.cards;
+    const on = store.get('favs', []).includes(page()); fav.setAttribute('aria-pressed', on); fav.textContent = (on ? '★' : '☆') + ' Favourite'; };
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  $('keepSave').addEventListener('click', () => { if (res.hidden || !window.result) { note.textContent = 'Fix the highlighted number first.'; return; }
+    const f = changed(), seen = new Set(), name = esc(f.map(([k, v]) => { const i = $(k), l = label(i).replace(/[,(].*$/, '').trim(); if (seen.has(l)) return ''; seen.add(l);
+      const sh = i.parentElement.classList.contains('f') && i.parentElement.querySelector('.shown');   // "$440,000" as shown, not 440000
+      return l + ' ' + (i.tagName === 'SELECT' ? i.selectedOptions[0].textContent : i.type === 'checkbox' ? (i.checked ? 'on' : 'off') : sh && sh.textContent || v); }).filter(Boolean).slice(0, 2).join(' · ') || 'Example numbers');
+    const a = store.get(key, []); const m = Object.fromEntries((METRICS[page().replace('.html', '')] || []).map(([, k]) => [k, window.result[k]]).filter(([, v]) => Number.isFinite(v)));
+    const all = res.cloneNode(true); all.querySelectorAll('.keep').forEach(k => k.remove());
+    a.unshift({ at: Date.now(), name, head: esc(headline()), f, m, s: [...all.textContent].reduce((h, c) => (h * 31 + c.codePointAt(0)) | 0, 7) || 1 });   // s: a fingerprint of the whole answer 
+    note.textContent = store.put(key, a.slice(0, 8)) ? (a.length > 8 ? 'Saved. Eight fit here, so the oldest was removed.' : 'Saved on this device. Change a number and save again to compare.') : "This browser won't let us save (private mode?)."; draw(); });
+  $('kept').addEventListener('click', e => { const at = +e.target.dataset.at; if (!at) return; const a = store.get(key, []);
+    if (e.target.classList.contains('kdel')) { store.put(key, a.filter(x => x.at !== at)); draw(); ($('kept').querySelector('.kdel') || $('keepSave')).focus(); return; }
+    const x = a.find(y => y.at === at); if (!x) return;
+    document.querySelectorAll(FIELDS).forEach(i => { if (i.type === 'checkbox') i.checked = i.defaultChecked; else if (i.tagName === 'SELECT') i.value = ([...i.options].find(o => o.defaultSelected) || i.options[0]).value; else i.value = i.defaultValue; });
+    arrive(x.f); document.querySelector(FIELDS).dispatchEvent(new Event('input', { bubbles: true })); note.textContent = 'Loaded: ' + x.name.replace(/&amp;/g, '&'); });   // arrive() checks each value; nothing goes in the address bar
+  fav.addEventListener('click', () => { const a = store.get('favs', []), k = a.indexOf(page()); k < 0 ? a.push(page()) : a.splice(k, 1); store.put('favs', a); draw(); });
+  $('share').addEventListener('click', async () => {
+    const h = changed().map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&'), url = location.href.split('#')[0] + (h ? '#' + h : '');
+    try { await navigator.clipboard.writeText(url); note.textContent = 'Link copied. It holds the numbers you entered, so share it only with people you choose.'; }
+    catch (e) { note.textContent = url; }
+  });
+  later = draw;
+  if (!document.getElementById('share-css')) { const st = document.createElement('style'); st.id = 'share-css';
+    st.textContent = '.keep{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0 0}.share{min-height:44px;padding:.55rem 1.1rem;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}' +
+      '.share:hover{background:rgba(127,127,127,.12)}.share.primary{background:var(--deep,#1f5c45);color:#fff;border-color:var(--deep,#1f5c45)}.share-note{flex-basis:100%;font-size:.9rem;margin:.2rem 0 0;overflow-wrap:anywhere}' +
+      '#kept{flex-basis:100%}.kept-h{font-weight:700;margin:.6rem 0 .2rem}.kept-h span{font-weight:400;opacity:.75}.kwin{margin:.3rem 0 .7rem;line-height:1.45;padding:.7rem .9rem;border-radius:14px;background:var(--gaintint,#e6f2ec);border-left:4px solid var(--deep,#1f5c45)}.kcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem}' +
+      '.kcard{background:#fff;color:var(--ink,#1d2321);border:1px solid var(--rule,#e5e1d8);border-radius:14px;padding:.2rem .9rem .7rem}.kcard.kwinner{border:2px solid var(--deep,#1f5c45)}.kname{display:flex;justify-content:space-between;align-items:center;gap:.4rem}.kcard dl{margin:0}.kcard dl div{display:flex;justify-content:space-between;gap:.6rem;padding:.2rem 0;border-top:1px solid rgba(127,127,127,.2);flex-wrap:wrap}' +
+      '.kcard dt{font-size:.88rem;opacity:.8}.kcard dd{margin:0;font-weight:700;text-align:right}.kbest{display:inline-block;font-size:.75rem;padding:0 .45rem;border-radius:99px;background:var(--gaintint,#e6f2ec);color:var(--gain,#17754f)}.kbest{white-space:nowrap}.kcard dl div{align-items:baseline;gap:.8rem}.kcard dd{flex:none;max-width:60%}.koff{display:block;font-size:.8rem;font-weight:400;opacity:.8}.khead{margin:.2rem 0 0}.kload{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-align:left;min-height:44px;cursor:pointer}.kdel{background:none;border:0;color:inherit;font-size:1.2rem;min-width:44px;min-height:44px;cursor:pointer}';
+    document.head.append(st); }
+}
+function written() {
+  const all = [...document.querySelectorAll('label > input[type=number]')].filter(i => !i.closest('.f') && /\((\$|%)( [a-z' ]+)?\)/.test(i.labels[0].textContent));
+  all.forEach(i => { const f = document.createElement('span'); f.className = 'f'; i.before(f); f.append(i);
+    const s = document.createElement('span'); s.className = 'shown'; s.setAttribute('aria-hidden', 'true'); f.append(s); });
+  return () => all.forEach(i => { const x = i.valueAsNumber, money = i.labels[0].textContent.includes('($');
+    i.nextElementSibling.textContent = !Number.isFinite(x) ? '' : money ? '$' + x.toLocaleString('en-US', { maximumFractionDigits: 2 }) : +x.toFixed(3) + '%'; });
+}
+function start(render, arrived = () => {}) {
+  const shown = written(); document.addEventListener('input', shown); addEventListener('pageshow', shown); shown();
+  const take = () => { arrive(); if (location.hash) arrived(); }, draw = sumBar();
+  take(); share(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
+  document.addEventListener('input', draw);   // runs after the page's own handler, so the bar shows the new answer
+  addEventListener('hashchange', () => { take(); render(); draw(); }); addEventListener('pageshow', () => { render(); draw(); }); render(); queueMicrotask(() => later());
+  addEventListener('wheel', () => { const i = document.activeElement; if (i && i.type === 'number' && i.matches(':hover')) i.blur(); }, { passive: true });
+}
+function sumBar() {
+  const res = $('results'); if (!res || $('peek')) return () => {};
+  const a = document.createElement('a'); a.id = 'sumBar'; a.href = '#results'; a.hidden = true; (document.querySelector('main') || document.body).append(a);   // inside the landmark (axe region)
+  const draw = () => {
+    const head = res.querySelector('.big') || res.querySelector('.answer p') || res.querySelector('.answer');
+    a.textContent = head ? head.textContent.trim().split(/(?<=\.)\s/)[0] : '';   // the first sentence
+    a.hidden = res.hidden || !a.textContent || innerWidth >= 900 || res.getBoundingClientRect().top < innerHeight - 70; };
+  addEventListener('scroll', () => draw(), { passive: true }); addEventListener('resize', () => draw());
+  return draw;
+}
+const exact = x => '$' + x.toLocaleString('en-US', Number.isInteger(x) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }), short = m => (m >= 12 ? Math.floor(m / 12) + ' yr' : '') + (m % 12 ? (m >= 12 ? ' ' : '') + m % 12 + ' mo' : '');
+const show = () => document.querySelectorAll('.f').forEach(f => { const i = f.querySelector('input'), x = i.valueAsNumber;
+  f.querySelector('.shown').textContent = !Number.isFinite(x) ? '' : ['rate', 'grow'].includes(i.id) ? +x.toFixed(3) + '%' : ['kids', 'done'].includes(i.id) ? String(x) : '$' + x.toLocaleString('en-US', { maximumFractionDigits: 2 }); });
+document.addEventListener('input', () => document.body.classList.add('used'));
+const draw = r => {
+  const W = Math.max(280, $('chart').clientWidth || 560), H = 220, L = 58, R = 14, T = 12, B = 24, N = Math.max(r.months, r.std.months, 12) / 12, hi = r.line[0];
+  const x = k => L + (W - L - R) * k / N, y = v => T + (H - T - B) * (1 - v / hi), money = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'm' : v >= 1e4 ? '$' + Math.round(v / 1000) + 'k' : '$' + Math.round(v).toLocaleString('en-US');
+  const path = (l, months) => l.map((v, k) => (k ? 'L' : 'M') + x(Math.min(k, months / 12)).toFixed(1) + ' ' + y(v).toFixed(1)).join(''), step = N > 20 ? 10 : N > 8 ? 5 : N > 3 ? 2 : 1, marks = []; for (let t = 0; t <= N + 1e-9; t += step) marks.push(t);
+  $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}"><line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".35"/>` +
+    `<path d="${path(r.std.line, r.std.months)}" fill="none" stroke="var(--c2,#f08a4b)" stroke-width="2.5" stroke-dasharray="6 4"/><path d="${path(r.line, r.months)}" fill="none" stroke="currentColor" stroke-width="2.5"/>` +
+    marks.map(t => `<text x="${x(t)}" y="${H - 6}" text-anchor="${t > N * .94 ? 'end' : 'middle'}">${t}${t ? '' : ' yr'}</text>`).join('') +
+    `<text x="${L - 6}" y="${y(hi) + 4}" text-anchor="end">${money(hi)}</text><text x="${L - 6}" y="${y(0) + 4}" text-anchor="end">$0</text></svg>`;
+};
+start(() => {
+  show(); const v = read(); $('peekWhen').textContent = 'Check inputs'; if (!v) { window.result = null; return; }
+  const a = { ...v, need: +$('need').value, joint: !!$('joint').value, when: $('when').value, where: $('where').value };
+  $('whenHint').textContent = a.when === 'new' ? 'Your choices are RAP and the Tiered Standard plan.' : a.when === 'mid' ? 'IBR takes 10%. A new loan, or consolidating now, would close it to you.' : 'IBR takes 15%. A new loan, or consolidating now, would close it to you.';
+  const stop = t => { $('error').textContent = t; $('results').hidden = true; window.result = null; };
+  if (a.done >= a.need) return stop(`Payments already counted must be below ${a.need}.`);
+  if (a.spouse && !a.joint) return stop("A spouse's loans count only on a joint return. Choose joint, or set them to 0.");
+  const r = Rap.plan(a); window.result = r; if (!finite(r)) return;
+  const fixed = a.when === 'new' ? 'Tiered Standard' : '10-year Standard', left = a.need - a.done, f = r.first, gap = r.std.paid - r.paid, close = Math.abs(gap) < 100; r.ahead = a.done ? null : gap;
+  $('total').textContent = exact(r.pay); $('total').style.setProperty('--fit', Math.min(1, 7.5 / exact(r.pay).length)); $('peekWhen').textContent = exact(r.pay);
+  $('endLabel').textContent = r.forgiven ? 'Forgiven' : 'Paid off in'; $('endAt').innerHTML = r.forgiven ? `${usd(r.forgiven)}<br> <small>after ${short(left)}</small>` : `${short(r.months)}<br> <small>${r.months === 1 ? '1 payment' : r.months + ' payments'}</small>`;
+  $('paidLabel').textContent = a.done ? 'You still pay' : 'You pay in all'; $('paidAt').innerHTML = `${usd(r.paid)}<br> <small>${r.top > r.pay + .005 ? 'up to ' + usd(r.top) + ' a month' : 'same payment throughout'}</small>`;
+  $('stdLabel').textContent = fixed; $('stdAt').innerHTML = `${usd(r.std.pay)}<br> <small>a month, ${usd(r.std.paid)} in all</small>`;
+  $('say').textContent = `The first month's interest is ${exact(Math.round(f.interest * 100) / 100)}. ` + (f.waived > .005 ? `Your payment covers ${exact(f.pay)} of it, and the other ${exact(Math.round(f.waived * 100) / 100)} is never charged. ` : `Your payment covers it and takes ${exact(Math.round(f.principal * 100) / 100)} off what you owe. `) +
+    (f.gift > .005 ? `The government takes ${f.principal > .005 ? 'another ' : ''}${exact(Math.round(f.gift * 100) / 100)} off what you owe.` : '') + (r.waived + r.match > .5 ? ` Over the whole loan that help is worth ${usd(r.waived + r.match)}.` : '');
+  $('versus').textContent = a.done ? `The ${fixed} figure is for that plan started today. It can't be set against a RAP total that leaves out the ${a.done === 1 ? 'payment' : 'payments'} you've already made.` + (r.forgiven && a.need === 360 ? ' Forgiven debt can be taxed as income.' : '') : (close ? `RAP and the ${fixed} plan cost about the same in total` : `RAP costs ${usd(Math.abs(gap))} ${gap > 0 ? 'less' : 'more'} in total than the ${fixed} plan`) + `. That plan ends after ${span(r.std.months)}.` + (r.forgiven ? (a.need === 120 ? " Public service forgiveness isn't federal income." : ' Forgiven debt can be taxed as income.') : '');
+  $('legend').textContent = `What you still owe on RAP (solid) and ${fixed} (dashed), by year:`;
+  draw(r); window.onresize = () => window.result && draw(r);
+  $('cliff').textContent = r.drop > .005 && r.months > 12 ? `Your income is ${usd(Math.ceil(r.over))} over ${usd(r.floor)}. At ${usd(r.floor)} or less, the payment would be ${exact(r.below)}: ${usd(r.drop * 12)} less a year.` : '';
+  $('ibrNote').textContent = r.ibr === null ? (a.when !== 'new' && a.spouse ? "IBR isn't shown with a spouse's loans: ask your servicer." : '') : `On IBR, this year's payment would be ${exact(r.ibr)} a month${Math.abs(r.ibr - r.pay) < .005 ? ', the same as RAP' : r.ibr < r.pay ? ', lower than RAP' + (r.ibr < f.interest - .005 ? ". But it doesn't cover the month's interest, and on IBR unpaid interest usually stays on your account" : '') : ', higher than RAP'}.`;
+});
+</script></body></html>
