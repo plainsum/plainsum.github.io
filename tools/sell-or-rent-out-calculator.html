@@ -145,6 +145,15 @@ label.pair{display:flex;align-items:center;gap:.5rem;min-height:44px}label.pair 
 @media(max-width:360px){#peek{gap:.6rem}#peek:not([hidden]) b{font-size:1.25rem;white-space:nowrap}}   
 .checks a{overflow-wrap:anywhere}.checks{margin-top:2rem;padding-top:1rem;border-top:1px solid #e5e7eb}.checks h2{font-size:1rem;margin:0 0 .35rem}.checks p{font-size:.9rem;color:#4b5563;margin:.25rem 0}
 .facts .key{display:inline-block;width:.62rem;height:.62rem;border-radius:2px;margin-right:.35rem;vertical-align:baseline}.barnote{font-size:.8rem;color:var(--soft,#5b6460);margin:.35rem 0 0}
+.about>details.sec{border-top:1px solid var(--rule)}.about>details.sec:last-of-type{border-bottom:1px solid var(--rule)}
+.about>details.sec>summary,.qa>details.sec>summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:60px;cursor:pointer;list-style:none}
+.about>details.sec>summary::-webkit-details-marker,.qa>details.sec>summary::-webkit-details-marker{display:none}
+.about>details.sec>summary h2{margin:0!important;font-size:1.2rem}.qa>details.sec>summary h3{margin:0!important;font-size:1.05rem;font-weight:650}
+.about>details.sec>summary::after,.qa>details.sec>summary::after{content:"+"/"";font-size:1.5rem;font-weight:400;color:var(--ink)}
+.about>details.sec[open]>summary::after,.qa>details.sec[open]>summary::after{content:"\2212"/""}
+.about>details.sec[open]{padding-bottom:1rem}.qa>details.sec{border-top:1px solid var(--rule)}
+body.head-in-view #peek{display:none!important}
+.about>p.sources{margin-top:1.2rem;font-size:.95rem;color:var(--soft)}
 .seek{background:var(--deep);color:#fff;padding:clamp(2.2rem,6vw,4.5rem) clamp(1.1rem,4vw,3.5rem) clamp(2rem,5vw,3.5rem)}
 .seek-in{max-width:860px;margin:0 auto}.seek h1{font-size:clamp(2.1rem,6.4vw,3.9rem);line-height:1.02;letter-spacing:-.045em;font-weight:800}
 .seek .lede{color:#d5e3dc;margin:.8rem 0 1.4rem;font-size:1.05rem;max-width:40rem}
@@ -264,7 +273,7 @@ label.pair{display:flex;align-items:center;gap:.5rem;min-height:44px}label.pair 
 <div class="line"><label for="building"><span>Building's share of the value</span></label><span class="f"><input id="building" type="number" min="0" max="100" step="any" value="80" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div><p class="hint">Land can't be depreciated. Your property tax bill may split the two.</p>
 <div class="line"><label for="excl"><span>Home-sale tax break</span></label><select id="excl" class="pick"><option value="250000">Up to $250,000 (single)</option><option value="500000">Up to $500,000 (joint return)</option><option value="0">I don't qualify</option></select></div><p class="hint">For owners who lived there 2 of the 5 years before the sale (both of you, for $500,000) and haven't used it on another home in the last 2 years.</p>
 </details>
-<p class="fine">For education only, not tax advice. Tax rules depend on your situation: check with a tax professional before you decide.</p></div>
+<p class="fine">An estimate, not tax advice. Check with a tax professional before you decide.</p></div>
 <div class="result"><div id="results"><p class="head" role="status"><span id="headLabel"></span> <b id="total"></b> <span id="headTail"></span></p>
 <dl class="facts" id="parts"><div><dt id="endLabel">Selling now</dt><dd id="ws"></dd></div><div><dt id="endLabel2">Renting it out</dt><dd id="wr"></dd></div><div><dt>First month</dt><dd id="flow"></dd></div></dl>
 <p class="note" id="tie"></p>
@@ -274,52 +283,43 @@ label.pair{display:flex;align-items:center;gap:.5rem;min-height:44px}label.pair 
 <dl class="facts" id="saleTax"><div><dt>Cash if you sell today</dt><dd id="net"></dd></div><div><dt>Tax if you sell today</dt><dd id="t0"></dd></div><div><dt id="t1Label"></dt><dd id="t1"></dd></div></dl>
 <p class="note" id="used"></p>
 <p class="note" id="note"></p>
-<details class="years"><summary>Year by year</summary><div class="scroll"><table><thead><tr><th scope="col">Sell after</th><th scope="col">Sell now</th><th scope="col">Rent out</th><th scope="col">Tax at sale</th></tr></thead><tbody id="yearRows"></tbody></table></div></details></div></div></div>
+<details class="years"><summary>Year by year</summary><div class="scroll" tabindex="0" role="region" aria-label="Table 1, scrolls sideways"><table><thead><tr><th scope="col">Sell after</th><th scope="col">Sell now</th><th scope="col">Rent out</th><th scope="col">Tax at sale</th></tr></thead><tbody id="yearRows"></tbody></table></div></details></div></div></div>
 <div class="wide read"><div class="about">
-<h2>What does renting it out for more than 3 years cost in tax?</h2>
-<p>You can usually leave up to $250,000 of profit untaxed ($500,000 on a joint return) if you owned the home and lived in it for at least 2 of the 5 years before the sale (<a href="https://www.irs.gov/publications/p523">IRS Publication 523</a>). Move out, rent it for more than 3 years, and you no longer pass. This is the tax on the example home, worth $400,000 today, sold after 3 years and after 4. The last column is the part of the 4-year tax you'd avoid if you still had the break:</p>
+<details class="sec"><summary><h2>What does renting it out for more than 3 years cost in tax?</h2></summary><p>You can usually leave up to $250,000 of profit untaxed ($500,000 on a joint return) if you owned the home and lived in it for at least 2 of the 5 years before the sale (<a href="https://www.irs.gov/publications/p523">IRS Publication 523</a>). Move out, rent it for more than 3 years, and you no longer pass. This is the tax on the example home, worth $400,000 today, sold after 3 years and after 4. The last column is the part of the 4-year tax you'd avoid if you still had the break:</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Tax when you sell after renting it out"><table class="tight"><thead><tr><th scope="col">You paid, with improvements</th><th scope="col">Sell after 3 years</th><th scope="col">Sell after 4 years</th><th scope="col">Cost of losing the tax break</th></tr></thead><tbody>
 <tr><th scope="row">$350,000</th><td>$6,720</td><td>$19,939</td><td>$10,979</td></tr>
 <tr><th scope="row">$300,000</th><td>$5,760</td><td>$26,159</td><td>$18,479</td></tr>
 <tr><th scope="row">$200,000</th><td>$3,840</td><td>$38,599</td><td>$33,479</td></tr>
 <tr><th scope="row">$100,000</th><td>$11,050</td><td>$51,039</td><td>$37,500</td></tr></tbody></table></div>
-<p>It assumes you moved out today, prices rise 3% a year, a 15% gains tax and a 22% income tax. Even within the 3 years, you owe tax on the depreciation, whether you claimed it or not. If you lived there only part of the last 5 years, your time is shorter: count back from the day you'd sell. If you had to move for work, health or another unforeseen reason, you may still get part of the break; Publication 523 explains when.</p>
-<h2>What rent makes it worth renting out?</h2>
-<p>The lower your mortgage rate, the less rent you need, because selling means giving up a cheap loan. This is the monthly rent at which the example home does as well as selling now:</p>
+<p>It assumes you moved out today, prices rise 3% a year, a 15% gains tax and a 22% income tax. Even within the 3 years, you owe tax on the depreciation, whether you claimed it or not. If you lived there only part of the last 5 years, your time is shorter: count back from the day you'd sell. If you had to move for work, health or another unforeseen reason, you may still get part of the break; Publication 523 explains when.</p></details>
+<details class="sec"><summary><h2>What rent makes it worth renting out?</h2></summary><p>The lower your mortgage rate, the less rent you need, because selling means giving up a cheap loan. This is the monthly rent at which the example home does as well as selling now:</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Rent at which renting out matches selling"><table class="tight"><thead><tr><th scope="col">Your mortgage rate</th><th scope="col">Rent it 3 years</th><th scope="col">Rent it 5 years</th><th scope="col">Rent it 10 years</th><th scope="col">Rent it 15 years</th></tr></thead><tbody>
 <tr><th scope="row">3%</th><td>$1,200</td><td>$1,650</td><td>$1,580</td><td>$1,590</td></tr>
 <tr><th scope="row">4%</th><td>$1,410</td><td>$1,850</td><td>$1,750</td><td>$1,730</td></tr>
 <tr><th scope="row">5%</th><td>$1,630</td><td>$2,050</td><td>$1,920</td><td>$1,890</td></tr>
 <tr><th scope="row">6%</th><td>$1,840</td><td>$2,250</td><td>$2,100</td><td>$2,050</td></tr>
 <tr><th scope="row">7%</th><td>$2,060</td><td>$2,460</td><td>$2,290</td><td>$2,210</td></tr></tbody></table></div>
-<p>Above that rent, renting it out wins. The figure jumps between 3 and 5 years because the tax break is gone. It counts a manager at 8%, 5% empty time, 1% upkeep, prices and rents rising 3% a year, and savings earning 5%. If prices don't rise at all but rents still do, the example needs about $2,710 a month over 5 years instead of $1,750, so try a lower growth figure before you decide.</p>
-<h2>Worked example</h2>
-<ul><li>The home is worth $400,000. You paid $300,000 and owe $240,000 at 3.5% with 25 years left. Selling now leaves $136,000 after 6% in costs, with no tax.</li>
+<p>Above that rent, renting it out wins. The figure jumps between 3 and 5 years because the tax break is gone. It counts a manager at 8%, 5% empty time, 1% upkeep, prices and rents rising 3% a year, and savings earning 5%. If prices don't rise at all but rents still do, the example needs about $2,710 a month over 5 years instead of $1,750, so try a lower growth figure before you decide.</p></details>
+<details class="sec"><summary><h2>Worked example</h2></summary><ul><li>The home is worth $400,000. You paid $300,000 and owe $240,000 at 3.5% with 25 years left. Selling now leaves $136,000 after 6% in costs, with no tax.</li>
 <li>Rented at $2,600 a month, $2,272 is left after 5% empty time and an 8% manager. Property tax, insurance and upkeep take $867 and the loan $1,201. That leaves $204 a month.</li>
 <li>After 5 years, with prices and rents up 3% a year, the invested sale money has grown to $173,574. Renting and then selling gives $216,655, after $29,983 of tax at the sale. Renting is $43,081 ahead.</li>
-<li>The two tie at a rent of about $1,746 a month.</li></ul>
+<li>The two tie at a rent of about $1,746 a month.</li></ul></details>
 </div>
 <div class="qa"><h2>Common questions</h2>
-<h3>Is it enough if the rent covers the mortgage?</h3>
-<p>No. In the example, rent of $2,600 against a loan payment of about $1,200 looks like $1,400 a month. After a manager, empty time, property tax, insurance and upkeep, about $200 is left. Upkeep also comes in lumps, such as a roof or a furnace, so keep savings for it.</p>
-<h3>Do I pay tax on the rent?</h3>
-<p>Yes, on the profit after costs, loan interest and depreciation. Depreciation often wipes out most of the taxable profit in the early years, but it is taxed when you sell. The rules are in <a href="https://www.irs.gov/publications/p527">IRS Publication 527</a>, and the rates on gains in <a href="https://www.irs.gov/taxtopics/tc409">IRS Topic 409</a>.</p>
-<h3>Can I rent it out with my current mortgage?</h3>
-<p>Check first. Many loans for a main home require you to live there for a time, often a year. Read the occupancy section of your loan papers, or ask your servicer. Tell your insurer too, since a homeowner's policy may not cover a rental.</p>
-<h3>What can't a calculator tell me?</h3>
-<p>Whether you want to be a landlord, whether you may move back, and how much you need the cash for your next home. Renting it out also ties up your equity in one house with a loan on it, where selling spreads the risk. A close result here is a reason to choose the simpler option.</p>
-<h3>Should I buy the next home or rent?</h3>
-<p>Compare the two in the <a href="rent-or-buy-calculator.html">rent or buy calculator</a>.</p>
+<details class="sec"><summary><h3>Is it enough if the rent covers the mortgage?</h3></summary><p>No. In the example, rent of $2,600 against a loan payment of about $1,200 looks like $1,400 a month. After a manager, empty time, property tax, insurance and upkeep, about $200 is left. Upkeep also comes in lumps, such as a roof or a furnace, so keep savings for it.</p></details>
+<details class="sec"><summary><h3>Do I pay tax on the rent?</h3></summary><p>Yes, on the profit after costs, loan interest and depreciation. Depreciation often wipes out most of the taxable profit in the early years, but it is taxed when you sell. The rules are in <a href="https://www.irs.gov/publications/p527">IRS Publication 527</a>, and the rates on gains in <a href="https://www.irs.gov/taxtopics/tc409">IRS Topic 409</a>.</p></details>
+<details class="sec"><summary><h3>Can I rent it out with my current mortgage?</h3></summary><p>Check first. Many loans for a main home require you to live there for a time, often a year. Read the occupancy section of your loan papers, or ask your servicer. Tell your insurer too, since a homeowner's policy may not cover a rental.</p></details>
+<details class="sec"><summary><h3>What can't a calculator tell me?</h3></summary><p>Whether you want to be a landlord, whether you may move back, and how much you need the cash for your next home. Renting it out also ties up your equity in one house with a loan on it, where selling spreads the risk. A close result here is a reason to choose the simpler option.</p></details>
+<details class="sec"><summary><h3>Should I buy the next home or rent?</h3></summary><p>Compare the two in the <a href="rent-or-buy-calculator.html">rent or buy calculator</a>.</p></details>
 <details><summary>How this is calculated, and what's left out</summary>
 <p><b>Sell now:</b> the price, less selling costs, the loan and any tax, invested at the return you enter.</p>
 <p><b>Rent out:</b> each month's rent, less the empty time, manager, property tax, insurance, upkeep, HOA fee and loan payment, goes into savings at the same return. If the month falls short, the money comes out of your savings. Then you sell, pay the selling costs and the loan, and pay the tax.</p>
 <p><b>Tax on the rent:</b> the yearly profit, less loan interest and depreciation (the building's share of what you paid or of today's value, whichever is lower, spread over 27.5 years). We carry losses forward and use them at the sale. Many owners who manage their rental can use up to $25,000 of losses a year sooner, depending on income, which helps renting a little.</p>
 <p><b>Tax at the later sale:</b> depreciation is taxed at your income tax rate, up to 25%. The rest is a long-term gain. The home-sale tax break comes off it only if you sell within 3 years of moving out, while you have still lived there for 2 of the last 5.</p>
-<p>Not included: the 3.8% tax on investment income. A large taxable gain can trigger it, or the 20% gains rate, in the year you sell, even if your pay is modest. Also left out: a loss on the sale, the longer time limits for the military, work to get the home ready to rent or to sell, empty months before the sale, fees to find tenants, and your own time. The 25% limit on depreciation is federal: if your state taxes it too, add your state's rate on that part. If you've already rented the home out, the extra tax on depreciation from those years isn't counted.</p></details>
-</div></div>
+<p>Not included: the 3.8% tax on investment income. A large taxable gain can trigger it, or the 20% gains rate, in the year you sell, even if your pay is modest. Also left out: a loss on the sale, the longer time limits for the military, work to get the home ready to rent or to sell, empty months before the sale, fees to find tenants, and your own time. The 25% limit on depreciation is federal: if your state taxes it too, add your state's rate on that part. If you've already rented the home out, the extra tax on depreciation from those years isn't counted.</p></details></div></div>
 <section class="next wide" aria-label="Next steps"><h2>What do you want to do next?</h2><div class="links"><a class="carry" href="refinance-break-even.html"><b>Lower your rate</b><span>See the rate at which refinancing pays off, and the real break-even date.</span></a><a class="carry" href="heloc-vs-cash-out.html"><b>Borrow against your home</b><span>Compare a HELOC, a home equity loan and a cash-out refinance.</span></a><a href="rent-or-buy-calculator.html"><b>Rent or buy?</b><span>See who ends up with more money after the years you'll stay.</span></a></div></section>
 <a id="peek" href="#results"><span id="peekLabel"></span><b id="peekWhen"></b></a>
-<section class="checks wide read" aria-labelledby="checks"><h2 id="checks">How this page was checked</h2><p>Rules used: <a href="https://www.irs.gov/publications/p523">IRS Publication 523</a>; <a href="https://www.irs.gov/publications/p527">IRS Publication 527</a>; <a href="https://www.irs.gov/taxtopics/tc409">IRS Topic 409</a>.</p><p>A separate AI reviewer recomputed its results from the rules on January 2, 2027. Written by AI; not reviewed by a licensed professional. <a href="../about.html">How we check</a> · <a href="../corrections.html">Report a wrong number</a></p></section><p class="updated">Last updated <time datetime="2027-01-02">January 2, 2027</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../about.html">About</a><a href="../corrections.html">Report a wrong number</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="index.html">All calculators</a><a href="../embed/index.html">Embed</a></div></footer>
+<section class="checks wide read" aria-labelledby="checks"><h2 id="checks">How this page was checked</h2><p>Sources linked here: <a href="https://www.irs.gov/publications/p523">IRS Publication 523</a>; <a href="https://www.irs.gov/publications/p527">IRS Publication 527</a>; <a href="https://www.irs.gov/taxtopics/tc409">IRS Topic 409</a>.</p><p>A separate AI reviewer recomputed its results from the rules on January 2, 2027. Written by AI; not reviewed by a licensed professional. <a href="../about.html">How we check</a> · <a href="../corrections.html">Report a wrong number</a></p></section><p class="updated">Last updated <time datetime="2027-01-02">January 2, 2027</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../about.html">About</a><a href="../corrections.html">Report a wrong number</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="index.html">All calculators</a><a href="../embed/index.html">Embed</a></div></footer>
 <script>// Loan arithmetic shared by the loan pages. Pure functions, no page access. Rates are annual percent, terms are months.
 const Refi = (() => {
   const FLAT = 1e-12;
@@ -731,7 +731,11 @@ function written() {
 }
 function start(render, arrived = () => {}) {
   const shown = written(); document.addEventListener('input', shown); addEventListener('pageshow', shown); shown();
-  const take = () => { arrive(); if (location.hash) arrived(); }, draw = sumBar();
+  const fieldHash = () => /=/.test(location.hash);   // '#results' or '#lenders' is a place on the page, not values (review 2027-01-06, B1)
+  const reveal = () => { if (fieldHash()) new URLSearchParams(location.hash.slice(1)).forEach((x, k) => { const i = /^[A-Za-z][\w-]*$/.test(k) && document.getElementById(k), d = i && i.closest('details.more'); if (d) d.open = true; });   // a shared value is shown, not hidden in a closed row
+    const id = !fieldHash() && decodeURIComponent(location.hash.slice(1)), at = id && document.getElementById(id);
+    if (at) { for (let d = at.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; if (at.tagName === 'SUMMARY' || at.parentElement.tagName === 'SUMMARY') at.closest('details').open = true; } };
+  const take = () => { if (fieldHash()) { arrive(); arrived(); } reveal(); }, draw = sumBar();
   take(); share(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
   document.addEventListener('input', draw);   // runs after the page's own handler, so the bar shows the new answer
   addEventListener('hashchange', () => { take(); render(); draw(); }); addEventListener('pageshow', () => { render(); draw(); }); render(); queueMicrotask(() => later());
@@ -747,6 +751,10 @@ function sumBar() {
   addEventListener('scroll', () => draw(), { passive: true }); addEventListener('resize', () => draw());
   return draw;
 }
+(() => { const peek = document.getElementById('peek'), head = document.querySelector('.result .head, #results .head');
+  if (!peek || !head || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => document.body.classList.toggle('head-in-view', e.isIntersecting), { rootMargin: '0px 0px -70px 0px' }).observe(head);
+  peek.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: Math.max(0, head.getBoundingClientRect().top + scrollY - 90), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); })();
 const yrs = n => n + (n === 1 ? ' year' : ' years'), DOLLARS = ['value', 'basis', 'bal', 'rent', 'ins', 'hoa'], COUNTS = ['left', 'years', 'out'];
 const show = () => document.querySelectorAll('.f').forEach(f => { const i = f.querySelector('input'), x = i.valueAsNumber;
   f.querySelector('.shown').textContent = !Number.isFinite(x) ? '' : DOLLARS.includes(i.id) ? '$' + x.toLocaleString('en-US', { maximumFractionDigits: 2 }) : COUNTS.includes(i.id) ? String(x) : +x.toFixed(3) + '%'; });

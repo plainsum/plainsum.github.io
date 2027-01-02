@@ -2,173 +2,344 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://plainsum.github.io/tools/heloc-vs-cash-out.html">
 <title>HELOC vs. Home Equity Loan vs. Cash-Out Refinance Calculator</title>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://plainsum.github.io/tools/heloc-vs-cash-out.html#app", "name": "HELOC, home equity loan or cash-out refinance: which costs you less?", "url": "https://plainsum.github.io/tools/heloc-vs-cash-out.html", "description": "Compare a HELOC, a home equity loan and a cash-out refinance over the years you'll keep them, and see how far rates can move before the answer changes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://plainsum.github.io/#org"}, "dateModified": "2026-12-31"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "HELOC, home equity loan or cash-out refinance: which costs you less?", "item": "https://plainsum.github.io/tools/heloc-vs-cash-out.html"}]}, {"@type": "Organization", "@id": "https://plainsum.github.io/#org", "name": "PlainSum", "url": "https://plainsum.github.io/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://plainsum.github.io/tools/heloc-vs-cash-out.html#app", "name": "HELOC, home equity loan or cash-out refinance: which costs you less?", "url": "https://plainsum.github.io/tools/heloc-vs-cash-out.html", "description": "Compare a HELOC, a home equity loan and a cash-out refinance over the years you'll keep them, and see how far rates can move before the answer changes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://plainsum.github.io/#org"}, "dateModified": "2027-01-02"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PlainSum", "item": "https://plainsum.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free calculators", "item": "https://plainsum.github.io/tools/index.html"}, {"@type": "ListItem", "position": 3, "name": "HELOC, home equity loan or cash-out refinance: which costs you less?", "item": "https://plainsum.github.io/tools/heloc-vs-cash-out.html"}]}, {"@type": "Organization", "@id": "https://plainsum.github.io/#org", "name": "PlainSum", "url": "https://plainsum.github.io/"}]}</script>
 <meta property="og:title" content="HELOC vs. Home Equity Loan vs. Cash-Out Refinance Calculator"><meta property="og:description" content="Compare a HELOC, a home equity loan and a cash-out refinance over the years you&#x27;ll keep them, and see how far rates can move before the answer changes."><meta property="og:url" content="https://plainsum.github.io/tools/heloc-vs-cash-out.html"><meta property="og:type" content="website"><meta property="og:site_name" content="PlainSum">
 <meta name="description" content="Compare a HELOC, a home equity loan and a cash-out refinance over the years you'll keep them, and see how far rates can move before the answer changes.">
-<link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'schibsted-grotesk';src:url(../assets/fonts/schibsted-grotesk.woff2) format('woff2');font-weight:200 900;font-display:swap}
-:root{--deep:#0c3529;--ink:#10231c;--soft:#54665e;--rule:#dfe6e2;--wash:#f3f6f4;--lime:#cdf564;--navy:#0c3529;--muted:#54665e;--blue:#0f6b4f;--gold:#cdf564;--paper:#fff;--line:#dfe6e2;--c1:#0f6b4f;--c2:#f08a4b;--c3:#5cc9a0;--c4:#e0a52c;--c5:#9aa8f0}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:'schibsted-grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff;color:var(--ink);line-height:1.55;font-size:17px}
-main{max-width:1180px;margin:0 auto;padding:1.4rem clamp(1.1rem,4vw,2.5rem) 3.5rem}main>*{max-width:760px}main>.calc,main>.next,main>.wide{max-width:none}
-h1,h2,h3{color:var(--ink);line-height:1.15;overflow-wrap:anywhere}h1{font-size:clamp(1.65rem,4.6vw,2.7rem);letter-spacing:-.04em;font-weight:780;margin:.3rem 0 .5rem}h2{font-size:1.35rem;letter-spacing:-.02em;margin:2.2rem 0 .6rem}h3{font-size:1.08rem}h1+p{margin:.2rem 0 .6rem;color:var(--soft)}
-.preview{background:var(--deep);color:#fff;padding:.6rem 1.1rem;font-size:.95rem;text-align:center}
-.bar{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5}.bar>div{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem);display:flex;align-items:center;gap:1.6rem;min-height:58px}
-.bar a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;white-space:nowrap}.bar .brand{font-weight:800;font-size:1.2rem;letter-spacing:-.03em;color:var(--ink)}
-.bar nav{display:flex;gap:1.4rem;font-size:.95rem;overflow-x:auto;scrollbar-width:none;min-width:0}.bar nav::-webkit-scrollbar{display:none}
-.bar nav a:hover{color:var(--ink)}.bar nav a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--deep)}
-@media(max-width:700px){.bar nav{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:1.5rem}}
-.calc{display:grid;gap:0 2rem;margin-top:1rem}.calc>*{min-width:0}@media(min-width:900px){.calc{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.calc h2:first-child{margin-top:0}}
-fieldset,.card{border:1px solid var(--rule);border-radius:18px;background:#fff;margin:0 0 1rem;padding:1rem 1.1rem 1.15rem;min-width:0}fieldset{padding-top:.5rem}legend{font-weight:750;color:var(--ink);padding:0 .4rem;letter-spacing:-.01em}
-.card>h2:first-child{margin-top:.2rem}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 1rem;align-items:end}@media(max-width:480px){.grid{grid-template-columns:1fr}.grid.two{grid-template-columns:1fr 1fr;gap:.7rem}}
-label{display:block;font-size:.95rem}label span{font-weight:650}label small{display:block;color:var(--soft)}
-input[type=number],input[type=text],input[type=date],input[type=month],select{width:100%;font:inherit;font-size:1.12rem;font-weight:700;letter-spacing:-.01em;padding:.55rem .75rem;min-height:48px;border:1px solid transparent;border-radius:11px;margin-top:.25rem;background:var(--wash);color:var(--ink)}
-input[type=number]:hover,input[type=text]:hover,select:hover{border-color:#9db0a7}input:focus,select:focus{background:#fff;border-color:var(--deep)}
-:focus-visible{outline:3px solid #17795a;outline-offset:2px}input[aria-invalid=true]{border:2px solid #a0290f;background:#fff}
-#error{color:#a0290f;font-weight:700;margin:0 0 .8rem}#error:empty{margin:0}
-.answer{background:var(--deep);color:#fff;border-radius:18px;padding:1.25rem 1.35rem;margin:0 0 1rem}.answer p{margin:.2rem 0;color:#d5e3dc}.answer p+p{margin-top:.5rem}.answer .big{font-size:clamp(1.4rem,3vw,1.75rem);font-weight:780;letter-spacing:-.02em;color:#fff;line-height:1.2}.answer b{color:#fff}.answer a{color:var(--lime)}
-.answer :focus-visible{outline-color:var(--lime)}
-main>p.answer{background:none;color:var(--ink);border-radius:0;border-left:4px solid var(--lime);padding:.15rem 0 .15rem .95rem;margin:.6rem 0 .5rem;font-size:1rem;line-height:1.55}main>p.answer strong{color:var(--ink)}
-details.worked{border:0;background:none;padding:0;margin:.2rem 0 .6rem}details.worked summary{color:#0f6b4f;text-decoration:underline;text-underline-offset:3px;font-weight:650}details.worked[open]{background:var(--wash);border-radius:12px;padding:.8rem 1rem}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--rule)}th,td{padding:.55rem .65rem;border-bottom:1px solid var(--rule);text-align:right;font-size:.95rem}th:first-child,td:first-child{text-align:left;font-weight:600}thead th{color:var(--ink);background:var(--wash)}
-.note{background:var(--wash);border-left:4px solid var(--lime);padding:.8rem 1rem;border-radius:4px 12px 12px 4px}details{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:.85rem 1rem;margin:1rem 0}summary{font-weight:700;color:var(--ink);cursor:pointer;min-height:28px}
-a{color:#0f6b4f}.fine{color:var(--soft);font-size:.9rem}button[disabled]{font-size:1rem;padding:.6rem 1rem;min-height:44px;border-radius:10px;border:1px solid #9db0a7;background:var(--wash);color:#3b4a43}
-.btn{border-radius:11px!important;border:1px solid var(--deep)!important;color:var(--deep)!important;font-weight:700}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin-top:.8rem}.links a{display:block;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:.95rem 1.1rem;color:var(--ink);text-decoration:none;transition:border-color .15s}.links a:hover{border-color:var(--deep)}.links b{display:block;color:var(--ink);font-size:1.05rem}.links span{font-size:.95rem;color:var(--soft)}
-.foot{background:var(--deep);color:#c9dbd2;font-size:.92rem}.foot>div{max-width:1180px;margin:0 auto;padding:1rem clamp(1.1rem,4vw,2.5rem)}.foot a{color:#fff;display:inline-block;padding:.7rem .9rem .7rem 0;min-height:44px}
-@media(max-width:480px){.tight th,.tight td{padding:.5rem .3rem;font-size:.86rem}}
-.scroll{overflow-x:auto}
-.updated{color:var(--soft);font-size:.9rem;margin-top:2rem}
-@media(max-width:700px){body{font-size:16.5px}main{display:flex;flex-direction:column;padding-top:1rem}main>*{width:100%}
-main:has(>.calc)>h1+p:not(.answer){order:1;margin-top:1rem}main:has(>.calc)>.calc~*{order:2}main>h1{font-size:1.55rem;margin-top:0}
-main>p.answer{font-size:.97rem}main>p.fine{font-size:.85rem;margin:.4rem 0}
-main>p.answer:has(+details.worked:not([open])){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}
-main .calc td input,main .calc td select{background:var(--wash);border:1px solid transparent;border-radius:10px;font-weight:650}main .calc td input:focus,main .calc td select:focus{background:#fff;border-color:var(--deep)}
-main .cta{background:var(--wash);border-left:4px solid var(--lime);border-radius:4px 14px 14px 4px}main .cta a{color:var(--deep)}
-.links a{position:relative;padding-right:2.6rem}.links a::after{content:"→";position:absolute;right:1.1rem;top:.95rem;color:var(--soft);transition:transform .15s}.links a:hover::after{transform:translateX(3px);color:var(--ink)}
-@media(max-width:700px){.links{gap:.6rem}.links a{padding:.8rem 2.4rem .8rem 1rem}.links span{font-size:.9rem;line-height:1.45}}
-#sumBar{position:fixed;inset:auto 0 0;z-index:6;display:flex;align-items:center;min-height:60px;padding:.6rem 1.1rem;background:var(--deep);color:#fff;font-weight:700;font-size:.98rem;line-height:1.3;text-decoration:none;box-shadow:0 -6px 18px rgba(12,53,41,.18)}#sumBar::after{content:"\2193";margin-left:auto;padding-left:1rem;color:var(--lime)}#sumBar[hidden]{display:none}
-@media(max-width:899px){main{padding-bottom:5.5rem}}
-#sumBar{overflow:hidden}#sumBar:not([hidden]){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding-right:2.6rem}#sumBar::after{position:absolute;right:1.1rem;top:50%;transform:translateY(-50%)}
+<link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'schibsted-grotesk';src:url(../assets/fonts/schibsted-grotesk.woff2) format('woff2');font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-size:17px;line-height:1.55}
+h1,h2,h3,p{margin:0}a{color:inherit}[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0}
+input,select{font:inherit;color:inherit}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}
+.f{position:relative;display:block}.f .shown{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;white-space:nowrap;overflow:hidden}
+.f input:not(:focus):not([aria-invalid=true]){color:transparent}.f input:focus~.shown,.f input[aria-invalid=true]~.shown{display:none}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary h3{display:inline}
+.panel .f{width:fit-content;max-width:100%;margin-top:.4rem}.panel .f input{margin:0}
+.hold #results,.hold #life,.hold #next{opacity:.4}.hold #error{display:none}#total{scroll-margin-top:5rem}
+:root{--deep:#0c3529;--deep2:#154838;--ink:#10231c;--soft:#54665e;--rule:#dfe6e2;--wash:#f3f6f4;--lime:#cdf564;--navy:var(--ink);--c1:#cdf564;--c2:#5cc9a0;--c3:#f5b83d;--c4:#ff8d6b;--c5:#b9c7ff}
+body{font-family:'schibsted-grotesk',system-ui,sans-serif;color:var(--ink);background:#fff}
+:focus-visible{outline:3px solid #17795a;outline-offset:3px;border-radius:4px}.result :focus-visible{outline-color:var(--lime)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:0 2.2rem;padding:.6rem clamp(1.1rem,4vw,3.5rem);border-bottom:1px solid var(--rule)}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.95rem;color:var(--soft)}.top .brand{font-weight:800;font-size:1.2rem;letter-spacing:-.03em;color:var(--ink)}
+.top nav{display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none}.top nav a{white-space:nowrap}.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}.top nav a[aria-current]{font-weight:700;box-shadow:inset 0 -3px var(--deep)}
+.calc,.life,.read{grid-template-columns:minmax(0,1fr)}.calc{display:grid}@media(min-width:960px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}}
+.ask{padding:clamp(1.5rem,3.4vw,3rem) clamp(1.1rem,4vw,3.5rem) 2.5rem}
+h1{font-size:clamp(2.1rem,4.2vw,3.2rem);line-height:1.02;letter-spacing:-.045em;font-weight:750}.ask>p{color:var(--soft);margin-top:.7rem;max-width:44ch}
+.rows{margin-top:1.4rem}.row{padding:.95rem 0 .8rem;border-top:1px solid var(--rule)}.row:first-child{border-top:0}
+.line{display:flex;align-items:center;justify-content:space-between;gap:1rem}.line>label,.line>span.name{font-weight:600}
+.f input{width:9.2rem;min-height:46px;padding:0 .8rem;text-align:right;font-size:1.25rem;font-weight:700;border:1px solid transparent;border-radius:10px;background:var(--wash);letter-spacing:-.02em}.f .shown{justify-content:flex-end;padding:0 .8rem;font-size:calc(1.25rem*var(--fit,1));font-weight:700;letter-spacing:-.02em}.f input:hover{border-color:#9db0a7}.f input:focus{background:#fff;border-color:var(--deep)}
+.pair{display:flex;gap:.5rem}.pair .f:last-child input{width:5.4rem}
+input[aria-invalid=true]{border:2px solid #b3261e!important}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:.35rem 0 0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--deep) var(--at,50%),var(--rule) var(--at,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--deep) var(--at,50%),var(--rule) var(--at,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#fff;border:6px solid var(--deep)}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:6px solid var(--deep)}
+.terms{display:flex;gap:.3rem;margin-top:.6rem;background:var(--wash);border-radius:12px;padding:.3rem}.terms label{position:relative;flex:1;display:grid;place-items:center;min-height:44px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--soft)}.terms label:has(:checked){background:var(--deep);color:#fff}.terms label:has(:focus-visible){outline:3px solid #17795a;outline-offset:2px}
+.more{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.more summary{display:flex;justify-content:space-between;align-items:center;min-height:60px;font-weight:600}.more summary::after{content:"+";font-size:1.5rem;font-weight:400}.more[open] summary::after{content:"\2212"}.more .line{padding:.35rem 0}.more .f input{width:7.4rem;font-size:1.05rem}.more .f .shown{font-size:1.05rem}
+.fine{color:var(--soft);font-size:.9rem;margin-top:1rem}
+.result{background:var(--deep);color:#fff;padding:clamp(1.6rem,3.4vw,3rem) clamp(1.1rem,4vw,3.5rem) 2.5rem}
+.head{color:#bfd3ca;font-weight:500}.head b{display:block;color:#fff;font-size:calc(clamp(4rem,9.4vw,7.4rem)*var(--fit,1));line-height:1;letter-spacing:-.045em;font-weight:750;margin:.1rem 0 0 -.04em}
+#bar{display:flex;gap:4px;height:56px;margin-top:1.5rem}#bar i{display:block;border-radius:6px;min-width:5px;transition:flex-grow .25s}@media(prefers-reduced-motion:reduce){#bar i{transition:none}}
+.result table{margin-top:.8rem;font-variant-numeric:normal}@media(min-width:960px){#results{position:sticky;top:2.5rem}}.result #parts th{text-align:left;font-weight:500}.result #parts td{text-align:right;font-weight:700}.result #parts th,.result #parts td{padding:.55rem 0;border-bottom:1px solid #2a5a49}.sw{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.7rem}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem;margin:1.5rem 0 0}.facts dt{font-size:.88rem;color:#bfd3ca}.facts dd{margin:0;font-weight:700;font-size:1.2rem;letter-spacing:-.02em}.facts small{font-weight:400;font-size:.85rem;color:#bfd3ca;letter-spacing:0}
+.note{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid #2a5a49;color:#e3ede8}
+#error{color:#b3261e;font-weight:700;padding:.5rem 0;overflow-wrap:anywhere}#error:empty{display:none}
+.wide{padding:clamp(2.5rem,6vw,5rem) clamp(1.1rem,4vw,3.5rem);max-width:1400px;margin:0 auto}
+.wide h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;line-height:1.1;font-weight:750}
+.life{display:grid;gap:2rem}@media(min-width:960px){.life{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}}.life p{color:var(--soft);margin-top:.8rem;max-width:40ch}
+.key{font-size:.95rem;margin-top:1rem!important}.key span{display:block}
+.plot{position:relative;touch-action:pan-y}.plot svg{display:block;width:100%}.tip{position:absolute;top:0;background:var(--ink);color:#fff;font-size:.88rem;padding:.4rem .7rem;border-radius:8px;pointer-events:none;white-space:nowrap}
+.years{margin-top:1rem;border-top:1px solid var(--rule)}.years table{font-variant-numeric:normal}.years summary{min-height:56px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}.years th,.years td{padding:.5rem .4rem;text-align:right;border-bottom:1px solid var(--rule);font-size:.93rem}.years th:first-child{text-align:left}
+.next{background:var(--wash)}.who{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-bottom:1.6rem}.who legend{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;font-weight:750;margin-bottom:.8rem}.who label{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}.who label:has(:checked){border-color:var(--deep)}.who input{width:1.2rem;height:1.2rem;accent-color:var(--deep)}
+.panel{display:grid;gap:1rem;max-width:860px}.panel h2{font-size:1.35rem}.panel input,.panel select{min-height:50px;border:1px solid #8a9c93;border-radius:10px;background:#fff;padding:0 .8rem;font-size:1.15rem;font-weight:700;width:min(100%,16rem);margin-top:.4rem;display:block}.panel label span{font-weight:600}.panel label small{display:block;color:var(--soft)}.panel .shown{justify-content:flex-start;font-size:1.15rem}.panel .f input{text-align:left}.panel p[role=status]{font-size:1.35rem;line-height:1.35;letter-spacing:-.02em;font-weight:600}.panel .fine{margin:0;max-width:70ch}
+.links{display:flex;flex-wrap:wrap;gap:.8rem}.links a{flex:1 1 230px;background:#fff;border-radius:14px;padding:1.1rem 1.2rem;text-decoration:none}.links a:hover{background:var(--lime)}.links b{display:block;font-size:1.1rem;letter-spacing:-.02em}.links b::after{content:" \2192"}.links span{color:var(--soft);font-size:.95rem}.links a:hover span{color:var(--ink)}
+.read{display:grid;gap:3rem}@media(min-width:960px){.read{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5rem}}.about h2+p,.about h2+p+ul{margin-top:1rem}.about h2:not(:first-child){margin-top:2.5rem}.about ul{padding-left:1.1rem;display:grid;gap:.5rem}
+.qa details{border-top:1px solid var(--rule);padding:0}.qa h2{margin-bottom:1rem}.qa summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:60px;font-weight:650}.qa summary h3{font-size:1.05rem;font-weight:650}.qa summary::after{content:"+";font-size:1.5rem;font-weight:400}.qa details[open] summary::after{content:"\2212"}.qa details p{padding-bottom:1rem;max-width:66ch}
+.foot{padding:1.5rem clamp(1.1rem,4vw,3.5rem);border-top:1px solid var(--rule);font-size:.92rem;color:var(--soft)}
+#peek{display:none}@media(max-width:959px){#peek:not([hidden]){display:flex;position:fixed;inset:auto 0 0;background:var(--deep);color:#fff;text-decoration:none;justify-content:space-between;align-items:center;padding:.5rem 1.1rem;min-height:62px;z-index:2}#peek b{font-size:1.7rem;letter-spacing:-.04em;color:var(--lime)}}
+@media(max-width:480px){.f input{width:8.2rem}.pair .f input{width:7rem}.pair .f:last-child input{width:4.5rem}.f .shown{padding:0 .65rem}.facts{display:block}.facts div{display:flex;justify-content:space-between;align-items:baseline;padding:.45rem 0}.facts dd{text-align:right}.facts br{display:none}.facts small{margin-left:.5rem}.years th,.years td{font-size:.84rem;padding:.5rem .2rem}}
+@media(min-width:1400px){.ask,.top,.foot{padding-left:calc(50vw - 700px + 3.5rem)}.result{padding-right:calc(50vw - 700px + 3.5rem)}}
+.answer{margin-top:1rem;max-width:52ch;font-size:1.02rem;line-height:1.5}.answer strong{font-weight:700}
+.worked{margin-top:.5rem;max-width:60ch}.worked summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#17795a;text-decoration:underline;text-underline-offset:4px}.worked p{color:var(--soft);padding:.2rem 0 .6rem}
+.lede{color:var(--soft);margin-top:.7rem;max-width:44ch}
+.own h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;line-height:1.1;font-weight:750}.own>div>p{color:var(--soft);margin-top:.8rem;max-width:40ch}
+.marks{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem 1.4rem}.marks li{border-top:3px solid var(--deep);padding-top:.6rem}.marks b{display:block;font-size:1.05rem;letter-spacing:-.01em}.marks span{color:var(--soft);font-size:.93rem}
+.plot svg{overflow:visible}
+.about h3{margin-top:1.4rem;font-size:1.1rem}.about p,.about ul,.about ol,.about table,.about .scroll{margin-top:.8rem}.about table th,.about table td{padding:.45rem .4rem;border-bottom:1px solid var(--rule);text-align:right;font-size:.95rem}.about table th:first-child,.about table td:first-child{text-align:left}
+.about a,.qa a,.panel a{color:#0f6b4f;text-underline-offset:3px}
+.updated{color:var(--soft);font-size:.92rem;padding:0 clamp(1.1rem,4vw,3.5rem) 1.5rem;max-width:1400px;margin:0 auto}
+.foot div{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}.foot a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:959px){html{scroll-padding-bottom:76px}main{padding-bottom:62px}}
+@media(max-width:959px){.top{flex-wrap:nowrap;gap:0 1.2rem}.top nav{min-width:0;flex:1;gap:1.1rem;mask-image:linear-gradient(90deg,#000 85%,transparent)}.ask{padding-top:1.2rem}.lede{font-size:.95rem}}
+@media(max-width:600px){.lede .intro{display:none}.lede{margin-top:.2rem}}
+.result .go{display:inline-flex;align-items:center;min-height:48px;margin-top:1.2rem;padding:.6rem 1.1rem;border-radius:12px;background:var(--lime);color:var(--ink);font-weight:700;text-decoration:none}.result .go::after{content:" \2192";margin-left:.4rem}.result .go:hover{background:#fff}
+.proof{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem}.proof li{border-top:1px solid #2a5a49;padding-top:.9rem}.proof b{display:block;color:var(--lime)}.proof span{color:#e3ede8}
+.groups{background:var(--wash);max-width:none}.groups>*{max-width:1400px;margin-left:auto;margin-right:auto}.groups h2{margin-bottom:.2rem}.groups h3{font-size:1.15rem;margin:2rem 0 .8rem;letter-spacing:-.01em}
+.how h2{margin-top:2rem}.how h2:first-child{margin-top:0}.how p{margin-top:.8rem;max-width:70ch;color:var(--soft)}.how a{color:#0f6b4f}
+legend.name{font-weight:600}
+fieldset.row>legend.name{float:left;width:100%;padding-bottom:.2rem}fieldset.row>legend.name+*{clear:both}
+.head b.date{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.05}
+.hint{color:var(--soft);font-size:.88rem;margin-top:.2rem}
+.pick{min-height:46px;padding:0 .8rem;border:1px solid transparent;border-radius:10px;background:var(--wash);font:inherit;font-size:1.1rem;font-weight:700;color:var(--ink)}.pick:hover{border-color:#9db0a7}.pick:focus{background:#fff;border-color:var(--deep)}
+@media(max-width:600px){.ask>p.answer:has(+details.worked:not([open])){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.lede .intro{display:none}}
+.result:has(#results[hidden])::before{content:"Check the highlighted number to see your answer.";display:block;color:#d5e3dc;font-size:1.1rem;padding:1rem clamp(1rem,4vw,1.5rem)}
 .menu{display:none;margin-left:auto;position:relative}.menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;border:1px solid var(--rule);border-radius:999px;font-weight:700;font-size:.95rem;color:var(--ink)}.menu summary::-webkit-details-marker{display:none}.menu summary::after{content:"";width:.5rem;height:.5rem;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}.menu[open] summary::after{transform:translateY(2px) rotate(-135deg)}
 .menu nav{position:absolute;right:0;top:calc(100% + .4rem);z-index:20;display:flex!important;flex-direction:column;width:min(84vw,19rem);padding:.4rem;background:#fff;border:1px solid var(--rule);border-radius:14px;box-shadow:0 18px 40px rgba(12,53,41,.16);mask-image:none!important;-webkit-mask-image:none!important;overflow:visible}.menu nav a{display:flex!important;min-height:46px;padding:0 .8rem;border-radius:9px;color:var(--ink)!important;font-size:1rem;white-space:normal}.menu nav a:hover{background:var(--wash)}.menu nav a[aria-current]{background:var(--wash);font-weight:700;box-shadow:none}.menu nav a.all{font-weight:700;border-bottom:1px solid var(--rule);border-radius:9px 9px 0 0}.menu nav .mh{display:block;padding:.7rem .8rem .2rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5b6460)}.menu nav{max-height:calc(100vh - 5rem);overflow:auto!important}
 @media(max-width:700px){.bar>div>nav,.top>nav{display:none}.menu{display:block}.top{justify-content:space-between}}
-.f{position:relative;display:block;margin-top:.25rem}.f input{margin-top:0}.f .shown{position:absolute;inset:0;display:flex;align-items:center;padding:0 calc(.75rem + 1px);font-size:1.12rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);pointer-events:none;white-space:nowrap;overflow:hidden}.f input:not(:focus):not([aria-invalid=true]){color:transparent}.f input:focus~.shown,.f input[aria-invalid=true]~.shown{display:none}
 details.menu{border:0;background:none;padding:0;margin-top:0;margin-bottom:0;box-shadow:none}.menu nav{gap:0!important}
-@media(max-width:380px){select{font-size:1rem}}
+#sumBar{position:fixed;inset:auto 0 0;z-index:6;display:flex;align-items:center;min-height:60px;padding:.6rem 1.1rem;background:var(--deep);color:#fff;font-weight:700;font-size:.98rem;line-height:1.3;text-decoration:none;box-shadow:0 -6px 18px rgba(12,53,41,.18)}#sumBar::after{content:"\2193";margin-left:auto;padding-left:1rem;color:var(--lime)}#sumBar[hidden]{display:none}#sumBar{overflow:hidden}#sumBar:not([hidden]){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;padding-right:2.6rem}#sumBar::after{position:absolute;right:1.1rem;top:50%;transform:translateY(-50%)}
 main summary{min-height:44px;padding-block:.55rem}main label small,.panel label small,main dd small{font-size:.9rem;line-height:1.4}#sumBar:not([hidden]){min-height:0;padding-top:.95rem;padding-bottom:.95rem}
-@media(max-width:700px){.bar>div,.top{flex-wrap:wrap!important}.menu nav{max-width:calc(100vw - 2.4rem)}}@media(max-width:600px){.bar>div{height:auto!important}main li,main a{overflow-wrap:anywhere}main .cite{white-space:normal;overflow-wrap:anywhere}}
-.mark{width:30px;height:30px;flex:none}
-:root{--deep:#1f5c45;--ink:#1d2321;--soft:#5b6460}
-.answer{background:#fff;color:var(--ink);border:1px solid #e5e1d8;border-left:4px solid var(--deep);box-shadow:0 8px 24px rgba(29,35,33,.06)}.answer p{color:var(--soft)}.answer .big,.answer b,.answer strong{color:var(--ink)}
-main>p.answer{border:0;border-left:4px solid var(--deep);box-shadow:none;background:none}
+.about table.rules{margin:.4rem 0 1rem}.about table.rules th,.about table.rules td{text-align:left;font-weight:400;vertical-align:top}.about table.rules th{font-weight:700;border-bottom:2px solid var(--rule)}
+@media(max-width:700px){.bar>div,.top{flex-wrap:wrap!important}.menu nav{max-width:calc(100vw - 2.4rem)}}@media(max-width:600px){.line{flex-wrap:wrap}.line>label,.line>span.name{flex:1 1 5.5em;min-width:0}.pick,.f input{max-width:100%}.facts div,.pair{flex-wrap:wrap}h1,h2,h3,.head b,.links b,.proof b,.next legend{overflow-wrap:anywhere}.result #parts th,.result #parts td{font-size:.94rem}.result #parts td{padding-left:.5rem}}
+.chart{margin:1.2rem 0 .4rem}.chart svg{display:block;width:100%;height:auto}.chart text{font-size:12px;fill:currentColor;opacity:.85}.chart+.note{margin-top:0}
+.brand{gap:.55rem}.mark{width:30px;height:30px;flex:none}
+:root{--ink:#1d2321;--soft:#5b6460;--rule:#e5e1d8;--wash:#f6f4ef;--paper:#fff;--deep:#1f5c45;--deep2:#174a37;--gain:#17754f;--gaintint:#e6f2ec;
+  --c1:#1f5c45;--c2:#6aae90;--c3:#e3a83f;--c4:#e0795b;--c5:#9eabd6}
+body{background:var(--wash)}.top{background:#fff}
+:focus-visible{outline-color:var(--deep)}.result :focus-visible{outline-color:var(--deep)}
+.ask{background:#fff}
+.result{background:var(--wash);color:var(--ink)}
+.head{color:var(--soft)}.head b{color:var(--ink)}
+.result #parts th,.result #parts td{border-bottom-color:var(--rule)}
+.facts dt,.facts small{color:var(--soft)}
+.terms label:has(:checked){background:var(--ink);color:#fff}
+.result .go{background:var(--deep);color:#fff}.result .go:hover{background:var(--deep2)}
+.proof li{border-top-color:var(--rule)}.proof b{color:var(--deep)}.proof span{color:var(--soft)}
+.result:has(#results[hidden])::before{color:var(--soft)}
+@media(max-width:959px){#peek:not([hidden]){background:#fff;color:var(--ink);border-top:1px solid var(--rule);box-shadow:0 -10px 30px rgba(29,35,33,.08)}}
+#peek b{color:var(--deep)}
+#sumBar{background:#fff;color:var(--ink);border-top:1px solid var(--rule);box-shadow:0 -10px 30px rgba(29,35,33,.08)}#sumBar::after{color:var(--deep)}
+.links a:hover{background:var(--gaintint)}
+.note{border-top-color:var(--rule);color:var(--ink)}
+.lede .intro{display:none}   
+input[type=range]{height:44px;margin:-.2rem 0 -.45rem}   
+label.pair{display:flex;align-items:center;gap:.5rem;min-height:44px}label.pair input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--deep)}
+@media(max-width:959px){
+  .calc{display:flex;flex-direction:column;background:#fff}
+  .calc>.ask{display:contents}
+  .calc>.ask>*{margin-left:clamp(1.1rem,4vw,3.5rem);margin-right:clamp(1.1rem,4vw,3.5rem);order:2}
+  .calc>.ask>h1{order:0;margin-top:1.1rem;margin-bottom:.6rem}
+  .calc>.result{order:1;padding-top:1.1rem;padding-bottom:1.3rem}
+  .calc>.ask>:last-child{margin-bottom:2rem}
+  .calc>.ask>p.answer{margin-top:1.2rem}
+  .head b{font-size:calc(clamp(3.2rem,15vw,4.6rem)*var(--fit,1))}
+  #bar{height:40px;margin-top:1rem}
+}
+@media(max-width:959px){
+  .calc>.result,.calc>.result>#results{display:contents}
+  #results>*{order:3;margin-left:clamp(1.1rem,4vw,3.5rem);margin-right:clamp(1.1rem,4vw,3.5rem)}
+  #results>.head{order:1;margin-top:.2rem}#results>#bar{order:1;margin-bottom:.4rem}
+  .calc>.ask>.rows,.calc>.ask>#error,.calc>.ask>details.more,.calc>.ask>p.fine{order:2}
+  .calc>.ask>p.answer,.calc>.ask>details.worked,.calc>.ask>p.lede,.calc>.ask>#ownHint{order:4}
+  #results>.keep{margin-bottom:1.6rem}
+  .calc>.ask>p.fine{margin-bottom:1rem}
+}
+@media(max-width:959px){#results>table{width:calc(100% - 2*clamp(1.1rem,4vw,3.5rem))}}
 .menu nav{max-height:calc(100vh - 5.5rem);max-height:calc(100dvh - 5.5rem);overflow-y:auto!important;overscroll-behavior:contain}.menu nav a{flex:none}
 .menu:not([open]) nav{display:none!important}   
-#sumBar{background:#fff;color:var(--ink);border-top:1px solid #e5e1d8;box-shadow:0 -10px 30px rgba(29,35,33,.08)}#sumBar::after{color:var(--deep)}   
+.note:empty{display:none}
+.qa h3:not(summary h3){margin-top:1.5rem}.qa h2+h3{margin-top:0!important}.next h2+.links{margin-top:1.1rem}
+@media(max-width:360px){#peek{gap:.6rem}#peek:not([hidden]) b{font-size:1.25rem;white-space:nowrap}}   
 .checks a{overflow-wrap:anywhere}.checks{margin-top:2rem;padding-top:1rem;border-top:1px solid #e5e7eb}.checks h2{font-size:1rem;margin:0 0 .35rem}.checks p{font-size:.9rem;color:#4b5563;margin:.25rem 0}
-.facts .key{display:inline-block;width:.62rem;height:.62rem;border-radius:2px;margin-right:.35rem;vertical-align:baseline}.barnote{font-size:.8rem;color:var(--soft,#5b6460);margin:.35rem 0 0}input:disabled{background:#e6e9ef;color:#59647a;cursor:not-allowed}</style><meta property="og:image" content="https://plainsum.github.io/assets/og/tools--heloc-vs-cash-out.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="HELOC, home equity loan or cash-out refinance: which costs you less?"><meta name="twitter:card" content="summary_large_image">
+.facts .key{display:inline-block;width:.62rem;height:.62rem;border-radius:2px;margin-right:.35rem;vertical-align:baseline}.barnote{font-size:.8rem;color:var(--soft,#5b6460);margin:.35rem 0 0}
+.about>details.sec{border-top:1px solid var(--rule)}.about>details.sec:last-of-type{border-bottom:1px solid var(--rule)}
+.about>details.sec>summary,.qa>details.sec>summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:60px;cursor:pointer;list-style:none}
+.about>details.sec>summary::-webkit-details-marker,.qa>details.sec>summary::-webkit-details-marker{display:none}
+.about>details.sec>summary h2{margin:0!important;font-size:1.2rem}.qa>details.sec>summary h3{margin:0!important;font-size:1.05rem;font-weight:650}
+.about>details.sec>summary::after,.qa>details.sec>summary::after{content:"+"/"";font-size:1.5rem;font-weight:400;color:var(--ink)}
+.about>details.sec[open]>summary::after,.qa>details.sec[open]>summary::after{content:"\2212"/""}
+.about>details.sec[open]{padding-bottom:1rem}.qa>details.sec{border-top:1px solid var(--rule)}
+body.head-in-view #peek{display:none!important}
+.about>p.sources{margin-top:1.2rem;font-size:.95rem;color:var(--soft)}
+.seek{background:var(--deep);color:#fff;padding:clamp(2.2rem,6vw,4.5rem) clamp(1.1rem,4vw,3.5rem) clamp(2rem,5vw,3.5rem)}
+.seek-in{max-width:860px;margin:0 auto}.seek h1{font-size:clamp(2.1rem,6.4vw,3.9rem);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+.seek .lede{color:#d5e3dc;margin:.8rem 0 1.4rem;font-size:1.05rem;max-width:40rem}
+.qbox input{width:100%;font:inherit;font-size:1.15rem;min-height:60px;padding:.9rem 1.3rem;border-radius:999px;border:2px solid transparent;background:#fff;color:var(--ink);box-shadow:0 10px 30px #0004}
+.qbox input:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 5px #cdf56455}.qbox input::-webkit-search-cancel-button{filter:grayscale(1)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}.chips button{font:inherit;font-size:.95rem;min-height:44px;padding:.5rem 1rem;border-radius:999px;border:1px solid #ffffff4d;background:transparent;color:#fff;cursor:pointer}
+.chips button:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.found{list-style:none;padding:0;margin:1rem 0 0;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #0005}
+.found li+li{border-top:1px solid var(--rule)}.found a{display:block;padding:.85rem 1.2rem;text-decoration:none;min-height:56px}.found a:hover,.found a:focus{background:var(--lime);outline:0}
+.found b{display:block;letter-spacing:-.01em}.found span{color:var(--soft);font-size:.93rem}.found .none{padding:1rem 1.2rem;color:var(--soft)}
+.seek .proof{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:2rem}.seek .proof span{font-size:.93rem}
+.finding .seek .proof{display:none}
+.list{list-style:none;margin:0;padding:0}.list li+li{border-top:1px solid var(--rule)}
+.list a{display:flex;flex-direction:column;padding:.8rem 0;text-decoration:none;min-height:56px}.list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.list b{letter-spacing:-.01em}.list span{color:var(--soft);font-size:.93rem}
+.tasks h2,.mine h2{font-size:clamp(1.5rem,3.5vw,2rem);letter-spacing:-.03em}.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem 2.5rem;margin-top:1.4rem}
+.task{border-top:3px solid var(--deep);padding-top:.9rem}.task h3{font-size:1.15rem;letter-spacing:-.02em}.task>p{color:var(--soft);font-size:.95rem;margin:.15rem 0 .3rem}
+.mine{padding-bottom:0}.mine-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.mine .fine{color:var(--soft);margin:.2rem 0 .6rem}
+.mine .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 2.5rem}.mine .list li+li{border-top:0}.mine .list li{border-bottom:1px solid var(--rule)}
+.forget{font:inherit;font-size:.9rem;min-height:44px;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--rule);background:#fff;color:var(--soft);cursor:pointer}
+.quickbox{background:var(--wash);max-width:none}.quickbox>.calc{max-width:1400px;margin:0 auto;border-radius:24px;overflow:hidden;background:#fff}
+.az{columns:2 320px;column-gap:2.5rem}.az li{break-inside:avoid}.az li+li{border-top:0}.az li{border-bottom:1px solid var(--rule)}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 85% 10%,#1d5a45 0,#0c3529 55%,#08271e 100%);padding:clamp(1.8rem,5vw,4.5rem) clamp(1.1rem,4vw,3.5rem) clamp(2.2rem,5vw,4.5rem)}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hero-art path{fill:none;stroke:#cdf564;stroke-width:1.5;opacity:.18;vector-effect:non-scaling-stroke}.hero-art path+path{opacity:.09}
+.hero-in{position:relative;max-width:1240px;margin:0 auto;display:grid;gap:clamp(1.8rem,4vw,4rem);align-items:center}@media(min-width:960px){.hero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);border:1px solid #cdf56466;border-radius:99px;padding:.3rem .8rem;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:.98;letter-spacing:-.05em;font-weight:800;max-width:11ch;margin-bottom:1.6rem}
+.qbox{position:relative}.qicon{position:absolute;left:1.15rem;top:50%;width:22px;height:22px;transform:translateY(-50%);fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.hero .qbox input{width:100%;font:inherit;font-size:1.1rem;min-height:62px;padding:.9rem 1.2rem .9rem 3.1rem;border-radius:18px;border:2px solid transparent;background:#fff;color:var(--ink);box-shadow:0 18px 40px #0006}
+.hero .qbox input:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 5px #cdf56455,0 18px 40px #0006}
+.hero .chips{margin-top:.9rem}
+.badges{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.92rem;color:#d5e3dc}.badges li{display:flex;align-items:center;gap:.45rem}
+.badges svg{width:18px;height:18px;fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.finding .badges,.finding .chips{display:none}
+.gauge{background:#fff;color:var(--ink);border-radius:28px;padding:1.4rem 1.4rem 1.2rem;box-shadow:0 30px 70px #0007,0 0 0 1px #ffffff14}
+.gauge-h{font-size:1rem;font-weight:700;display:flex;justify-content:space-between;gap:.5rem}.gauge-h span{font-weight:400;color:var(--soft);font-size:.9rem}
+.gauge-top{position:relative;width:min(230px,62vw);margin:.6rem auto .4rem}.ring{width:100%;display:block;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:13;stroke-linecap:butt;transition:stroke-dasharray .35s ease,stroke-dashoffset .35s ease}.ring .track{stroke:var(--wash)}
+.gauge-total{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge-total b{font-size:clamp(2rem,6vw,2.6rem);letter-spacing:-.04em;line-height:1}.gauge-total span{color:var(--soft);font-size:.9rem}
+.legend{list-style:none;margin:0 0 .8rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.25rem 1rem;font-size:.86rem;color:var(--soft)}
+.legend li{display:flex;align-items:center;gap:.4rem;min-width:0}.legend i{width:10px;height:10px;border-radius:3px;flex:none}.legend b{margin-left:auto;color:var(--ink)}
+.sliders{display:grid;gap:.55rem;margin:.4rem 0 .9rem}.sl{display:block}.sl>span{display:flex;justify-content:space-between;font-size:.9rem;color:var(--soft)}.sl output{font-weight:800;color:var(--ink)}
+.sl input{--p:50%;appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:-.35rem 0!important;background:transparent;margin:0;cursor:pointer}
+.sl input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--deep) var(--p),#c4d0ca var(--p))}
+.sl input::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--deep) var(--p),#c4d0ca var(--p))}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--lime);border:3px solid var(--deep);margin-top:-9px;box-shadow:0 2px 6px #0003}
+.sl input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--lime);border:3px solid var(--deep)}
+.tl-bar{height:8px;border-radius:9px;background:var(--deep);overflow:hidden}.tl-pmi{display:block;height:100%;background:var(--c4);transition:width .35s ease}
+.tl-lab{display:flex;justify-content:space-between;font-size:.82rem;color:var(--soft);margin-top:.3rem}
+.gauge .go{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;min-height:52px;border-radius:16px;background:var(--deep);color:#fff;font-weight:700;text-decoration:none}
+.gauge .go svg{width:20px;height:20px;fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.gauge .go:hover{background:var(--deep2)}
+.gauge .fine{font-size:.76rem;color:var(--soft);margin-top:.6rem;line-height:1.4}
+.tasks{background:var(--wash);max-width:none}.tasks>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.tasks .task-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.tasks .task{background:#fff;border:0;border-radius:22px;padding:1.2rem 1.3rem .6rem;box-shadow:0 1px 0 #0000000d,0 8px 24px #0c35290d}
+.ticon{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--lime);fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.7rem}
+.tasks .task h3{margin-bottom:.2rem}.tasks .list a{min-height:44px;padding:.55rem 0;flex-direction:row;justify-content:space-between;align-items:center}.tasks .list a::after{content:"\2192";color:var(--soft)}
+.tasks .list a span{display:none}.tasks .list a:hover{color:var(--deep)}
+.how{max-width:1240px}.how p{color:var(--soft);font-size:.95rem}.how b{color:var(--ink)}
+.mine .list{margin-top:.6rem}
+.tasks .task{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.8rem;align-items:center}.tasks .task .ticon{margin:0}.tasks .task h3{margin:0}.tasks .task .list{grid-column:1/-1;margin-top:.5rem}
+.hero,.seek{color:var(--ink);background:linear-gradient(180deg,#fff 0,var(--wash) 100%)}
+.hero-art path{stroke:var(--deep);opacity:.12}.hero-art path+path{opacity:.06}
+.eyebrow{color:var(--deep);border-color:var(--rule);background:#fff}
+.seek .lede{color:var(--soft)}
+.hero .qbox input,.qbox input{border:1px solid var(--rule);box-shadow:0 12px 32px rgba(29,35,33,.08)}
+.hero .qbox input:focus,.qbox input:focus{border-color:var(--deep);box-shadow:0 0 0 4px rgba(31,92,69,.15),0 12px 32px rgba(29,35,33,.08)}
+.chips button{background:#fff;color:var(--ink);border-color:var(--rule)}.chips button:hover{background:var(--gaintint);color:var(--deep);border-color:#bcd7ca}
+.badges{color:var(--soft)}.badges svg{stroke:var(--deep)}
+.found{border:1px solid var(--rule);box-shadow:0 18px 40px rgba(29,35,33,.12)}.found a:hover,.found a:focus{background:var(--gaintint)}
+.gauge{border:1px solid var(--rule);box-shadow:0 24px 60px rgba(29,35,33,.10)}
+.sl input::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--deep) var(--p),#ddd8ce var(--p))}
+.sl input::-moz-range-track{background:linear-gradient(90deg,var(--deep) var(--p),#ddd8ce var(--p))}
+.sl input::-webkit-slider-thumb{background:#fff;border:2px solid var(--deep);box-shadow:0 2px 8px rgba(29,35,33,.2)}
+.sl input::-moz-range-thumb{background:#fff;border:2px solid var(--deep)}
+.tl-bar{background:#dfe9e4}.tl-pmi{background:var(--c4)}
+.gauge .go{background:var(--ink)}.gauge .go:hover{background:#000}.gauge .go svg{stroke:#fff}
+.tasks{background:transparent}.tasks .task{border:1px solid var(--rule);box-shadow:none}
+.ticon{background:var(--gaintint);stroke:var(--deep)}
+.mine .list li{border-bottom-color:var(--rule)}
+.seek .qbox input{border-radius:18px;padding-left:3.1rem;min-height:62px}
+.tasks .task{align-content:start}   
+.task-grid>.task{min-width:0}.task-grid>.task *{overflow-wrap:anywhere}   
+.note:empty{display:none}.side{margin-top:1.2rem}.sideh{font-size:1rem;margin:0 0 .4rem}.result .side table{width:100%}.result .side th,.result .side td{font-size:.92rem;text-align:right;padding:.35rem .5rem}.result .side tbody th,.result .side thead th:first-child{text-align:left;font-weight:600}.result .side tbody tr{border-top:1px solid var(--rule)}input:disabled{background:#e6e9ef;color:#59647a;cursor:not-allowed}</style>
+<style>.note:empty{display:none}.side{margin-top:1.2rem}.sideh{font-size:1rem;margin:0 0 .4rem}.result .side table{width:100%}.result .side th,.result .side td{font-size:.92rem;text-align:right;padding:.35rem .5rem}.result .side tbody th,.result .side thead th:first-child{text-align:left;font-weight:600}.result .side tbody tr{border-top:1px solid var(--rule)}input:disabled{background:#e6e9ef;color:#59647a;cursor:not-allowed}</style><meta property="og:image" content="https://plainsum.github.io/assets/og/tools--heloc-vs-cash-out.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="HELOC, home equity loan or cash-out refinance: which costs you less?"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 </head>
-<body><header class="bar site-back"><div><a class="brand" href="../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1f5c45"/><rect x="8" y="11" width="16" height="3.6" rx="1.8" fill="#fff"/><rect x="8" y="17.4" width="10.5" height="3.6" rx="1.8" fill="#cdf564"/></svg>PlainSum</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html" aria-current="page">HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="pmi-removal-calculator.html">PMI</a><a href="sell-or-rent-out-calculator.html">Sell or rent</a><a href="index.html">All calculators</a></nav><details class="menu"><summary>Menu</summary><nav aria-label="All calculators"><a href="index.html" class="all">All calculators</a><span class="mh">Buy a home</span><a href="home-affordability-calculator.html">How much house</a><a href="mortgage-calculator.html">Mortgage</a><a href="fha-loan-calculator.html">FHA loan</a><a href="fha-vs-conventional-calculator.html">FHA or conventional</a><a href="va-loan-calculator.html">VA loan</a><a href="usda-loan-calculator.html">USDA loan</a><a href="mortgage-points-calculator.html">Mortgage points</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="rent-or-buy-calculator.html">Rent or buy</a><span class="mh">Own a home</span><a href="refinance-break-even.html">Refinance break-even</a><a href="pmi-removal-calculator.html">PMI removal</a><a href="heloc-vs-cash-out.html" aria-current="page">HELOC or cash-out</a><a href="mortgage-recast-calculator.html">Recast</a><a href="sell-or-rent-out-calculator.html">Sell or rent out</a><span class="mh">Taxes and pay</span><a href="no-tax-on-overtime-calculator.html">Overtime and tips deduction</a><a href="bonus-tax-calculator.html">Bonus tax</a><a href="self-employment-tax-calculator.html">Self-employment tax</a><a href="mileage-deduction-calculator.html">Mileage deduction</a><span class="mh">Benefits and loans</span><a href="social-security-break-even-calculator.html">Social Security</a><a href="va-disability-calculator.html">VA disability</a><a href="rap-student-loan-calculator.html">RAP student loan</a><span class="mh">Business and school</span><a href="profit-margin-calculator.html">Profit margin and markup</a><a href="cleaning-price-calculator.html">Cleaning price</a><a href="freight-class-calculator.html">Freight class</a><a href="dimensional-weight-calculator.html">Dimensional weight</a><a href="homeschool-gpa-calculator.html">Homeschool GPA</a></nav></details></div></header>
+<body><header class="top site-back"><a class="brand" href="../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1f5c45"/><rect x="8" y="11" width="16" height="3.6" rx="1.8" fill="#fff"/><rect x="8" y="17.4" width="10.5" height="3.6" rx="1.8" fill="#cdf564"/></svg>PlainSum</a><nav aria-label="Calculators"><a href="mortgage-calculator.html">Mortgage</a><a href="refinance-break-even.html">Refinance</a><a href="heloc-vs-cash-out.html" aria-current=page>HELOC</a><a href="mortgage-recast-calculator.html">Recast</a><a href="pmi-removal-calculator.html">PMI</a><a href="sell-or-rent-out-calculator.html">Sell or rent</a><a href="index.html">All calculators</a></nav><details class="menu"><summary>Menu</summary><nav aria-label="All calculators"><a href="index.html" class="all">All calculators</a><span class="mh">Buy a home</span><a href="home-affordability-calculator.html">How much house</a><a href="mortgage-calculator.html">Mortgage</a><a href="fha-loan-calculator.html">FHA loan</a><a href="fha-vs-conventional-calculator.html">FHA or conventional</a><a href="va-loan-calculator.html">VA loan</a><a href="usda-loan-calculator.html">USDA loan</a><a href="mortgage-points-calculator.html">Mortgage points</a><a href="arm-vs-fixed-mortgage-calculator.html">ARM or fixed</a><a href="rent-or-buy-calculator.html">Rent or buy</a><span class="mh">Own a home</span><a href="refinance-break-even.html">Refinance break-even</a><a href="pmi-removal-calculator.html">PMI removal</a><a href="heloc-vs-cash-out.html" aria-current="page">HELOC or cash-out</a><a href="mortgage-recast-calculator.html">Recast</a><a href="sell-or-rent-out-calculator.html">Sell or rent out</a><span class="mh">Taxes and pay</span><a href="no-tax-on-overtime-calculator.html">Overtime and tips deduction</a><a href="bonus-tax-calculator.html">Bonus tax</a><a href="self-employment-tax-calculator.html">Self-employment tax</a><a href="mileage-deduction-calculator.html">Mileage deduction</a><span class="mh">Benefits and loans</span><a href="social-security-break-even-calculator.html">Social Security</a><a href="va-disability-calculator.html">VA disability</a><a href="rap-student-loan-calculator.html">RAP student loan</a><span class="mh">Business and school</span><a href="profit-margin-calculator.html">Profit margin and markup</a><a href="cleaning-price-calculator.html">Cleaning price</a><a href="freight-class-calculator.html">Freight class</a><a href="dimensional-weight-calculator.html">Dimensional weight</a><a href="homeschool-gpa-calculator.html">Homeschool GPA</a></nav></details></header>
 <main>
-<h1>HELOC, home equity loan or cash-out refinance: which costs you less?</h1>
-<p>Compare interest and fees over the years you'll keep the loan, and see how far rates could move before the answer changes.</p>
+<div class="calc" id="boxes"><div class="ask"><h1>HELOC, home equity loan or cash-out refinance: which costs you less?</h1>
 <p class="answer"><strong>Short answer:</strong> when your current mortgage rate is below the cash-out rate and the cash you need is small next to your balance, borrowing it separately with a HELOC or home equity loan usually costs less, because a cash-out refinance re-prices your whole balance.</p><details class="worked"><summary>See it worked through</summary><p>For example, $60,000 for 7 years on top of $250,000 at 3.5%, counting interest on both loans plus fees: $91,328 with a HELOC at 8.5% (if its rate stays there), $87,797 with a home equity loan at 8.75%, $148,336 with a cash-out refinance at 6.75%. Here the home equity loan costs least; the worked example below explains why.</p></details>
-<p class="fine">The numbers below are an example, not today's rates. Replace them with your statement and your quotes.</p>
-<div class="calc"><div>
-<fieldset><legend>Your mortgage now</legend><div class="grid">
- <label><span>Balance you owe ($)</span><small>Enter 0 if your home is paid off.</small><input id="bal" type="number" min="0" max="10000000" step="any" value="250000" inputmode="decimal"></label>
- <label><span>Current rate (%)</span><input id="rate" type="number" min="0" max="20" step="any" value="3.5" inputmode="decimal"></label>
- <label><span>Years left</span><small>Part years work: 28 years 6 months is 28.5.</small><input id="left" type="number" min="1" max="40" step="any" value="24" inputmode="decimal"></label>
- <label><span>Cash you need ($)</span><input id="cash" type="number" min="1000" max="5000000" step="any" value="60000" inputmode="decimal"></label>
- <label><span>Years you expect to keep the loan</span><small>Until you sell, refinance or pay it off. Used for all three options.</small><input id="hold" type="number" min="1" max="40" step="1" value="7" inputmode="numeric"></label>
-</div></fieldset>
-<fieldset><legend>Option 1: keep it and add a HELOC</legend><div class="grid">
- <label><span>HELOC rate (%)</span><input id="lineRate" type="number" min="0" max="25" step="any" value="8.5" inputmode="decimal"></label>
- <label><span>HELOC fees ($)</span><input id="lineCosts" type="number" min="0" max="100000" step="any" value="500" inputmode="decimal"></label>
- <label><span>Interest-only years</span><small>Often 10. Enter 0 if you repay from the start.</small><input id="draw" type="number" min="0" max="20" step="1" value="10" inputmode="numeric"></label>
- <label><span>Repayment years after that</span><input id="repay" type="number" min="1" max="30" step="1" value="20" inputmode="numeric"></label>
-</div></fieldset>
-<fieldset><legend>Option 2: keep it and add a home equity loan</legend><div class="grid">
- <label><span>Home equity loan rate (%)</span><input id="loanRate" type="number" min="0" max="25" step="any" value="8.75" inputmode="decimal"></label>
- <label><span>Home equity loan term (years)</span><input id="loanTerm" type="number" min="1" max="30" step="1" value="15" inputmode="numeric"></label>
- <label><span>Home equity loan fees ($)</span><input id="loanCosts" type="number" min="0" max="100000" step="any" value="1000" inputmode="decimal"></label>
-</div></fieldset>
-<fieldset><legend>Option 3: cash-out refinance</legend><div class="grid">
- <label><span>New rate (%)</span><input id="newRate" type="number" min="0" max="20" step="any" value="6.75" inputmode="decimal"></label>
- <label><span>New term (years)</span><input id="term" type="number" min="1" max="40" step="1" value="30" inputmode="numeric"></label>
- <label><span>Closing costs and points ($)</span><small>Paid in cash. Leave out prepaid taxes and insurance.</small><input id="newCosts" type="number" min="0" max="500000" step="any" value="8000" inputmode="decimal"></label>
-</div></fieldset>
-</div><div>
+<p class="lede"><span class="intro">A HELOC, a home equity loan or a cash-out refinance: which costs least over the years you'll keep it.</span></p>
+<div class="rows">
+<div class="row"><div class="line"><label for="bal"><span>Balance you owe</span></label><span class="f"><input id="bal" type="number" min="0" max="10000000" step="any" value="250000" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div><p class="hint">Enter 0 if your home is paid off.</p></div>
+<div class="row"><div class="line"><label for="rate"><span>Current rate</span></label><span class="f"><input id="rate" type="number" min="0" max="20" step="any" value="3.5" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div></div>
+<div class="row"><div class="line"><label for="left"><span>Years left</span></label><span class="f"><input id="left" type="number" min="1" max="40" step="any" value="24" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div><p class="hint">Part years work: 28 years 6 months is 28.5.</p></div>
+<div class="row"><div class="line"><label for="cash"><span>Cash you need</span></label><span class="f"><input id="cash" type="number" min="1000" max="5000000" step="any" value="60000" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div></div>
+<div class="row"><div class="line"><label for="hold"><span>Years you expect to keep the loan</span></label><span class="f"><input id="hold" type="number" min="1" max="40" step="1" value="7" inputmode="numeric"><span class="shown" aria-hidden="true"></span></span></div><p class="hint">Until you sell, refinance or pay it off. Used for all three options.</p></div>
+</div>
 <p id="error" role="alert"></p>
-<div id="results">
-<div class="answer" role="status"><p class="big" id="verdict"></p><p id="same"></p><p id="flip"></p></div>
-<h2>Side by side</h2>
-<div class="scroll"><table class="tight"><thead><tr><td></td><th scope="col">HELOC</th><th scope="col">Equity loan</th><th scope="col">Cash-out</th></tr></thead><tbody>
+<details class="more" id="more"><summary>HELOC terms</summary>
+<div class="line"><label for="lineRate"><span>HELOC rate</span></label><span class="f"><input id="lineRate" type="number" min="0" max="25" step="any" value="8.5" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div>
+<div class="line"><label for="lineCosts"><span>HELOC fees</span></label><span class="f"><input id="lineCosts" type="number" min="0" max="100000" step="any" value="500" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div>
+<div class="line"><label for="draw"><span>Interest-only years</span></label><span class="f"><input id="draw" type="number" min="0" max="20" step="1" value="10" inputmode="numeric"><span class="shown" aria-hidden="true"></span></span></div>
+<p class="hint">Often 10. Enter 0 if you repay from the start.</p>
+<div class="line" style="padding-bottom:1rem"><label for="repay"><span>Repayment years after that</span></label><span class="f"><input id="repay" type="number" min="1" max="30" step="1" value="20" inputmode="numeric"><span class="shown" aria-hidden="true"></span></span></div>
+</details>
+<details class="more" id="more2"><summary>Home equity loan terms</summary>
+<div class="line"><label for="loanRate"><span>Home equity loan rate</span></label><span class="f"><input id="loanRate" type="number" min="0" max="25" step="any" value="8.75" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div>
+<div class="line"><label for="loanTerm"><span>Home equity loan term (years)</span></label><span class="f"><input id="loanTerm" type="number" min="1" max="30" step="1" value="15" inputmode="numeric"><span class="shown" aria-hidden="true"></span></span></div>
+<div class="line" style="padding-bottom:1rem"><label for="loanCosts"><span>Home equity loan fees</span></label><span class="f"><input id="loanCosts" type="number" min="0" max="100000" step="any" value="1000" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div>
+</details>
+<details class="more" id="more3"><summary>Cash-out refinance terms</summary>
+<div class="line"><label for="newRate"><span>New rate</span></label><span class="f"><input id="newRate" type="number" min="0" max="20" step="any" value="6.75" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div>
+<div class="line"><label for="term"><span>New term (years)</span></label><span class="f"><input id="term" type="number" min="1" max="40" step="1" value="30" inputmode="numeric"><span class="shown" aria-hidden="true"></span></span></div>
+<div class="line"><label for="newCosts"><span>Closing costs and points</span></label><span class="f"><input id="newCosts" type="number" min="0" max="500000" step="any" value="8000" inputmode="decimal"><span class="shown" aria-hidden="true"></span></span></div>
+<p class="hint" style="padding-bottom:1rem">Paid in cash. Leave out prepaid taxes and insurance.</p>
+</details>
+<p class="fine">Example numbers, not today's rates. Replace them with your own.</p></div>
+<div class="result"><div id="results"><p class="head" role="status"><span id="headLabel">Cheapest way to borrow</span> <b id="total"></b></p>
+<div id="bar" aria-hidden="true"></div>
+<dl class="facts" id="parts"><div><dt><span class="key" style="background:var(--c1)"></span>HELOC</dt><dd id="factKeep"></dd></div><div><dt><span class="key" style="background:var(--c2)"></span>Home equity loan</dt><dd id="factFixed"></dd></div><div><dt><span class="key" style="background:var(--c3)"></span>Cash-out refinance</dt><dd id="factSwap"></dd></div></dl>
+
+<p class="note" id="verdict"></p><p class="note" id="same"></p><p class="note" id="flip"></p>
+<div class="side"><h2 class="sideh">Side by side</h2><div class="scroll" tabindex="0" role="region" aria-label="Side by side"><table class="tight"><thead><tr><td></td><th scope="col">HELOC</th><th scope="col">Equity loan</th><th scope="col">Cash-out</th></tr></thead><tbody>
 <tr><th scope="row" id="costLabel">Interest and fees</th><td id="ck"></td><td id="cf"></td><td id="cs"></td></tr>
 <tr><th scope="row">Payment at first</th><td id="pk"></td><td id="pf"></td><td id="ps"></td></tr>
 <tr><th scope="row" id="laterLabel">Payment later</th><td id="pl"></td><td id="pf2"></td><td id="ps2"></td></tr>
-<tr><th scope="row" id="owedLabel">Still owed</th><td id="ok"></td><td id="of"></td><td id="os"></td></tr></tbody></table></div>
+<tr><th scope="row" id="owedLabel">Still owed</th><td id="ok"></td><td id="of"></td><td id="os"></td></tr></tbody></table></div></div>
 <p class="note" id="owedNote"></p>
 <p class="fine"><span id="withFirst">HELOC and equity loan payments include your current mortgage.</span> An option you repay faster has a higher payment but builds up less interest, even at the same rate.</p>
 <h2>If the HELOC rate rises</h2>
 <p class="fine">A what-if, not a forecast. Each row assumes the higher rate from the first month.</p>
-<div class="scroll"><table><thead><tr><th scope="col">HELOC rate</th><th scope="col">HELOC cost</th><th scope="col">Cheapest</th></tr></thead><tbody id="stress"></tbody></table></div>
-<details><summary>How this is calculated</summary>
-<p>The mortgage, the home equity loan and the refinance are fixed-rate loans paid monthly. The HELOC is drawn in full on day one, interest-only for the years you enter, then repaid in equal payments. Cost is interest plus fees; principal isn't counted because it reduces what you owe.</p>
-<p>Not included: tax effects, annual HELOC fees, early-closure fees, mortgage insurance and extra payments. The later payment leaves out any loan that has been paid off by then. The fair test follows the winner's payments month by month and puts every extra dollar toward the highest rate first, at a constant HELOC rate. Interest-only payments don't reduce the HELOC, so you'd still owe the full amount when they end.</p><p>Method card, checked example and the open engine: <a href="../methods/index.html#heloc-vs-cash-out">how PlainSum calculates this</a>.</p></details>
-</div>
-</div></div>
-<section class="next" aria-label="Next steps"><h2>What do you want to do next?</h2><div class="links"><a class="carry" href="refinance-break-even.html"><b>Lower your rate</b><span>See the rate at which refinancing pays off, and the real break-even date.</span></a><a class="carry" href="mortgage-recast-calculator.html"><b>Use a lump sum</b><span>Lower your payment with a recast, or finish sooner by paying extra.</span></a><a href="mortgage-calculator.html"><b>See a full payment</b><span>Work out a new home's payment with tax, insurance, PMI and HOA.</span></a><a href="pmi-removal-calculator.html"><b>End PMI sooner</b><span>See the month you can ask to cancel mortgage insurance, and what extra payments save.</span></a><a href="fha-loan-calculator.html"><b>FHA loan payment</b><span>See an FHA payment with its mortgage insurance, and how long the insurance lasts.</span></a><a href="sell-or-rent-out-calculator.html"><b>Sell it or rent it out?</b><span>See which leaves you with more after tax, and the rent where they tie.</span></a></div></section>
-<h2>Home equity loan vs. HELOC vs. cash-out: what's the difference?</h2>
-<p>A cash-out refinance puts a new rate on everything you owe. A HELOC or a home equity loan leaves your first mortgage alone, but a HELOC's rate can rise.</p>
-<div class="scroll"><table class="tight"><thead><tr><td></td><th scope="col">HELOC</th><th scope="col">Equity loan</th><th scope="col">Cash-out</th></tr></thead><tbody>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1, scrolls sideways"><table><thead><tr><th scope="col">HELOC rate</th><th scope="col">HELOC cost</th><th scope="col">Cheapest</th></tr></thead><tbody id="stress"></tbody></table></div>
+
+</div></div></div>
+<div class="wide read"><div class="about">
+<details class="sec"><summary><h2>Home equity loan vs. HELOC vs. cash-out: what's the difference?</h2></summary><p>A cash-out refinance puts a new rate on everything you owe. A HELOC or a home equity loan leaves your first mortgage alone, but a HELOC's rate can rise.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2, scrolls sideways"><table class="tight"><thead><tr><td></td><th scope="col">HELOC</th><th scope="col">Equity loan</th><th scope="col">Cash-out</th></tr></thead><tbody>
 <tr><th scope="row">Your mortgage now</th><td>Stays</td><td>Stays</td><td>Replaced by a bigger one</td></tr>
 <tr><th scope="row">Rate</th><td>Usually variable</td><td>Usually fixed</td><td>Fixed or variable</td></tr>
 <tr><th scope="row">The money</th><td>Borrow as you need it, for a set period</td><td>All at once</td><td>All at once</td></tr>
 <tr><th scope="row">Payments</th><td>Often low at first, then higher</td><td>Equal from the start</td><td>One payment on the whole loan</td></tr></tbody></table></div>
 <p>Some HELOCs make you repay the whole balance at once when the borrowing period ends. If you can't, you could lose your home, so ask about this before you sign.</p>
-<p class="fine">Sources: the Consumer Financial Protection Bureau on <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-loan-en-106/">home equity loans</a> and its <a href="https://files.consumerfinance.gov/f/documents/cfpb_heloc-brochure_print.pdf">HELOC booklet</a>.</p>
-<h2>Worked example</h2>
-<p>You owe $250,000 at 3.5% with 24 years left, need $60,000, and will keep the loans for 7 years. A HELOC costs 8.5% (interest only for 10 years, $500 in fees), a 15-year home equity loan 8.75% ($1,000), and a 30-year cash-out refinance 6.75% ($8,000). This assumes the HELOC's rate stays the same, which it may not.</p>
+<p class="fine">Sources: the Consumer Financial Protection Bureau on <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-loan-en-106/">home equity loans</a> and its <a href="https://files.consumerfinance.gov/f/documents/cfpb_heloc-brochure_print.pdf">HELOC booklet</a>.</p></details>
+<details class="sec"><summary><h2>Worked example</h2></summary><p>You owe $250,000 at 3.5% with 24 years left, need $60,000, and will keep the loans for 7 years. A HELOC costs 8.5% (interest only for 10 years, $500 in fees), a 15-year home equity loan 8.75% ($1,000), and a 30-year cash-out refinance 6.75% ($8,000). This assumes the HELOC's rate stays the same, which it may not.</p>
 <ul><li>Home equity loan: $87,797 in interest and fees. Payments start at $1,884 a month, and you still owe $238,545 after 7 years.</li>
 <li>HELOC: $91,328. Payments start lower, at $1,709, because you pay only interest on it. You still owe $257,248, including all $60,000 of the HELOC.</li>
 <li>Cash-out refinance: $148,336, with payments of $2,011 a month, and you still owe $281,441. The new 6.75% rate applies to the whole $310,000, not only the $60,000.</li>
 <li>The home equity loan wins here only because you pay more each month. If you paid the same amounts with the HELOC, it would cost $86,045, or $1,752 less, as long as its rate stayed at 8.5%.</li>
-<li>The refinance would cost the least only at a rate of 3.938% or lower.</li></ul>
-<h2>What will my HELOC payment be when the draw period ends?</h2>
-<p>Usually higher, even if the rate never moves: if you've paid only interest, you now start paying back what you borrowed. Find your rate, then multiply by how many times $10,000 you owe. The first column is the interest-only payment while you can still borrow; the others are the payment once you repay, by how many years the lender gives you:</p>
-<div class="scroll"><table class="tight"><thead><tr><th scope="col">HELOC rate</th><th scope="col">Interest only</th><th scope="col">Then over 20 years</th><th scope="col">Then over 15 years</th><th scope="col">Then over 10 years</th></tr></thead><tbody>
+<li>The refinance would cost the least only at a rate of 3.938% or lower.</li></ul></details>
+<details class="sec"><summary><h2>What will my HELOC payment be when the draw period ends?</h2></summary><p>Usually higher, even if the rate never moves: if you've paid only interest, you now start paying back what you borrowed. Find your rate, then multiply by how many times $10,000 you owe. The first column is the interest-only payment while you can still borrow; the others are the payment once you repay, by how many years the lender gives you:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3, scrolls sideways"><table class="tight"><thead><tr><th scope="col">HELOC rate</th><th scope="col">Interest only</th><th scope="col">Then over 20 years</th><th scope="col">Then over 15 years</th><th scope="col">Then over 10 years</th></tr></thead><tbody>
 <tr><th scope="row">7%</th><td>$58.33</td><td>$77.53</td><td>$89.88</td><td>$116.11</td></tr>
 <tr><th scope="row">8%</th><td>$66.67</td><td>$83.64</td><td>$95.57</td><td>$121.33</td></tr>
 <tr><th scope="row">8.5%</th><td>$70.83</td><td>$86.78</td><td>$98.47</td><td>$123.99</td></tr>
 <tr><th scope="row">9%</th><td>$75.00</td><td>$89.97</td><td>$101.43</td><td>$126.68</td></tr>
 <tr><th scope="row">10%</th><td>$83.33</td><td>$96.50</td><td>$107.46</td><td>$132.15</td></tr></tbody></table></div>
 <p>For $60,000 at 8.5%, that's $425 a month at first, then $521 over 20 years or $744 over 10. If the rate had also climbed to 10.5% by then, the 20-year payment would be $599. So look up two things in your agreement: how long the repayment period is, and how high the rate can go.</p>
-<p>To see the HELOC by itself for your own numbers, enter 0 as your mortgage balance in the calculator and what you'll owe on the HELOC as "Cash you need". Fill in the HELOC's rate, interest-only years and repayment years, then read "Payment at first" and the later payment in the HELOC column. Some HELOCs instead ask for the whole balance at once when the borrowing period ends (<a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/">CFPB</a>).</p>
-<h2>How much can I borrow against my home?</h2>
-<p>Multiply your home's value by the lender's limit, then subtract what you still owe. If you already have a HELOC, lenders usually count its full limit, not only what you've used. Many lenders stop at 80% of the value for all loans on the home together (<a href="https://www.experian.com/blogs/ask-experian/how-much-equity-can-you-borrow-from-home/">Experian</a>); others go to 85% for a HELOC (<a href="https://www.bankofamerica.com/mortgage/learn/how-to-calculate-home-equity">Bank of America</a>), and a few go higher. In Texas, <a href="https://www.law.cornell.edu/regulations/texas/7-Tex-Admin-Code-SS-153-3">state rules</a> cap home equity borrowing on your main home: the new loan plus everything else you owe on it can't exceed 80% of its value. On a home worth $400,000:</p>
-<div class="scroll"><table class="tight"><thead><tr><th scope="col">You owe on a $400,000 home</th><th scope="col">Limit 80%</th><th scope="col">Limit 85%</th></tr></thead><tbody>
+<p>To see the HELOC by itself for your own numbers, enter 0 as your mortgage balance in the calculator and what you'll owe on the HELOC as "Cash you need". Fill in the HELOC's rate, interest-only years and repayment years, then read "Payment at first" and the later payment in the HELOC column. Some HELOCs instead ask for the whole balance at once when the borrowing period ends (<a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/">CFPB</a>).</p></details>
+<details class="sec"><summary><h2>How much can I borrow against my home?</h2></summary><p>Multiply your home's value by the lender's limit, then subtract what you still owe. If you already have a HELOC, lenders usually count its full limit, not only what you've used. Many lenders stop at 80% of the value for all loans on the home together (<a href="https://www.experian.com/blogs/ask-experian/how-much-equity-can-you-borrow-from-home/">Experian</a>); others go to 85% for a HELOC (<a href="https://www.bankofamerica.com/mortgage/learn/how-to-calculate-home-equity">Bank of America</a>), and a few go higher. In Texas, <a href="https://www.law.cornell.edu/regulations/texas/7-Tex-Admin-Code-SS-153-3">state rules</a> cap home equity borrowing on your main home: the new loan plus everything else you owe on it can't exceed 80% of its value. On a home worth $400,000:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 4, scrolls sideways"><table class="tight"><thead><tr><th scope="col">You owe on a $400,000 home</th><th scope="col">Limit 80%</th><th scope="col">Limit 85%</th></tr></thead><tbody>
 <tr><th scope="row">Nothing</th><td>$320,000</td><td>$340,000</td></tr>
 <tr><th scope="row">$100,000</th><td>$220,000</td><td>$240,000</td></tr>
 <tr><th scope="row">$200,000</th><td>$120,000</td><td>$140,000</td></tr>
 <tr><th scope="row">$250,000</th><td>$70,000</td><td>$90,000</td></tr>
 <tr><th scope="row">$300,000</th><td>$20,000</td><td>$40,000</td></tr></tbody></table></div>
-<p>This is a ceiling, not an offer. The lender uses its own appraisal, and your income, debts and credit score can lower it. Borrowing to the limit also leaves you little room if prices fall and you have to sell.</p>
-<h2>Quick check: is the cash-out rate below your blended rate?</h2>
-<p>A 6.75% refinance looks cheaper than an 8.5% HELOC, but the HELOC rate applies only to the new money. Your blended rate is the average of both rates, weighted by how much you owe at each. This table assumes the second loan costs 8.5%:</p>
-<div class="scroll"><table class="tight"><thead><tr><th scope="col">Your mortgage rate</th><th scope="col">Cash is 10% of your mortgage balance</th><th scope="col">Cash is 25% of your mortgage balance</th><th scope="col">Cash is 50% of your mortgage balance</th></tr></thead><tbody>
+<p>This is a ceiling, not an offer. The lender uses its own appraisal, and your income, debts and credit score can lower it. Borrowing to the limit also leaves you little room if prices fall and you have to sell.</p></details>
+<details class="sec"><summary><h2>Quick check: is the cash-out rate below your blended rate?</h2></summary><p>A 6.75% refinance looks cheaper than an 8.5% HELOC, but the HELOC rate applies only to the new money. Your blended rate is the average of both rates, weighted by how much you owe at each. This table assumes the second loan costs 8.5%:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 5, scrolls sideways"><table class="tight"><thead><tr><th scope="col">Your mortgage rate</th><th scope="col">Cash is 10% of your mortgage balance</th><th scope="col">Cash is 25% of your mortgage balance</th><th scope="col">Cash is 50% of your mortgage balance</th></tr></thead><tbody>
 <tr><th scope="row">3%</th><td>3.50%</td><td>4.10%</td><td>4.83%</td></tr>
 <tr><th scope="row">4%</th><td>4.41%</td><td>4.90%</td><td>5.50%</td></tr>
 <tr><th scope="row">5%</th><td>5.32%</td><td>5.70%</td><td>6.17%</td></tr>
 <tr><th scope="row">6%</th><td>6.23%</td><td>6.50%</td><td>6.83%</td></tr>
 <tr><th scope="row">7%</th><td>7.14%</td><td>7.30%</td><td>7.50%</td></tr></tbody></table></div>
-<p>If the cash-out rate you're offered is above your blended rate, the refinance starts out charging more interest, and usually costs more. That can change if your mortgage is nearly paid off or the HELOC's rate rises. If it's below, the fees can still outweigh the difference. Either way, check with the calculator above. To work out your own: multiply each balance by its rate, add the two, and divide by the total you'd owe.</p>
-<h2>Home equity loan or HELOC on a paid-off house</h2>
-<p>If you owe nothing on the home, enter 0 as the balance. The refinance then becomes a new mortgage for only the cash you need, so there's no low first rate to lose. That removes the biggest drawback of a cash-out refinance, and its closing costs matter more. Not every lender offers all three on a home without a mortgage, so ask before you compare quotes.</p>
-<h2>Is the interest tax deductible?</h2>
-<p>It depends on what you spend the money on, not on which of the three you choose. Interest on the cash you take out counts as deductible home mortgage interest only if you itemize and use that money to buy, build or substantially improve the home that secures the loan, which must be your main or second home. Paying off cards or buying a car with it doesn't count. Different rules can apply to money used for a business, investments or college. The limit is $750,000 of home loans in total ($375,000 if married filing separately), or more for loans from before December 16, 2017. Source: <a href="https://www.irs.gov/publications/p936">IRS Publication 936</a>. The costs above don't include any tax saving.</p>
-<p class="fine">For education only. This isn't an offer of credit, a rate quote or financial advice. We're not a lender or broker and aren't paid by one. All three options use your home as collateral, so you could lose it if you can't repay. Government guide: <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/">what a HELOC is (CFPB)</a>. Not taking cash out? <a href="refinance-break-even.html">Find your refinance target rate</a>.</p>
-<section class="checks wide read" aria-labelledby="checks"><h2 id="checks">How this page was checked</h2><p>A separate AI reviewer recomputed its results from the rules on December 29, 2026. Written by AI; not reviewed by a licensed professional. <a href="../about.html">How we check</a> · <a href="../corrections.html">Report a wrong number</a></p></section><p class="updated">Last updated <time datetime="2026-12-31">December 31, 2026</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../about.html">About</a><a href="../corrections.html">Report a wrong number</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="index.html">All calculators</a><a href="../embed/index.html">Embed</a></div></footer>
+<p>If the cash-out rate you're offered is above your blended rate, the refinance starts out charging more interest, and usually costs more. That can change if your mortgage is nearly paid off or the HELOC's rate rises. If it's below, the fees can still outweigh the difference. Either way, check with the calculator above. To work out your own: multiply each balance by its rate, add the two, and divide by the total you'd owe.</p></details>
+<details class="sec"><summary><h2>Home equity loan or HELOC on a paid-off house</h2></summary><p>If you owe nothing on the home, enter 0 as the balance. The refinance then becomes a new mortgage for only the cash you need, so there's no low first rate to lose. That removes the biggest drawback of a cash-out refinance, and its closing costs matter more. Not every lender offers all three on a home without a mortgage, so ask before you compare quotes.</p></details>
+<details class="sec"><summary><h2>Is the interest tax deductible?</h2></summary><p>It depends on what you spend the money on, not on which of the three you choose. Interest on the cash you take out counts as deductible home mortgage interest only if you itemize and use that money to buy, build or substantially improve the home that secures the loan, which must be your main or second home. Paying off cards or buying a car with it doesn't count. Different rules can apply to money used for a business, investments or college. The limit is $750,000 of home loans in total ($375,000 if married filing separately), or more for loans from before December 16, 2017. Source: <a href="https://www.irs.gov/publications/p936">IRS Publication 936</a>. The costs above don't include any tax saving.</p></details>
+</div>
+<div class="qa"><details><summary>How this is calculated</summary>
+<p>The mortgage, the home equity loan and the refinance are fixed-rate loans paid monthly. The HELOC is drawn in full on day one, interest-only for the years you enter, then repaid in equal payments. Cost is interest plus fees; principal isn't counted because it reduces what you owe.</p>
+<p>Not included: tax effects, annual HELOC fees, early-closure fees, mortgage insurance and extra payments. The later payment leaves out any loan that has been paid off by then. The fair test follows the winner's payments month by month and puts every extra dollar toward the highest rate first, at a constant HELOC rate. Interest-only payments don't reduce the HELOC, so you'd still owe the full amount when they end.</p><p>Method card, checked example and the open engine: <a href="../methods/index.html#heloc-vs-cash-out">how PlainSum calculates this</a>.</p></details></div><p class="fine">For education only. This isn't an offer of credit, a rate quote or financial advice. We're not a lender or broker and aren't paid by one. All three options use your home as collateral, so you could lose it if you can't repay. Government guide: <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/">what a HELOC is (CFPB)</a>. Not taking cash out? <a href="refinance-break-even.html">Find your refinance target rate</a>.</p></div>
+<section class="next wide" aria-label="Next steps"><h2>What do you want to do next?</h2><div class="links"><a class="carry" href="refinance-break-even.html"><b>Lower your rate</b><span>See the rate at which refinancing pays off, and the real break-even date.</span></a><a class="carry" href="mortgage-recast-calculator.html"><b>Use a lump sum</b><span>Lower your payment with a recast, or finish sooner by paying extra.</span></a><a href="mortgage-calculator.html"><b>See a full payment</b><span>Work out a new home's payment with tax, insurance, PMI and HOA.</span></a><a href="pmi-removal-calculator.html"><b>End PMI sooner</b><span>See the month you can ask to cancel mortgage insurance, and what extra payments save.</span></a><a href="fha-loan-calculator.html"><b>FHA loan payment</b><span>See an FHA payment with its mortgage insurance, and how long the insurance lasts.</span></a><a href="sell-or-rent-out-calculator.html"><b>Sell it or rent it out?</b><span>See which leaves you with more after tax, and the rent where they tie.</span></a></div></section>
+<a id="peek" href="#results"><span>Cheapest way to borrow</span><b id="peekWhen"></b></a>
+<section class="checks wide read" aria-labelledby="checks"><h2 id="checks">How this page was checked</h2><p>A separate AI reviewer recomputed its results from the rules on December 29, 2026. Written by AI; not reviewed by a licensed professional. <a href="../about.html">How we check</a> · <a href="../corrections.html">Report a wrong number</a></p></section><p class="updated">Last updated <time datetime="2027-01-02">January 2, 2027</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../about.html">About</a><a href="../corrections.html">Report a wrong number</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="index.html">All calculators</a><a href="../embed/index.html">Embed</a></div></footer>
 <script>// Loan arithmetic shared by the loan pages. Pure functions, no page access. Rates are annual percent, terms are months.
 const Refi = (() => {
   const FLAT = 1e-12;
@@ -580,7 +751,11 @@ function written() {
 }
 function start(render, arrived = () => {}) {
   const shown = written(); document.addEventListener('input', shown); addEventListener('pageshow', shown); shown();
-  const take = () => { arrive(); if (location.hash) arrived(); }, draw = sumBar();
+  const fieldHash = () => /=/.test(location.hash);   // '#results' or '#lenders' is a place on the page, not values (review 2027-01-06, B1)
+  const reveal = () => { if (fieldHash()) new URLSearchParams(location.hash.slice(1)).forEach((x, k) => { const i = /^[A-Za-z][\w-]*$/.test(k) && document.getElementById(k), d = i && i.closest('details.more'); if (d) d.open = true; });   // a shared value is shown, not hidden in a closed row
+    const id = !fieldHash() && decodeURIComponent(location.hash.slice(1)), at = id && document.getElementById(id);
+    if (at) { for (let d = at.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; if (at.tagName === 'SUMMARY' || at.parentElement.tagName === 'SUMMARY') at.closest('details').open = true; } };
+  const take = () => { if (fieldHash()) { arrive(); arrived(); } reveal(); }, draw = sumBar();
   take(); share(); document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', render));
   document.addEventListener('input', draw);   // runs after the page's own handler, so the bar shows the new answer
   addEventListener('hashchange', () => { take(); render(); draw(); }); addEventListener('pageshow', () => { render(); draw(); }); render(); queueMicrotask(() => later());
@@ -596,7 +771,16 @@ function sumBar() {
   addEventListener('scroll', () => draw(), { passive: true }); addEventListener('resize', () => draw());
   return draw;
 }
+(() => { const peek = document.getElementById('peek'), head = document.querySelector('.result .head, #results .head');
+  if (!peek || !head || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => document.body.classList.toggle('head-in-view', e.isIntersecting), { rootMargin: '0px 0px -70px 0px' }).observe(head);
+  peek.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: Math.max(0, head.getBoundingClientRect().top + scrollY - 90), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); })();
+const MONEY = ['bal', 'cash', 'lineCosts', 'loanCosts', 'newCosts'], PCT = ['rate', 'lineRate', 'loanRate', 'newRate'];
+const show = () => document.querySelectorAll('.f').forEach(f => { const i = f.querySelector('input'), x = i.valueAsNumber;
+  f.querySelector('.shown').textContent = !Number.isFinite(x) ? '' : MONEY.includes(i.id) ? '$' + x.toLocaleString('en-US', { maximumFractionDigits: 2 }) : PCT.includes(i.id) ? +x.toFixed(3) + '%' : x.toLocaleString('en-US') + (/year|left|hold|stay|term/i.test(i.id + (i.labels[0] || {}).textContent) ? (x === 1 ? ' yr' : ' yrs') : ''); });
+document.addEventListener('input', () => document.body.classList.add('used'));
 start(() => {
+  show(); $('peekWhen').textContent = 'Check inputs';
   const free = $('bal').value !== '' && +$('bal').value === 0;      // a paid-off home has no rate or years left to ask about
   for (const k of ['rate', 'left']) { $(k).disabled = free; $(k).toggleAttribute('data-own', free); if (free) $(k).setAttribute('aria-invalid', 'false'); }
   const v = read(); if (v && free) Object.assign(v, { rate: 0, left: 1 }); if (!v) { window.result = null; return; }
@@ -606,11 +790,17 @@ start(() => {
   const names = { keep: 'the HELOC', fixed: 'the home equity loan', swap: 'the cash-out refinance' }, short = { keep: 'HELOC', fixed: 'Equity loan', swap: 'Cash-out' };
   const rank = c => Object.keys(names).sort((x, y) => c[x] - c[y]);
   const [one, two, three] = rank(r), gap = r[two] - r[one], tie = Math.abs(gap) < 1;
+  { const cap = x => x.replace('the ', '').replace(/^./, c => c.toUpperCase());
+    $('headLabel').textContent = tie ? `Same cost over ${yrs}` : `${cap(names[one])} saves over ${yrs}, vs ${names[two].replace('the ', '')}`; $('total').textContent = tie ? '$0' : usd(gap); $('peekWhen').textContent = tie ? 'Same' : usd(gap);
+    document.querySelector('#peek span').textContent = tie ? 'Cheapest' : short[one] + ' saves';
+    $('factKeep').textContent = usd(r.keep); $('factFixed').textContent = usd(r.fixed); $('factSwap').textContent = usd(r.swap);
+    const top = Math.max(r.keep, r.fixed, r.swap, 1); $('bar').innerHTML = [['keep', '--c1'], ['fixed', '--c2'], ['swap', '--c3']].map(([k, c]) => `<i style="display:block;flex:none;width:${Math.max(2, 100 * Math.max(0, r[k]) / top)}%;height:30%;margin:1px 0;background:var(${c})"></i>`).join(''); $('bar').style.flexDirection = 'column'; }
   $('verdict').textContent = tie ? r[three] - r[one] < 1 ? `Over ${yrs}, all three cost the same.` : `Over ${yrs}, ${names[one]} and ${names[two]} cost the same.` : `Over ${yrs}, ${names[one]} costs the least: ${usd(gap)} less than ${names[two]} and ${usd(r[three] - r[one])} less than ${names[three]}.`;
   const t = tie ? null : r.fair, d = t ? r[one] - t.cost : 0;
   $('same').hidden = Math.abs(d) < 1;
   $('same').textContent = Math.abs(d) < 1 ? '' : `Fair test: ${names[one]} has higher payments than ${names[t.who]} for at least part of that time. If you made the same monthly payments with ${names[t.who]} (or more, when it requires more), it would cost ${usd(t.cost)}: ${usd(Math.abs(d))} ${d > 0 ? 'less' : 'more'} than ${names[one]}.`;
   if (d >= 1) $('verdict').textContent += ' It wins only because its payments are higher for at least part of that time.';
+  if (d >= 1) { $('headLabel').textContent = `${names[one].replace('the ', '').replace(/^./, c => c.toUpperCase())} costs least over ${yrs}, only because it pays more each month`; document.querySelector('#peek span').textContent = 'Cheapest only at higher payments'; }   // the headline never claims a win the fair test reverses (review N1)
   const f = [];
   f.push(r.evenNew === null ? `No cash-out rate would win over ${yrs}.` : r.evenNew >= 20 ? 'Cash-out wins at any rate up to 20%.' : `At these payments, cash-out wins only at ${pct(r.evenNew)} or lower.`);
   if (one === 'keep' && !tie && r.evenLine < 30) f.push(`The HELOC stays cheapest until its rate averages more than ${pct(r.evenLine)}.`);
