@@ -23,10 +23,15 @@
 - [Social Security break-even calculator](https://plainsum.github.io/tools/social-security-break-even-calculator.html): The age at which claiming later has paid more, your odds of living that long, and the best age to claim.
 - [VA disability rating calculator](https://plainsum.github.io/tools/va-disability-calculator.html): Your combined rating with the bilateral factor, your monthly pay at the 2027 rates, and what the next level takes.
 
-## Small business
+## Taxes and pay
 
+- [No tax on overtime and tips calculator](https://plainsum.github.io/tools/no-tax-on-overtime-calculator.html): The part of your overtime and tips you can deduct for 2025 to 2028: only the half-time premium, with the caps and the income phase-out.
 - [Self-employment tax calculator](https://plainsum.github.io/tools/self-employment-tax-calculator.html): Social Security and Medicare on your net profit, line by line as Schedule SE does it, and the half you deduct.
 - [Mileage deduction calculator](https://plainsum.github.io/tools/mileage-deduction-calculator.html): Your 2026 business miles at both IRS rates, 72.5 cents and then 76 cents from July 1, plus parking and tolls.
+
+## Small business
+
+- [Profit margin and markup calculator](https://plainsum.github.io/tools/profit-margin-calculator.html): Price, margin and markup from your cost, and the price that keeps your margin after card or marketplace fees.
 - [Cleaning price calculator](https://plainsum.github.io/tools/cleaning-price-calculator.html): Price a job from your speed and costs, and see your profit per hour.
 - [Freight class calculator](https://plainsum.github.io/tools/freight-class-calculator.html): Density and class for one or more pallets, and how much height to cut for a lower class.
 - [Freight class density scale 2025](https://plainsum.github.io/tools/freight-class-density-scale-2025.html): What changed on July 19, 2025, and your shipment's class on the new, old and 18-step scales.
