@@ -26,6 +26,7 @@
 ## Taxes and pay
 
 - [No tax on overtime and tips calculator](https://plainsum.github.io/tools/no-tax-on-overtime-calculator.html): The part of your overtime and tips you can deduct for 2025 to 2028: only the half-time premium, with the caps and the income phase-out.
+- [Bonus tax calculator](https://plainsum.github.io/tools/bonus-tax-calculator.html): Take-home after the 22% federal withholding and payroll tax, the gross-up for a set take-home, and whether you will owe or get money back.
 - [Self-employment tax calculator](https://plainsum.github.io/tools/self-employment-tax-calculator.html): Social Security and Medicare on your net profit, line by line as Schedule SE does it, and the half you deduct.
 - [Mileage deduction calculator](https://plainsum.github.io/tools/mileage-deduction-calculator.html): Your 2026 business miles at both IRS rates, 72.5 cents and then 76 cents from July 1, plus parking and tolls.
 
