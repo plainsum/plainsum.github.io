@@ -4,6 +4,7 @@
 
 ## Mortgage and home equity
 
+- [How much house can I afford?](https://plainsum.github.io/tools/home-affordability-calculator.html): The highest home price your income allows under the debt-to-income limits lenders publish, with tax, insurance and PMI or FHA premiums counted.
 - [Mortgage calculator](https://plainsum.github.io/tools/mortgage-calculator.html): Your full payment with tax, insurance, PMI and HOA, when PMI ends, and what extra payments save.
 - [Rent or buy calculator](https://plainsum.github.io/tools/rent-or-buy-calculator.html): Who ends up with more money after the years you'll stay, and the rent at which both are equal.
 - [Sell or rent out calculator](https://plainsum.github.io/tools/sell-or-rent-out-calculator.html): Whether selling now or renting it out leaves you with more after tax, and the rent where they tie.
