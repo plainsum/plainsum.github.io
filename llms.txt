@@ -1,6 +1,6 @@
 # PlainSum
 
-> Free calculators for mortgages, home equity, Social Security, student loans, VA disability, small-business shipping and pricing, homeschool GPA and Florida condo rules. No sign-up; the math runs in the visitor's browser. The loan pages explain their formula and what they leave out; the benefit, shipping and Florida pages link the federal rules, carrier rules and statutes they apply.
+> Free calculators for home affordability, mortgages and home equity, taxes on pay (overtime and tips, bonuses, self-employment tax, mileage), Social Security, student loans, VA disability, business pricing, shipping, homeschool GPA and Florida condo rules. Each page names the rule it applies and links the primary source, and each calculator has an independent recomputation on record. No sign-up; the math runs in the visitor's browser. The loan pages explain their formula and what they leave out; the benefit, shipping and Florida pages link the federal rules, carrier rules and statutes they apply.
 
 ## Mortgage and home equity
 

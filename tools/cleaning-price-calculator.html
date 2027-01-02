@@ -99,8 +99,8 @@ fieldset label{font-weight:600}
 <div><div class="answer out" aria-live="polite">
  <div>Price to quote<b id="oPrice">–</b></div><div>Labor hours<b id="oHours">–</b></div>
  <div>Costs (supplies + driving)<b id="oCosts">–</b></div><div>After costs per labor hour<b id="oPerHour">–</b></div>
- <div>Minimum after discount<b id="oNeeded">–</b></div>
- <div id="listRow">Minimum before discount<b id="oList">–</b></div>
+ <div><span id="neededLabel">Lowest price for your target</span><b id="oNeeded">–</b></div>
+ <div id="listRow">Same, before discount<b id="oList">–</b></div>
 </div>
 <p id="verdict" class="card" role="status"></p>
 <p id="drivePay" class="card" role="status"></p>
@@ -144,7 +144,7 @@ fieldset label{font-weight:600}
 <h2>How do I find my cleaning speed?</h2>
 <p>Time your next few jobs. Divide the square feet by the total labor hours: two cleaners for two hours is four labor hours. Time deep cleans separately, because they are slower. The <a href="../guides/how-to-price-house-cleaning.html">house cleaning pricing guide</a> walks through the full method, including discounts and minimum charges.</p>
 <p><small>Minimums round up to whole cents. The figure after self-employment tax is for one self-employed person; it leaves out income tax and overhead. With employees, use your payroll costs instead. Example defaults only, not market prices. Set prices for your area and your real costs. No data is collected or stored.</small></p>
-<section class="checks wide read" aria-labelledby="checks"><h2 id="checks">How this page was checked</h2><p>Rules used: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">15.3%</a>; <a href="https://www.irs.gov/taxtopics/tc554">92.35%</a>; <a href="https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027">76.5 cents a mile for 2027</a>.</p><p>A separate AI reviewer recomputed its results from the rules on January 2, 2027. Written by AI; not reviewed by a licensed professional. <a href="../about.html">How we check</a> · <a href="../support.html">Report a wrong number</a></p></section><p class="updated">Last updated <time datetime="2027-01-02">January 2, 2027</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../support.html">Support</a><a href="../refund-policy.html">Refund policy</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../about.html">About</a><a href="index.html">All calculators</a><a href="../embed/index.html">Embed</a></div></footer>
+<section class="checks wide read" aria-labelledby="checks"><h2 id="checks">How this page was checked</h2><p>Rules used: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">15.3%</a>; <a href="https://www.irs.gov/taxtopics/tc554">92.35%</a>; <a href="https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027">76.5 cents a mile for 2027</a>.</p><p>A separate AI reviewer recomputed its results from the rules on January 2, 2027. Written by AI; not reviewed by a licensed professional. <a href="../about.html">How we check</a> · <a href="../corrections.html">Report a wrong number</a></p></section><p class="updated">Last updated <time datetime="2027-01-02">January 2, 2027</time>. Free, no sign-up, and the math runs in your browser.</p></main><footer class="foot site-legal"><div><a href="../about.html">About</a><a href="../corrections.html">Report a wrong number</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="index.html">All calculators</a><a href="../embed/index.html">Embed</a></div></footer>
 <script>
 (function(){
  var ids=['sqft','speed','rate','supplies','miles','cpm','drive','disc','target'], whole=['sqft','speed','drive'];
@@ -183,14 +183,15 @@ fieldset label{font-weight:600}
   const bottom=speed*(100000n-sup*10n);
   const floor=ceil(top,bottom);
   const driveFloor=ceil(top*60n+target*drive*speed*100000n,bottom*60n);      // the same, with the drive paid like cleaning time
-  const list=ceil(floor*10000n,10000n-disc);
+  const need=drive?driveFloor:floor;                                           // the drive counts (live review 2027-01-02: 'meets your target', then a higher price)
+  const list=ceil(need*10000n,10000n-disc);
   const quote=(area*rate*(10000n-disc)+5000n)/10000n;
   const hours=Number(area)/Number(speed), price=Number(quote)/100;
   const costs=Number(quote*sup+miles*cpm*10n)/1000000;
   const perHour=(price-costs)/hours;
   const needed=Number(top)/Number(bottom)/100;
   const withDrive=(price-costs)/(hours+Number(drive)/60), afterTax=withDrive>0?withDrive*(1-0.9235*0.153):withDrive;
-  const r={price,hours,costs,perHour,withDrive,afterTax,driveFloorCents:Number(driveFloor),needed,floorCents:Number(floor),listCents:Number(list)};
+  const r={price,hours,costs,perHour,withDrive,afterTax,driveFloorCents:Number(driveFloor),needed,floorCents:Number(need),plainFloorCents:Number(floor),listCents:Number(list)};
   document.getElementById('oPrice').textContent=money(price);
   document.getElementById('oHours').textContent=hours.toFixed(2);
   document.getElementById('oCosts').textContent=money(costs);
@@ -198,11 +199,12 @@ fieldset label{font-weight:600}
   document.getElementById('oNeeded').textContent=money(r.floorCents/100);
   document.getElementById('oList').textContent=money(r.listCents/100);
   document.getElementById('listRow').hidden = r.listCents === r.floorCents;   // same figure twice at 0% discount
-  if(quote<floor){
+  document.getElementById('neededLabel').textContent=drive?'Lowest price for your target, drive counted':'Lowest price for your target';
+  if(quote<need){
    ver.className='card warn';
-   ver.textContent='Below your target. Quote at least '+money(r.floorCents/100)+' after discounts.';
+   ver.textContent='Below your target'+(drive?' once the drive is counted':'')+'. Quote at least '+money(r.floorCents/100)+(disc?' after the discount.':'.');
   } else {
-   ver.textContent='This price meets your target per labor hour, before driving time.';
+   ver.textContent='This price meets your target per hour'+(drive?', driving time included.':'.');
   }
   document.getElementById('drivePay').textContent=(drive?'With '+drive+(drive===1n?' minute':' minutes')+' of driving counted':'With no driving time')+', this job pays '+money(withDrive)+' an hour'+
    (withDrive>0?'. If you work alone and are self-employed, that is about '+money(afterTax)+' after self-employment tax':'')+'.'+(drive?' To make '+money(Number(target)/100)+' an hour before tax with the drive counted, quote at least '+money(Number(driveFloor)/100)+(disc?' after the discount, or '+money(Number(ceil(driveFloor*10000n,10000n-disc))/100)+' before it.':'.'):'');
